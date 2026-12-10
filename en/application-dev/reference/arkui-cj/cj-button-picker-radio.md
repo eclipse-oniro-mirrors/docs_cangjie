@@ -107,9 +107,9 @@ public func radioStyle(
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| checkedBackgroundColor | ?[ResourceColor](cj-common-types.md) | No | None | Base plate color in the checked state. |
-| uncheckedBorderColor | ?[ResourceColor](cj-common-types.md) | No | None | Border color in the unchecked state. |
-| indicatorColor | ?[ResourceColor](cj-common-types.md) | No | None | Color of the inner pie in the checked state. The color can be changed only when **indicatorType** is set to **RadioIndicatorType.Tick** or **RadioIndicatorType.Dot**. It cannot be changed when **indicatorType** is set to **RadioIndicatorType.Custom**. |
+| checkedBackgroundColor | ?[ResourceColor](cj-common-types.md) | No | None | **Named parameter.** Base plate color in the checked state. |
+| uncheckedBorderColor | ?[ResourceColor](cj-common-types.md) | No | None | **Named parameter.** Border color in the unchecked state. |
+| indicatorColor | ?[ResourceColor](cj-common-types.md) | No | None | **Named parameter.** Color of the inner pie in the checked state. The color can be changed only when **indicatorType** is set to **RadioIndicatorType.Tick** or **RadioIndicatorType.Dot**. It cannot be changed when **indicatorType** is set to **RadioIndicatorType.Custom**. |
 
 ## Component Events
 

@@ -165,7 +165,11 @@ public func edgeEffect(value: ?EdgeEffect): This
 public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions): This
 ```
 
-**Function:** Sets the effect used when the scroll boundary is reached.
+**Function:** Sets the edge sliding effect.
+
+> **Note:**
+>
+> When the content area of the List component is smaller than one screen, the bounce effect is not enabled by default. To enable the bounce effect, set the **options** parameter of the **edgeEffect** attribute to **EdgeEffectOptions(true)**. For example: .edgeEffect(EdgeEffect.Spring, options: EdgeEffectOptions(true)).
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -267,7 +271,7 @@ public func scrollSnapAlign(value: ?ScrollSnapAlign): This
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| value | ?[ScrollSnapAlign](#enum-scrollsnapalign) | Yes | - | Alignment mode of the scroll snap position. Initial value: ScrollSnapAlign.None. |
+| value | ?[ScrollSnapAlign](#enum-scrollsnapalign) | Yes | - | Scroll snap alignment effect for list items when scrolling ends. Initial value: ScrollSnapAlign.None. |
 
 > **NOTE**
 >
@@ -366,7 +370,7 @@ public init()
 public func getItemRectInGroup(index: Int32, indexInGroup: Int32): RectResult
 ```
 
-**Function:** Obtains the size of a list item in a list item group and its position relative to the List.
+**Function:** Obtains the size of a ListItem in a ListItemGroup and its position relative to the List.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -376,14 +380,21 @@ public func getItemRectInGroup(index: Int32, indexInGroup: Int32): RectResult
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| index | Int32 | Yes | - | Index of the list item group in the List. Only list item groups visible in the display area are supported. |
-| indexInGroup | Int32 | Yes | - | Index of the list item in the list item group. Only list items visible in the display area are supported. |
+| index | Int32 | Yes | - | Index of the ListItemGroup in the List. |
+| indexInGroup | Int32 | Yes | - | Index of the ListItem in the ListItemGroup. |
+
+> **Note:**
+>
+> - **index** must be the index of a child component displayed in the current display area; otherwise, **index** is regarded as an invalid value.
+> - The child component whose index is **index** must be a ListItemGroup; otherwise, **index** is regarded as an invalid value.
+> - **indexInGroup** must be the index of a ListItem displayed in the ListItemGroup within the current display area; otherwise, **indexInGroup** is regarded as an invalid value.
+> - If **index** or **indexInGroup** is an invalid value, both the returned size and position are 0.
 
 **Return Value:**
 
 | Type | Description |
 |:----|:----|
-| [RectResult](cj-scroll-swipe-scroll.md#class-rectresult) | Size of the list item in the list item group and its position relative to the List, in vp. If index or indexInGroup is set to an invalid value (negative value, out-of-range index, or the target item is not in the display area), the returned size and position are both 0. |
+| [RectResult](cj-scroll-swipe-scroll.md#class-rectresult) | Size of the list item in the group and its position relative to the List, in vp. |
 
 **Exceptions:**
 
@@ -404,7 +415,7 @@ public func scrollToItemInGroup(
 ): Unit
 ```
 
-**Function:** Scrolls to the specified list item in the specified list item group.
+**Function:** Scrolls to the specified ListItem in the specified ListItemGroup.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -414,14 +425,10 @@ public func scrollToItemInGroup(
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| index | Int32 | Yes | - | Index of the target list item group in the current container. |
-| indexInGroup | Int32 | Yes | - | Index of the target list item in the list item group specified by index. |
-| smooth | ?Bool | No | None | Whether the scroll animation is enabled. Initial value: false. When smooth is set to true, all passed items are loaded and counted in layout calculation. This may result in performance issues if a large number of items are involved. |
-| align | ?[ScrollAlign](cj-scroll-swipe-scroll.md#enum-scrollalign) | No | None | How the list item to scroll to is aligned with the container. Initial value: ScrollAlign.Start. |
-
-> **NOTE**
->
-> If index or indexInGroup is set to a negative value or greater than the maximum index, the value is deemed invalid, and no scrolling is performed. When the alignment target exceeds the maximum scroll range, the list scrolls to the maximum scroll position.
+| index | Int32 | Yes | - | Index of the ListItemGroup in the current container that contains the target element to scroll to.<br>**Note:** If **index** is set to a negative value or a value greater than the maximum index of the child components in the current container, it is regarded as an abnormal value, and this navigation does not take effect. |
+| indexInGroup | Int32 | Yes | - | Index of the target element to scroll to in the ListItemGroup specified by **index**.<br>**Note:** If **indexInGroup** is set to a negative value or a value greater than the maximum index of the child components in the ListItemGroup specified by **index**, it is regarded as an abnormal value, and this navigation does not take effect. |
+| smooth | ?Bool | No | None | **Named parameter.** Whether this scroll is animated. **true** means animated, and **false** means not animated.<br>Initial value: false.<br>**Note:** When the animation is enabled, all passed items are loaded and counted in layout calculation. Loading a large number of items may cause performance issues. |
+| align | ?[ScrollAlign](cj-scroll-swipe-scroll.md#enum-scrollalign) | No | None | **Named parameter.** Alignment mode between the element to scroll to and the current container. Initial value: ScrollAlign.Start. |
 
 **Exceptions:**
 
@@ -457,6 +464,10 @@ public func closeAllSwipeActions(onFinish!: ?() -> Unit = None): Unit
   |:----|:----|
   |100004|Controller not bound to a component.|
 
+> **Note:**
+>
+> - ListScroller must be bound to a List component.
+
 #### func getVisibleListContentInfo(Float64, Float64)
 
 ```cangjie
@@ -480,11 +491,9 @@ public func getVisibleListContentInfo(x: Float64, y: Float64): VisibleListConten
 
 | Type | Description |
 |:----|:----|
-| [VisibleListContentInfo](#class-visiblelistcontentinfo) | Index information of the child component at the specified coordinates. |
+| [VisibleListContentInfo](#class-visiblelistcontentinfo) | Index information of the child component at the input coordinates. |
 
-> **NOTE**
->
-> **NOTE**
+> **Note:**
 >
 > - The reference point of the input coordinates (x, y) is the position of the **List** component.
 > - If the coordinate position is within a **ListItem** and the parent component of the **ListItem** is a **List**, the index member of the returned object is the index of the **ListItem** in the **List**, **itemGroupArea** returns **None**, and **itemIndexInGroup** returns **None**.
@@ -633,9 +642,9 @@ public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGr
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| index | Int32 | Yes | - | Index of the list item or list item group. |
-| itemGroupArea | ?[ListItemGroupArea](#enum-listitemgrouparea) | No | Option\<ListItemGroupArea>.None | Position in the list item group. |
-| itemIndexInGroup | ?Int32 | No | None | Index of the list item in the list item group. |
+| index | Int32 | Yes | - | Index of the ListItem or ListItemGroup in the List. |
+| itemGroupArea | ?[ListItemGroupArea](#enum-listitemgrouparea) | No | Option\<ListItemGroupArea>.None | Indicates the area of the ListItemGroup in which the position is located. |
+| itemIndexInGroup | ?Int32 | No | None | Index of the ListItem in the ListItemGroup. |
 
 ### enum ListItemGroupArea
 

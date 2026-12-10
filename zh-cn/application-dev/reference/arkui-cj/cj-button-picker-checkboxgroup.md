@@ -68,9 +68,9 @@ public func mark(
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|strokeColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|内部图标颜色。|
-|size|?Length|否|None|内部图标大小，单位vp。默认大小与多选框组件宽度相同。不支持百分比形式设置。设置为非法值时，按照默认值处理。|
-|strokeWidth|?Length|否|None|内部图标粗细，单位vp。不支持设置百分比。设置为非法值时，按照默认值处理。默认值：2.vp。|
+|strokeColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|**命名参数。** 内部图标颜色。初始值：Color.White。|
+|size|?Length|否|None|**命名参数。** 内部图标大小，单位vp。默认大小与多选框组件宽度相同。不支持百分比形式设置。设置为非法值时，按照默认值处理。|
+|strokeWidth|?Length|否|None|**命名参数。** 内部图标粗细，单位vp。不支持设置百分比。设置为非法值时，按照默认值处理。初始值：2.vp。|
 
 ### func selectAll(?Bool)
 

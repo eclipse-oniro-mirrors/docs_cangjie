@@ -18,7 +18,9 @@ import kit.ArkUI.*
 
 Child components are supported.
 
-ColumnSplit limits the height of its child components through dividers, and the divider positions are calculated based on the heights of the child components.
+ColumnSplit limits the height of its child components through dividers. At initialization, the divider positions are calculated based on the heights of the child components. After initialization, dynamically modifying the height of a child component does not take effect, and the divider positions remain unchanged. After **resizeable(true)** is set, the height of a child component can be changed by dragging adjacent dividers.
+
+After initialization, when dynamic modification of the **margin**, **border**, or **padding** universal attribute causes a child component size to exceed the spacing between adjacent dividers, dragging the divider to change the height of the child component is not supported.
 
 ## Creating the Component
 
@@ -43,6 +45,10 @@ public init(content: () -> Unit)
 ## Universal Attributes/Events
 
 Supports [universal attributes](./cj-universal-attributes.md) and [universal events](./cj-universal-events.md).
+
+> **NOTE**
+>
+> The default value of the [clip](./cj-universal-attribute-shapclip.md#func-clipbool) universal attribute for the ColumnSplit component is true.
 
 ## Component Attributes
 

@@ -56,7 +56,7 @@ Universal events: All supported.
 public func barrier(value: ?Array<BarrierStyle>): This
 ```
 
-**Function:** Sets barriers within the RelativeContainer. Each item in the Array represents a single barrier.
+**Function:** Sets barriers within the RelativeContainer. Child components can use a barrier as an anchor for alignment and positioning. Each element in the array represents one barrier. Typical use cases: avoiding overlapping child components, creating virtual boundaries based on component edges, and implementing automatic spacing between components.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -74,7 +74,7 @@ public func barrier(value: ?Array<BarrierStyle>): This
 public func barrier(value: Array<LocalizedBarrierStyle>): This
 ```
 
-**Function:** Sets barriers with mirror mode support in the RelativeContainer. Each item in the Array is a barrier.
+**Function:** Sets barriers within the RelativeContainer. Child components can use a barrier as an anchor for alignment and positioning, and barriers in mirror mode can be defined. Each element in the array represents one barrier. Typical use cases: RTL language layout adaptation, mirrored UI design, and automatically adjusting barrier positions based on the reading direction.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 

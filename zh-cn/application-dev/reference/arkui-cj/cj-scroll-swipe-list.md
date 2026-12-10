@@ -167,6 +167,11 @@ public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions): T
 
 **功能：** 设置边缘滑动效果。
 
+> **说明：**
+>
+> 当List组件的内容区小于一屏时，默认没有回弹效果。若要启用回弹效果，设置edgeEffect属性的options参数为EdgeEffectOptions(true)即可，例如：.edgeEffect(EdgeEffect.Spring, options: EdgeEffectOptions(true))。
+
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
@@ -267,7 +272,7 @@ public func scrollSnapAlign(value: ?ScrollSnapAlign): This
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|value|?[ScrollSnapAlign](#enum-scrollsnapalign)|是|-|滚动吸附位置的对齐模式。初始值：ScrollSnapAlign.None。|
+|value|?[ScrollSnapAlign](#enum-scrollsnapalign)|是|-|列表项滚动结束对齐效果。初始值：ScrollSnapAlign.None。|
 
 > **说明：**
 >
@@ -365,7 +370,7 @@ public init()
 public func getItemRectInGroup(index: Int32, indexInGroup: Int32): RectResult
 ```
 
-**功能：** 获取列表项组内列表项的尺寸及其相对于List的位置。
+**功能：** 获取ListItemGroup中的ListItem的大小和相对于List的位置。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -375,14 +380,21 @@ public func getItemRectInGroup(index: Int32, indexInGroup: Int32): RectResult
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|index|Int32|是|-|列表项组在List中的索引。仅支持当前显示区域内可见的列表项组。|
-|indexInGroup|Int32|是|-|列表项组内列表项的索引。仅支持当前显示区域内可见的列表项。|
+|index|Int32|是|-|ListItemGroup在List中的索引值。|
+|indexInGroup|Int32|是|-|ListItem在ListItemGroup中的索引值。|
+
+> **说明：**
+>
+> - index必须是当前显示区域显示的子组件的索引值，否则视index为非法值。
+> - 索引值为index的子组件必须是ListItemGroup，否则视index为非法值。
+> - indexInGroup必须是当前显示区域内ListItemGroup中显示的ListItem的索引值，否则视indexInGroup为非法值。
+> - index或者indexInGroup为非法值时返回的大小和位置均为0。
 
 **返回值：**
 
 |类型|说明|
 |:----|:----|
-|[RectResult](./cj-scroll-swipe-scroll.md#class-rectresult)|组内列表项的尺寸及其相对于List的位置，单位vp。index或indexInGroup取无效值（负值、超出最大索引或目标项不在显示区域内）时，返回的尺寸和位置均为0。|
+|[RectResult](./cj-scroll-swipe-scroll.md#class-rectresult)|组内列表项的尺寸及其相对于List的位置，单位vp。|
 
 **异常：**
 
@@ -403,7 +415,7 @@ public func scrollToItemInGroup(
 ): Unit
 ```
 
-**功能：** 滚动到指定列表项组内的指定列表项。
+**功能：** 滑动到指定的ListItemGroup中指定的ListItem。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -413,14 +425,11 @@ public func scrollToItemInGroup(
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|index|Int32|是|-|目标列表项组在当前容器中的索引。|
-|indexInGroup|Int32|是|-|目标列表项在index指定列表项组内的索引。|
-|smooth|?Bool|否|None|是否开启滚动动画。初始值：false。smooth为true时会加载并布局计算所有传入的列表项，列表项数量较多时可能存在性能问题。|
-|align|?[ScrollAlign](./cj-scroll-swipe-scroll.md#enum-scrollalign)|否|None|滚动到的列表项与容器的对齐方式。初始值：ScrollAlign.Start。|
+|index|Int32|是|-|要滑动到的目标元素所在的ListItemGroup在当前容器中的索引值。<br>**说明：** index值设置成负值或者大于当前容器子组件的最大索引值，视为异常值，本次跳转不生效。|
+|indexInGroup|Int32|是|-|要滑动到的目标元素在index指定的ListItemGroup中的索引值。<br>**说明：** indexInGroup值设置成负值或者大于index指定的ListItemGroup容器子组件的最大索引值，视为异常值，本次跳转不生效。|
+|smooth|?Bool|否|None| **命名参数。** 设置本次滑动是否有动效，true表示有动效，false表示没有动效。<br>初始值：false。<br>**说明：** 开启动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。|
+|align|?[ScrollAlign](./cj-scroll-swipe-scroll.md#enum-scrollalign)|否|None| **命名参数。** 指定滑动到的元素与当前容器的对齐方式。初始值：ScrollAlign.Start。|
 
-> **说明：**
->
-> index或indexInGroup为负值或超出对应最大索引时视为非法值，不执行滚动。对齐目标超出最大滚动范围时，滚动到最大滚动位置。
 
 **异常：**
 
@@ -456,6 +465,10 @@ public func closeAllSwipeActions(onFinish!: ?() -> Unit = None): Unit
   |:----|:----|
   |100004|Controller not bound to a component.|
 
+> **说明：**
+>
+> - ListScroller必须绑定到List组件上。
+
 #### func getVisibleListContentInfo(Float64, Float64)
 
 ```cangjie
@@ -479,7 +492,7 @@ public func getVisibleListContentInfo(x: Float64, y: Float64): VisibleListConten
 
 |类型|说明|
 |:----|:----|
-|[VisibleListContentInfo](#class-visiblelistcontentinfo)|指定坐标处可见子组件的索引信息。|
+|[VisibleListContentInfo](#class-visiblelistcontentinfo)|入参坐标处的子组件的索引信息。|
 
 > **说明：**
 >
@@ -630,9 +643,9 @@ public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGr
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|index|Int32|是|-|列表项或列表项组的索引。|
-|itemGroupArea|?[ListItemGroupArea](#enum-listitemgrouparea)|否|Option\<ListItemGroupArea>.None|列表项组内的位置。|
-|itemIndexInGroup|?Int32|否|None|列表项组内列表项的索引。|
+|index|Int32|是|-|表示ListItem或ListItemGroup在List中的索引值。|
+|itemGroupArea|?[ListItemGroupArea](#enum-listitemgrouparea)|否|Option\<ListItemGroupArea>.None|表示处于ListItemGroup的哪一个区域。|
+|itemIndexInGroup|?Int32|否|None|表示ListItem在ListItemGroup中的索引值。|
 
 ### enum ListItemGroupArea
 
