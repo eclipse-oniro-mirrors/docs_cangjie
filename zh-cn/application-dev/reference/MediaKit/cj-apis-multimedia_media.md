@@ -4232,6 +4232,15 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 |:---|:---|:---|:---|:---|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioCapturerChangeInfo>|是|-|回调函数，用于接收变化后的录音配置全量信息。回调参数为audioCapturerChangeInfo（变化后的录音配置信息，类型为audio.AudioCapturerChangeInfo）。|
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，以下错误码的详细介绍请参见[通用错误码说明文档](../cj-errorcode-universal.md)和[Media错误码](./cj-errorcode-multimedia-media.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 5400102 | Operation not allowed. |
+  | 5400105 | Service died. |
+
 **示例：**
 
 <!-- compile -->
@@ -4290,11 +4299,23 @@ public func onError(callback: Callback0Argument): Unit
   | 801 | Capability not supported. |
   | 5400101 | No memory. |
   | 5400102 | Operation not allowed. |
-  | 5400103 | I/O error. |
   | 5400104 | Time out. |
   | 5400105 | Service died. |
   | 5400106 | Unsupported format. |
-  | 5400107 | Audio interrupted. |
+  | 5410002 | Seek continuous unsupported. |
+  | 5411001 | IO can not find host. |
+  | 5411002 | IO connection timeout. |
+  | 5411003 | IO network abnormal. |
+  | 5411004 | IO network unavailable. |
+  | 5411005 | IO no permission. |
+  | 5411006 | IO request denied. |
+  | 5411007 | IO resource not found. |
+  | 5411008 | IO SSL client cert needed. |
+  | 5411009 | IO SSL connect fail. |
+  | 5411010 | IO SSL server cert untrusted. |
+  | 5411011 | IO unsupported request. |
+  | 5411012 | Http cleartext traffic is not permitted. |
+
 
 **示例：**
 
@@ -4342,6 +4363,14 @@ public func onStateChange(callback: OnAVRecorderStateChangeHandler): Unit
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |callback|[OnAVRecorderStateChangeHandler](#type-onavrecorderstatechangehandler)|是|-|录制状态变化事件的回调方法，返回新的录制状态和状态变化原因。|
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，以下错误码的详细介绍请参见[通用错误码说明文档](../cj-errorcode-universal.md)和[Media错误码](./cj-errorcode-multimedia-media.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 5400102 | Operation not allowed. |
 
 **示例：**
 
@@ -4456,7 +4485,8 @@ public func prepare(config: AVRecorderConfig, callback: AsyncCallback<Unit>): Un
   | :---- | :--- |
   | 201 | Permission denied. Return by callback. |
   | 5400102 | Operate not permit. Return by callback. |
-  | 5400105 | Service died. Return by callback. |
+  | 5400106 | Unsupported format. Return by callback. |
+
 
 **示例：**
 
@@ -4564,8 +4594,10 @@ public func reset(callback: AsyncCallback<Unit>): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
+  | 5400102 | Operation not allowed. |
   | 5400103 | IO error. Return by callback. |
   | 5400105 | Service died. Return by callback. |
+
 
 **示例：**
 
