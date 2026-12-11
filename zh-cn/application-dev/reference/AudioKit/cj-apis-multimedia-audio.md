@@ -78,7 +78,18 @@ public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCa
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | options | [AudioCapturerOptions](#class-audiocaptureroptions) | 是 | - | 配置音频采集器。 |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioCapturer](#class-audiocapturer)> | 是 | - | 回调函数。当创建音频采集器成功，`err` 为 `None`，`data` 为 `Some(AudioCapturer)`；失败时 `err` 为 `Some(BusinessException)`，`data` 为 `None`。 异常将返回error对象： 返回错误码6800301：表示参数校验异常、权限校验异常或系统处理异常（具体错误查看系统日志）。 返回错误码6800101：表示必选参数为空或参数类型错误。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioCapturer](#class-audiocapturer)> | 是 | - | 回调函数。当创建音频采集器成功，`err` 为 `None`，`data` 为 `Some(AudioCapturer)`；失败时 `err` 为 `Some(BusinessException)`，`data` 为 `None`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+采样格式为 `AudioSampleFormat.SampleFormatInvalid` 时，接口在调度回调前同步抛出 `6800101`。录音配置无效、权限校验失败或系统错误导致底层创建失败时，通过回调的 `err` 返回 `6800301`。
 
 **示例：**
 
@@ -122,6 +133,17 @@ public func createAudioRenderer(options: AudioRendererOptions, callback: AsyncCa
 | options | [AudioRendererOptions](#class-audiorendereroptions) | 是 | - | 配置渲染器。 |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioRenderer](#class-audiorenderer)> | 是 | - | 回调函数。当创建音频渲染器成功，`err` 为 `None`，`data` 为 `Some(AudioRenderer)`；失败时 `err` 为 `Some(BusinessException)`，`data` 为 `None`。 |
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+采样格式为 `AudioSampleFormat.SampleFormatInvalid` 时，接口在调度回调前同步抛出 `6800101`。底层创建音频渲染器失败时，通过回调的 `err` 返回 `6800301`。
+
 **示例：**
 
 <!--compile-->
@@ -148,7 +170,7 @@ func example(options: AudioRendererOptions, callback: AsyncCallback<AudioRendere
 ## func getAudioManager()
 
 ```cangjie
-public func getAudioManager(): AudioManager
+public func getAudioManager(): ?AudioManager
 ```
 
 **功能：** 获取音频管理器。
@@ -161,7 +183,7 @@ public func getAudioManager(): AudioManager
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioManager](#class-audiomanager) | 音频管理器对象。 |
+| ?[AudioManager](#class-audiomanager) | 音频管理器对象。 获取失败时返回 `None`。 |
 
 **示例：**
 
@@ -171,14 +193,12 @@ public func getAudioManager(): AudioManager
 // index.cj
 
 import kit.AudioKit.getAudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example() {
-    try {
-        let result = getAudioManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = getAudioManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -218,7 +238,7 @@ public prop state: AudioState
 ### func getAudioStreamIdSync()
 
 ```cangjie
-public func getAudioStreamIdSync(): UInt32
+public func getAudioStreamIdSync(): ?UInt32
 ```
 
 **功能：** 获取音频流id。
@@ -231,7 +251,7 @@ public func getAudioStreamIdSync(): UInt32
 
 | 类型 | 说明 |
 | :--- | :--- |
-| UInt32 | 返回音频流id。 |
+| ?UInt32 | 返回音频流id。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -241,14 +261,12 @@ public func getAudioStreamIdSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getAudioStreamIdSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getAudioStreamIdSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -256,7 +274,7 @@ func example(obj: AudioCapturer) {
 ### func getAudioTimestampInfoSync()
 
 ```cangjie
-public func getAudioTimestampInfoSync(): AudioTimestampInfo
+public func getAudioTimestampInfoSync(): ?AudioTimestampInfo
 ```
 
 **功能：** 获取音频流时间戳和当前数据帧位置信息。
@@ -269,15 +287,7 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioTimestampInfo](#class-audiotimestampinfo) | 返回音频流时间戳和当前数据帧位置信息。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800103 | State error. Operation is not permitted at current state. |
+| ?[AudioTimestampInfo](#class-audiotimestampinfo) | 查询成功时返回包含当前帧位置和纳秒时间戳的 `Some`，查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -287,14 +297,13 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getAudioTimestampInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    if (let Some(info) <- obj.getAudioTimestampInfoSync()) {
+        Hilog.info(0, "AppLogCj", "framePos: ${info.framePos}, timestamp: ${info.timestamp}")
+    } else {
+        Hilog.error(0, "AppLogCj", "未获取到音频时间戳")
     }
 }
 ```
@@ -302,7 +311,7 @@ func example(obj: AudioCapturer) {
 ### func getBufferSizeSync()
 
 ```cangjie
-public func getBufferSizeSync(): UInt32
+public func getBufferSizeSync(): ?UInt32
 ```
 
 **功能：** 获取采集器合理的最小缓冲区大小。
@@ -315,7 +324,7 @@ public func getBufferSizeSync(): UInt32
 
 | 类型 | 说明 |
 | :--- | :--- |
-| UInt32 | 返回缓冲区大小，单位为字节。 |
+| ?UInt32 | 返回缓冲区大小，单位为字节。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -325,14 +334,12 @@ public func getBufferSizeSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getBufferSizeSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getBufferSizeSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -340,7 +347,7 @@ func example(obj: AudioCapturer) {
 ### func getCapturerInfoSync()
 
 ```cangjie
-public func getCapturerInfoSync(): AudioCapturerInfo
+public func getCapturerInfoSync(): ?AudioCapturerInfo
 ```
 
 **功能：** 获取音频采集器信息。
@@ -353,7 +360,7 @@ public func getCapturerInfoSync(): AudioCapturerInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioCapturerInfo](#class-audiocapturerinfo) | 返回音频采集器信息。 |
+| ?[AudioCapturerInfo](#class-audiocapturerinfo) | 返回音频采集器信息。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -363,14 +370,12 @@ public func getCapturerInfoSync(): AudioCapturerInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getCapturerInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCapturerInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -378,7 +383,7 @@ func example(obj: AudioCapturer) {
 ### func getCurrentAudioCapturerChangeInfo()
 
 ```cangjie
-public func getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
+public func getCurrentAudioCapturerChangeInfo(): ?AudioCapturerChangeInfo
 ```
 
 **功能：** 获取录音流配置。
@@ -391,7 +396,7 @@ public func getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioCapturerChangeInfo](#class-audiocapturerchangeinfo) | 同步接口，返回描述音频采集器更改信息。 |
+| ?[AudioCapturerChangeInfo](#class-audiocapturerchangeinfo) | 同步接口，返回描述音频采集器更改信息。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -401,14 +406,12 @@ public func getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getCurrentAudioCapturerChangeInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentAudioCapturerChangeInfo()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -416,7 +419,7 @@ func example(obj: AudioCapturer) {
 ### func getCurrentInputDevices()
 
 ```cangjie
-public func getCurrentInputDevices(): AudioDeviceDescriptors
+public func getCurrentInputDevices(): ?AudioDeviceDescriptors
 ```
 
 **功能：** 获取录音流输入设备信息。
@@ -429,7 +432,7 @@ public func getCurrentInputDevices(): AudioDeviceDescriptors
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | 同步接口，返回设备属性数组类型数据。 |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | 同步接口，返回设备属性数组类型数据。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **示例：**
 
@@ -439,14 +442,12 @@ public func getCurrentInputDevices(): AudioDeviceDescriptors
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getCurrentInputDevices()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentInputDevices()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -492,7 +493,7 @@ func example(obj: AudioCapturer) {
 ### func getStreamInfoSync()
 
 ```cangjie
-public func getStreamInfoSync(): AudioStreamInfo
+public func getStreamInfoSync(): ?AudioStreamInfo
 ```
 
 **功能：** 获取音频采集器流信息。
@@ -505,7 +506,7 @@ public func getStreamInfoSync(): AudioStreamInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioStreamInfo](#class-audiostreaminfo) | 返回音频流信息。 |
+| ?[AudioStreamInfo](#class-audiostreaminfo) | 返回音频流信息。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -515,14 +516,12 @@ public func getStreamInfoSync(): AudioStreamInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getStreamInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getStreamInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -545,14 +544,6 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfo](#class-audiocapturerchangeinfo)> | 否 | None | **命名参数。** 回调函数，返回取消监听的录音流配置或状态变化。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -561,15 +552,9 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offAudioCapturerChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioCapturerChange()
 }
 ```
 
@@ -591,14 +576,6 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](#class-interruptevent)> | 否 | None | **命名参数。** 回调函数，返回中断事件信息。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -607,15 +584,9 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offAudioInterrupt()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioInterrupt()
 }
 ```
 
@@ -637,14 +608,6 @@ public func offInputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescri
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | 否 | None | **命名参数。** 回调函数，返回音频输入设备信息。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -653,15 +616,9 @@ public func offInputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescri
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offInputDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offInputDeviceChange()
 }
 ```
 
@@ -759,14 +716,6 @@ public func offReadData(callback!: ?Callback1Argument<ArrayBuffer> = None): Unit
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)> | 否 | None | **命名参数。** 回调函数，返回读到的数据缓冲区。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -775,15 +724,9 @@ public func offReadData(callback!: ?Callback1Argument<ArrayBuffer> = None): Unit
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offReadData()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offReadData()
 }
 ```
 
@@ -805,14 +748,6 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | 否 | None | **命名参数。** 回调函数，返回当前音频的状态。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -821,15 +756,9 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offStateChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offStateChange()
 }
 ```
 
@@ -840,6 +769,8 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 ```
 
 **功能：** 监听录音流配置变化事件（当音频录制流状态变化、设备变化时触发）。订阅内部是异步实现，是非精确回调，在录音流配置变化的同时注册回调，收到的返回结果存在变化可能性。
+
+音频服务登记监听失败时会记录日志，此次监听不生效。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -857,7 +788,9 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -909,7 +842,9 @@ AudioCapturer对象在start事件时获取焦点，在pause、stop等事件时�
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -941,6 +876,8 @@ public func onInputDeviceChange(callback: Callback1Argument<AudioDeviceDescripto
 
 **功能：** 监听音频输入设备变化事件（当音频输入设备发生变化时触发）。
 
+音频服务登记监听失败时会记录日志，此次监听不生效。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
 **起始版本：** 26.1.0
@@ -957,7 +894,9 @@ public func onInputDeviceChange(callback: Callback1Argument<AudioDeviceDescripto
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -987,7 +926,7 @@ func example(obj: AudioCapturer, callback: Callback1Argument<AudioDeviceDescript
 public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 监听标记到达事件（当采集的帧数达到frame参数的值时触发，仅调用一次）。
+**功能：** 录音帧数达到指定位置时通知一次。再次注册会替换原回调和帧位置。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -999,6 +938,17 @@ public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 | :--- | :--- | :--- | :--- | :--- |
 | frame | Int64 | 是 | - | 触发事件的帧数。该值必须大于0。 |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | 是 | - | 回调函数，返回frame参数的值。 |
+
+**异常：**
+
+以下业务异常在注册时同步抛出。
+
+| 错误码ID | 错误信息 |
+| :--- | :--- |
+| 6800101 | Parameter verification failed. |
+| 6800301 | System error. |
+
+帧值小于或等于 0 时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -1027,7 +977,7 @@ func example(obj: AudioCapturer, frame: Int64, callback: Callback1Argument<Int64
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 监听标记到达事件（当采集的帧数达到frame参数的值时触发，即按周期上报信息）。
+**功能：** 每录制指定帧数通知一次。注册其他回调前需要先取消已有监听。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -1039,6 +989,18 @@ public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Uni
 | :--- | :--- | :--- | :--- | :--- |
 | frame | Int64 | 是 | - | 触发事件的帧数。该值必须大于0。 |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | 是 | - | 回调函数，返回frame参数的值。 |
+
+**异常：**
+
+以下业务异常在注册时同步抛出。
+
+| 错误码ID | 错误信息 |
+| :--- | :--- |
+| 6800101 | Parameter verification failed. |
+| 6800103 | Unsupported state. |
+| 6800301 | System error. |
+
+帧值小于或等于 0 时抛出 `6800101`。已有周期帧监听时抛出 `6800103`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -1086,7 +1048,9 @@ public func onReadData(callback: Callback1Argument<ArrayBuffer>): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用，或切换到回调采集模式、设置读数据回调失败时，接口同步抛出此异常。
 
 **示例：**
 
@@ -1128,6 +1092,16 @@ public func onStateChange(callback: Callback1Argument<AudioState>): Unit
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | 是 | - | 回调函数，返回当前音频的状态。 |
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
+
 **示例：**
 
 <!--compile-->
@@ -1160,8 +1134,8 @@ public func release(callback: AsyncCallback<Unit>): Unit
 
 > **说明：**
 >
-> - 同时释放播放器占用的资源，释放后不能再调用播放器其他方法。
-> - 建议在停止播放后调用该方法，避免资源泄漏。
+> - 释放后如需继续录音，请重新创建音频采集器。
+> - 建议在停止录音后调用该方法。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -1172,6 +1146,16 @@ public func release(callback: AsyncCallback<Unit>): Unit
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当释放音频采集器成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+释放音频采集器失败时，通过回调的 `err` 返回此错误。
 
 **示例：**
 
@@ -1210,7 +1194,17 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当启动音频采集器成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。异常将返回error对象： 错误码6800301：表示包含状态检查异常、焦点抢占失败、系统处理异常（具体错误查看系统日志）。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当启动音频采集器成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+此错误通过回调的 `err` 返回。可能原因包括状态检查失败、音频焦点申请失败或音频系统处理异常。具体原因请查阅系统日志。
 
 **示例：**
 
@@ -1250,6 +1244,16 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当停止音频采集成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+停止音频采集器失败时，通过回调的 `err` 返回此错误。
 
 **示例：**
 
@@ -1748,7 +1752,7 @@ func example(obj: AudioManager) {
 ### func getRoutingManager()
 
 ```cangjie
-public func getRoutingManager(): AudioRoutingManager
+public func getRoutingManager(): ?AudioRoutingManager
 ```
 
 **功能：** 获取音频路由管理器。
@@ -1761,7 +1765,7 @@ public func getRoutingManager(): AudioRoutingManager
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioRoutingManager](#class-audioroutingmanager) | 返回AudioRoutingManager实例。 |
+| ?[AudioRoutingManager](#class-audioroutingmanager) | 返回AudioRoutingManager实例。 获取失败时返回 `None`。 |
 
 **示例：**
 
@@ -1771,14 +1775,12 @@ public func getRoutingManager(): AudioRoutingManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getRoutingManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getRoutingManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1786,7 +1788,7 @@ func example(obj: AudioManager) {
 ### func getSessionManager()
 
 ```cangjie
-public func getSessionManager(): AudioSessionManager
+public func getSessionManager(): ?AudioSessionManager
 ```
 
 **功能：** 获取音频会话管理器。
@@ -1799,7 +1801,7 @@ public func getSessionManager(): AudioSessionManager
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioSessionManager](#class-audiosessionmanager) | 返回AudioSessionManager实例。 |
+| ?[AudioSessionManager](#class-audiosessionmanager) | 返回AudioSessionManager实例。 获取失败时返回 `None`。 |
 
 **示例：**
 
@@ -1809,14 +1811,12 @@ public func getSessionManager(): AudioSessionManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getSessionManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getSessionManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1824,7 +1824,7 @@ func example(obj: AudioManager) {
 ### func getStreamManager()
 
 ```cangjie
-public func getStreamManager(): AudioStreamManager
+public func getStreamManager(): ?AudioStreamManager
 ```
 
 **功能：** 获取音频流管理器。
@@ -1837,7 +1837,7 @@ public func getStreamManager(): AudioStreamManager
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioStreamManager](#class-audiostreammanager) | 返回AudioStreamManager实例。 |
+| ?[AudioStreamManager](#class-audiostreammanager) | 返回AudioStreamManager实例。 获取失败时返回 `None`。 |
 
 **示例：**
 
@@ -1847,14 +1847,12 @@ public func getStreamManager(): AudioStreamManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getStreamManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getStreamManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1862,7 +1860,7 @@ func example(obj: AudioManager) {
 ### func getVolumeManager()
 
 ```cangjie
-public func getVolumeManager(): AudioVolumeManager
+public func getVolumeManager(): ?AudioVolumeManager
 ```
 
 **功能：** 获取音频音量管理器。
@@ -1875,7 +1873,7 @@ public func getVolumeManager(): AudioVolumeManager
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioVolumeManager](#class-audiovolumemanager) | 返回AudioVolumeManager实例。 |
+| ?[AudioVolumeManager](#class-audiovolumemanager) | 返回AudioVolumeManager实例。 获取失败时返回 `None`。 |
 
 **示例：**
 
@@ -1885,14 +1883,12 @@ public func getVolumeManager(): AudioVolumeManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getVolumeManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getVolumeManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1943,6 +1939,8 @@ public func onAudioSceneChange(callback: Callback1Argument<AudioScene>): Unit
 
 **功能：** 监听音频场景变化事件。
 
+登记失败时，系统会记录日志。可再次调用此接口重试。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Communication
 
 **起始版本：** 26.1.0
@@ -1962,16 +1960,10 @@ public func onAudioSceneChange(callback: Callback1Argument<AudioScene>): Unit
 
 import kit.AudioKit.AudioManager
 import kit.AudioKit.AudioScene
-import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback1Argument
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager, callback: Callback1Argument<AudioScene>) {
-    try {
-        obj.onAudioSceneChange(callback)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.onAudioSceneChange(callback)
 }
 ```
 
@@ -2013,7 +2005,7 @@ public prop state: AudioState
 public func drain(callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 检查缓冲区是否已被耗尽。
+**功能：** 等待播放缓冲区中的音频数据播放完毕，再通过回调返回结果。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -2023,7 +2015,17 @@ public func drain(callback: AsyncCallback<Unit>): Unit
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当检查缓冲区是否已被耗尽成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当播放缓冲区排空成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+排空播放缓冲区失败时，通过回调的 `err` 返回此错误。
 
 **示例：**
 
@@ -2070,7 +2072,10 @@ public func flush(callback: AsyncCallback<Unit>): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800103 | State error. Operation is not permitted at current state. |
+  | 6800103 | Unsupported state. |
+  | 6800301 | System error. |
+
+当前状态不允许刷新时，回调的 `err` 返回 `6800103`。音频渲染器不可用时，返回 `6800301`。
 
 **示例：**
 
@@ -2111,6 +2116,16 @@ public func getAudioEffectMode(callback: AsyncCallback<AudioEffectMode>): Unit
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioEffectMode](#enum-audioeffectmode)> | 是 | - | 回调函数。当获取当前音效模式成功，`err` 为 `None`，`data` 为 `Some(AudioEffectMode)`；失败时 `err` 为 `Some(BusinessException)`，`data` 为 `None`。 |
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+音频渲染器不可用时，通过回调的 `err` 返回此错误。
+
 **示例：**
 
 <!--compile-->
@@ -2136,7 +2151,7 @@ func example(obj: AudioRenderer, callback: AsyncCallback<AudioEffectMode>) {
 ### func getAudioStreamIdSync()
 
 ```cangjie
-public func getAudioStreamIdSync(): UInt32
+public func getAudioStreamIdSync(): ?UInt32
 ```
 
 **功能：** 获取音频流id。
@@ -2149,7 +2164,7 @@ public func getAudioStreamIdSync(): UInt32
 
 | 类型 | 说明 |
 | :--- | :--- |
-| UInt32 | 返回音频流id。 |
+| ?UInt32 | 返回音频流id。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -2159,14 +2174,12 @@ public func getAudioStreamIdSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getAudioStreamIdSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getAudioStreamIdSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2174,7 +2187,7 @@ func example(obj: AudioRenderer) {
 ### func getAudioTimestampInfoSync()
 
 ```cangjie
-public func getAudioTimestampInfoSync(): AudioTimestampInfo
+public func getAudioTimestampInfoSync(): ?AudioTimestampInfo
 ```
 
 **功能：** 获取音频流时间戳和当前数据帧位置信息。
@@ -2187,15 +2200,7 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioTimestampInfo](#class-audiotimestampinfo) | 返回音频流时间戳和当前数据帧位置信息。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800103 | State error. Operation is not permitted at current state. |
+| ?[AudioTimestampInfo](#class-audiotimestampinfo) | 查询成功时返回包含当前帧位置和纳秒时间戳的 `Some`，查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -2205,14 +2210,13 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getAudioTimestampInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    if (let Some(info) <- obj.getAudioTimestampInfoSync()) {
+        Hilog.info(0, "AppLogCj", "framePos: ${info.framePos}, timestamp: ${info.timestamp}")
+    } else {
+        Hilog.error(0, "AppLogCj", "未获取到音频时间戳")
     }
 }
 ```
@@ -2220,7 +2224,7 @@ func example(obj: AudioRenderer) {
 ### func getBufferSizeSync()
 
 ```cangjie
-public func getBufferSizeSync(): UInt32
+public func getBufferSizeSync(): ?UInt32
 ```
 
 **功能：** 获取音频渲染器的最小缓冲区大小。
@@ -2233,7 +2237,7 @@ public func getBufferSizeSync(): UInt32
 
 | 类型 | 说明 |
 | :--- | :--- |
-| UInt32 | 返回缓冲区大小，单位为字节。 |
+| ?UInt32 | 返回缓冲区大小，单位为字节。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -2243,14 +2247,12 @@ public func getBufferSizeSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getBufferSizeSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getBufferSizeSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2258,7 +2260,7 @@ func example(obj: AudioRenderer) {
 ### func getCurrentOutputDevicesSync()
 
 ```cangjie
-public func getCurrentOutputDevicesSync(): AudioDeviceDescriptors
+public func getCurrentOutputDevicesSync(): ?AudioDeviceDescriptors
 ```
 
 **功能：** 获取音频流输出设备信息。
@@ -2271,7 +2273,7 @@ public func getCurrentOutputDevicesSync(): AudioDeviceDescriptors
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回音频流的输出设备信息。 |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回音频流的输出设备信息。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **示例：**
 
@@ -2281,14 +2283,12 @@ public func getCurrentOutputDevicesSync(): AudioDeviceDescriptors
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getCurrentOutputDevicesSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentOutputDevicesSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2372,7 +2372,7 @@ func example(obj: AudioRenderer) {
 ### func getRendererInfoSync()
 
 ```cangjie
-public func getRendererInfoSync(): AudioRendererInfo
+public func getRendererInfoSync(): ?AudioRendererInfo
 ```
 
 **功能：** 获取当前创建的音频渲染器信息。
@@ -2385,7 +2385,7 @@ public func getRendererInfoSync(): AudioRendererInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioRendererInfo](#class-audiorendererinfo) | 返回音频渲染器信息。 |
+| ?[AudioRendererInfo](#class-audiorendererinfo) | 返回音频渲染器信息。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -2395,14 +2395,12 @@ public func getRendererInfoSync(): AudioRendererInfo
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getRendererInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getRendererInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2461,7 +2459,7 @@ public func getSpeed(): Float64
 
 | 类型 | 说明 |
 | :--- | :--- |
-| Float64 | 返回播放的倍速值，倍速范围为[0.25, 4.0]。 |
+| Float64 | 返回当前播放倍速。 |
 
 **示例：**
 
@@ -2486,7 +2484,7 @@ func example(obj: AudioRenderer) {
 ### func getStreamInfoSync()
 
 ```cangjie
-public func getStreamInfoSync(): AudioStreamInfo
+public func getStreamInfoSync(): ?AudioStreamInfo
 ```
 
 **功能：** 获取音频流信息。
@@ -2499,7 +2497,7 @@ public func getStreamInfoSync(): AudioStreamInfo
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioStreamInfo](#class-audiostreaminfo) | 返回音频流信息。 |
+| ?[AudioStreamInfo](#class-audiostreaminfo) | 返回音频流信息。 查询失败时返回 `None`。 |
 
 **示例：**
 
@@ -2509,14 +2507,12 @@ public func getStreamInfoSync(): AudioStreamInfo
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getStreamInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getStreamInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2615,14 +2611,6 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](#class-interruptevent)> | 否 | None | **命名参数。** 回调函数，返回中断事件信息。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -2631,15 +2619,9 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offAudioInterrupt()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioInterrupt()
 }
 ```
 
@@ -2699,14 +2681,6 @@ public func offOutputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescr
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | 否 | None | **命名参数。** 回调函数，返回当前音频流的输出设备描述信息。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -2715,15 +2689,9 @@ public func offOutputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescr
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offOutputDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offOutputDeviceChange()
 }
 ```
 
@@ -2745,14 +2713,6 @@ public func offOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<AudioStr
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioStreamDeviceChangeInfo](#class-audiostreamdevicechangeinfo)> | 否 | None | **命名参数。** 回调函数，返回当前音频流的输出设备描述信息及变化原因。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -2761,15 +2721,9 @@ public func offOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<AudioStr
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offOutputDeviceChangeWithInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offOutputDeviceChangeWithInfo()
 }
 ```
 
@@ -2829,14 +2783,6 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | 否 | None | **命名参数。** 回调函数，返回当前音频的状态。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -2845,15 +2791,9 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offStateChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offStateChange()
 }
 ```
 
@@ -2875,14 +2815,6 @@ public func offWriteData(callback!: ?AudioRendererWriteDataCallback = None): Uni
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | 否 | None | **命名参数。** 回调函数，入参代表应用接收待写入的数据缓冲区。 返回值类型为[AudioDataCallbackResult](#enum-audiodatacallbackresult)。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -2891,15 +2823,9 @@ public func offWriteData(callback!: ?AudioRendererWriteDataCallback = None): Uni
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offWriteData()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offWriteData()
 }
 ```
 
@@ -2927,7 +2853,9 @@ public func onAudioInterrupt(callback: Callback1Argument<InterruptEvent>): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -2957,7 +2885,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<InterruptEvent>) {
 public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 监听标记到达事件（当采集的帧数达到frame参数的值时触发，仅调用一次）。
+**功能：** 播放帧数达到指定位置时通知一次。再次注册会替换原回调和帧位置。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -2969,6 +2897,16 @@ public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 | :--- | :--- | :--- | :--- | :--- |
 | frame | Int64 | 是 | - | 触发事件的帧数。该值必须大于0。 |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | 是 | - | 回调函数，返回frame参数的值。 |
+
+**异常：**
+
+以下业务异常在注册时同步抛出。
+
+| 错误码ID | 错误信息 |
+| :--- | :--- |
+| 6800301 | System error. |
+
+原生回调注册失败时，接口同步抛出此异常。
 
 **示例：**
 
@@ -3015,7 +2953,9 @@ public func onOutputDeviceChange(callback: Callback1Argument<AudioDeviceDescript
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -3063,7 +3003,9 @@ public func onOutputDeviceChangeWithInfo(callback: Callback1Argument<AudioStream
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -3093,7 +3035,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<AudioStreamDeviceCh
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 监听标记到达事件（当采集的帧数达到frame参数的值时触发，即按周期上报信息）。
+**功能：** 每播放指定帧数通知一次。帧值小于或等于 0 时不注册。重复注册时保留首次设置的回调和帧间隔。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3105,6 +3047,16 @@ public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Uni
 | :--- | :--- | :--- | :--- | :--- |
 | frame | Int64 | 是 | - | 触发事件的帧数。该值必须大于0。 |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | 是 | - | 回调函数，返回frame参数的值。 |
+
+**异常：**
+
+以下业务异常在注册时同步抛出。
+
+| 错误码ID | 错误信息 |
+| :--- | :--- |
+| 6800301 | System error. |
+
+原生回调注册失败时，接口同步抛出此异常。
 
 **示例：**
 
@@ -3133,7 +3085,7 @@ func example(obj: AudioRenderer, frame: Int64, callback: Callback1Argument<Int64
 public func onStateChange(callback: Callback1Argument<AudioState>): Unit
 ```
 
-**功能：** 监听状态变化事件（当AudioCapturer状态发生变化时触发）。
+**功能：** 监听音频渲染器的状态变化。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3144,6 +3096,16 @@ public func onStateChange(callback: Callback1Argument<AudioState>): Unit
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | 是 | - | 回调函数，返回当前音频的状态。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -3197,7 +3159,9 @@ public func onWriteData(callback: AudioRendererWriteDataCallback): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用，或切换到回调播放模式、设置写数据回调失败时，接口同步抛出此异常。
 
 **示例：**
 
@@ -3237,6 +3201,16 @@ public func pause(callback: AsyncCallback<Unit>): Unit
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当暂停渲染成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+暂停音频渲染器失败时，通过回调的 `err` 返回此错误。
 
 **示例：**
 
@@ -3281,6 +3255,16 @@ public func release(callback: AsyncCallback<Unit>): Unit
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当释放音频渲染器成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+释放音频渲染器失败时，通过回调的 `err` 返回此错误。
 
 **示例：**
 
@@ -3328,7 +3312,10 @@ public func setAudioEffectMode(mode: AudioEffectMode, callback: AsyncCallback<Un
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+音效模式无效时，回调的 `err` 返回 `6800101`。底层设置音效模式失败时，返回 `6800301`。
 
 **示例：**
 
@@ -3339,15 +3326,13 @@ public func setAudioEffectMode(mode: AudioEffectMode, callback: AsyncCallback<Un
 
 import kit.AudioKit.AudioEffectMode
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.AsyncCallback
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
-func example(obj: AudioRenderer, mode: AudioEffectMode, callback: AsyncCallback<Unit>) {
-    try {
-        obj.setAudioEffectMode(mode, callback)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+func example(obj: AudioRenderer, mode: AudioEffectMode) {
+    obj.setAudioEffectMode(mode) { err, _ =>
+        if (let Some(error) <- err) {
+            Hilog.error(0, "AppLogCj", error.message)
+        }
     }
 }
 ```
@@ -3376,8 +3361,10 @@ public func setChannelBlendMode(mode: ChannelBlendMode): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800103 | State error. Operation is not permitted at current state. |
+  | 6800101 | Parameter verification failed. |
+  | 6800103 | Unsupported state. |
+
+无法转换声道混音模式时抛出 `6800101`。当前状态不允许设置时抛出 `6800103`。
 
 **示例：**
 
@@ -3406,16 +3393,12 @@ func example(obj: AudioRenderer, mode: ChannelBlendMode) {
 public func setDefaultOutputDevice(deviceType: DeviceType, callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 设置默认发声设备。
+**功能：** 临时设置当前音频渲染器的默认输出设备。
 
 > **说明：**
 >
-> - 本接口适用于以下情况：当设置的`AudioSessionScene`为VoIP场景时，激活AudioSession后立即生效。若`AudioSessionScene`为非VoIP场景，激活AudioSession时不会生效，仅在启动播放的[StreamUsage](#enum-streamusage)为语音消息、VoIP语音通话或VoIP视频通话时才生效。支持听筒、扬声器和系统默认设备。
-> - 本接口允许在AudioSessionManager创建后随时调用，系统会记录应用设置的默认本机内置发声设备。但只有激活AudioSession后才能生效。应用启动播放时，若外接设备如蓝牙耳机或有线耳机已接入，系统优先从外接设备发声。否则，系统遵循应用设置的默认本机内置发声设备。
-> - 由于AudioSessionManager是应用级设置，调用本接口设置默认音频输出设备时，会对当前应用所有适用范围内的音频流生效，且会覆盖AudioRenderer的[setDefaultOutputDevice](#func-setdefaultoutputdevicedevicetype-asynccallbackunit)接口设置的默认音频输出设备信息。
-> - 本接口仅适用于[StreamUsage](#enum-streamusage)为语音消息、VoIP语音通话或者VoIP视频通话的场景，支持听筒、扬声器和系统默认设备。
-> - 本接口允许在AudioRenderer创建后随时调用，系统会记录应用设置的默认本机内置发声设备。应用启动播放时，若外接设备如蓝牙耳机或有线耳机已接入，系统优先从外接设备发声；否则，系统遵循应用设置的默认本机内置发声设备。具体请参阅文档[设置音频默认输出设备](../../media/audio/cj-audio-session.md#开发步骤)。
-> - 本接口优先级低于AudioSessionManager的`setDefaultOutputDevice`。如果使用AudioSessionManager的setDefaultOutputDevice设置了默认音频输出设备，本接口的设置将不会生效。
+> - 本接口适用于流用途为语音消息、VoIP 语音通话或 VoIP 视频通话的音频渲染器。支持听筒、扬声器和系统默认设备。
+> - 播放时，已接入的蓝牙耳机或有线耳机等外接设备优先于此设置。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3434,10 +3417,11 @@ public func setDefaultOutputDevice(deviceType: DeviceType, callback: AsyncCallba
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800102 | Allocate memory failed. Return by promise. |
-  | 6800103 | State error. Operation is not permitted at current state. |
-  | 6800301 | Audio client call audio service error, System error. |
+  | 6800101 | Parameter verification failed. |
+  | 6800103 | Unsupported state. |
+  | 6800301 | System error. |
+
+设备类型无效时同步抛出 `6800101`。流用途不受支持或设置默认输出设备失败时，回调的 `err` 返回 `6800103`。音频渲染器不可用时，返回 `6800301`。
 
 **示例：**
 
@@ -3485,7 +3469,7 @@ public func setInterruptModeSync(mode: InterruptMode): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **示例：**
 
@@ -3564,7 +3548,7 @@ public func setSpeed(speed: Float64): Unit
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| speed | Float64 | 是 | - | 设置播放的倍速值，倍速范围为[0.25, 4.0]。 |
+| speed | Float64 | 是 | - | 播放倍速，取值范围为 `[0.125, 4.0]`，包含两端。 |
 
 **异常：**
 
@@ -3572,7 +3556,9 @@ public func setSpeed(speed: Float64): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+
+倍速超出 [0.125, 4.0] 或为 NaN 时，同步抛出此异常。
 
 **示例：**
 
@@ -3618,6 +3604,17 @@ public func setVolume(volume: Float64, callback: AsyncCallback<Unit>): Unit
 | :--- | :--- | :--- | :--- | :--- |
 | volume | Float64 | 是 | - | 音量值范围为[0.0, 1.0]。 |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当设置应用的音量成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800104 | Unsupported parameter value. |
+  | 6800301 | System error. |
+
+音量小于 0.0 或大于 1.0 时，回调的 `err` 返回 `6800104`。底层设置音量失败时，返回 `6800301`。
 
 **示例：**
 
@@ -3665,7 +3662,10 @@ public func setVolumeWithRamp(volume: Float64, duration: Int32): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800103 | Unsupported state. |
+
+音量超出 [0.0, 1.0] 或为 NaN 时抛出 `6800101`。当前状态不允许此操作时抛出 `6800103`。
 
 **示例：**
 
@@ -3703,7 +3703,17 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当启动音频渲染器成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。异常将返回error对象： 错误码6800301：表示包含状态检查异常、焦点抢占失败、系统处理异常（具体错误查看系统日志）。 |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当启动音频渲染器成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+此错误通过回调的 `err` 返回。可能原因包括状态检查失败、音频焦点申请失败或音频系统处理异常。具体原因请查阅系统日志。
 
 **示例：**
 
@@ -3743,6 +3753,16 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | 是 | - | 回调函数。当停止渲染成功，`err` 为 `None`；失败时 `err` 为 `Some(BusinessException)`。 |
+
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+
+  | 错误码ID | 错误信息 |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+停止音频渲染器失败时，通过回调的 `err` 返回此错误。
 
 **示例：**
 
@@ -4032,7 +4052,7 @@ public class AudioRoutingManager {}
 ### func getAvailableDevices(DeviceUsage)
 
 ```cangjie
-public func getAvailableDevices(deviceUsage: DeviceUsage): AudioDeviceDescriptors
+public func getAvailableDevices(deviceUsage: DeviceUsage): ?AudioDeviceDescriptors
 ```
 
 **功能：** 获取音频可选设备列表。
@@ -4051,7 +4071,7 @@ public func getAvailableDevices(deviceUsage: DeviceUsage): AudioDeviceDescriptor
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回音频可选设备列表。 |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回音频可选设备列表。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **异常：**
 
@@ -4059,8 +4079,7 @@ public func getAvailableDevices(deviceUsage: DeviceUsage): AudioDeviceDescriptor
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | Audio client call audio service error, System error. |
+  | 6800101 | Parameter verification failed. |
 
 **示例：**
 
@@ -4076,7 +4095,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager, deviceUsage: DeviceUsage) {
     try {
-        let result = obj.getAvailableDevices(deviceUsage)
+        if (let Some(result) <- obj.getAvailableDevices(deviceUsage)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -4086,7 +4109,7 @@ func example(obj: AudioRoutingManager, deviceUsage: DeviceUsage) {
 ### func getDevicesSync(DeviceFlag)
 
 ```cangjie
-public func getDevicesSync(deviceFlag: DeviceFlag): AudioDeviceDescriptors
+public func getDevicesSync(deviceFlag: DeviceFlag): ?AudioDeviceDescriptors
 ```
 
 **功能：** 获取音频设备列表。
@@ -4105,7 +4128,7 @@ public func getDevicesSync(deviceFlag: DeviceFlag): AudioDeviceDescriptors
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回音频设备列表。 |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回音频设备列表。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **异常：**
 
@@ -4113,7 +4136,7 @@ public func getDevicesSync(deviceFlag: DeviceFlag): AudioDeviceDescriptors
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **示例：**
 
@@ -4129,7 +4152,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager, deviceFlag: DeviceFlag) {
     try {
-        let result = obj.getDevicesSync(deviceFlag)
+        if (let Some(result) <- obj.getDevicesSync(deviceFlag)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -4139,7 +4166,7 @@ func example(obj: AudioRoutingManager, deviceFlag: DeviceFlag) {
 ### func getPreferredInputDeviceForCapturerInfoSync(AudioCapturerInfo)
 
 ```cangjie
-public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCapturerInfo): AudioDeviceDescriptors
+public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCapturerInfo): ?AudioDeviceDescriptors
 ```
 
 **功能：** 根据音频信息，返回优先级最高的输入设备。
@@ -4158,7 +4185,7 @@ public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCaptur
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回优先级最高的输入设备信息。 |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | 返回优先级最高的输入设备信息。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **异常：**
 
@@ -4166,7 +4193,7 @@ public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCaptur
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **示例：**
 
@@ -4182,7 +4209,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager, capturerInfo: AudioCapturerInfo) {
     try {
-        let result = obj.getPreferredInputDeviceForCapturerInfoSync(capturerInfo)
+        if (let Some(result) <- obj.getPreferredInputDeviceForCapturerInfoSync(capturerInfo)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -4219,7 +4250,9 @@ public func getPreferredOutputDeviceForRendererInfoSync(rendererInfo: AudioRende
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+
+播放用途无法转换，或结果中的设备类型、设备角色或编码类型无法识别时，接口抛出此异常。
 
 **示例：**
 
@@ -4260,14 +4293,6 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onAvailableDeviceChange`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -4276,15 +4301,9 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offAvailableDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAvailableDeviceChange()
 }
 ```
 
@@ -4306,14 +4325,6 @@ public func offDeviceChange(callback!: ?Callback1Argument<DeviceChangeAction> = 
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[on('deviceChange')](#func-ondevicechangedeviceflag-callback1argumentdevicechangeaction)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -4322,15 +4333,9 @@ public func offDeviceChange(callback!: ?Callback1Argument<DeviceChangeAction> = 
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offDeviceChange()
 }
 ```
 
@@ -4352,14 +4357,6 @@ public func offPreferOutputDeviceChangeForRendererInfo(callback!: ?Callback1Argu
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onPreferOutputDeviceChangeForRendererInfo`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -4368,15 +4365,9 @@ public func offPreferOutputDeviceChangeForRendererInfo(callback!: ?Callback1Argu
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offPreferOutputDeviceChangeForRendererInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offPreferOutputDeviceChangeForRendererInfo()
 }
 ```
 
@@ -4398,14 +4389,6 @@ public func offPreferredInputDeviceChangeForCapturerInfo(callback!: ?Callback1Ar
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onPreferredInputDeviceChangeForCapturerInfo`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -4414,15 +4397,9 @@ public func offPreferredInputDeviceChangeForCapturerInfo(callback!: ?Callback1Ar
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offPreferredInputDeviceChangeForCapturerInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offPreferredInputDeviceChangeForCapturerInfo()
 }
 ```
 
@@ -4451,7 +4428,10 @@ public func onAvailableDeviceChange(deviceUsage: DeviceUsage, callback: Callback
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -4501,7 +4481,10 @@ public func onDeviceChange(deviceFlag: DeviceFlag, callback: Callback1Argument<D
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -4551,7 +4534,10 @@ public func onPreferOutputDeviceChangeForRendererInfo(rendererInfo: AudioRendere
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -4601,7 +4587,10 @@ public func onPreferredInputDeviceChangeForCapturerInfo(capturerInfo: AudioCaptu
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -4693,8 +4682,10 @@ public func activateAudioSession(strategy: AudioSessionStrategy, callback: Async
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. Possible causes: 1.Focus preemption failure. 2.Audio server process died. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+并发模式无法转换时同步抛出 `6800101`。会话激活失败时，通过回调的 `err` 返回 `6800301`，例如焦点申请失败或音频服务进程退出。
 
 **示例：**
 
@@ -4742,7 +4733,9 @@ public func deactivateAudioSession(callback: AsyncCallback<Unit>): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800301 | System error. Possible causes: 1.The audio session is not existed or has been released. 2.Audio server process died. |
+  | 6800301 | System error. |
+
+会话停用失败时，通过回调的 `err` 返回此错误，例如会话不存在、已释放或音频服务进程退出。
 
 **示例：**
 
@@ -4821,14 +4814,6 @@ public func offAudioSessionDeactivated(callback!: ?Callback1Argument<AudioSessio
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioSessionDeactivatedEvent](#class-audiosessiondeactivatedevent)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onAudioSessionDeactivated`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -4837,15 +4822,9 @@ public func offAudioSessionDeactivated(callback!: ?Callback1Argument<AudioSessio
 // index.cj
 
 import kit.AudioKit.AudioSessionManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioSessionManager) {
-    try {
-        obj.offAudioSessionDeactivated()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioSessionDeactivated()
 }
 ```
 
@@ -4867,14 +4846,6 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onAvailableDeviceChange`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
-
 **示例：**
 
 <!--compile-->
@@ -4883,15 +4854,9 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 // index.cj
 
 import kit.AudioKit.AudioSessionManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioSessionManager) {
-    try {
-        obj.offAvailableDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAvailableDeviceChange()
 }
 ```
 
@@ -4902,6 +4867,8 @@ public func onAudioSessionDeactivated(callback: Callback1Argument<AudioSessionDe
 ```
 
 **功能：** 监听音频会话停用事件（当音频会话停用时触发）。
+
+音频服务登记监听失败时会记录日志，此次监听不生效。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -4919,7 +4886,9 @@ public func onAudioSessionDeactivated(callback: Callback1Argument<AudioSessionDe
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -4968,8 +4937,10 @@ public func onAvailableDeviceChange(deviceUsage: DeviceUsage, callback: Callback
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+参数校验失败时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
 
 **示例：**
 
@@ -5264,7 +5235,7 @@ public class AudioStreamManager {}
 ### func getAudioEffectInfoArraySync(StreamUsage)
 
 ```cangjie
-public func getAudioEffectInfoArraySync(usage: StreamUsage): AudioEffectInfoArray
+public func getAudioEffectInfoArraySync(usage: StreamUsage): ?AudioEffectInfoArray
 ```
 
 **功能：** 获取当前音效模式的信息。
@@ -5283,7 +5254,7 @@ public func getAudioEffectInfoArraySync(usage: StreamUsage): AudioEffectInfoArra
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioEffectInfoArray](#type-audioeffectinfoarray) | 返回当前音效模式的信息。 |
+| ?[AudioEffectInfoArray](#type-audioeffectinfoarray) | 返回当前音效模式的信息。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **异常：**
 
@@ -5291,7 +5262,7 @@ public func getAudioEffectInfoArraySync(usage: StreamUsage): AudioEffectInfoArra
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **示例：**
 
@@ -5307,7 +5278,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager, usage: StreamUsage) {
     try {
-        let result = obj.getAudioEffectInfoArraySync(usage)
+        if (let Some(result) <- obj.getAudioEffectInfoArraySync(usage)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -5317,7 +5292,7 @@ func example(obj: AudioStreamManager, usage: StreamUsage) {
 ### func getCurrentAudioCapturerInfoArraySync()
 
 ```cangjie
-public func getCurrentAudioCapturerInfoArraySync(): AudioCapturerChangeInfoArray
+public func getCurrentAudioCapturerInfoArraySync(): ?AudioCapturerChangeInfoArray
 ```
 
 **功能：** 获取当前音频采集器的信息。
@@ -5334,7 +5309,7 @@ public func getCurrentAudioCapturerInfoArraySync(): AudioCapturerChangeInfoArray
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioCapturerChangeInfoArray](#type-audiocapturerchangeinfoarray) | 返回当前音频采集器信息。 |
+| ?[AudioCapturerChangeInfoArray](#type-audiocapturerchangeinfoarray) | 返回当前音频采集器信息。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **示例：**
 
@@ -5344,14 +5319,12 @@ public func getCurrentAudioCapturerInfoArraySync(): AudioCapturerChangeInfoArray
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        let result = obj.getCurrentAudioCapturerInfoArraySync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentAudioCapturerInfoArraySync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -5359,7 +5332,7 @@ func example(obj: AudioStreamManager) {
 ### func getCurrentAudioRendererInfoArraySync()
 
 ```cangjie
-public func getCurrentAudioRendererInfoArraySync(): AudioRendererChangeInfoArray
+public func getCurrentAudioRendererInfoArraySync(): ?AudioRendererChangeInfoArray
 ```
 
 **功能：** 获取当前音频渲染器的信息。
@@ -5376,7 +5349,7 @@ public func getCurrentAudioRendererInfoArraySync(): AudioRendererChangeInfoArray
 
 | 类型 | 说明 |
 | :--- | :--- |
-| [AudioRendererChangeInfoArray](#type-audiorendererchangeinfoarray) | 返回当前音频渲染器信息。 |
+| ?[AudioRendererChangeInfoArray](#type-audiorendererchangeinfoarray) | 返回当前音频渲染器信息。 查询失败时返回 `None`，查询成功但结果为空时返回 `Some([])`。 |
 
 **示例：**
 
@@ -5386,71 +5359,12 @@ public func getCurrentAudioRendererInfoArraySync(): AudioRendererChangeInfoArray
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        let result = obj.getCurrentAudioRendererInfoArraySync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func isActiveSync(AudioVolumeType)
-
-```cangjie
-public func isActiveSync(volumeType: AudioVolumeType): Bool
-```
-
-**功能：** 获取指定音频流是否为活跃状态。
-
-> **说明：**
->
-> 注意替代接口与原接口入参存在差异，例如[StreamUsage](#enum-streamusage)中提供了`StreamUsageMusic`、`StreamUsageMovie`、`StreamUsageAudiobook`、`StreamUsageGame`等更细分的类型，而[AudioVolumeType](#enum-audiovolumetype)中这些类型统一归入`MEDIA`类型。具体映射关系请参考[音量控制](../../media/audio/cj-audio-playback.md#开发步骤)中常见的播放流类型与音量类型的对应关系，迁移时根据实际业务场景选择对应的StreamUsage值。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Renderer
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 音频流类型。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Bool | 流的活跃状态。返回true表示活跃，返回false表示不活跃。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioStreamManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioStreamManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.isActiveSync(volumeType)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentAudioRendererInfoArraySync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -5473,14 +5387,6 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfoArray](#type-audiocapturerchangeinfoarray)> | 否 | None | **命名参数。** 回调函数，返回取消监听的录音流配置或状态变化。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -5489,15 +5395,9 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        obj.offAudioCapturerChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioCapturerChange()
 }
 ```
 
@@ -5519,14 +5419,6 @@ public func offAudioRendererChange(callback!: ?Callback1Argument<AudioRendererCh
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioRendererChangeInfoArray](#type-audiorendererchangeinfoarray)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onAudioRendererChange`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -5535,15 +5427,9 @@ public func offAudioRendererChange(callback!: ?Callback1Argument<AudioRendererCh
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        obj.offAudioRendererChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioRendererChange()
 }
 ```
 
@@ -5554,6 +5440,8 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 ```
 
 **功能：** 监听录音流配置变化事件（当音频录制流状态变化、设备变化时触发）。订阅内部是异步实现，是非精确回调，在录音流配置变化的同时注册回调，收到的返回结果存在变化可能性。
+
+音频服务登记监听失败时会记录日志，此次监听不生效。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -5571,7 +5459,9 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -5603,6 +5493,8 @@ public func onAudioRendererChange(callback: Callback1Argument<AudioRendererChang
 
 **功能：** 监听音频渲染器更改事件（当音频播放流状态变化或设备变化时触发）。
 
+音频服务登记监听失败时会记录日志，此次监听不生效。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
 **起始版本：** 26.1.0
@@ -5619,7 +5511,9 @@ public func onAudioRendererChange(callback: Callback1Argument<AudioRendererChang
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -5693,7 +5587,7 @@ public prop timestamp: Int64
 public class AudioVolumeGroupManager {}
 ```
 
-**功能：** AudioVolumeGroupManager是音频系统中的音频组音量管理模块。本模块提供音频组音量管理能力，包括获取和设置不同音量类型的音量等级、静音状态管理、铃声模式监听和获取、麦克风状态管理和监听、固定音量模式控制、音量增益分贝值查询、输入/输出设备电平值获取等。当需要精细化控制音量时，使用本模块接口完成相关操作，适用于多媒体播放、音视频通话、游戏、音频录制等场景。
+**功能：** AudioVolumeGroupManager 提供铃声模式和麦克风状态的查询和监听、固定音量模式查询，以及输入和输出设备的最大电平查询。
 
 调用AudioVolumeGroupManager接口前，需先通过[getVolumeGroupManagerSync](#func-getvolumegroupmanagersyncint32)获取AudioVolumeGroupManager实例。
 
@@ -5726,8 +5620,10 @@ public func getMaxAmplitudeForInputDevice(inputDevice: AudioDeviceDescriptor, ca
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+设备无效时，回调的 `err` 返回 `6800101`。音量组管理器不可用或底层查询发生其他错误时，返回 `6800301`。
 
 **示例：**
 
@@ -5776,8 +5672,10 @@ public func getMaxAmplitudeForOutputDevice(outputDevice: AudioDeviceDescriptor, 
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+设备无效时，回调的 `err` 返回 `6800101`。音量组管理器不可用或底层查询发生其他错误时，返回 `6800301`。
 
 **示例：**
 
@@ -5795,112 +5693,6 @@ import kit.PerformanceAnalysisKit.Hilog
 func example(obj: AudioVolumeGroupManager, outputDevice: AudioDeviceDescriptor, callback: AsyncCallback<Float32>) {
     try {
         obj.getMaxAmplitudeForOutputDevice(outputDevice, callback)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func getMaxVolumeSync(AudioVolumeType)
-
-```cangjie
-public func getMaxVolumeSync(volumeType: AudioVolumeType): Int32
-```
-
-**功能：** 获取指定流的最大音量等级。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 音频音量类型。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Int32 | 返回最大音量等级。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.getMaxVolumeSync(volumeType)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func getMinVolumeSync(AudioVolumeType)
-
-```cangjie
-public func getMinVolumeSync(volumeType: AudioVolumeType): Int32
-```
-
-**功能：** 获取指定流的最小音量等级。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 音频音量类型。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Int32 | 返回最小音量等级。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.getMinVolumeSync(volumeType)
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -5945,115 +5737,6 @@ func example(obj: AudioVolumeGroupManager) {
 }
 ```
 
-### func getSystemVolumeInDbSync(AudioVolumeType, Int32, DeviceType)
-
-```cangjie
-public func getSystemVolumeInDbSync(volumeType: AudioVolumeType, volumeLevel: Int32, device: DeviceType): Float32
-```
-
-**功能：** 获取音量增益dB值。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 音频音量类型。 |
-| volumeLevel | Int32 | 是 | - | 音量等级。 |
-| device | [DeviceType](#enum-devicetype) | 是 | - | 设备类型。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Float32 | 返回对应的音量增益dB值。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.AudioKit.DeviceType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType, volumeLevel: Int32, device: DeviceType) {
-    try {
-        let result = obj.getSystemVolumeInDbSync(volumeType, volumeLevel, device)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func getVolumeSync(AudioVolumeType)
-
-```cangjie
-public func getVolumeSync(volumeType: AudioVolumeType): Int32
-```
-
-**功能：** 获取指定流的音量等级。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 音频音量类型。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Int32 | 返回指定流的音量等级。指定流的音量等级范围可通过[getMinVolume](#func-getminvolumesyncaudiovolumetype)和[getMaxVolume](#func-getmaxvolumesyncaudiovolumetype)获取。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.getVolumeSync(volumeType)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
 ### func isMicrophoneMuteSync()
 
 ```cangjie
@@ -6086,59 +5769,6 @@ import kit.PerformanceAnalysisKit.Hilog
 func example(obj: AudioVolumeGroupManager) {
     try {
         let result = obj.isMicrophoneMuteSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func isMuteSync(AudioVolumeType)
-
-```cangjie
-public func isMuteSync(volumeType: AudioVolumeType): Bool
-```
-
-**功能：** 获取指定音量类型静音状态。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 音频音量类型。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Bool | 音量是否为静音状态。返回true表示静音，返回false表示非静音。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.isMuteSync(volumeType)
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -6201,14 +5831,6 @@ public func offMicStateChange(callback!: ?Callback1Argument<MicStateChangeEvent>
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[MicStateChangeEvent](#class-micstatechangeevent)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onMicStateChange`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -6217,15 +5839,9 @@ public func offMicStateChange(callback!: ?Callback1Argument<MicStateChangeEvent>
 // index.cj
 
 import kit.AudioKit.AudioVolumeGroupManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioVolumeGroupManager) {
-    try {
-        obj.offMicStateChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offMicStateChange()
 }
 ```
 
@@ -6247,14 +5863,6 @@ public func offRingerModeChange(callback!: ?Callback1Argument<AudioRingMode> = N
 | :--- | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioRingMode](#enum-audioringmode)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与`onRingerModeChange`绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **示例：**
 
 <!--compile-->
@@ -6263,15 +5871,9 @@ public func offRingerModeChange(callback!: ?Callback1Argument<AudioRingMode> = N
 // index.cj
 
 import kit.AudioKit.AudioVolumeGroupManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioVolumeGroupManager) {
-    try {
-        obj.offRingerModeChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offRingerModeChange()
 }
 ```
 
@@ -6299,7 +5901,9 @@ public func onMicStateChange(callback: Callback1Argument<MicStateChangeEvent>): 
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -6331,6 +5935,8 @@ public func onRingerModeChange(callback: Callback1Argument<AudioRingMode>): Unit
 
 **功能：** 监听铃声模式变化事件（当[AudioRingMode](#enum-audioringmode)发生变化时触发）。
 
+音频服务登记监听失败时会记录日志，此次监听不生效。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
 **起始版本：** 26.1.0
@@ -6347,7 +5953,9 @@ public func onRingerModeChange(callback: Callback1Argument<AudioRingMode>): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+原生对象或回调桥接不可用时，接口同步抛出此异常。
 
 **示例：**
 
@@ -6377,7 +5985,7 @@ func example(obj: AudioVolumeGroupManager, callback: Callback1Argument<AudioRing
 public class AudioVolumeManager {}
 ```
 
-**功能：** AudioVolumeManager是音频系统中的音量管理模块。本模块提供音频音量管理能力，包括获取和设置应用级音量、获取音频流音量及音量范围、监听系统和应用级音量变化等。当需要精确控制应用音量或响应系统音量变化时，使用本模块接口完成相关操作。
+**功能：** AudioVolumeManager 用于获取指定音量组的管理器。
 
 调用AudioVolumeManager接口前，需先通过[getVolumeManager](#func-getvolumemanager)获取AudioVolumeManager实例。
 
@@ -6415,7 +6023,10 @@ public func getVolumeGroupManagerSync(groupId: Int32): AudioVolumeGroupManager
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+指定的音量组无效或无法获取时抛出 `6800101`，音量管理器实例不可用时抛出 `6800301`。
 
 **示例：**
 
@@ -6431,100 +6042,6 @@ import kit.PerformanceAnalysisKit.Hilog
 func example(obj: AudioVolumeManager, groupId: Int32) {
     try {
         let result = obj.getVolumeGroupManagerSync(groupId)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func offVolumeChange(?Callback1Argument\<VolumeEvent>)
-
-```cangjie
-public func offVolumeChange(callback!: ?Callback1Argument<VolumeEvent> = None): Unit
-```
-
-**功能：** 取消监听系统音量变化事件。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Core
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[VolumeEvent](#class-volumeevent)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[on('volumeChange')](#func-onvolumechangecallback1argumentvolumeevent)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeManager) {
-    try {
-        obj.offVolumeChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func onVolumeChange(Callback1Argument\<VolumeEvent>)
-
-```cangjie
-public func onVolumeChange(callback: Callback1Argument<VolumeEvent>): Unit
-```
-
-**功能：** 监听系统音量变化事件（当系统音量发生变化时触发）。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Core
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[VolumeEvent](#class-volumeevent)> | 是 | - | 回调函数，返回变化后的音量信息。 |
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
-
-  | 错误码ID | 错误信息 |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeManager
-import kit.AudioKit.VolumeEvent
-import kit.CangjieKit.BusinessException
-import kit.CangjieKit.Callback1Argument
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeManager, callback: Callback1Argument<VolumeEvent>) {
-    try {
-        obj.onVolumeChange(callback)
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -6660,66 +6177,6 @@ public mut prop mute: Bool
 **读写能力：** 可读写
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
-
-**起始版本：** 26.1.0
-
-## class VolumeEvent
-
-```cangjie
-public class VolumeEvent {}
-```
-
-**功能：** 音量改变时，应用接收到的事件。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### prop updateUi
-
-```cangjie
-public mut prop updateUi: Bool
-```
-
-**功能：** 标识是否会显示系统本身的音量条，true表示会显示系统音量条，false表示不会显示系统音量条。 若应用内含自定义音量条，建议根据此参数动态控制其显示：当updateUi为true时不显示自定义音量条，为false时显示自定义音量条，从而避免出现系统本身音量条与应用自定义音量条同时显示或不显示的问题。
-
-**类型：** Bool
-
-**读写能力：** 可读写
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### prop volume
-
-```cangjie
-public mut prop volume: Int32
-```
-
-**功能：** 音量等级，可设置范围通过调用getMinVolume和getMaxVolume方法获取。
-
-**类型：** Int32
-
-**读写能力：** 可读写
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### prop volumeType
-
-```cangjie
-public mut prop volumeType: AudioVolumeType
-```
-
-**功能：** 音频音量类型。
-
-**类型：** [AudioVolumeType](#enum-audiovolumetype)
-
-**读写能力：** 可读写
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
 
 **起始版本：** 26.1.0
 
@@ -8662,103 +8119,6 @@ ReasonUnknown
 **功能：** 未知原因。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
-
-**起始版本：** 26.1.0
-
-## enum AudioVolumeType
-
-```cangjie
-public enum AudioVolumeType {
-    | VoiceCall
-    | Ringtone
-    | Media
-    | Alarm
-    | Accessibility
-    | VoiceAssistant
-    | ...
-}
-```
-
-**功能：** 表示音频音量类型的枚举。
-
-**扩展：**
-
-- [extend AudioVolumeType <: Equatable\<AudioVolumeType>](#extend-audiovolumetype--equatableaudiovolumetype)
-- [extend AudioVolumeType <: ToString](#extend-audiovolumetype--tostring)
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### Accessibility
-
-```cangjie
-Accessibility
-```
-
-**功能：** 无障碍。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### Alarm
-
-```cangjie
-Alarm
-```
-
-**功能：** 闹钟。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### Media
-
-```cangjie
-Media
-```
-
-**功能：** 媒体。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### Ringtone
-
-```cangjie
-Ringtone
-```
-
-**功能：** 铃声。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### VoiceAssistant
-
-```cangjie
-VoiceAssistant
-```
-
-**功能：** 语音助手。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-### VoiceCall
-
-```cangjie
-VoiceCall
-```
-
-**功能：** 语音电话。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
 
 **起始版本：** 26.1.0
 
@@ -12450,164 +11810,6 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(value: AudioStreamDeviceChangeReason) {
-    try {
-        let result = value.toString()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-## extend AudioVolumeType <: Equatable\<AudioVolumeType>
-
-```cangjie
-extend AudioVolumeType <: Equatable<AudioVolumeType>
-```
-
-**功能：** 为 AudioVolumeType 类型扩展 Equatable\<AudioVolumeType> 接口，支持相等比较。
-
-**被扩展类型：**
-
-- [AudioVolumeType](#enum-audiovolumetype)
-
-**扩展接口：**
-
-- Equatable\<[AudioVolumeType](#enum-audiovolumetype)>
-
-### func ==(AudioVolumeType)
-
-```cangjie
-public operator func ==(other: AudioVolumeType): Bool
-```
-
-**功能：** 判断两个 AudioVolumeType 是否相等。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| other | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 需要比较的AudioVolumeType对象。 |
-
-**返回值：**
-
-|类型 | 说明 |
-|:----|:----|
-|Bool| 如果两个 AudioVolumeType 相等则返回 true，否则返回 false。|
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(value: AudioVolumeType, other: AudioVolumeType) {
-    try {
-        let result = value == other
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func !=(AudioVolumeType)
-
-```cangjie
-public operator func !=(other: AudioVolumeType): Bool
-```
-
-**功能：** 判断两个 AudioVolumeType 是否不相等。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| other | [AudioVolumeType](#enum-audiovolumetype) | 是 | - | 需要比较的AudioVolumeType对象。 |
-
-**返回值：**
-
-|类型 | 说明 |
-|:----|:----|
-|Bool| 如果两个 AudioVolumeType 不相等则返回 true，否则返回 false。|
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(value: AudioVolumeType, other: AudioVolumeType) {
-    try {
-        let result = value != other
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-## extend AudioVolumeType <: ToString
-
-```cangjie
-extend AudioVolumeType <: ToString
-```
-
-**功能：** 为 AudioVolumeType 类型扩展 ToString 接口，支持字符串转换。
-
-**被扩展类型：**
-
-- [AudioVolumeType](#enum-audiovolumetype)
-
-**扩展接口：**
-
-- [ToString](#extend-audiovolumetype--tostring)
-
-### func toString()
-
-```cangjie
-public func toString(): String
-```
-
-**功能：** 获取枚举的值。
-
-**系统能力：** SystemCapability.Multimedia.Audio.Volume
-
-**起始版本：** 26.1.0
-
-**返回值：**
-
-|类型 | 说明 |
-|:----|:----|
-|String| 枚举的说明。|
-
-**示例：**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(value: AudioVolumeType) {
     try {
         let result = value.toString()
     } catch (e: BusinessException) {

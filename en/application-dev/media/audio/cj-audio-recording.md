@@ -17,7 +17,7 @@ Before recording, [declare the microphone permission](../../security/AccessToken
 
 1. Set the sampling rate, channel count, sample format, and encoding with [AudioStreamInfo](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiostreaminfo). Specify the source with [AudioCapturerInfo](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerinfo), using `SourceTypeMic` for ordinary microphone recording. Combine the two in [AudioCapturerOptions](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiocaptureroptions) and call `createAudioCapturer()`.
 2. After creation succeeds, register a callback with `onReadData()` and start recording with `start()`. The callback receives PCM data in an [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) whose byte count is `data.byteLength`. Return promptly from the data callback and schedule time-consuming processing separately.
-3. During recording, use `getCurrentInputDevices()` to query the current input devices and `getOverflowCountSync()` to query the overflow count. Perform stop and release operations outside the data callback.
+3. During recording, use `getCurrentInputDevices()` to query the current input devices (which returns `None` if the query fails) and `getOverflowCountSync()` to query the overflow count. Perform stop and release operations outside the data callback.
 4. At the end of recording, call `stop()`, then unsubscribe from data events and call `release()`. After release succeeds, the original object's `state` is `StateReleased`.
 
 ## Complete Example
