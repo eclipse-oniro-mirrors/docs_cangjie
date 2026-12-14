@@ -66,6 +66,10 @@ public init(value!: ?PixelMap)
 
 通用事件：全部支持。
 
+> **说明：**
+>
+> 当`width`, `height`和`size`属性接口传入负值时，该值将被视为0处理。
+
 ## 组件属性
 
 ### func viewPort(?Length, ?Length, ?Length, ?Length)

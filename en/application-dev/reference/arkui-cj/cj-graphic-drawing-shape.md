@@ -66,6 +66,10 @@ Common Properties: In addition to supporting common properties, it also supports
 
 Common Events: All supported.
 
+> **Note:**
+>
+> When a negative value is passed to the `width`, `height`, and `size` property APIs, the value is treated as 0.
+
 ## Component Properties
 
 ### func viewPort(?Length, ?Length, ?Length, ?Length)
