@@ -18,7 +18,9 @@ import kit.ArkUI.*
 
 可以包含子组件。
 
-ColumnSplit通过分隔线限制子组件的高度，分隔线位置根据子组件的高度计算。
+ColumnSplit通过分割线限制子组件的高度。初始化时，分割线位置根据子组件的高度来计算。初始化后，动态修改子组件的高度不生效，分割线位置保持不变。设置resizeable(true)后，可通过拖动相邻分割线改变子组件高度。
+
+初始化后，当动态修改margin、border、padding通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
 
 ## 创建组件
 
@@ -43,6 +45,10 @@ public init(content: () -> Unit)
 ## 通用属性/通用事件
 
 支持[通用属性](./cj-universal-attributes.md)与[通用事件](./cj-universal-events.md)。
+
+> **说明：**
+>
+> ColumnSplit组件[形状裁剪](./cj-universal-attribute-shapclip.md#形状裁剪)的默认值为true。
 
 ## 组件属性
 

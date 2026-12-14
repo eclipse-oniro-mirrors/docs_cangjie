@@ -93,7 +93,7 @@ public init(scroller: ?Scroller, child: () -> Unit)
 public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions = None): This
 ```
 
-**功能：** 设置滚动到边界时使用的边缘效果，并配置边缘效果的生效范围与内容不足时的行为。
+**功能：** 设置边缘滑动效果。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -103,8 +103,8 @@ public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions = N
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|edgeEffect|?[EdgeEffect](./cj-common-types.md#enum-edgeeffect)|是|-|边缘效果类型。初始值：EdgeEffect.None。|
-|options|?[EdgeEffectOptions](./cj-common-types.md#class-edgeeffectoptions)|否|None|边缘效果配置。初始值：EdgeEffectOptions(true)，即组件内容小于组件自身尺寸时仍启用边缘效果。|
+|edgeEffect|?[EdgeEffect](./cj-common-types.md#enum-edgeeffect)|是|-|Scroll组件的边缘滑动效果，支持弹簧效果和阴影效果。初始值：EdgeEffect.None。|
+|options|?[EdgeEffectOptions](./cj-common-types.md#class-edgeeffectoptions)|否|None|组件内容大小小于组件自身时，是否开启滑动效果。设置为EdgeEffectOptions(true)会开启滑动效果，EdgeEffectOptions(false)不开启；不传入时使用默认值。初始值：EdgeEffectOptions(true)。|
 
 ### func scrollable(?ScrollDirection)
 

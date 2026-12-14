@@ -68,9 +68,9 @@ public func mark(
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| strokeColor | ?[ResourceColor](cj-common-types.md) | No | None | Color of the internal icon. |
-| size | ?Length | No | None | Size of the internal icon, in vp. The default size is the same as the width of the checkbox component. Percentage values are not supported. If an invalid value is set, the default value is used. |
-| strokeWidth | ?Length | No | None | Thickness of the internal icon, in vp. Percentage values are not supported. If an invalid value is set, the default value is used. Default value: 2.vp. |
+| strokeColor | ?[ResourceColor](cj-common-types.md) | No | None | **Named parameter.** Color of the internal icon. Initial value: Color.White. |
+| size | ?Length | No | None | **Named parameter.** Size of the internal icon, in vp. The default size is the same as the width of the checkbox component. Percentage values are not supported. If an invalid value is set, the default value is used. |
+| strokeWidth | ?Length | No | None | **Named parameter.** Thickness of the internal icon, in vp. Percentage values are not supported. If an invalid value is set, the default value is used. Initial value: 2.vp. |
 
 ### func selectAll(?Bool)
 

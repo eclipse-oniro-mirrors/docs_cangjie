@@ -72,11 +72,11 @@ public init(direction!: ?FlexDirection = None, wrap!: ?FlexWrap = None,
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|direction|?[FlexDirection](./cj-common-types.md#enum-flexdirection)|否|None|子组件在Flex容器上的排列方向，即主轴方向。|
-|wrap|?[FlexWrap](./cj-common-types.md#enum-flexwrap)|否|None|Flex容器内子组件是单行/列还是多行/列分布。|
-|justifyContent|?[FlexAlign](./cj-common-types.md#enum-flexalign)|否|None|子组件在Flex容器主轴方向的对齐格式。|
-|alignItems|?[ItemAlign](./cj-common-types.md#enum-itemalign)|否|None|子组件在Flex容器交叉轴方向的对齐格式。|
-|alignContent|?[FlexAlign](./cj-common-types.md#enum-flexalign)|否|None|多行/列子组件在交叉轴的整体对齐格式。|
+|direction|?[FlexDirection](./cj-common-types.md#enum-flexdirection)|否|None| **命名参数。** 子组件在Flex容器上排列的方向，即主轴的方向。设置后，子组件将按照指定的方向在主轴上依次排列。<br>初始值：FlexDirection.Row。<br>取值包括：<br>- Row：主轴为水平方向，起点在左端。<br>- RowReverse：主轴为水平方向，起点在右端。<br>- Column：主轴为垂直方向，起点在上端。<br>- ColumnReverse：主轴为垂直方向，起点在下端。<br>Row和RowReverse的起点位置受容器的direction属性影响。|
+|wrap|?[FlexWrap](./cj-common-types.md#enum-flexwrap)|否|None| **命名参数。** Flex容器是单行/列还是多行/列排列。设置后，子组件将在容器中按指定的换行方式进行布局。<br>初始值：FlexWrap.NoWrap。<br>取值包括：<br>- NoWrap：不换行，子组件总宽度超过容器宽度时被压缩。<br>- Wrap：换行，第一行在上方。<br>- WrapReverse：换行，第一行在下方。<br>**说明：** 在多行布局时，通过交叉轴方向，确认新行堆叠方向。|
+|justifyContent|?[FlexAlign](./cj-common-types.md#enum-flexalign)|否|None| **命名参数。** 所有子组件在Flex容器主轴上的对齐格式。设置后，子组件将按照指定的对齐方式在主轴方向上分布和排列。<br>初始值：FlexAlign.Start。<br>取值包括：<br>- Start：首端对齐。<br>- Center：居中对齐。<br>- End：尾端对齐。<br>- SpaceBetween：两端对齐，子组件之间间距相等。<br>- SpaceAround：子组件两侧间距相等。<br>- SpaceEvenly：子组件之间及两端间距完全相等。<br>**说明：** 当justifyContent设置为SpaceBetween、SpaceAround、SpaceEvenly时，space参数不生效。|
+|alignItems|?[ItemAlign](./cj-common-types.md#enum-itemalign)|否|None| **命名参数。** 所有子组件在Flex容器交叉轴上的对齐格式。设置后，子组件将按照指定的对齐方式在交叉轴方向上定位。<br>初始值：ItemAlign.Start。<br>取值包括：<br>- Auto：使用父容器的对齐方式。<br>- Start：首部对齐。<br>- Center：居中对齐。<br>- End：尾部对齐。<br>- Stretch：拉伸填充。<br>- Baseline：基线对齐。|
+|alignContent|?[FlexAlign](./cj-common-types.md#enum-flexalign)|否|None| **命名参数。** 当交叉轴存在额外空间时，多行内容之间的对齐方式。仅在wrap为Wrap或WrapReverse下生效。<br>初始值：FlexAlign.Start。<br>取值包括：<br>- Start：首端对齐。<br>- Center：居中对齐。<br>- End：尾端对齐。<br>- SpaceBetween：两端对齐，行与行之间间距相等。<br>- SpaceAround：每行两侧间距相等。<br>- SpaceEvenly：行与行之间及两端间距完全相等。|
 |space|?[FlexSpaceOptions](#class-flexspaceoptions)|是|-| **命名参数。** 主轴与交叉轴方向的子组件间距配置。|
 |child|() -> Unit|否|{=>}| **命名参数。** 声明Flex容器的子组件。|
 

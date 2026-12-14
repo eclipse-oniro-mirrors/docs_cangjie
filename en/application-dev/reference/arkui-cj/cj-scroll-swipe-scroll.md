@@ -93,7 +93,7 @@ Universal Events: In addition to supporting universal events, it also supports [
 public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions = None): This
 ```
 
-**Function:** Sets the effect used when the scroll boundary is reached, and configures the effective edges of the effect and its behavior when the content is smaller than the component.
+**Function:** Sets the edge sliding effect.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -103,8 +103,8 @@ public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions = N
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| edgeEffect | ?[EdgeEffect](cj-common-types.md#enum-edgeeffect) | Yes | - | Effect used when the scroll boundary is reached. Initial value: EdgeEffect.None. |
-| options | ?[EdgeEffectOptions](cj-common-types.md#class-edgeeffectoptions) | No | None | Configuration of the edge effect. Initial value: EdgeEffectOptions(true), which means the scroll effect is enabled when the component content is smaller than the component itself. |
+| edgeEffect | ?[EdgeEffect](cj-common-types.md#enum-edgeeffect) | Yes | - | Edge sliding effect of the Scroll component. The spring effect and the shadow effect are supported. Initial value: EdgeEffect.None. |
+| options | ?[EdgeEffectOptions](cj-common-types.md#class-edgeeffectoptions) | No | None | Whether to enable the sliding effect when the component content size is smaller than the component itself. Setting it to EdgeEffectOptions(true) enables the sliding effect, and EdgeEffectOptions(false) does not; if not specified, the default value is used. Initial value: EdgeEffectOptions(true). |
 
 ### func scrollable(?ScrollDirection)
 

@@ -56,7 +56,7 @@ public init(child!: () -> Unit = {=>})
 public func barrier(value: ?Array<BarrierStyle>): This
 ```
 
-**功能：** 设置RelativeContainer容器内的屏障，Array中每个项目即为一条barrier。
+**功能：** 设置RelativeContainer容器内的屏障，子组件可以以屏障为锚点进行对齐定位。数组中每个元素代表一条屏障。典型使用场景：避免子组件重叠、基于组件边缘创建虚拟边界、实现组件间自动间隔。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -74,7 +74,7 @@ public func barrier(value: ?Array<BarrierStyle>): This
 public func barrier(value: Array<LocalizedBarrierStyle>): This
 ```
 
-**功能：** 设置RelativeContainer容器内支持镜像模式的屏障，Array中每个项目即为一条barrier。
+**功能：** 设置RelativeContainer容器内的屏障，子组件可以以屏障为锚点进行对齐定位，支持定义镜像模式的屏障线。数组中每个元素代表一条屏障。典型使用场景：RTL语言布局适配、镜像界面设计、根据阅读方向自动调整屏障位置。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

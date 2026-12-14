@@ -107,9 +107,9 @@ public func radioStyle(
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|checkedBackgroundColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|开启状态底板颜色。|
-|uncheckedBorderColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|关闭状态描边颜色。|
-|indicatorColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|开启状态内部圆饼颜色。indicatorType设置为RadioIndicatorType.Tick和RadioIndicatorType.Dot时，支持修改内部颜色。indicatorType设置为RadioIndicatorType.Custom时，不支持修改内部颜色。|
+|checkedBackgroundColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|**命名参数。** 开启状态底板颜色。|
+|uncheckedBorderColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|**命名参数。** 关闭状态描边颜色。|
+|indicatorColor|?[ResourceColor](./cj-common-types.md#interface-resourcecolor)|否|None|**命名参数。** 开启状态内部圆饼颜色。indicatorType设置为RadioIndicatorType.Tick和RadioIndicatorType.Dot时，支持修改内部颜色。indicatorType设置为RadioIndicatorType.Custom时，不支持修改内部颜色。|
 
 ## 组件事件
 
