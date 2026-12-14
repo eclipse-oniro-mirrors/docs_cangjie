@@ -639,8 +639,6 @@ public var enableNavigationBarAnimation: Bool = false
 
 **Function:** Enable navigation bar animation.
 
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
 **Type:** Bool
 
 **Read/Write Permission:** Readable and Writable
@@ -656,8 +654,6 @@ public var enableStatusBarAnimation: Bool = false
 ```
 
 **Function:** Enable status bar animation.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Type:** Bool
 

@@ -91,6 +91,14 @@ public func registerFont(familyName!: ResourceStr, familySrc!: ResourceStr): Uni
 | familyName | [ResourceStr](./cj-common-types.md#interface-resourcestr) | Yes | - | **Named parameter.** Font name. |
 | familySrc | [ResourceStr](./cj-common-types.md#interface-resourcestr) | Yes | - | **Named parameter.** Font resource path. |
 
+**Exceptions:**
+
+- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [Internal Error Codes](./cj-errorcode-internal.md).
+
+  | Error Code | Description |
+  |:----------|:------------|
+  | 100001 | Invalid input parameter. |
+
 ## class FontInfo
 
 ```cangjie
