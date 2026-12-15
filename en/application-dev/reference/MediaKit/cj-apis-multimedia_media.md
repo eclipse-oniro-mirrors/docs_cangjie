@@ -1509,6 +1509,14 @@ public func getPlaybackInfo(callback: AsyncCallback<PlaybackInfo>): Unit
 |:---|:---|:---|:---|:---|
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[PlaybackInfo](#type-playbackinfo)> | Yes | - | Callback used to return the result. On success, `err` is `None`; on failure, `err` contains the error information. |
 
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details, see [Media Error Codes](./cj-errorcode-multimedia-media.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 5400102 | Operation not allowed. Return by callback. |
+
 **Example:**
 
 <!-- compile -->
@@ -3307,6 +3315,7 @@ public func play(callback: AsyncCallback<Unit>): Unit
 
   | Error Code ID | Error Message |
   | :---- | :--- |
+  | 801 | Capability not supported. Return by callback. |
   | 5400102 | Operation not allowed. Return by callback. |
 
 **Example:**
