@@ -2467,7 +2467,6 @@ public func modifyImageProperty(key: PropertyKey, value: String): Unit
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 62980104 | Image initialization abnormal. This status code is thrown when an error occurs during the process of creating empty pixelmap. |
-  | 62980110 | The image source data is incorrect. |
   | 62980115 | Invalid image parameter. |
   | 62980123 | The image does not support EXIF decoding. |
   | 62980133 | The EXIF data is out of range. |

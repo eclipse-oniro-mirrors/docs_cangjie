@@ -16,14 +16,6 @@ test_runner模块提供了框架测试的能力。包括准备单元测试环境
 import kit.AbilityKit.*
 ```
 
-## 权限列表
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## 使用说明
 
 API示例代码使用说明：

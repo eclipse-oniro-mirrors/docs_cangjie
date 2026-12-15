@@ -14,14 +14,6 @@ error_manager模块提供对错误观测器的注册和注销的能力，主要�
 import kit.AbilityKit.*
 ```
 
-## 权限列表
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## 使用说明
 
 API示例代码使用说明：

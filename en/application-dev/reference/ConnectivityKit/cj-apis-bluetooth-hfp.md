@@ -221,21 +221,6 @@ public func off(eventType: ProfileCallbackType, callback: CallbackObject): Unit
 |eventType|[ProfileCallbackType](./cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype)|Yes|-|Callback event type.|
 |callback|[CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject)|Yes|-|Callback event.|
 
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
-- IllegalArgumentException:
-
-  | Error Message | Possible Causes | Handling Steps |
-  | :---- | :--- | :--- |
-  | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types. 3. Parameter verification failed. | Incorrect input parameters. | Modify the input parameters. |
-
 **Example:**
 
 <!-- compile -->
@@ -284,21 +269,6 @@ public func off(eventType: ProfileCallbackType): Unit
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 |eventType|[ProfileCallbackType](./cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype)|Yes|-|Callback event type.|
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
-- IllegalArgumentException:
-
-  | Error Message | Possible Causes | Handling Steps |
-  | :---- | :--- | :--- |
-  | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types. 3. Parameter verification failed. | Incorrect input parameters. | Modify the input parameters. |
 
 **Example:**
 
@@ -349,21 +319,6 @@ public func on(eventType: ProfileCallbackType, callback: Callback1Argument<State
 |:---|:---|:---|:---|:---|
 |eventType|[ProfileCallbackType](./cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype)|Yes|-|Set to CONNECTIONSTATECHANGE, indicating the connection state change event type.|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argument)\<[StateChangeParam](cj-apis-bluetooth-base_profile.md#class-statechangeparam)>|Yes|-|Represents the input parameters of the callback function.|
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
-- IllegalArgumentException:
-
-  | Error Message | Possible Causes | Handling Steps |
-  | :---- | :--- | :--- |
-  | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types. 3. Parameter verification failed. | Incorrect input parameters. | Modify the input parameters. |
 
 **Example:**
 

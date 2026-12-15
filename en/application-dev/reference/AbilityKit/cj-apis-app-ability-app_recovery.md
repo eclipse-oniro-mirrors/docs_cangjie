@@ -14,14 +14,6 @@ AppRecovery provides functionalities related to application recovery, including 
 import kit.AbilityKit.*
 ```
 
-## Permission List
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## Usage Instructions
 
 API sample code usage instructions:

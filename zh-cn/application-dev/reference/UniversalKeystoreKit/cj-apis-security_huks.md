@@ -787,6 +787,7 @@ public func hasKeyItem(keyAlias: String, options: HuksOptions): Bool
   | 12000004 | operating file failed. |
   | 12000005 | IPC communication failed. |
   | 12000006 | error occurred in crypto engine. |
+  | 12000011 | queried entity does not exist. |
   | 12000012 | Device environment or input parameter abnormal. |
   | 12000014 | memory is insufficient. |
 
@@ -2412,7 +2413,7 @@ public class HuksOptions {
     public var properties: Array<HuksParam>
     public var inData: Bytes
 
-    public init(properties!: Array<HuksParam> = Array<HuksParam>(), inData!: Bytes =  Bytes<UInt8>())
+    public init(properties!: Array<HuksParam> = Array<HuksParam>(), inData!: Bytes = Bytes())
 }
 ```
 
@@ -2471,7 +2472,7 @@ public init(properties!: Array<HuksParam> = Array<HuksParam>(), inData!: Bytes =
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |properties|Array\<[HuksParam](#class-huksparam)>|否|Array\<HuksParam>()|**命名参数。** 属性，用于存HuksParam的数组。默认为空。|
-|inData|[Bytes](#type-bytes)|否|Bytes()|**命名参数。** 输入数据。默认为空。Bytes|否|Bytes()|**命名参数。** 输入数据。默认为空。|
+|inData|[Bytes](#type-bytes)|否|Bytes()|**命名参数。** 输入数据。默认为空。|
 
 ## class HuksParam
 

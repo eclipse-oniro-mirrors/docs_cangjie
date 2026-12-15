@@ -14,14 +14,6 @@ ability模块提供BaseContext基类，作为所有Context类型的父类，定�
 import kit.AbilityKit.*
 ```
 
-## 权限列表
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## 使用说明
 
 API示例代码使用说明：

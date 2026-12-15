@@ -16,6 +16,10 @@ media模块为开发者提供一套简单且易于理解的接口，使得开发
 import kit.MediaKit.*
 ```
 
+## 权限列表
+
+ohos.permission.MICROPHONE
+
 ## 使用说明
 
 API示例代码使用说明：

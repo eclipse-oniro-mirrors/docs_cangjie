@@ -268,15 +268,6 @@ public func off(eventType: ProfileCallbackType, callback: CallbackObject): Unit
 | eventType | [ProfileCallbackType](cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype) | Yes | - | Callback event type. |
 | callback | [CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject) | Yes | - | Callback event. |
 
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
 **Example:**
 
 <!-- compile -->
@@ -325,15 +316,6 @@ public func off(eventType: ProfileCallbackType): Unit
 | Parameter | Type | Required | Default Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | eventType | [ProfileCallbackType](cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype) | Yes | - | Callback event type. |
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **Example:**
 
@@ -384,15 +366,6 @@ public func on(eventType: ProfileCallbackType, callback: Callback1Argument<State
 | :--- | :--- | :--- | :--- | :--- |
 | eventType | [ProfileCallbackType](cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype) | Yes | - | Pass [CONNECTION_STATE_CHANGE](./cj-apis-bluetooth-base_profile.md#connectionstatechange) to indicate the connection state change event type. |
 | callback | Callback1Argument\<[StateChangeParam](cj-apis-bluetooth-base_profile.md#class-statechangeparam)> | Yes | - | Represents the input parameter of the callback function. |
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **Example:**
 

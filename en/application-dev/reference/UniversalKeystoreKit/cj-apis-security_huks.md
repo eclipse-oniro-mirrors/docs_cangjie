@@ -588,6 +588,7 @@ public func importKeyItem(keyAlias: String, options: HuksOptions): Unit
   | 12000013 | queried credential does not exist |
   | 12000014 | memory is insufficient |
   | 12000015 | call service failed |
+  | 12000017 | The key with same alias already exists |
 
 **Example:**
 
@@ -779,6 +780,7 @@ public func hasKeyItem(keyAlias: String, options: HuksOptions): Bool
   | 12000004 | operating file failed |
   | 12000005 | IPC communication failed |
   | 12000006 | error occurred in crypto engine |
+  | 12000011 | queried entity does not exist |
   | 12000012 | external error |
   | 12000014 | memory is insufficient |
 
@@ -2409,7 +2411,7 @@ public init(properties!: Array<HuksParam> = Array<HuksParam>(), inData!: Bytes =
 |Parameter Name|Type|Required|Default Value|Description|
 |:---|:---|:---|:---|:---|
 |properties|Array\<[HuksParam](#class-huksparam)>|No|Array<HuksParam>()|Properties, an array for storing HuksParam.|
-|inData|Bytes|No|Bytes\<UInt8>()|Input data.|
+|inData|Bytes|No|Bytes()|Input data.|
 
 ## class HuksParam
 

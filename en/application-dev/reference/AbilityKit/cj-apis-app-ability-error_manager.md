@@ -14,14 +14,6 @@ The ErrorManager provides capabilities for managing Ability errors, including li
 import kit.AbilityKit.*
 ```
 
-## Permission List
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## Usage Instructions
 
 API example code usage instructions:

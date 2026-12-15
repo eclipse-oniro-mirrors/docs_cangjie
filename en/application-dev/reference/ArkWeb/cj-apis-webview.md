@@ -14,16 +14,6 @@ Provides web control capabilities, enabling components to display web pages.
 import kit.ArkWeb.*
 ```
 
-## Permission List
-
-ohos.permission.APPROXIMATELY_LOCATION
-
-ohos.permission.LOCATION
-
-ohos.permission.LOCATION_IN_BACKGROUND
-
-ohos.permission.INTERNET
-
 ## Usage Instructions
 
 API sample code usage instructions:
