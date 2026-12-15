@@ -17,7 +17,7 @@
 
 1. 使用 [AudioStreamInfo](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiostreaminfo) 指定采样率、声道数、采样格式和编码类型，用 [AudioCapturerInfo](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiocapturerinfo) 指定录音源。普通录音可选 `SourceTypeMic`。将它们组装为 [AudioCapturerOptions](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiocaptureroptions) 并调用 `createAudioCapturer()`。
 2. 创建成功后，调用 `onReadData()` 注册数据回调，再通过 `start()` 启动录音。回调收到的 [ArrayBuffer](../../reference/arkinterop/cj-api-array_buffer.md#class-arraybuffer) 包含 PCM 数据，可通过 `data.byteLength` 获取字节数。数据回调应尽快返回，将耗时处理交给其他任务。
-3. 录音过程中，可通过 `getCurrentInputDevices()` 查询当前输入设备，通过 `getOverflowCountSync()` 查询溢出计数。停止和释放操作应在数据回调之外执行。
+3. 录音过程中，可通过 `getCurrentInputDevices()` 查询当前输入设备（查询失败时返回 `None`），通过 `getOverflowCountSync()` 查询溢出计数。停止和释放操作应在数据回调之外执行。
 4. 录制结束后，先执行 `stop()`，再取消数据监听并调用 `release()`。释放成功后，原对象的 `state` 为 `StateReleased`。
 
 ## 完整示例

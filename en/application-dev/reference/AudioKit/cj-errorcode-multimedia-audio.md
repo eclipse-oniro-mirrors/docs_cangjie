@@ -14,7 +14,7 @@ See [Universal Error Codes](../cj-errorcode-universal.md) for common error codes
 
 **Error Message**
 
-Invalid parameter.
+Parameter verification failed.
 
 Parameter validation failed. Check the required arguments, enum values, and numeric ranges.
 

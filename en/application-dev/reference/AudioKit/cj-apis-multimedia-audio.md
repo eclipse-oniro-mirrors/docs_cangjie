@@ -78,7 +78,18 @@ public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCa
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | options | [AudioCapturerOptions](#class-audiocaptureroptions) | Yes | Configures the audio capturer. |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioCapturer](#class-audiocapturer)> | Yes | Callback function. When the audio capturer is created successfully, `err` is `None` and `data` is `Some(AudioCapturer)`. On failure, `err` is `Some(BusinessException)` and `data` is `None`. An exception returns an error object: error code 6800301 indicates a parameter verification exception, a permission verification exception, or a system processing exception (check system logs for details); error code 6800101 indicates that a mandatory parameter is empty or the parameter type is incorrect. |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioCapturer](#class-audiocapturer)> | Yes | Callback function. When the audio capturer is created successfully, `err` is `None` and `data` is `Some(AudioCapturer)`. On failure, `err` is `Some(BusinessException)` and `data` is `None`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+If the sample format is `AudioSampleFormat.SampleFormatInvalid`, the API throws `6800101` synchronously before scheduling the callback. If native capturer creation fails due to invalid audio configuration, a permission check failure, or a system error, the callback reports `6800301` in `err`.
 
 **Example:**
 
@@ -122,6 +133,17 @@ public func createAudioRenderer(options: AudioRendererOptions, callback: AsyncCa
 | options | [AudioRendererOptions](#class-audiorendereroptions) | Yes | Configures the renderer. |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioRenderer](#class-audiorenderer)> | Yes | Callback function. When the audio renderer is created successfully, `err` is `None` and `data` is `Some(AudioRenderer)`. On failure, `err` is `Some(BusinessException)` and `data` is `None`. |
 
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+If the sample format is `AudioSampleFormat.SampleFormatInvalid`, the API throws `6800101` synchronously before scheduling the callback. If native renderer creation fails, the callback reports `6800301` in `err`.
+
 **Example:**
 
 <!--compile-->
@@ -148,7 +170,7 @@ func example(options: AudioRendererOptions, callback: AsyncCallback<AudioRendere
 ## func getAudioManager()
 
 ```cangjie
-public func getAudioManager(): AudioManager
+public func getAudioManager(): ?AudioManager
 ```
 
 **Function:** Obtains the audio manager.
@@ -161,7 +183,7 @@ public func getAudioManager(): AudioManager
 
 | Type | Description |
 | :--- | :--- |
-| [AudioManager](#class-audiomanager) | Audio manager object. |
+| ?[AudioManager](#class-audiomanager) | Audio manager object. Returns `None` if the manager cannot be obtained. |
 
 **Example:**
 
@@ -171,14 +193,12 @@ public func getAudioManager(): AudioManager
 // index.cj
 
 import kit.AudioKit.getAudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example() {
-    try {
-        let result = getAudioManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = getAudioManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -217,7 +237,7 @@ After the `release()` completion callback reports success, this property on the 
 ### func getAudioStreamIdSync()
 
 ```cangjie
-public func getAudioStreamIdSync(): UInt32
+public func getAudioStreamIdSync(): ?UInt32
 ```
 
 **Function:** Obtains the audio stream ID.
@@ -230,7 +250,7 @@ public func getAudioStreamIdSync(): UInt32
 
 | Type | Description |
 | :--- | :--- |
-| UInt32 | Returns the audio stream ID. |
+| ?UInt32 | Returns the audio stream ID. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -240,14 +260,12 @@ public func getAudioStreamIdSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getAudioStreamIdSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getAudioStreamIdSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -255,7 +273,7 @@ func example(obj: AudioCapturer) {
 ### func getAudioTimestampInfoSync()
 
 ```cangjie
-public func getAudioTimestampInfoSync(): AudioTimestampInfo
+public func getAudioTimestampInfoSync(): ?AudioTimestampInfo
 ```
 
 **Function:** Obtains the audio stream timestamp and the current data frame position information.
@@ -268,15 +286,7 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioTimestampInfo](#class-audiotimestampinfo) | Returns the audio stream timestamp and the current data frame position information. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800103 | State error. Operation is not permitted at current state. |
+| ?[AudioTimestampInfo](#class-audiotimestampinfo) | Returns `Some` with the current frame position and the timestamp in nanoseconds on success, or `None` if the query fails. |
 
 **Example:**
 
@@ -286,14 +296,13 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getAudioTimestampInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    if (let Some(info) <- obj.getAudioTimestampInfoSync()) {
+        Hilog.info(0, "AppLogCj", "framePos: ${info.framePos}, timestamp: ${info.timestamp}")
+    } else {
+        Hilog.error(0, "AppLogCj", "Audio timestamp is unavailable")
     }
 }
 ```
@@ -301,7 +310,7 @@ func example(obj: AudioCapturer) {
 ### func getBufferSizeSync()
 
 ```cangjie
-public func getBufferSizeSync(): UInt32
+public func getBufferSizeSync(): ?UInt32
 ```
 
 **Function:** Obtains the proper minimum buffer size of the capturer.
@@ -314,7 +323,7 @@ public func getBufferSizeSync(): UInt32
 
 | Type | Description |
 | :--- | :--- |
-| UInt32 | Returns the buffer size, in bytes. |
+| ?UInt32 | Returns the buffer size, in bytes. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -324,14 +333,12 @@ public func getBufferSizeSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getBufferSizeSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getBufferSizeSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -339,7 +346,7 @@ func example(obj: AudioCapturer) {
 ### func getCapturerInfoSync()
 
 ```cangjie
-public func getCapturerInfoSync(): AudioCapturerInfo
+public func getCapturerInfoSync(): ?AudioCapturerInfo
 ```
 
 **Function:** Obtains the audio capturer information.
@@ -352,7 +359,7 @@ public func getCapturerInfoSync(): AudioCapturerInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioCapturerInfo](#class-audiocapturerinfo) | Returns the audio capturer information. |
+| ?[AudioCapturerInfo](#class-audiocapturerinfo) | Returns the audio capturer information. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -362,14 +369,12 @@ public func getCapturerInfoSync(): AudioCapturerInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getCapturerInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCapturerInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -377,7 +382,7 @@ func example(obj: AudioCapturer) {
 ### func getCurrentAudioCapturerChangeInfo()
 
 ```cangjie
-public func getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
+public func getCurrentAudioCapturerChangeInfo(): ?AudioCapturerChangeInfo
 ```
 
 **Function:** Obtains the recording stream configuration.
@@ -390,7 +395,7 @@ public func getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioCapturerChangeInfo](#class-audiocapturerchangeinfo) | Synchronous API that returns the audio capturer change information. |
+| ?[AudioCapturerChangeInfo](#class-audiocapturerchangeinfo) | Synchronous API that returns the audio capturer change information. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -400,14 +405,12 @@ public func getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getCurrentAudioCapturerChangeInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentAudioCapturerChangeInfo()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -415,7 +418,7 @@ func example(obj: AudioCapturer) {
 ### func getCurrentInputDevices()
 
 ```cangjie
-public func getCurrentInputDevices(): AudioDeviceDescriptors
+public func getCurrentInputDevices(): ?AudioDeviceDescriptors
 ```
 
 **Function:** Obtains the input device information of the recording stream.
@@ -428,7 +431,7 @@ public func getCurrentInputDevices(): AudioDeviceDescriptors
 
 | Type | Description |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | Synchronous API that returns the device attribute array data. |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | Synchronous API that returns the device attribute array data. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Example:**
 
@@ -438,14 +441,12 @@ public func getCurrentInputDevices(): AudioDeviceDescriptors
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getCurrentInputDevices()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentInputDevices()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -491,7 +492,7 @@ func example(obj: AudioCapturer) {
 ### func getStreamInfoSync()
 
 ```cangjie
-public func getStreamInfoSync(): AudioStreamInfo
+public func getStreamInfoSync(): ?AudioStreamInfo
 ```
 
 **Function:** Obtains the audio capturer stream information.
@@ -504,7 +505,7 @@ public func getStreamInfoSync(): AudioStreamInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioStreamInfo](#class-audiostreaminfo) | Returns the audio stream information. |
+| ?[AudioStreamInfo](#class-audiostreaminfo) | Returns the audio stream information. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -514,14 +515,12 @@ public func getStreamInfoSync(): AudioStreamInfo
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        let result = obj.getStreamInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getStreamInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -544,14 +543,6 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfo](#class-audiocapturerchangeinfo)> | No | **Named parameter.** Callback function that returns the unsubscribed recording stream configuration or state change. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -560,15 +551,9 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offAudioCapturerChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioCapturerChange()
 }
 ```
 
@@ -590,14 +575,6 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](#class-interruptevent)> | No | **Named parameter.** Callback function that returns the interrupt event information. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -606,15 +583,9 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offAudioInterrupt()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioInterrupt()
 }
 ```
 
@@ -636,14 +607,6 @@ public func offInputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescri
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | No | **Named parameter.** Callback function that returns the audio input device information. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -652,15 +615,9 @@ public func offInputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescri
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offInputDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offInputDeviceChange()
 }
 ```
 
@@ -757,14 +714,6 @@ public func offReadData(callback!: ?Callback1Argument<ArrayBuffer> = None): Unit
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)> | No | **Named parameter.** Callback function that returns the read data buffer. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -773,15 +722,9 @@ public func offReadData(callback!: ?Callback1Argument<ArrayBuffer> = None): Unit
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offReadData()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offReadData()
 }
 ```
 
@@ -803,14 +746,6 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | No | **Named parameter.** Callback function that returns the current audio state. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -819,15 +754,9 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 // index.cj
 
 import kit.AudioKit.AudioCapturer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioCapturer) {
-    try {
-        obj.offStateChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offStateChange()
 }
 ```
 
@@ -838,6 +767,8 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 ```
 
 **Function:** Subscribes to recording stream configuration change events (triggered when the audio recording stream state or device changes). Subscription is implemented asynchronously and is not an exact callback. If a callback is registered at the same time the recording stream configuration changes, the returned result may vary.
+
+If the audio service fails to register the listener, the system logs the error and does not add the listener.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -855,7 +786,9 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -907,7 +840,9 @@ After this method is called, if the AudioCapturer object fails to obtain the foc
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -939,6 +874,8 @@ public func onInputDeviceChange(callback: Callback1Argument<AudioDeviceDescripto
 
 **Function:** Subscribes to audio input device change events (triggered when the audio input device changes).
 
+If the audio service fails to register the listener, the system logs the error and does not add the listener.
+
 **System Capability:** SystemCapability.Multimedia.Audio.Device
 
 **Since:** 26.1.0
@@ -955,7 +892,9 @@ public func onInputDeviceChange(callback: Callback1Argument<AudioDeviceDescripto
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -985,7 +924,7 @@ func example(obj: AudioCapturer, callback: Callback1Argument<AudioDeviceDescript
 public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**Function:** Subscribes to mark reached events (triggered once when the number of captured frames reaches the value of the `frame` parameter).
+**Function:** Monitors a frame position in the recording stream and reports it once. A new registration replaces the callback and frame position.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -997,6 +936,17 @@ public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 | :--- | :--- | :--- | :--- |
 | frame | Int64 | Yes | Number of frames that trigger the event. The value must be greater than 0. |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | Yes | Callback function that returns the value of the `frame` parameter. |
+
+**Exceptions:**
+
+These business exceptions are thrown synchronously during registration.
+
+| Error Code | Error Message |
+| :--- | :--- |
+| 6800101 | Parameter verification failed. |
+| 6800301 | System error. |
+
+The API throws `6800101` if the frame value is less than or equal to 0 and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -1025,7 +975,7 @@ func example(obj: AudioCapturer, frame: Int64, callback: Callback1Argument<Int64
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**Function:** Subscribes to mark reached events (triggered each time the number of captured frames reaches the value of the `frame` parameter, that is, reported periodically).
+**Function:** Reports a callback every specified number of recorded frames. Unsubscribe before registering another callback.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -1037,6 +987,18 @@ public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Uni
 | :--- | :--- | :--- | :--- |
 | frame | Int64 | Yes | Number of frames that trigger the event. The value must be greater than 0. |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | Yes | Callback function that returns the value of the `frame` parameter. |
+
+**Exceptions:**
+
+These business exceptions are thrown synchronously during registration.
+
+| Error Code | Error Message |
+| :--- | :--- |
+| 6800101 | Parameter verification failed. |
+| 6800103 | Unsupported state. |
+| 6800301 | System error. |
+
+The API throws `6800101` if the frame value is less than or equal to 0, `6800103` if a period callback is already registered, and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -1084,7 +1046,9 @@ The callback function is used only to read audio data. Do not call AudioCapturer
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable, or if switching to callback capture mode or setting the read callback fails.
 
 **Example:**
 
@@ -1126,6 +1090,16 @@ public func onStateChange(callback: Callback1Argument<AudioState>): Unit
 | :--- | :--- | :--- | :--- |
 | callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | Yes | Callback function that returns the current audio state. |
 
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code ID | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
+
 **Example:**
 
 <!--compile-->
@@ -1158,8 +1132,8 @@ public func release(callback: AsyncCallback<Unit>): Unit
 
 > **Note:**
 >
-> - Resources occupied by the player are also released. After the release, no other player methods can be called.
-> - It is recommended that you call this method after stopping playback to avoid resource leakage.
+> - Create a new audio capturer to resume recording after release.
+> - We recommend stopping recording before calling this method.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -1170,6 +1144,16 @@ public func release(callback: AsyncCallback<Unit>): Unit
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio capturer is released successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If releasing the audio capturer fails, the callback reports this error in `err`.
 
 **Example:**
 
@@ -1208,7 +1192,17 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio capturer is started successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. An exception returns an error object: error code 6800301 indicates a state check exception, a focus preemption failure, or a system processing exception (check system logs for details). |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio capturer is started successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error code is reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code ID | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+The callback reports this error in `err`. Possible causes include an invalid state, a failed audio focus request, or a system error. See the system logs for details.
 
 **Example:**
 
@@ -1248,6 +1242,16 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio capture is stopped successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If stopping the audio capturer fails, the callback reports this error in `err`.
 
 **Example:**
 
@@ -1745,7 +1749,7 @@ func example(obj: AudioManager) {
 ### func getRoutingManager()
 
 ```cangjie
-public func getRoutingManager(): AudioRoutingManager
+public func getRoutingManager(): ?AudioRoutingManager
 ```
 
 **Function:** Obtains the audio routing manager.
@@ -1758,7 +1762,7 @@ public func getRoutingManager(): AudioRoutingManager
 
 | Type | Description |
 | :--- | :--- |
-| [AudioRoutingManager](#class-audioroutingmanager) | Returns an AudioRoutingManager instance. |
+| ?[AudioRoutingManager](#class-audioroutingmanager) | Returns an AudioRoutingManager instance. Returns `None` if the manager cannot be obtained. |
 
 **Example:**
 
@@ -1768,14 +1772,12 @@ public func getRoutingManager(): AudioRoutingManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getRoutingManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getRoutingManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1783,7 +1785,7 @@ func example(obj: AudioManager) {
 ### func getSessionManager()
 
 ```cangjie
-public func getSessionManager(): AudioSessionManager
+public func getSessionManager(): ?AudioSessionManager
 ```
 
 **Function:** Obtains the audio session manager.
@@ -1796,7 +1798,7 @@ public func getSessionManager(): AudioSessionManager
 
 | Type | Description |
 | :--- | :--- |
-| [AudioSessionManager](#class-audiosessionmanager) | Returns an AudioSessionManager instance. |
+| ?[AudioSessionManager](#class-audiosessionmanager) | Returns an AudioSessionManager instance. Returns `None` if the manager cannot be obtained. |
 
 **Example:**
 
@@ -1806,14 +1808,12 @@ public func getSessionManager(): AudioSessionManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getSessionManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getSessionManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1821,7 +1821,7 @@ func example(obj: AudioManager) {
 ### func getStreamManager()
 
 ```cangjie
-public func getStreamManager(): AudioStreamManager
+public func getStreamManager(): ?AudioStreamManager
 ```
 
 **Function:** Obtains the audio stream manager.
@@ -1834,7 +1834,7 @@ public func getStreamManager(): AudioStreamManager
 
 | Type | Description |
 | :--- | :--- |
-| [AudioStreamManager](#class-audiostreammanager) | Returns an AudioStreamManager instance. |
+| ?[AudioStreamManager](#class-audiostreammanager) | Returns an AudioStreamManager instance. Returns `None` if the manager cannot be obtained. |
 
 **Example:**
 
@@ -1844,14 +1844,12 @@ public func getStreamManager(): AudioStreamManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getStreamManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getStreamManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1859,7 +1857,7 @@ func example(obj: AudioManager) {
 ### func getVolumeManager()
 
 ```cangjie
-public func getVolumeManager(): AudioVolumeManager
+public func getVolumeManager(): ?AudioVolumeManager
 ```
 
 **Function:** Obtains the audio volume manager.
@@ -1872,7 +1870,7 @@ public func getVolumeManager(): AudioVolumeManager
 
 | Type | Description |
 | :--- | :--- |
-| [AudioVolumeManager](#class-audiovolumemanager) | Returns an AudioVolumeManager instance. |
+| ?[AudioVolumeManager](#class-audiovolumemanager) | Returns an AudioVolumeManager instance. Returns `None` if the manager cannot be obtained. |
 
 **Example:**
 
@@ -1882,14 +1880,12 @@ public func getVolumeManager(): AudioVolumeManager
 // index.cj
 
 import kit.AudioKit.AudioManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager) {
-    try {
-        let result = obj.getVolumeManager()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getVolumeManager()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -1940,6 +1936,8 @@ public func onAudioSceneChange(callback: Callback1Argument<AudioScene>): Unit
 
 **Function:** Subscribes to audio scene change events.
 
+If registration fails, the system logs the error. Call this API again to retry.
+
 **System Capability:** SystemCapability.Multimedia.Audio.Communication
 
 **Since:** 26.1.0
@@ -1959,16 +1957,10 @@ public func onAudioSceneChange(callback: Callback1Argument<AudioScene>): Unit
 
 import kit.AudioKit.AudioManager
 import kit.AudioKit.AudioScene
-import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback1Argument
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioManager, callback: Callback1Argument<AudioScene>) {
-    try {
-        obj.onAudioSceneChange(callback)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.onAudioSceneChange(callback)
 }
 ```
 ## class AudioRenderer
@@ -2009,7 +2001,7 @@ After the `release()` completion callback reports success, this property on the 
 public func drain(callback: AsyncCallback<Unit>): Unit
 ```
 
-**Function:** Checks whether the buffer has been drained.
+**Function:** Waits for the buffered audio to finish playing and reports the result through the callback.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -2019,7 +2011,17 @@ public func drain(callback: AsyncCallback<Unit>): Unit
 
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the check of whether the buffer has been drained succeeds, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the playback buffer drains successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If draining the playback buffer fails, the callback reports this error in `err`.
 
 **Example:**
 
@@ -2066,7 +2068,10 @@ public func flush(callback: AsyncCallback<Unit>): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800103 | State error. Operation is not permitted at current state. |
+  | 6800103 | Unsupported state. |
+  | 6800301 | System error. |
+
+The callback reports `6800103` in `err` if the current state does not allow flushing and `6800301` if the audio renderer is unavailable.
 
 **Example:**
 
@@ -2107,6 +2112,16 @@ public func getAudioEffectMode(callback: AsyncCallback<AudioEffectMode>): Unit
 | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[AudioEffectMode](#enum-audioeffectmode)> | Yes | Callback function. When the current audio effect mode is obtained successfully, `err` is `None` and `data` is `Some(AudioEffectMode)`. On failure, `err` is `Some(BusinessException)` and `data` is `None`. |
 
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If the audio renderer is unavailable, the callback reports this error in `err`.
+
 **Example:**
 
 <!--compile-->
@@ -2132,7 +2147,7 @@ func example(obj: AudioRenderer, callback: AsyncCallback<AudioEffectMode>) {
 ### func getAudioStreamIdSync()
 
 ```cangjie
-public func getAudioStreamIdSync(): UInt32
+public func getAudioStreamIdSync(): ?UInt32
 ```
 
 **Function:** Obtains the audio stream ID.
@@ -2145,7 +2160,7 @@ public func getAudioStreamIdSync(): UInt32
 
 | Type | Description |
 | :--- | :--- |
-| UInt32 | Returns the audio stream ID. |
+| ?UInt32 | Returns the audio stream ID. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -2155,14 +2170,12 @@ public func getAudioStreamIdSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getAudioStreamIdSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getAudioStreamIdSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2170,7 +2183,7 @@ func example(obj: AudioRenderer) {
 ### func getAudioTimestampInfoSync()
 
 ```cangjie
-public func getAudioTimestampInfoSync(): AudioTimestampInfo
+public func getAudioTimestampInfoSync(): ?AudioTimestampInfo
 ```
 
 **Function:** Obtains the audio stream timestamp and the current data frame position information.
@@ -2183,15 +2196,7 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioTimestampInfo](#class-audiotimestampinfo) | Returns the audio stream timestamp and the current data frame position information. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800103 | State error. Operation is not permitted at current state. |
+| ?[AudioTimestampInfo](#class-audiotimestampinfo) | Returns `Some` with the current frame position and the timestamp in nanoseconds on success, or `None` if the query fails. |
 
 **Example:**
 
@@ -2201,14 +2206,13 @@ public func getAudioTimestampInfoSync(): AudioTimestampInfo
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getAudioTimestampInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    if (let Some(info) <- obj.getAudioTimestampInfoSync()) {
+        Hilog.info(0, "AppLogCj", "framePos: ${info.framePos}, timestamp: ${info.timestamp}")
+    } else {
+        Hilog.error(0, "AppLogCj", "Audio timestamp is unavailable")
     }
 }
 ```
@@ -2216,7 +2220,7 @@ func example(obj: AudioRenderer) {
 ### func getBufferSizeSync()
 
 ```cangjie
-public func getBufferSizeSync(): UInt32
+public func getBufferSizeSync(): ?UInt32
 ```
 
 **Function:** Obtains the minimum buffer size of the audio renderer.
@@ -2229,7 +2233,7 @@ public func getBufferSizeSync(): UInt32
 
 | Type | Description |
 | :--- | :--- |
-| UInt32 | Returns the buffer size, in bytes. |
+| ?UInt32 | Returns the buffer size, in bytes. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -2239,14 +2243,12 @@ public func getBufferSizeSync(): UInt32
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getBufferSizeSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getBufferSizeSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2254,7 +2256,7 @@ func example(obj: AudioRenderer) {
 ### func getCurrentOutputDevicesSync()
 
 ```cangjie
-public func getCurrentOutputDevicesSync(): AudioDeviceDescriptors
+public func getCurrentOutputDevicesSync(): ?AudioDeviceDescriptors
 ```
 
 **Function:** Obtains the output device information of the audio stream.
@@ -2267,7 +2269,7 @@ public func getCurrentOutputDevicesSync(): AudioDeviceDescriptors
 
 | Type | Description |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the output device information of the audio stream. |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the output device information of the audio stream. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Example:**
 
@@ -2277,14 +2279,12 @@ public func getCurrentOutputDevicesSync(): AudioDeviceDescriptors
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getCurrentOutputDevicesSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentOutputDevicesSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2368,7 +2368,7 @@ func example(obj: AudioRenderer) {
 ### func getRendererInfoSync()
 
 ```cangjie
-public func getRendererInfoSync(): AudioRendererInfo
+public func getRendererInfoSync(): ?AudioRendererInfo
 ```
 
 **Function:** Obtains the information about the currently created audio renderer.
@@ -2381,7 +2381,7 @@ public func getRendererInfoSync(): AudioRendererInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioRendererInfo](#class-audiorendererinfo) | Returns the audio renderer information. |
+| ?[AudioRendererInfo](#class-audiorendererinfo) | Returns the audio renderer information. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -2391,14 +2391,12 @@ public func getRendererInfoSync(): AudioRendererInfo
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getRendererInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getRendererInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2457,7 +2455,7 @@ public func getSpeed(): Float64
 
 | Type | Description |
 | :--- | :--- |
-| Float64 | Returns the playback speed. The value ranges from 0.25 to 4.0. |
+| Float64 | Returns the current playback speed. |
 
 **Example:**
 
@@ -2482,7 +2480,7 @@ func example(obj: AudioRenderer) {
 ### func getStreamInfoSync()
 
 ```cangjie
-public func getStreamInfoSync(): AudioStreamInfo
+public func getStreamInfoSync(): ?AudioStreamInfo
 ```
 
 **Function:** Obtains the audio stream information.
@@ -2495,7 +2493,7 @@ public func getStreamInfoSync(): AudioStreamInfo
 
 | Type | Description |
 | :--- | :--- |
-| [AudioStreamInfo](#class-audiostreaminfo) | Returns the audio stream information. |
+| ?[AudioStreamInfo](#class-audiostreaminfo) | Returns the audio stream information. Returns `None` if the query fails. |
 
 **Example:**
 
@@ -2505,14 +2503,12 @@ public func getStreamInfoSync(): AudioStreamInfo
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        let result = obj.getStreamInfoSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getStreamInfoSync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -2610,14 +2606,6 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[InterruptEvent](#class-interruptevent)> | No | **Named parameter.** Callback function that returns the interrupt event information. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -2626,15 +2614,9 @@ public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = No
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offAudioInterrupt()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioInterrupt()
 }
 ```
 
@@ -2694,14 +2676,6 @@ public func offOutputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescr
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | No | **Named parameter.** Callback function that returns the output device description information of the current audio stream. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -2710,15 +2684,9 @@ public func offOutputDeviceChange(callback!: ?Callback1Argument<AudioDeviceDescr
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offOutputDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offOutputDeviceChange()
 }
 ```
 
@@ -2740,14 +2708,6 @@ public func offOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<AudioStr
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioStreamDeviceChangeInfo](#class-audiostreamdevicechangeinfo)> | No | **Named parameter.** Callback function that returns the output device description information and change reason of the current audio stream. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -2756,15 +2716,9 @@ public func offOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<AudioStr
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offOutputDeviceChangeWithInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offOutputDeviceChangeWithInfo()
 }
 ```
 
@@ -2824,14 +2778,6 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | No | **Named parameter.** Callback function that returns the current audio state. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -2840,15 +2786,9 @@ public func offStateChange(callback!: ?Callback1Argument<AudioState> = None): Un
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offStateChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offStateChange()
 }
 ```
 
@@ -2870,14 +2810,6 @@ public func offWriteData(callback!: ?AudioRendererWriteDataCallback = None): Uni
 | :--- | :--- | :--- | :--- |
 | callback | ?[AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | No | **Named parameter.** Callback function. The input parameter represents the data buffer that the application receives and is to be written.  Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -2886,15 +2818,9 @@ public func offWriteData(callback!: ?AudioRendererWriteDataCallback = None): Uni
 // index.cj
 
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRenderer) {
-    try {
-        obj.offWriteData()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offWriteData()
 }
 ```
 
@@ -2922,7 +2848,9 @@ public func onAudioInterrupt(callback: Callback1Argument<InterruptEvent>): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -2952,7 +2880,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<InterruptEvent>) {
 public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**Function:** Subscribes to mark reached events (triggered once when the number of captured frames reaches the value of the `frame` parameter).
+**Function:** Monitors a frame position in the playback stream and reports it once. A new registration replaces the callback and frame position.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -2964,6 +2892,16 @@ public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 | :--- | :--- | :--- | :--- |
 | frame | Int64 | Yes | Number of frames that trigger the event. The value must be greater than 0. |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | Yes | Callback function that returns the value of the `frame` parameter. |
+
+**Exceptions:**
+
+These business exceptions are thrown synchronously during registration.
+
+| Error Code | Error Message |
+| :--- | :--- |
+| 6800301 | System error. |
+
+The API throws this exception synchronously if native callback registration fails.
 
 **Example:**
 
@@ -3010,7 +2948,9 @@ public func onOutputDeviceChange(callback: Callback1Argument<AudioDeviceDescript
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -3058,7 +2998,9 @@ public func onOutputDeviceChangeWithInfo(callback: Callback1Argument<AudioStream
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -3088,7 +3030,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<AudioStreamDeviceCh
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**Function:** Subscribes to mark reached events (triggered each time the number of captured frames reaches the value of the `frame` parameter, that is, reported periodically).
+**Function:** Reports a callback every specified number of rendered frames. A nonpositive frame value is ignored. A repeated registration keeps the first callback and interval.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3100,6 +3042,16 @@ public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Uni
 | :--- | :--- | :--- | :--- |
 | frame | Int64 | Yes | Number of frames that trigger the event. The value must be greater than 0. |
 | callback | [Callback1Argument\<Int64>](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta) | Yes | Callback function that returns the value of the `frame` parameter. |
+
+**Exceptions:**
+
+These business exceptions are thrown synchronously during registration.
+
+| Error Code | Error Message |
+| :--- | :--- |
+| 6800301 | System error. |
+
+The API throws this exception synchronously if native callback registration fails.
 
 **Example:**
 
@@ -3128,7 +3080,7 @@ func example(obj: AudioRenderer, frame: Int64, callback: Callback1Argument<Int64
 public func onStateChange(callback: Callback1Argument<AudioState>): Unit
 ```
 
-**Function:** Subscribes to state change events (triggered when the AudioCapturer state changes).
+**Function:** Subscribes to state changes of the audio renderer.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3139,6 +3091,16 @@ public func onStateChange(callback: Callback1Argument<AudioState>): Unit
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioState](#enum-audiostate)> | Yes | Callback function that returns the current audio state. |
+
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code ID | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -3192,7 +3154,9 @@ public func onWriteData(callback: AudioRendererWriteDataCallback): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable, or if switching to callback playback mode or setting the write callback fails.
 
 **Example:**
 
@@ -3231,6 +3195,16 @@ public func pause(callback: AsyncCallback<Unit>): Unit
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When rendering is paused successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If pausing the audio renderer fails, the callback reports this error in `err`.
 
 **Example:**
 
@@ -3275,6 +3249,16 @@ public func release(callback: AsyncCallback<Unit>): Unit
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio renderer is released successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If releasing the audio renderer fails, the callback reports this error in `err`.
 
 **Example:**
 
@@ -3322,7 +3306,10 @@ public func setAudioEffectMode(mode: AudioEffectMode, callback: AsyncCallback<Un
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The callback reports `6800101` in `err` if the effect mode is invalid and `6800301` if the underlying operation to set the mode fails.
 
 **Example:**
 
@@ -3333,15 +3320,13 @@ public func setAudioEffectMode(mode: AudioEffectMode, callback: AsyncCallback<Un
 
 import kit.AudioKit.AudioEffectMode
 import kit.AudioKit.AudioRenderer
-import kit.CangjieKit.AsyncCallback
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
-func example(obj: AudioRenderer, mode: AudioEffectMode, callback: AsyncCallback<Unit>) {
-    try {
-        obj.setAudioEffectMode(mode, callback)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+func example(obj: AudioRenderer, mode: AudioEffectMode) {
+    obj.setAudioEffectMode(mode) { err, _ =>
+        if (let Some(error) <- err) {
+            Hilog.error(0, "AppLogCj", error.message)
+        }
     }
 }
 ```
@@ -3370,8 +3355,10 @@ public func setChannelBlendMode(mode: ChannelBlendMode): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800103 | State error. Operation is not permitted at current state. |
+  | 6800101 | Parameter verification failed. |
+  | 6800103 | Unsupported state. |
+
+The API throws `6800101` if the channel blend mode cannot be converted and `6800103` if the current state does not allow setting the mode.
 
 **Example:**
 
@@ -3400,16 +3387,12 @@ func example(obj: AudioRenderer, mode: ChannelBlendMode) {
 public func setDefaultOutputDevice(deviceType: DeviceType, callback: AsyncCallback<Unit>): Unit
 ```
 
-**Function:** Sets the default sound producing device.
+**Function:** Temporarily sets the default output device for the audio renderer.
 
 > **Note:**
 >
-> - This API applies to the following case: when the configured `AudioSessionScene` is a VoIP scene, the setting takes effect immediately after the AudioSession is activated. If `AudioSessionScene` is a non-VoIP scene, the setting does not take effect when the AudioSession is activated, and takes effect only when the [StreamUsage](#enum-streamusage) of the started playback is voice message, VoIP voice call, or VoIP video call. The earpiece, speaker, and system default device are supported.
-> - This API can be called at any time after the AudioSessionManager is created. The system records the default built-in sound producing device set by the application. However, the setting takes effect only after the AudioSession is activated. When the application starts playback, if an external device such as a Bluetooth headset or a wired headset is connected, the system preferentially uses the external device; otherwise, the system follows the default built-in sound producing device set by the application.
-> - Because AudioSessionManager is an application-level setting, when this API is called to set the default audio output device, the setting takes effect for all applicable audio streams of the current application and overwrites the default audio output device information set by the AudioRenderer [setDefaultOutputDevice](#func-setdefaultoutputdevicedevicetype-asynccallbackunit) API.
-> - This API applies only when [StreamUsage](#enum-streamusage) is voice message, VoIP voice call, or VoIP video call, and supports the earpiece, speaker, and system default device.
-> - This API can be called at any time after the AudioRenderer is created. The system records the default built-in sound producing device set by the application. When the application starts playback, if an external device such as a Bluetooth headset or a wired headset is connected, the system preferentially uses the external device; otherwise, the system follows the default built-in sound producing device set by the application. For details, see [Setting the Default Audio Output Device](../../media/audio/cj-audio-session.md#development-steps).
-> - The priority of this API is lower than that of `setDefaultOutputDevice` of AudioSessionManager. If the default audio output device has been set through `setDefaultOutputDevice` of AudioSessionManager, the setting of this API does not take effect.
+> - This API applies to renderers used for voice messages, VoIP voice calls, or VoIP video calls. It supports the earpiece, speaker, and system default device.
+> - Connected accessories such as Bluetooth or wired headsets take precedence over this setting.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3428,10 +3411,11 @@ public func setDefaultOutputDevice(deviceType: DeviceType, callback: AsyncCallba
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800102 | Allocate memory failed. Return by promise. |
-  | 6800103 | State error. Operation is not permitted at current state. |
-  | 6800301 | Audio client call audio service error, System error. |
+  | 6800101 | Parameter verification failed. |
+  | 6800103 | Unsupported state. |
+  | 6800301 | System error. |
+
+The API throws `6800101` synchronously if the device type is invalid. The callback reports `6800103` in `err` if the stream usage is unsupported or setting the default output device fails, and `6800301` if the audio renderer is unavailable.
 
 **Example:**
 
@@ -3479,7 +3463,7 @@ public func setInterruptModeSync(mode: InterruptMode): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **Example:**
 
@@ -3558,7 +3542,7 @@ public func setSpeed(speed: Float64): Unit
 
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
-| speed | Float64 | Yes | Playback speed to set. The value ranges from 0.25 to 4.0. |
+| speed | Float64 | Yes | Playback speed to set, in the range `[0.125, 4.0]`, inclusive. |
 
 **Exceptions:**
 
@@ -3566,7 +3550,9 @@ public func setSpeed(speed: Float64): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+
+The API throws this exception synchronously if the speed is outside [0.125, 4.0] or is NaN.
 
 **Example:**
 
@@ -3610,6 +3596,17 @@ public func setVolume(volume: Float64, callback: AsyncCallback<Unit>): Unit
 | :--- | :--- | :--- | :--- |
 | volume | Float64 | Yes | Volume. The value ranges from 0.0 to 1.0. |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the application volume is set successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800104 | Unsupported parameter value. |
+  | 6800301 | System error. |
+
+The callback reports `6800104` in `err` if the volume is less than 0.0 or greater than 1.0, and `6800301` if setting the volume fails.
 
 **Example:**
 
@@ -3657,7 +3654,10 @@ public func setVolumeWithRamp(volume: Float64, duration: Int32): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800103 | Unsupported state. |
+
+The API throws `6800101` if the volume is outside [0.0, 1.0] or is NaN, and `6800103` if the current state does not allow this operation.
 
 **Example:**
 
@@ -3695,7 +3695,17 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
-| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio renderer is started successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. An exception returns an error object: error code 6800301 indicates a state check exception, a focus preemption failure, or a system processing exception (check system logs for details). |
+| callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When the audio renderer is started successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error code is reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code ID | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+The callback reports this error in `err`. Possible causes include an invalid state, a failed audio focus request, or a system error. See the system logs for details.
 
 **Example:**
 
@@ -3735,6 +3745,16 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
 | callback | [AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit> | Yes | Callback function. When rendering is stopped successfully, `err` is `None`. On failure, `err` is `Some(BusinessException)`. |
+
+**Exceptions:**
+
+- The following error codes are reported as a [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception). For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
+
+  | Error Code | Error Message |
+  | :--- | :--- |
+  | 6800301 | System error. |
+
+If stopping the audio renderer fails, the callback reports this error in `err`.
 
 **Example:**
 
@@ -4022,7 +4042,7 @@ Before calling an AudioRoutingManager API, obtain an AudioRoutingManager instanc
 ### func getAvailableDevices(DeviceUsage)
 
 ```cangjie
-public func getAvailableDevices(deviceUsage: DeviceUsage): AudioDeviceDescriptors
+public func getAvailableDevices(deviceUsage: DeviceUsage): ?AudioDeviceDescriptors
 ```
 
 **Function:** Obtains the list of available audio devices.
@@ -4041,7 +4061,7 @@ public func getAvailableDevices(deviceUsage: DeviceUsage): AudioDeviceDescriptor
 
 | Type | Description |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the list of available audio devices. |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the list of available audio devices. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Exceptions:**
 
@@ -4049,8 +4069,7 @@ public func getAvailableDevices(deviceUsage: DeviceUsage): AudioDeviceDescriptor
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | Audio client call audio service error, System error. |
+  | 6800101 | Parameter verification failed. |
 
 **Example:**
 
@@ -4066,7 +4085,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager, deviceUsage: DeviceUsage) {
     try {
-        let result = obj.getAvailableDevices(deviceUsage)
+        if (let Some(result) <- obj.getAvailableDevices(deviceUsage)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -4076,7 +4099,7 @@ func example(obj: AudioRoutingManager, deviceUsage: DeviceUsage) {
 ### func getDevicesSync(DeviceFlag)
 
 ```cangjie
-public func getDevicesSync(deviceFlag: DeviceFlag): AudioDeviceDescriptors
+public func getDevicesSync(deviceFlag: DeviceFlag): ?AudioDeviceDescriptors
 ```
 
 **Function:** Obtains the list of audio devices.
@@ -4095,7 +4118,7 @@ public func getDevicesSync(deviceFlag: DeviceFlag): AudioDeviceDescriptors
 
 | Type | Description |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the list of audio devices. |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the list of audio devices. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Exceptions:**
 
@@ -4103,7 +4126,7 @@ public func getDevicesSync(deviceFlag: DeviceFlag): AudioDeviceDescriptors
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **Example:**
 
@@ -4119,7 +4142,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager, deviceFlag: DeviceFlag) {
     try {
-        let result = obj.getDevicesSync(deviceFlag)
+        if (let Some(result) <- obj.getDevicesSync(deviceFlag)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -4129,7 +4156,7 @@ func example(obj: AudioRoutingManager, deviceFlag: DeviceFlag) {
 ### func getPreferredInputDeviceForCapturerInfoSync(AudioCapturerInfo)
 
 ```cangjie
-public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCapturerInfo): AudioDeviceDescriptors
+public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCapturerInfo): ?AudioDeviceDescriptors
 ```
 
 **Function:** Returns the input device with the highest priority based on the audio information.
@@ -4148,7 +4175,7 @@ public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCaptur
 
 | Type | Description |
 | :--- | :--- |
-| [AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the input device information with the highest priority. |
+| ?[AudioDeviceDescriptors](#type-audiodevicedescriptors) | Returns the input device information with the highest priority. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Exceptions:**
 
@@ -4156,7 +4183,7 @@ public func getPreferredInputDeviceForCapturerInfoSync(capturerInfo: AudioCaptur
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **Example:**
 
@@ -4172,7 +4199,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager, capturerInfo: AudioCapturerInfo) {
     try {
-        let result = obj.getPreferredInputDeviceForCapturerInfoSync(capturerInfo)
+        if (let Some(result) <- obj.getPreferredInputDeviceForCapturerInfoSync(capturerInfo)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -4209,7 +4240,9 @@ public func getPreferredOutputDeviceForRendererInfoSync(rendererInfo: AudioRende
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+
+The API throws this exception if the stream usage cannot be converted or a device type, device role, or encoding type in the result is unrecognized.
 
 **Example:**
 
@@ -4250,14 +4283,6 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onAvailableDeviceChange`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -4266,15 +4291,9 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offAvailableDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAvailableDeviceChange()
 }
 ```
 
@@ -4296,14 +4315,6 @@ public func offDeviceChange(callback!: ?Callback1Argument<DeviceChangeAction> = 
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in [on('deviceChange')](#func-ondevicechangedeviceflag-callback1argumentdevicechangeaction). When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -4312,15 +4323,9 @@ public func offDeviceChange(callback!: ?Callback1Argument<DeviceChangeAction> = 
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offDeviceChange()
 }
 ```
 
@@ -4342,14 +4347,6 @@ public func offPreferOutputDeviceChangeForRendererInfo(callback!: ?Callback1Argu
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onPreferOutputDeviceChangeForRendererInfo`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -4358,15 +4355,9 @@ public func offPreferOutputDeviceChangeForRendererInfo(callback!: ?Callback1Argu
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offPreferOutputDeviceChangeForRendererInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offPreferOutputDeviceChangeForRendererInfo()
 }
 ```
 
@@ -4388,14 +4379,6 @@ public func offPreferredInputDeviceChangeForCapturerInfo(callback!: ?Callback1Ar
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioDeviceDescriptors](#type-audiodevicedescriptors)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onPreferredInputDeviceChangeForCapturerInfo`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -4404,15 +4387,9 @@ public func offPreferredInputDeviceChangeForCapturerInfo(callback!: ?Callback1Ar
 // index.cj
 
 import kit.AudioKit.AudioRoutingManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioRoutingManager) {
-    try {
-        obj.offPreferredInputDeviceChangeForCapturerInfo()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offPreferredInputDeviceChangeForCapturerInfo()
 }
 ```
 
@@ -4441,7 +4418,10 @@ public func onAvailableDeviceChange(deviceUsage: DeviceUsage, callback: Callback
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` if the enum value in the input cannot be converted and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -4491,7 +4471,10 @@ public func onDeviceChange(deviceFlag: DeviceFlag, callback: Callback1Argument<D
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` if the enum value in the input cannot be converted and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -4541,7 +4524,10 @@ public func onPreferOutputDeviceChangeForRendererInfo(rendererInfo: AudioRendere
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` if the enum value in the input cannot be converted and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -4591,7 +4577,10 @@ public func onPreferredInputDeviceChangeForCapturerInfo(capturerInfo: AudioCaptu
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` if the enum value in the input cannot be converted and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -4682,8 +4671,10 @@ public func activateAudioSession(strategy: AudioSessionStrategy, callback: Async
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. Possible causes: 1.Focus preemption failure. 2.Audio server process died. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` synchronously if the concurrency mode cannot be converted. If the session cannot be activated, for example because the focus request fails or the audio service process exits, the callback reports `6800301` in `err`.
 
 **Example:**
 
@@ -4731,7 +4722,9 @@ public func deactivateAudioSession(callback: AsyncCallback<Unit>): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800301 | System error. Possible causes: 1.The audio session is not existed or has been released. 2.Audio server process died. |
+  | 6800301 | System error. |
+
+If the session cannot be deactivated, for example because it does not exist, has been released, or the audio service process exits, the callback reports this error in `err`.
 
 **Example:**
 
@@ -4810,14 +4803,6 @@ public func offAudioSessionDeactivated(callback!: ?Callback1Argument<AudioSessio
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioSessionDeactivatedEvent](#class-audiosessiondeactivatedevent)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onAudioSessionDeactivated`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -4826,15 +4811,9 @@ public func offAudioSessionDeactivated(callback!: ?Callback1Argument<AudioSessio
 // index.cj
 
 import kit.AudioKit.AudioSessionManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioSessionManager) {
-    try {
-        obj.offAudioSessionDeactivated()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioSessionDeactivated()
 }
 ```
 
@@ -4856,14 +4835,6 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onAvailableDeviceChange`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
-
 **Example:**
 
 <!--compile-->
@@ -4872,15 +4843,9 @@ public func offAvailableDeviceChange(callback!: ?Callback1Argument<DeviceChangeA
 // index.cj
 
 import kit.AudioKit.AudioSessionManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioSessionManager) {
-    try {
-        obj.offAvailableDeviceChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAvailableDeviceChange()
 }
 ```
 
@@ -4891,6 +4856,8 @@ public func onAudioSessionDeactivated(callback: Callback1Argument<AudioSessionDe
 ```
 
 **Function:** Subscribes to audio session deactivated events (triggered when the audio session is deactivated).
+
+If the audio service fails to register the listener, the system logs the error and does not add the listener.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Core
 
@@ -4908,7 +4875,9 @@ public func onAudioSessionDeactivated(callback: Callback1Argument<AudioSessionDe
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -4957,8 +4926,10 @@ public func onAvailableDeviceChange(deviceUsage: DeviceUsage, callback: Callback
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` if parameter validation fails and `6800301` if native callback registration fails.
 
 **Example:**
 
@@ -5252,7 +5223,7 @@ Before calling an AudioStreamManager API, obtain an AudioStreamManager instance 
 ### func getAudioEffectInfoArraySync(StreamUsage)
 
 ```cangjie
-public func getAudioEffectInfoArraySync(usage: StreamUsage): AudioEffectInfoArray
+public func getAudioEffectInfoArraySync(usage: StreamUsage): ?AudioEffectInfoArray
 ```
 
 **Function:** Obtains the information about the current audio effect mode.
@@ -5271,7 +5242,7 @@ public func getAudioEffectInfoArraySync(usage: StreamUsage): AudioEffectInfoArra
 
 | Type | Description |
 | :--- | :--- |
-| [AudioEffectInfoArray](#type-audioeffectinfoarray) | Returns the information about the current audio effect mode. |
+| ?[AudioEffectInfoArray](#type-audioeffectinfoarray) | Returns the information about the current audio effect mode. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Exceptions:**
 
@@ -5279,7 +5250,7 @@ public func getAudioEffectInfoArraySync(usage: StreamUsage): AudioEffectInfoArra
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
 
 **Example:**
 
@@ -5295,7 +5266,11 @@ import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager, usage: StreamUsage) {
     try {
-        let result = obj.getAudioEffectInfoArraySync(usage)
+        if (let Some(result) <- obj.getAudioEffectInfoArraySync(usage)) {
+            Hilog.info(0, "AppLogCj", "${result.size}")
+        } else {
+            Hilog.error(0, "AppLogCj", "Audio query failed")
+        }
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -5305,7 +5280,7 @@ func example(obj: AudioStreamManager, usage: StreamUsage) {
 ### func getCurrentAudioCapturerInfoArraySync()
 
 ```cangjie
-public func getCurrentAudioCapturerInfoArraySync(): AudioCapturerChangeInfoArray
+public func getCurrentAudioCapturerInfoArraySync(): ?AudioCapturerChangeInfoArray
 ```
 
 **Function:** Obtains the information about the current audio capturers.
@@ -5322,7 +5297,7 @@ public func getCurrentAudioCapturerInfoArraySync(): AudioCapturerChangeInfoArray
 
 | Type | Description |
 | :--- | :--- |
-| [AudioCapturerChangeInfoArray](#type-audiocapturerchangeinfoarray) | Returns the current audio capturer information. |
+| ?[AudioCapturerChangeInfoArray](#type-audiocapturerchangeinfoarray) | Returns the current audio capturer information. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Example:**
 
@@ -5332,14 +5307,12 @@ public func getCurrentAudioCapturerInfoArraySync(): AudioCapturerChangeInfoArray
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        let result = obj.getCurrentAudioCapturerInfoArraySync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentAudioCapturerInfoArraySync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -5347,7 +5320,7 @@ func example(obj: AudioStreamManager) {
 ### func getCurrentAudioRendererInfoArraySync()
 
 ```cangjie
-public func getCurrentAudioRendererInfoArraySync(): AudioRendererChangeInfoArray
+public func getCurrentAudioRendererInfoArraySync(): ?AudioRendererChangeInfoArray
 ```
 
 **Function:** Obtains the information about the current audio renderers.
@@ -5364,7 +5337,7 @@ public func getCurrentAudioRendererInfoArraySync(): AudioRendererChangeInfoArray
 
 | Type | Description |
 | :--- | :--- |
-| [AudioRendererChangeInfoArray](#type-audiorendererchangeinfoarray) | Returns the current audio renderer information. |
+| ?[AudioRendererChangeInfoArray](#type-audiorendererchangeinfoarray) | Returns the current audio renderer information. Returns `None` if the query fails, or `Some([])` if it succeeds with an empty result. |
 
 **Example:**
 
@@ -5374,71 +5347,12 @@ public func getCurrentAudioRendererInfoArraySync(): AudioRendererChangeInfoArray
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        let result = obj.getCurrentAudioRendererInfoArraySync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func isActiveSync(AudioVolumeType)
-
-```cangjie
-public func isActiveSync(volumeType: AudioVolumeType): Bool
-```
-
-**Function:** Checks whether the specified audio stream is active.
-
-> **Note:**
->
-> Note that the input parameters of the replacement API differ from those of the original API. For example, [StreamUsage](#enum-streamusage) provides more specific types such as `StreamUsageMusic`, `StreamUsageMovie`, `StreamUsageAudiobook`, and `StreamUsageGame`, while [AudioVolumeType](#enum-audiovolumetype) classifies these types together as `MEDIA`. For the mapping between common playback stream types and volume types, see [Volume Control](../../media/audio/cj-audio-playback.md#development-steps). During migration, select the corresponding StreamUsage value based on the actual service scenario.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Renderer
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | Yes | Audio stream type. |
-
-**Return Value:**
-
-| Type | Description |
-| :--- | :--- |
-| Bool | Active state of the stream. `true` indicates active, and `false` indicates inactive. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioStreamManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioStreamManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.isActiveSync(volumeType)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
+    let result = obj.getCurrentAudioRendererInfoArraySync()
+    if (result.isNone()) {
+        Hilog.error(0, "AppLogCj", "Audio query failed")
     }
 }
 ```
@@ -5461,14 +5375,6 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioCapturerChangeInfoArray](#type-audiocapturerchangeinfoarray)> | No | **Named parameter.** Callback function that returns the unsubscribed recording stream configuration or state change. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -5477,15 +5383,9 @@ public func offAudioCapturerChange(callback!: ?Callback1Argument<AudioCapturerCh
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        obj.offAudioCapturerChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioCapturerChange()
 }
 ```
 
@@ -5507,14 +5407,6 @@ public func offAudioRendererChange(callback!: ?Callback1Argument<AudioRendererCh
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioRendererChangeInfoArray](#type-audiorendererchangeinfoarray)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onAudioRendererChange`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -5523,15 +5415,9 @@ public func offAudioRendererChange(callback!: ?Callback1Argument<AudioRendererCh
 // index.cj
 
 import kit.AudioKit.AudioStreamManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioStreamManager) {
-    try {
-        obj.offAudioRendererChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offAudioRendererChange()
 }
 ```
 
@@ -5542,6 +5428,8 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 ```
 
 **Function:** Subscribes to recording stream configuration change events (triggered when the audio recording stream state or device changes). Subscription is implemented asynchronously and is not an exact callback. If a callback is registered at the same time the recording stream configuration changes, the returned result may vary.
+
+If the audio service fails to register the listener, the system logs the error and does not add the listener.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -5559,7 +5447,9 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -5591,6 +5481,8 @@ public func onAudioRendererChange(callback: Callback1Argument<AudioRendererChang
 
 **Function:** Subscribes to audio renderer change events (triggered when the audio playback stream state or device changes).
 
+If the audio service fails to register the listener, the system logs the error and does not add the listener.
+
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
 **Since:** 26.1.0
@@ -5607,7 +5499,9 @@ public func onAudioRendererChange(callback: Callback1Argument<AudioRendererChang
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -5680,7 +5574,7 @@ public prop timestamp: Int64
 public class AudioVolumeGroupManager {}
 ```
 
-**Function:** AudioVolumeGroupManager is the audio group volume management module of the audio system. This module provides audio group volume management capabilities, including obtaining and setting the volume level of different volume types, mute state management, ring mode monitoring and obtaining, microphone state management and monitoring, fixed volume mode control, volume gain dB value query, and input/output device level obtaining. When refined volume control is required, use the APIs of this module to complete related operations. It is applicable to scenarios such as multimedia playback, audio and video calls, games, and audio recording.
+**Function:** AudioVolumeGroupManager queries and monitors the ring mode and microphone state, checks whether volume is fixed, and queries the maximum amplitude of input and output devices.
 
 Before calling an AudioVolumeGroupManager API, obtain an AudioVolumeGroupManager instance through [getVolumeGroupManagerSync](#func-getvolumegroupmanagersyncint32).
 
@@ -5713,8 +5607,10 @@ public func getMaxAmplitudeForInputDevice(inputDevice: AudioDeviceDescriptor, ca
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The callback reports `6800101` in `err` if the device is invalid and `6800301` if the volume group manager is unavailable or another error occurs during the query.
 
 **Example:**
 
@@ -5763,8 +5659,10 @@ public func getMaxAmplitudeForOutputDevice(outputDevice: AudioDeviceDescriptor, 
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-  | 6800301 | System error. An unexpected error occurred in audio system. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The callback reports `6800101` in `err` if the device is invalid and `6800301` if the volume group manager is unavailable or another error occurs during the query.
 
 **Example:**
 
@@ -5782,112 +5680,6 @@ import kit.PerformanceAnalysisKit.Hilog
 func example(obj: AudioVolumeGroupManager, outputDevice: AudioDeviceDescriptor, callback: AsyncCallback<Float32>) {
     try {
         obj.getMaxAmplitudeForOutputDevice(outputDevice, callback)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func getMaxVolumeSync(AudioVolumeType)
-
-```cangjie
-public func getMaxVolumeSync(volumeType: AudioVolumeType): Int32
-```
-
-**Function:** Obtains the maximum volume level of the specified stream.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | Yes | Audio volume type. |
-
-**Return Value:**
-
-| Type | Description |
-| :--- | :--- |
-| Int32 | Returns the maximum volume level. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.getMaxVolumeSync(volumeType)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func getMinVolumeSync(AudioVolumeType)
-
-```cangjie
-public func getMinVolumeSync(volumeType: AudioVolumeType): Int32
-```
-
-**Function:** Obtains the minimum volume level of the specified stream.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | Yes | Audio volume type. |
-
-**Return Value:**
-
-| Type | Description |
-| :--- | :--- |
-| Int32 | Returns the minimum volume level. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.getMinVolumeSync(volumeType)
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -5932,115 +5724,6 @@ func example(obj: AudioVolumeGroupManager) {
 }
 ```
 
-### func getSystemVolumeInDbSync(AudioVolumeType, Int32, DeviceType)
-
-```cangjie
-public func getSystemVolumeInDbSync(volumeType: AudioVolumeType, volumeLevel: Int32, device: DeviceType): Float32
-```
-
-**Function:** Obtains the volume gain in dB.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | Yes | Audio volume type. |
-| volumeLevel | Int32 | Yes | Volume level. |
-| device | [DeviceType](#enum-devicetype) | Yes | Device type. |
-
-**Return Value:**
-
-| Type | Description |
-| :--- | :--- |
-| Float32 | Returns the corresponding volume gain in dB. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.AudioKit.DeviceType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType, volumeLevel: Int32, device: DeviceType) {
-    try {
-        let result = obj.getSystemVolumeInDbSync(volumeType, volumeLevel, device)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func getVolumeSync(AudioVolumeType)
-
-```cangjie
-public func getVolumeSync(volumeType: AudioVolumeType): Int32
-```
-
-**Function:** Obtains the volume level of the specified stream.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | Yes | Audio volume type. |
-
-**Return Value:**
-
-| Type | Description |
-| :--- | :--- |
-| Int32 | Returns the volume level of the specified stream. The volume level range of the specified stream can be obtained through [getMinVolume](#func-getminvolumesyncaudiovolumetype) and [getMaxVolume](#func-getmaxvolumesyncaudiovolumetype). |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.getVolumeSync(volumeType)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
 ### func isMicrophoneMuteSync()
 
 ```cangjie
@@ -6073,59 +5756,6 @@ import kit.PerformanceAnalysisKit.Hilog
 func example(obj: AudioVolumeGroupManager) {
     try {
         let result = obj.isMicrophoneMuteSync()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func isMuteSync(AudioVolumeType)
-
-```cangjie
-public func isMuteSync(volumeType: AudioVolumeType): Bool
-```
-
-**Function:** Obtains the mute state of the specified volume type.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| volumeType | [AudioVolumeType](#enum-audiovolumetype) | Yes | Audio volume type. |
-
-**Return Value:**
-
-| Type | Description |
-| :--- | :--- |
-| Bool | Whether the volume is muted. `true` indicates muted, and `false` indicates not muted. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeGroupManager
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeGroupManager, volumeType: AudioVolumeType) {
-    try {
-        let result = obj.isMuteSync(volumeType)
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -6188,14 +5818,6 @@ public func offMicStateChange(callback!: ?Callback1Argument<MicStateChangeEvent>
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[MicStateChangeEvent](#class-micstatechangeevent)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onMicStateChange`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -6204,15 +5826,9 @@ public func offMicStateChange(callback!: ?Callback1Argument<MicStateChangeEvent>
 // index.cj
 
 import kit.AudioKit.AudioVolumeGroupManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioVolumeGroupManager) {
-    try {
-        obj.offMicStateChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offMicStateChange()
 }
 ```
 
@@ -6234,14 +5850,6 @@ public func offRingerModeChange(callback!: ?Callback1Argument<AudioRingMode> = N
 | :--- | :--- | :--- | :--- |
 | callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AudioRingMode](#enum-audioringmode)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in `onRingerModeChange`. When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
 **Example:**
 
 <!--compile-->
@@ -6250,15 +5858,9 @@ public func offRingerModeChange(callback!: ?Callback1Argument<AudioRingMode> = N
 // index.cj
 
 import kit.AudioKit.AudioVolumeGroupManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
 
 func example(obj: AudioVolumeGroupManager) {
-    try {
-        obj.offRingerModeChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
+    obj.offRingerModeChange()
 }
 ```
 
@@ -6286,7 +5888,9 @@ public func onMicStateChange(callback: Callback1Argument<MicStateChangeEvent>): 
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -6318,6 +5922,8 @@ public func onRingerModeChange(callback: Callback1Argument<AudioRingMode>): Unit
 
 **Function:** Subscribes to ring mode change events (triggered when [AudioRingMode](#enum-audioringmode) changes).
 
+If the audio service fails to register the listener, the system logs the error and does not add the listener.
+
 **System Capability:** SystemCapability.Multimedia.Audio.Volume
 
 **Since:** 26.1.0
@@ -6334,7 +5940,9 @@ public func onRingerModeChange(callback: Callback1Argument<AudioRingMode>): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800301 | System error. |
+
+The API throws this exception synchronously if the native object or callback bridge is unavailable.
 
 **Example:**
 
@@ -6363,7 +5971,7 @@ func example(obj: AudioVolumeGroupManager, callback: Callback1Argument<AudioRing
 public class AudioVolumeManager {}
 ```
 
-**Function:** AudioVolumeManager is the volume management module of the audio system. This module provides audio volume management capabilities, including obtaining and setting application-level volume, obtaining audio stream volume and volume range, and monitoring system and application-level volume changes. When the application volume needs to be precisely controlled or system volume changes need to be responded to, use the APIs of this module to complete related operations.
+**Function:** AudioVolumeManager obtains a manager for a specified volume group.
 
 Before calling an AudioVolumeManager API, obtain an AudioVolumeManager instance through [getVolumeManager](#func-getvolumemanager).
 
@@ -6401,7 +6009,10 @@ public func getVolumeGroupManagerSync(groupId: Int32): AudioVolumeGroupManager
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
+  | 6800101 | Parameter verification failed. |
+  | 6800301 | System error. |
+
+The API throws `6800101` if the specified volume group is invalid or cannot be obtained, and `6800301` if the audio volume manager is unavailable.
 
 **Example:**
 
@@ -6417,100 +6028,6 @@ import kit.PerformanceAnalysisKit.Hilog
 func example(obj: AudioVolumeManager, groupId: Int32) {
     try {
         let result = obj.getVolumeGroupManagerSync(groupId)
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func offVolumeChange(?Callback1Argument\<VolumeEvent>)
-
-```cangjie
-public func offVolumeChange(callback!: ?Callback1Argument<VolumeEvent> = None): Unit
-```
-
-**Function:** Unsubscribes from system volume change events.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Core
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[VolumeEvent](#class-volumeevent)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in [on('volumeChange')](#func-onvolumechangecallback1argumentvolumeevent). When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeManager
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeManager) {
-    try {
-        obj.offVolumeChange()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func onVolumeChange(Callback1Argument\<VolumeEvent>)
-
-```cangjie
-public func onVolumeChange(callback: Callback1Argument<VolumeEvent>): Unit
-```
-
-**Function:** Subscribes to system volume change events (triggered when the system volume changes).
-
-**System Capability:** SystemCapability.Multimedia.Audio.Core
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[VolumeEvent](#class-volumeevent)> | Yes | Callback function that returns the changed volume information. |
-
-**Exceptions:**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed below. For details, see [Audio Error Codes](./cj-errorcode-multimedia-audio.md).
-
-  | Error Code ID | Error Message |
-  | :--- | :--- |
-  | 6800101 | Parameter verification failed. The parameter value is invalid. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeManager
-import kit.AudioKit.VolumeEvent
-import kit.CangjieKit.BusinessException
-import kit.CangjieKit.Callback1Argument
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(obj: AudioVolumeManager, callback: Callback1Argument<VolumeEvent>) {
-    try {
-        obj.onVolumeChange(callback)
     } catch (e: BusinessException) {
         Hilog.error(0, "AppLogCj", e.message)
     }
@@ -6649,65 +6166,6 @@ public mut prop mute: Bool
 
 **Since:** 26.1.0
 
-## class VolumeEvent
-
-```cangjie
-public class VolumeEvent {}
-```
-
-**Function:** Event received by the application when the volume changes.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### prop updateUi
-
-```cangjie
-public mut prop updateUi: Bool
-```
-
-**Function:** Indicates whether the system volume bar is displayed. `true` indicates that the system volume bar is displayed, and `false` indicates that it is not displayed. If the application has a custom volume bar, it is recommended that you dynamically control its display based on this parameter: do not display the custom volume bar when `updateUi` is `true`, and display it when `updateUi` is `false`. This avoids the problem that both the system volume bar and the application custom volume bar are displayed or neither is displayed.
-
-**Type:** Bool
-
-**Read/Write Capability:** Read/Write
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### prop volume
-
-```cangjie
-public mut prop volume: Int32
-```
-
-**Function:** Volume level. The settable range can be obtained by calling the `getMinVolume` and `getMaxVolume` methods.
-
-**Type:** Int32
-
-**Read/Write Capability:** Read/Write
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### prop volumeType
-
-```cangjie
-public mut prop volumeType: AudioVolumeType
-```
-
-**Function:** Audio volume type.
-
-**Type:** [AudioVolumeType](#enum-audiovolumetype)
-
-**Read/Write Capability:** Read/Write
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
 ## enum AudioChannel
 
 ```cangjie
@@ -8645,103 +8103,6 @@ ReasonUnknown
 **Function:** Unknown reason.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Device
-
-**Since:** 26.1.0
-
-## enum AudioVolumeType
-
-```cangjie
-public enum AudioVolumeType {
-    | VoiceCall
-    | Ringtone
-    | Media
-    | Alarm
-    | Accessibility
-    | VoiceAssistant
-    | ...
-}
-```
-
-**Function:** Enumeration of audio volume types.
-
-**Extended Types:**
-
-- [extend AudioVolumeType <: Equatable\<AudioVolumeType>](#extend-audiovolumetype--equatableaudiovolumetype)
-- [extend AudioVolumeType <: ToString](#extend-audiovolumetype--tostring)
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### Accessibility
-
-```cangjie
-Accessibility
-```
-
-**Function:** Accessibility.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### Alarm
-
-```cangjie
-Alarm
-```
-
-**Function:** Alarm.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### Media
-
-```cangjie
-Media
-```
-
-**Function:** Media.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### Ringtone
-
-```cangjie
-Ringtone
-```
-
-**Function:** Ringtone.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### VoiceAssistant
-
-```cangjie
-VoiceAssistant
-```
-
-**Function:** Voice assistant.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-### VoiceCall
-
-```cangjie
-VoiceCall
-```
-
-**Function:** Voice call.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
 
 **Since:** 26.1.0
 
@@ -12431,164 +11792,6 @@ import kit.CangjieKit.BusinessException
 import kit.PerformanceAnalysisKit.Hilog
 
 func example(value: AudioStreamDeviceChangeReason) {
-    try {
-        let result = value.toString()
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-## extend AudioVolumeType <: Equatable\<AudioVolumeType>
-
-```cangjie
-extend AudioVolumeType <: Equatable<AudioVolumeType>
-```
-
-**Function:** Extends the Equatable\<AudioVolumeType> interface for the AudioVolumeType type to support equality comparison.
-
-**Extended Type:**
-
-- [AudioVolumeType](#enum-audiovolumetype)
-
-**Extended Interface:**
-
-- Equatable\<[AudioVolumeType](#enum-audiovolumetype)>
-
-### func ==(AudioVolumeType)
-
-```cangjie
-public operator func ==(other: AudioVolumeType): Bool
-```
-
-**Function:** Determines whether two AudioVolumeType values are equal.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| other | [AudioVolumeType](#enum-audiovolumetype) | Yes | The AudioVolumeType object to compare. |
-
-**Return Value:**
-
-| Type | Description |
-| :---- | :---- |
-| Bool | Returns `true` if the two AudioVolumeType values are equal; otherwise, returns `false`. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(value: AudioVolumeType, other: AudioVolumeType) {
-    try {
-        let result = value == other
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-### func !=(AudioVolumeType)
-
-```cangjie
-public operator func !=(other: AudioVolumeType): Bool
-```
-
-**Function:** Determines whether two AudioVolumeType values are not equal.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| other | [AudioVolumeType](#enum-audiovolumetype) | Yes | The AudioVolumeType object to compare. |
-
-**Return Value:**
-
-| Type | Description |
-| :---- | :---- |
-| Bool | Returns `true` if the two AudioVolumeType values are not equal; otherwise, returns `false`. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(value: AudioVolumeType, other: AudioVolumeType) {
-    try {
-        let result = value != other
-    } catch (e: BusinessException) {
-        Hilog.error(0, "AppLogCj", e.message)
-    }
-}
-```
-
-## extend AudioVolumeType <: ToString
-
-```cangjie
-extend AudioVolumeType <: ToString
-```
-
-**Function:** Extends the ToString interface for the AudioVolumeType type to support string conversion.
-
-**Extended Type:**
-
-- [AudioVolumeType](#enum-audiovolumetype)
-
-**Extended Interface:**
-
-- [ToString](#extend-audiovolumetype--tostring)
-
-### func toString()
-
-```cangjie
-public func toString(): String
-```
-
-**Function:** Obtains the value of the enumeration.
-
-**System Capability:** SystemCapability.Multimedia.Audio.Volume
-
-**Since:** 26.1.0
-
-**Return Value:**
-
-| Type | Description |
-| :---- | :---- |
-| String | Description of the enumeration. |
-
-**Example:**
-
-<!--compile-->
-
-```cangjie
-// index.cj
-
-import kit.AudioKit.AudioVolumeType
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-func example(value: AudioVolumeType) {
     try {
         let result = value.toString()
     } catch (e: BusinessException) {

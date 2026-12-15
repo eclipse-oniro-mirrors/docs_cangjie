@@ -14,7 +14,7 @@
 
 **错误信息**
 
-Invalid parameter.
+Parameter verification failed.
 
 参数校验失败。检查必填参数、枚举值和数值范围。
 

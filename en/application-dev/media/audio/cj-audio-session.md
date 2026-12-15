@@ -14,12 +14,13 @@ Call [getAudioManager()](../../reference/AudioKit/cj-apis-multimedia-audio.md#fu
 1. Call `getSessionManager()` to obtain the session manager. Set a concurrency mode with [AudioSessionStrategy](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiosessionstrategy) and call `activateAudioSession()`. For example, `ConcurrencyMixWithOthers` requests mixing with other streams that can play concurrently. The system handles focus, concurrency, and routing based on the current audio scenario and policy.
 2. Call `onAudioSessionDeactivated()` to listen for session deactivation. Check the event's `reason` when handling focus preemption or a session timeout.
 3. Call `getRoutingManager()` to obtain the routing manager. Use `getDevicesSync()` with a [DeviceFlag](../../reference/AudioKit/cj-apis-multimedia-audio.md#enum-deviceflag) to query input or output devices. Use `onDeviceChange()` to listen for device connections and disconnections. `DeviceChangeAction.deviceDescriptors` describes the devices involved in the change.
-4. Call `getVolumeManager()` to obtain the volume manager. Use `getVolumeGroupManagerSync()` to get the default volume group, then query the current volume, supported range, and mute status for the requested audio type.
-5. At the end of the operation, unsubscribe using the callback objects registered earlier and call `deactivateAudioSession()`. Omitting the callback argument from an `off…` method clears all listeners for the event.
+4. At the end of the operation, unsubscribe using the callback objects registered earlier and call `deactivateAudioSession()`. Omitting the callback argument from an `off…` method clears all listeners for the event.
+
+Manager accessors and device queries can return `None`. Unwrap the result before using it.
 
 ## Complete Example
 
-The example queries output devices and media volume and registers listeners for session deactivation and device changes. Keep the managers obtained from the same `AudioManager` and the listener objects so that you can remove the individual subscriptions later.
+The example queries output devices and registers listeners for session deactivation and device changes. Keep the managers obtained from the same `AudioManager` and the listener objects so that you can remove the individual subscriptions later.
 
 <!--compile-->
 
@@ -31,15 +32,14 @@ import kit.CangjieKit.{AsyncCallback, BusinessException, Callback1Argument}
 import kit.PerformanceAnalysisKit.Hilog
 
 func queryAudioInfo(manager: AudioManager): Unit {
-    let routing = manager.getRoutingManager()
-    for (device in routing.getDevicesSync(DeviceFlag.OutputDevicesFlag)) {
-        Hilog.info(0, "AudioDemo", "Output device: ${device.deviceType}")
+    if (let Some(routing) <- manager.getRoutingManager() &&
+        let Some(devices) <- routing.getDevicesSync(DeviceFlag.OutputDevicesFlag)) {
+        for (device in devices) {
+            Hilog.info(0, "AudioDemo", "Output device: ${device.deviceType}")
+        }
+    } else {
+        Hilog.error(0, "AudioDemo", "Unable to query output devices")
     }
-    let volume = manager.getVolumeManager().getVolumeGroupManagerSync(DEFAULT_VOLUME_GROUP_ID)
-    let media = AudioVolumeType.Media
-    Hilog.info(0, "AudioDemo", "Media volume: ${volume.getVolumeSync(media)}")
-    Hilog.info(0, "AudioDemo", "Media range: ${volume.getMinVolumeSync(media)}–${volume.getMaxVolumeSync(media)}")
-    Hilog.info(0, "AudioDemo", "Media muted: ${volume.isMuteSync(media)}")
 }
 
 func activateSession(session: AudioSessionManager, routing: AudioRoutingManager,
