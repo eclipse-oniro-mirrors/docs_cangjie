@@ -91,6 +91,14 @@ public func registerFont(familyName!: ResourceStr, familySrc!: ResourceStr): Uni
 |familyName|[ResourceStr](./cj-common-types.md#interface-resourcestr)|是|-| **命名参数。** 字体名称。|
 |familySrc|[ResourceStr](./cj-common-types.md#interface-resourcestr)|是|-| **命名参数。** 字体资源路径。|
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[接口调用异常错误码](./cj-errorcode-internal.md)。
+
+  |错误码|说明|
+  |:----|:----|
+  |100001|Invalid input parameter.|
+
 ## class FontInfo
 
 ```cangjie

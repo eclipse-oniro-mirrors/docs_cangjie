@@ -79,7 +79,9 @@ public func createWindow(config: Configuration): Window
   |错误码|说明|
   |:----|:----|
   |201|Permission verification failed. The application does not have the permission required to call the API.|
-  |401|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types.|
+  |401|Parameter error. Possible cause: The window name is empty or the display ID is invalid.|
+  |1300001|Repeated operation. A window with the same name already exists and cannot be created again.|
+  |1300002|This window state is abnormal. Possible cause: 1. The window type is TypeMain and the alarm window has been deprecated; 2. Failed to create the window session with the window manager service.|
   |1300003|This window manager service works abnormally.|
   |1300006|This window context is abnormal.|
 
@@ -114,7 +116,6 @@ public func shiftAppWindowFocus(sourceWindowId: Int32, targetWindowId: Int32): U
 
   |错误码|说明|
   |:----|:----|
-  |401|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types.|
   |801|Capability not supported. Failed to call the API due to limited device capabilities.|
   |1300002|This window state is abnormal.|
   |1300003|This window manager service works abnormally.|
@@ -644,8 +645,6 @@ public var enableNavigationBarAnimation: Bool = false
 
 **功能：** 启用导航栏动画。
 
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
 **类型：** Bool
 
 **读写能力：** 可读写
@@ -661,8 +660,6 @@ public var enableStatusBarAnimation: Bool = false
 ```
 
 **功能：** 启用状态栏动画。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **类型：** Bool
 
@@ -989,7 +986,6 @@ public func getWindowAvoidArea(areaType: AvoidAreaType): AvoidArea
 
   |错误码|说明|
   |:----|:----|
-  |401|Parameter error. Possible causes:<br> 1. Mandatory parameters are left unspecified. <br>2. Incorrect parameter types. |
   |1300002|This window state is abnormal.|
 
 ### func getWindowColorSpace()
@@ -1117,6 +1113,7 @@ public func minimize(): Unit
   |:----|:----|
   |801|Capability not supported. Failed to call the API due to limited device capabilities.|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func moveWindowTo(Int32, Int32)
 
@@ -1144,6 +1141,7 @@ public func moveWindowTo(x: Int32, y: Int32): Unit
   |错误码|说明|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func off(WindowCallbackType)
 
@@ -1264,8 +1262,8 @@ public func resize(width: UInt32, height: UInt32): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|width|UInt32|是|-|指示窗口的宽度，单位为px。|
-|height|UInt32|是|-|指示窗口的高度，单位为px。|
+|width|UInt32|是|-|指示窗口的宽度，单位为px，取值应大于 0。|
+|height|UInt32|是|-|指示窗口的高度，单位为px，取值应大于 0。|
 
 **异常：**
 
@@ -1273,7 +1271,9 @@ public func resize(width: UInt32, height: UInt32): Unit
 
   |错误码|说明|
   |:----|:----|
+  |401|Parameter error. Possible cause: The width or height is 0.|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setAspectRatio(Float64)
 
@@ -1291,7 +1291,7 @@ public func setAspectRatio(ratio: Float64): Unit
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|ratio|Float64|是|-|窗口除装饰外的宽高比，受窗口最大最小尺寸限制，比例值下限为最小宽度/最大高度，上限为最大宽度/最小高度。|
+|ratio|Float64|是|-|窗口除装饰外的宽高比，取值应大于 0；受窗口最大最小尺寸限制，比例值下限为最小宽度/最大高度，上限为最大宽度/最小高度。|
 
 **异常：**
 
@@ -1299,6 +1299,7 @@ public func setAspectRatio(ratio: Float64): Unit
 
   |错误码|说明|
   |:----|:----|
+  |401|Parameter error. Possible cause: The ratio is less than or equal to 0.|
   |1300002|This window state is abnormal.|
   |1300004|Unauthorized operation.|
 
@@ -1326,7 +1327,6 @@ public func setPreferredOrientation(orientation: Orientation): Unit
 
   |错误码|说明|
   |:----|:----|
-  |401|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types.|
   |1300002|This window state is abnormal.|
 
 ### func setWindowBackgroundColor(String)
@@ -1353,7 +1353,7 @@ public func setWindowBackgroundColor(color: String): Unit
 
   |错误码|说明|
   |:----|:----|
-  |401|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types.|
+  |401|Parameter error. Possible cause: Invalid color string. A hexadecimal RGB or ARGB color code is required, for example "#00FF00" or "#FF00FF00".|
   |1300002|This window state is abnormal.|
 
 ### func setWindowBrightness(Float32)
@@ -1380,7 +1380,9 @@ public func setWindowBrightness(brightness: Float32): Unit
 
   |错误码|说明|
   |:----|:----|
+  |401|Parameter error. Possible cause: The brightness is out of range [0.0, 1.0] and is not -1.0.|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowColorSpace(ColorSpace)
 
@@ -1433,6 +1435,7 @@ public func setWindowFocusable(isFocusable: Bool): Unit
   |错误码|说明|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowKeepScreenOn(Bool)
 
@@ -1459,6 +1462,7 @@ public func setWindowKeepScreenOn(isKeepScreenOn: Bool): Unit
   |错误码|说明|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowSystemBarEnabled(Array\<SystemBarType>)
 
@@ -1511,6 +1515,7 @@ public func setWindowSystemBarProperties(systemBarProperties: SystemBarPropertie
   |错误码|说明|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowLayoutFullScreen(Bool)
 
@@ -1537,6 +1542,7 @@ public func setWindowLayoutFullScreen(isLayoutFullScreen: Bool): Unit
   |错误码|说明|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowPrivacyMode(Bool)
 
@@ -1564,32 +1570,7 @@ public func setWindowPrivacyMode(isPrivacyMode: Bool): Unit
 
   |错误码|说明|
   |:----|:----|
-  |1300002|This window state is abnormal.|
-
-### func setWindowSystemBarProperties(SystemBarProperties)
-
-```cangjie
-public func setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Unit
-```
-
-**功能：** 设置系统栏属性。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|systemBarProperties|[SystemBarProperties](#class-systembarproperties)|是|-|系统栏属性。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[窗口错误码](./cj-errorcode-window.md)。
-
-  |错误码|说明|
-  |:----|:----|
+  |201|Permission verification failed, usually the result returned by VerifyAccessToken.|
   |1300002|This window state is abnormal.|
 
 ### func setWindowTouchable(Bool)
@@ -1617,6 +1598,7 @@ public func setWindowTouchable(isTouchable: Bool): Unit
   |错误码|说明|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func showWindow()
 

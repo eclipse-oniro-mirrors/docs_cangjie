@@ -79,7 +79,9 @@ public func createWindow(config: Configuration): Window
   | Error Code | Description |
   |:----------|:-----------|
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types. |
+  |401|Parameter error. Possible cause: The window name is empty or the display ID is invalid.|
+  |1300001|Repeated operation. A window with the same name already exists and cannot be created again.|
+  |1300002|This window state is abnormal. Possible cause: 1. The window type is TypeMain and the alarm window has been deprecated; 2. Failed to create the window session with the window manager service.|
   | 1300003 | This window manager service works abnormally. |
   | 1300006 | This window context is abnormal. |
 
@@ -114,7 +116,6 @@ Ensure that the target window can gain focus (configurable by calling [setWindow
 
   | Error Code | Description |
   |:----------|:-----------|
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types. |
   | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
   | 1300002 | This window state is abnormal. |
   | 1300003 | This window manager service works abnormally. |
@@ -638,8 +639,6 @@ public var enableNavigationBarAnimation: Bool = false
 
 **Function:** Enable navigation bar animation.
 
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
 **Type:** Bool
 
 **Read/Write Permission:** Readable and Writable
@@ -655,8 +654,6 @@ public var enableStatusBarAnimation: Bool = false
 ```
 
 **Function:** Enable status bar animation.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Type:** Bool
 
@@ -981,7 +978,6 @@ public func getWindowAvoidArea(areaType: AvoidAreaType): AvoidArea
 
   |Error Code|Description|
   |:----|:----|
-  |401|Parameter error. Possible causes:<br> 1. Mandatory parameters are left unspecified. <br>2. Incorrect parameter types. |
   |1300002|This window state is abnormal.|
 
 ### func getWindowColorSpace()
@@ -1109,6 +1105,7 @@ Hides the sub-window (if the caller is a sub-window). Sub-windows cannot be rest
   |:----|:----|
   |801|Capability not supported. Failed to call the API due to limited device capabilities.|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func moveWindowTo(Int32, Int32)
 
@@ -1136,6 +1133,7 @@ public func moveWindowTo(x: Int32, y: Int32): Unit
   |Error Code|Description|
   |:----|:----|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func off(WindowCallbackType)
 
@@ -1161,6 +1159,7 @@ public func off(callbackType: WindowCallbackType): Unit
 
   |Error Code|Description|
   |:----|:----|
+  |1300002|This window state is abnormal. Possible cause: The window is not created.|
   |1300016|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
 
 ### func off(WindowCallbackType, Callback1Argument\<UInt32>)
@@ -1188,6 +1187,7 @@ public func off(callbackType: WindowCallbackType, callback: Callback1Argument<UI
 
   |Error Code|Description|
   |:----|:----|
+  |1300002|This window state is abnormal. Possible cause: The window is not created.|
   |1300016|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
 
 ### func on(WindowCallbackType, Callback1Argument\<UInt32>)
@@ -1254,8 +1254,8 @@ public func resize(width: UInt32, height: UInt32): Unit
 
 |Parameter Name|Type|Required|Default Value|Description|
 |:---|:---|:---|:---|:---|
-|width|UInt32|Yes|-|Indicates the width of the window.|
-|height|UInt32|Yes|-|Indicates the height of the window.|
+|width|UInt32|Yes|-|Indicates the width of the window. The value must be greater than 0.|
+|height|UInt32|Yes|-|Indicates the height of the window. The value must be greater than 0.|
 
 **Exceptions:**
 
@@ -1263,7 +1263,9 @@ public func resize(width: UInt32, height: UInt32): Unit
 
   |Error Code|Description|
   |:----|:----|
+  |401|Parameter error. Possible cause: The width or height is 0.|
   |1300002|This window state is abnormal.|
+  |1300003|This window manager service works abnormally.|
 
 ### func setAspectRatio(Float64)
 
@@ -1281,7 +1283,7 @@ public func setAspectRatio(ratio: Float64): Unit
 
 |Parameter Name|Type|Required|Default Value|Description|
 |:---|:---|:---|:---|:---|
-|ratio|Float64|Yes|-|The aspect ratio of the window excluding decorations.|
+|ratio|Float64|Yes|-|The aspect ratio of the window excluding decorations. The value must be greater than 0.|
 
 **Exceptions:**
 
@@ -1289,6 +1291,7 @@ public func setAspectRatio(ratio: Float64): Unit
 
   |Error Code|Description|
   |:----|:----|
+  |401|Parameter error. Possible cause: The ratio is less than or equal to 0.|
   |1300002|This window state is abnormal.|
   |1300004|Unauthorized operation.|
 
@@ -1316,8 +1319,9 @@ public func setPreferredOrientation(orientation: Orientation): Unit
 
   |Error Code|Description|
   |:----|:----|
-  |401|Parameter error. Possible cause: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types.|
-  |1300002|This window state is abnormal.|### func setWindowBackgroundColor(String)
+  |1300002|This window state is abnormal.|
+
+### func setWindowBackgroundColor(String)
 
 ```cangjie
 public func setWindowBackgroundColor(color: String): Unit
@@ -1341,7 +1345,7 @@ public func setWindowBackgroundColor(color: String): Unit
 
   | Error Code | Description |
   |:----------|:------------|
-  | 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types. |
+  |401|Parameter error. Possible cause: Invalid color string. A hexadecimal RGB or ARGB color code is required, for example "#00FF00" or "#FF00FF00".|
   | 1300002   | This window state is abnormal. |
 
 ### func setWindowBrightness(Float32)
@@ -1368,7 +1372,9 @@ public func setWindowBrightness(brightness: Float32): Unit
 
   | Error Code | Description |
   |:----------|:------------|
+  |401|Parameter error. Possible cause: The brightness is out of range [0.0, 1.0] and is not -1.0.|
   | 1300002   | This window state is abnormal. |
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowColorSpace(ColorSpace)
 
@@ -1421,6 +1427,7 @@ public func setWindowFocusable(isFocusable: Bool): Unit
   | Error Code | Description |
   |:----------|:------------|
   | 1300002   | This window state is abnormal. |
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowKeepScreenOn(Bool)
 
@@ -1447,6 +1454,7 @@ public func setWindowKeepScreenOn(isKeepScreenOn: Bool): Unit
   | Error Code | Description |
   |:----------|:------------|
   | 1300002   | This window state is abnormal. |
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowSystemBarEnabled(Array\<SystemBarType>)
 
@@ -1499,6 +1507,7 @@ public func setWindowSystemBarProperties(systemBarProperties: SystemBarPropertie
   | Error Code | Description |
   |:----------|:------------|
   | 1300002   | This window state is abnormal. |
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowLayoutFullScreen(Bool)
 
@@ -1525,6 +1534,7 @@ public func setWindowLayoutFullScreen(isLayoutFullScreen: Bool): Unit
   | Error Code | Description |
   |:----------|:------------|
   | 1300002   | This window state is abnormal. |
+  |1300003|This window manager service works abnormally.|
 
 ### func setWindowPrivacyMode(Bool)
 
@@ -1552,6 +1562,7 @@ public func setWindowPrivacyMode(isPrivacyMode: Bool): Unit
 
   | Error Code | Description |
   |:----------|:------------|
+  |201|Permission verification failed, usually the result returned by VerifyAccessToken.|
   | 1300002   | This window state is abnormal. |
 
 ### func setWindowSystemBarEnable(Array\<SystemBarType>)
@@ -1571,32 +1582,6 @@ public func setWindowSystemBarEnable(names: Array<SystemBarType>): Unit
 | Parameter | Type                              | Required | Default | Description           |
 |:---------|:----------------------------------|:--------|:--------|:----------------------|
 | names    | Array\<[SystemBarType](#enum-systembartype)> | Yes      | -       | Collection of system bar types. |
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [Window Error Codes](./cj-errorcode-window.md).
-
-  | Error Code | Description |
-  |:----------|:------------|
-  | 1300002   | This window state is abnormal. |
-
-### func setWindowSystemBarProperties(SystemBarProperties)
-
-```cangjie
-public func setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Unit
-```
-
-**Function:** Sets the system bar properties.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Initial Version:** 22
-
-**Parameters:**
-
-| Parameter            | Type                                   | Required | Default | Description           |
-|:--------------------|:---------------------------------------|:--------|:--------|:----------------------|
-| systemBarProperties | [SystemBarProperties](#class-systembarproperties) | Yes      | -       | The system bar properties. |
 
 **Exceptions:**
 
@@ -1631,6 +1616,7 @@ public func setWindowTouchable(isTouchable: Bool): Unit
   | Error Code | Description |
   |:----------|:------------|
   | 1300002   | This window state is abnormal. |
+  |1300003|This window manager service works abnormally.|
 
 ### func showWindow()
 
