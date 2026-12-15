@@ -4398,9 +4398,9 @@ public var isReadOnly: Bool
 
 **功能：** 指定数据库是否只读，默认为数据库可读写。
 
-true：只允许从数据库读取数据，不允许对数据库进行写操作，否则会返回错误码801。
-
-false：允许对数据库进行读写操作。
+> **注意：** 
+> 
+> 当前仅支持传false，传true仍表示为可读写。
 
 **类型：** Bool
 
@@ -4577,7 +4577,7 @@ public init(securityLevel: RelationalStoreSecurityLevel, name!: String = "",
 |rootDir|String|否|""|**命名参数。** 指定数据库根路径。|
 |autoCleanDirtyData|Bool|否|true|**命名参数。** 指定是否自动清理云端删除后同步到本地的数据，true表示自动清理，false表示手动清理，默认自动清理。|
 |allowRebuild|Bool|否|false|**命名参数。** 指定数据库是否支持异常时自动删除，并重建一个空库空表，默认不删除。|
-|isReadOnly|Bool|否|false|**命名参数。** 指定数据库是否只读，默认为数据库可读写。|
+|isReadOnly|Bool|否|false|**命名参数。** 指定数据库是否只读，默认为数据库可读写。当前仅支持传false，传true仍表示为可读写。|
 |pluginLibs|Array\<String>|否|Array\<String>()|**命名参数。** 表示包含有fts（Full-Text Search，即全文搜索引擎）等能力的动态库名的数组。|
 |cryptoParam|[CryptoParam](#class-cryptoparam)|否|CryptoParam([])|**命名参数。** 指定用户自定义的加密参数。|
 |vector|Bool|否|false|**命名参数。** 指定数据库是否是向量数据库，true表示向量数据库，false表示关系型数据库，默认为false。|
