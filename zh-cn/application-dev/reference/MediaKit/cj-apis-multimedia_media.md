@@ -1504,6 +1504,14 @@ public func getPlaybackInfo(callback: AsyncCallback<PlaybackInfo>): Unit
 |:---|:---|:---|:---|:---|
 |callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<[PlaybackInfo](#type-playbackinfo)>|是|-|用于返回结果的回调。成功时`err`为`None`；失败时`err`包含错误信息。|
 
+**异常：**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Media错误码](./cj-errorcode-multimedia-media.md)。
+
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 5400102 | Operation not allowed. Return by callback. |
+
 **示例：**
 
 <!-- compile -->
@@ -3302,6 +3310,7 @@ public func play(callback: AsyncCallback<Unit>): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
+  | 801 | Capability not supported. Return by callback. |
   | 5400102 | Operation not allowed. Return by callback. |
 
 **示例：**
