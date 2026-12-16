@@ -231,7 +231,6 @@ This API can be used to obtain the device class information by using the actual 
 
 |Code|Message|
 |:---|:---|
-|201|Permission denied.|
 |801|Capability not supported.|
 |2900001|Service stopped.|
 |2900003|Bluetooth disabled.|
