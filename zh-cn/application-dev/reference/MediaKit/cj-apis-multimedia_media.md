@@ -3306,10 +3306,10 @@ public func play(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[Media错误码](./cj-errorcode-multimedia-media.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，以下错误码的详细介绍请参见[通用错误码说明文档](../cj-errorcode-universal.md)和[Media错误码](./cj-errorcode-multimedia-media.md)。
 
   | 错误码ID | 错误信息 |
-  | :---- | :--- |
+  | :---- | :---- |
   | 801 | Capability not supported. Return by callback. |
   | 5400102 | Operation not allowed. Return by callback. |
 

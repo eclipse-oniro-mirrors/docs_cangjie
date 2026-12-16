@@ -3311,10 +3311,10 @@ public func play(callback: AsyncCallback<Unit>): Unit
 
 **Exceptions:**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details, see [Media Error Codes](./cj-errorcode-multimedia-media.md).
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details about the following error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [Media Error Codes](./cj-errorcode-multimedia-media.md).
 
   | Error Code ID | Error Message |
-  | :---- | :--- |
+  | :---- | :---- |
   | 801 | Capability not supported. Return by callback. |
   | 5400102 | Operation not allowed. Return by callback. |
 
