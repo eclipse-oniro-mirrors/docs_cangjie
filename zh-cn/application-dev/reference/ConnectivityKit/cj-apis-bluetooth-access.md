@@ -118,8 +118,6 @@ public func getState(): BluetoothState
 
 **功能：** 获取本端蓝牙开关状态。
 
-**需要权限：** ohos.permission.ACCESS_BLUETOOTH
-
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
 **起始版本：** 26.1.0
@@ -136,7 +134,6 @@ public func getState(): BluetoothState
 
 |错误码ID|错误信息|
 |:---|:---|
-|201|Permission denied.|
 |801|Capability not supported.|
 |2900001|Service stopped.|
 |2900099|Operation failed.|

@@ -116,8 +116,6 @@ public func getState(): BluetoothState
 
 **Description:** Obtains the local Bluetooth state.
 
-**Required Permissions:** ohos.permission.ACCESS_BLUETOOTH
-
 **System Capability:** SystemCapability.Communication.Bluetooth.Core
 
 **Since:** 26.1.0
@@ -134,7 +132,6 @@ public func getState(): BluetoothState
 
 |Code|Message|
 |:---|:---|
-|201|Permission denied.|
 |801|Capability not supported.|
 |2900001|Service stopped.|
 |2900099|Operation failed.|
