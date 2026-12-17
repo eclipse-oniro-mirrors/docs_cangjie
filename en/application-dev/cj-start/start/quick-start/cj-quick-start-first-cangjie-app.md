@@ -20,7 +20,7 @@
 
    ![cangjieTemplate](../../figures/cangjieTemplate.png)
 
-3. On the project configuration screen, you can modify basic settings like project name and storage path or keep the defaults.
+3. On the project configuration screen, you can modify basic settings like project name and storage path or keep the defaults. Choose 26.0.1 as an example of Compatible SDK, which specifies the earliest compatible API version.
 
    ![cangjieConfig](../../figures/cangjieConfig.png)
 
@@ -70,7 +70,8 @@ Project_name
 │    │    │    │    └── main_ability.cj
 │    │    │    ├── resources
 │    │    │    └── module.json5
-│    │    └── ohosTest
+│    │    ├── ohosTest
+│    │    └── test
 │    ├── build-profile.json5
 │    ├── cjpm.toml
 │    ├── hvigorfile.ts
@@ -98,6 +99,7 @@ Key file descriptions:
     - **cjpm.toml**: Cangjie package management configuration.
     - **oh-package.json5**: Package metadata (name, version, entry files, dependencies).
     - **src > ohosTest**: Contains Cangjie test code for Instrument Test.
+    - **src > test**: Contains Cangjie test code for Local Test.
 - **hvigor**: Stores project-specific hvigor configurations.
     - **hvigor-config.json5**: Global hvigor configuration and parameters.
 - **oh_modules**: Stores third-party library dependencies.
