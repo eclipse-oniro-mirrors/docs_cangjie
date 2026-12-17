@@ -22,7 +22,7 @@
 
    ![cangjieTemplate](../../figures/cangjieTemplate.png)
 
-3. 进入配置工程界面，可以修改工程名称和存储路径等工程的基本信息，也可以保持默认设置。
+3. 进入配置工程界面，可以修改工程名称和存储路径等工程的基本信息，也可以保持默认设置，Compatible SDK表示兼容的最低API Version，此处以26.0.1版本为例。
 
    ![cangjieConfig](../../figures/cangjieConfig.png)
 
@@ -72,7 +72,8 @@ Project_name
 │    │    │    │    └── main_ability.cj
 │    │    │    ├── resources
 │    │    │    └── module.json5
-│    │    └── ohosTest
+│    │    ├── ohosTest
+│    │    └── test
 │    ├── build-profile.json5
 │    ├── cjpm.toml
 │    ├── hvigorfile.ts
@@ -100,6 +101,7 @@ Project_name
     - **cjpm.toml**：仓颉的包管理配置文件。
     - **oh-package.json5**：用来描述包名、版本、入口文件（类型声明文件）和依赖项等信息。
     - **src > ohosTest**：存放仓颉测试源码，用于仓颉Instrument Test。
+    - **src > test**：存放仓颉测试源码，用于仓颉Local Test。
 - **hvigor**：用于存放当前工程使用的 hvigor。
     - **hvigor-config.json5**：指定工程全局使用的 hvigor 以及 hvigor 参数配置。
 - **oh_modules**：用于存放三方库依赖信息，包含应用/服务所依赖的第三方库文件。
