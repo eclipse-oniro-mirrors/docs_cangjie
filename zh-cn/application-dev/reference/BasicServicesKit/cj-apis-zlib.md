@@ -612,7 +612,7 @@ createGZip(createCallback)
 public func gzdopen(fd: Int32, mode: String, callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 将gzFile与文件描述符fd相关联，打开文件，用于进行读取并解压缩，或者压缩并写入。使用callback异步回调。
+**功能：** 将GZip对象与文件描述符fd相关联，打开文件，用于进行读取并解压缩，或者压缩并写入。使用callback异步回调。
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
@@ -660,7 +660,7 @@ func gzdopenDemo(gzip: GZip): Unit {
             case _ => Hilog.info(0, "test", "gzclose success")
         }
     }
-    // 步骤1：将gzFile与文件描述符fd关联，成功后关闭文件
+    // 步骤1：将GZip对象与文件描述符fd关联，成功后关闭文件
     let gzdopenCallback: AsyncCallback<Unit> = {
         err: Option<BusinessException>, data: Option<Unit> => match (err) {
             case Some(e) => Hilog.error(0, "test", "gzdopen error: errcode is ${e.code}")
@@ -673,7 +673,7 @@ func gzdopenDemo(gzip: GZip): Unit {
                 }
         }
     }
-    // 打开文件获取文件描述符fd，然后将gzFile与fd关联
+    // 打开文件获取文件描述符fd，然后将GZip对象与fd关联
     try {
         let file = FileIo.open(pathDir + "/gzdopen/test.gz", mode: OpenMode.READ_WRITE | OpenMode.CREATE)
         try {
@@ -2722,15 +2722,24 @@ public init(
 ## enum CompressFlushMode
 
 ```cangjie
-public enum CompressFlushMode
+public enum CompressFlushMode {
+    | NoFlush
+    | PartialFlush
+    | SyncFlush
+    | FullFlush
+    | Finish
+    | Block
+    | Trees
+    | ...
+}
 ```
 
 **功能：** 表示压缩或解压过程中数据刷新模式的枚举。
 
 **扩展：**
 
-- [extend CompressFlushMode <: ToString](#extend-compressflushmode-tostring)
-- [extend CompressFlushMode <: Equatable\<CompressFlushMode>](#extend-compressflushmode-equatablecompressflushmode)
+- [extend CompressFlushMode <: ToString](#extend-compressflushmode--tostring)
+- [extend CompressFlushMode <: Equatable\<CompressFlushMode>](#extend-compressflushmode--equatablecompressflushmode)
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
@@ -2823,15 +2832,21 @@ Trees
 ## enum CompressLevel
 
 ```cangjie
-public enum CompressLevel
+public enum CompressLevel {
+    | CompressLevelNoCompression
+    | CompressLevelBestSpeed
+    | CompressLevelBestCompression
+    | CompressLevelDefaultCompression
+    | ...
+}
 ```
 
 **功能：** 表示压缩等级的枚举。
 
 **扩展：**
 
-- [extend CompressLevel <: ToString](#extend-compresslevel-tostring)
-- [extend CompressLevel <: Equatable\<CompressLevel>](#extend-compresslevel-equatablecompresslevel)
+- [extend CompressLevel <: ToString](#extend-compresslevel--tostring)
+- [extend CompressLevel <: Equatable\<CompressLevel>](#extend-compresslevel--equatablecompresslevel)
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
@@ -2888,15 +2903,18 @@ CompressLevelNoCompression
 ## enum CompressMethod
 
 ```cangjie
-public enum CompressMethod
+public enum CompressMethod {
+    | Deflated
+    | ...
+}
 ```
 
 **功能：** 表示压缩方法的枚举。deflate压缩方法，当前版本仅支持该方法。
 
 **扩展：**
 
-- [extend CompressMethod <: ToString](#extend-compressmethod-tostring)
-- [extend CompressMethod <: Equatable\<CompressMethod>](#extend-compressmethod-equatablecompressmethod)
+- [extend CompressMethod <: ToString](#extend-compressmethod--tostring)
+- [extend CompressMethod <: Equatable\<CompressMethod>](#extend-compressmethod--equatablecompressmethod)
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
@@ -2917,15 +2935,22 @@ Deflated
 ## enum CompressStrategy
 
 ```cangjie
-public enum CompressStrategy
+public enum CompressStrategy {
+    | CompressStrategyDefaultStrategy
+    | CompressStrategyFiltered
+    | CompressStrategyHuffmanOnly
+    | CompressStrategyRle
+    | CompressStrategyFixed
+    | ...
+}
 ```
 
 **功能：** 表示压缩策略的枚举。
 
 **扩展：**
 
-- [extend CompressStrategy <: ToString](#extend-compressstrategy-tostring)
-- [extend CompressStrategy <: Equatable\<CompressStrategy>](#extend-compressstrategy-equatablecompressstrategy)
+- [extend CompressStrategy <: ToString](#extend-compressstrategy--tostring)
+- [extend CompressStrategy <: Equatable\<CompressStrategy>](#extend-compressstrategy--equatablecompressstrategy)
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
@@ -2994,15 +3019,20 @@ CompressStrategyRle
 ## enum MemLevel
 
 ```cangjie
-public enum MemLevel
+public enum MemLevel {
+    | MemLevelMin
+    | MemLevelMax
+    | MemLevelDefault
+    | ...
+}
 ```
 
 **功能：** 表示压缩时使用的内存等级的枚举。
 
 **扩展：**
 
-- [extend MemLevel <: ToString](#extend-memlevel-tostring)
-- [extend MemLevel <: Equatable\<MemLevel>](#extend-memlevel-equatablememlevel)
+- [extend MemLevel <: ToString](#extend-memlevel--tostring)
+- [extend MemLevel <: Equatable\<MemLevel>](#extend-memlevel--equatablememlevel)
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
@@ -3047,15 +3077,25 @@ MemLevelMin
 ## enum ReturnStatus
 
 ```cangjie
-public enum ReturnStatus
+public enum ReturnStatus {
+    | Ok
+    | StreamEnd
+    | NeedDict
+    | Errno
+    | StreamError
+    | DataError
+    | MemError
+    | BufError
+    | ...
+}
 ```
 
 **功能：** 表示压缩和解压缩函数返回状态的枚举，包含成功状态和各种错误状态。
 
 **扩展：**
 
-- [extend ReturnStatus <: ToString](#extend-returnstatus-tostring)
-- [extend ReturnStatus <: Equatable\<ReturnStatus>](#extend-returnstatus-equatablereturnstatus)
+- [extend ReturnStatus <: ToString](#extend-returnstatus--tostring)
+- [extend ReturnStatus <: Equatable\<ReturnStatus>](#extend-returnstatus--equatablereturnstatus)
 
 **系统能力：** SystemCapability.BundleManager.Zlib
 
