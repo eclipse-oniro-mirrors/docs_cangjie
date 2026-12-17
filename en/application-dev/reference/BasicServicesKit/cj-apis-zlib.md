@@ -612,7 +612,7 @@ createGZip(createCallback)
 public func gzdopen(fd: Int32, mode: String, callback: AsyncCallback<Unit>): Unit
 ```
 
-**Function:** Associates gzip file with the file descriptor (fd) and opens the file for reading and decompressing, or compressing and writing. This API uses an asynchronous callback to return the result.
+**Function:** Associates the GZip object with the file descriptor (fd) and opens the file for reading and decompressing, or compressing and writing. This API uses an asynchronous callback to return the result.
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 
@@ -660,7 +660,7 @@ func gzdopenDemo(gzip: GZip): Unit {
             case _ => Hilog.info(0, "test", "gzclose success")
         }
     }
-    // Step 1: Associate the gzFile with the file descriptor fd, and close the file after the association is successful.
+    // Step 1: Associate the GZip object with the file descriptor fd, and close the file after the association is successful.
     let gzdopenCallback: AsyncCallback<Unit> = {
         err: Option<BusinessException>, data: Option<Unit> => match (err) {
             case Some(e) => Hilog.error(0, "test", "gzdopen error: errcode is ${e.code}")
@@ -673,7 +673,7 @@ func gzdopenDemo(gzip: GZip): Unit {
                 }
         }
     }
-    // Open the file to obtain the file descriptor fd, and then associate the gzFile with fd.
+    // Open the file to obtain the file descriptor fd, and then associate the GZip object with fd.
     try {
         let file = FileIo.open(pathDir + "/gzdopen/test.gz", mode: OpenMode.READ_WRITE | OpenMode.CREATE)
         try {
@@ -2722,15 +2722,24 @@ public mut prop status: ReturnStatus
 ## enum CompressFlushMode
 
 ```cangjie
-public enum CompressFlushMode
+public enum CompressFlushMode {
+    | NoFlush
+    | PartialFlush
+    | SyncFlush
+    | FullFlush
+    | Finish
+    | Block
+    | Trees
+    | ...
+}
 ```
 
 **Function:** Represents the data flush mode during compression or decompression.
 
 **Extensions:**
 
-- [extend CompressFlushMode <: ToString](#extend-compressflushmode-tostring)
-- [extend CompressFlushMode <: Equatable<CompressFlushMode>](#extend-compressflushmode-equatablecompressflushmode)
+- [extend CompressFlushMode <: ToString](#extend-compressflushmode--tostring)
+- [extend CompressFlushMode <: Equatable<CompressFlushMode>](#extend-compressflushmode--equatablecompressflushmode)
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 
@@ -2823,15 +2832,21 @@ Trees
 ## enum CompressLevel
 
 ```cangjie
-public enum CompressLevel
+public enum CompressLevel {
+    | CompressLevelNoCompression
+    | CompressLevelBestSpeed
+    | CompressLevelBestCompression
+    | CompressLevelDefaultCompression
+    | ...
+}
 ```
 
 **Function:** Represents compression levels.
 
 **Extensions:**
 
-- [extend CompressLevel <: ToString](#extend-compresslevel-tostring)
-- [extend CompressLevel <: Equatable<CompressLevel>](#extend-compresslevel-equatablecompresslevel)
+- [extend CompressLevel <: ToString](#extend-compresslevel--tostring)
+- [extend CompressLevel <: Equatable<CompressLevel>](#extend-compresslevel--equatablecompresslevel)
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 
@@ -2888,15 +2903,18 @@ CompressLevelNoCompression
 ## enum CompressMethod
 
 ```cangjie
-public enum CompressMethod
+public enum CompressMethod {
+    | Deflated
+    | ...
+}
 ```
 
 **Function:** Represents compression methods. The deflate compression method; only this method is supported in the current version.
 
 **Extensions:**
 
-- [extend CompressMethod <: ToString](#extend-compressmethod-tostring)
-- [extend CompressMethod <: Equatable<CompressMethod>](#extend-compressmethod-equatablecompressmethod)
+- [extend CompressMethod <: ToString](#extend-compressmethod--tostring)
+- [extend CompressMethod <: Equatable<CompressMethod>](#extend-compressmethod--equatablecompressmethod)
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 
@@ -2917,15 +2935,22 @@ Deflated
 ## enum CompressStrategy
 
 ```cangjie
-public enum CompressStrategy
+public enum CompressStrategy {
+    | CompressStrategyDefaultStrategy
+    | CompressStrategyFiltered
+    | CompressStrategyHuffmanOnly
+    | CompressStrategyRle
+    | CompressStrategyFixed
+    | ...
+}
 ```
 
 **Function:** Represents compression strategies.
 
 **Extensions:**
 
-- [extend CompressStrategy <: ToString](#extend-compressstrategy-tostring)
-- [extend CompressStrategy <: Equatable<CompressStrategy>](#extend-compressstrategy-equatablecompressstrategy)
+- [extend CompressStrategy <: ToString](#extend-compressstrategy--tostring)
+- [extend CompressStrategy <: Equatable<CompressStrategy>](#extend-compressstrategy--equatablecompressstrategy)
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 
@@ -2994,15 +3019,20 @@ CompressStrategyRle
 ## enum MemLevel
 
 ```cangjie
-public enum MemLevel
+public enum MemLevel {
+    | MemLevelMin
+    | MemLevelMax
+    | MemLevelDefault
+    | ...
+}
 ```
 
 **Function:** Represents memory levels used during compression.
 
 **Extensions:**
 
-- [extend MemLevel <: ToString](#extend-memlevel-tostring)
-- [extend MemLevel <: Equatable<MemLevel>](#extend-memlevel-equatablememlevel)
+- [extend MemLevel <: ToString](#extend-memlevel--tostring)
+- [extend MemLevel <: Equatable<MemLevel>](#extend-memlevel--equatablememlevel)
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 
@@ -3047,15 +3077,25 @@ MemLevelMin
 ## enum ReturnStatus
 
 ```cangjie
-public enum ReturnStatus
+public enum ReturnStatus {
+    | Ok
+    | StreamEnd
+    | NeedDict
+    | Errno
+    | StreamError
+    | DataError
+    | MemError
+    | BufError
+    | ...
+}
 ```
 
 **Function:** Represents the return statuses of compression and decompression functions, including success statuses and various error statuses.
 
 **Extensions:**
 
-- [extend ReturnStatus <: ToString](#extend-returnstatus-tostring)
-- [extend ReturnStatus <: Equatable<ReturnStatus>](#extend-returnstatus-equatablereturnstatus)
+- [extend ReturnStatus <: ToString](#extend-returnstatus--tostring)
+- [extend ReturnStatus <: Equatable<ReturnStatus>](#extend-returnstatus--equatablereturnstatus)
 
 **System Capability:** SystemCapability.BundleManager.Zlib
 

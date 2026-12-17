@@ -139,6 +139,60 @@ Another process has occupied the audio focus, making it unavailable.
 
 Destroy the current instance and check if another process is currently recording. If the occupying process can be stopped, recreate the instance.
 
+## 5400108 Parameter Value Out of Range
+
+**Error Message**
+
+The parameter check failed, parameter value out of range.
+
+**Error Description**
+
+The parameter check fails because the value is beyond the allowable range.
+
+**Possible Causes**
+
+The value of the parameter exceeds the expected range.
+
+**Resolution Steps**
+
+Adjust the parameter value to fall within the acceptable range.
+
+## 5410002 Seek in SEEK_CONTINUOUS Mode Is Not Supported
+
+**Error Message**
+
+Seek continuous is unsupported.
+
+**Error Description**
+
+The media source or device does not support the seek operation in SEEK_CONTINUOUS mode.
+
+**Possible Causes**
+
+The media source or device does not support the seek operation in SEEK_CONTINUOUS mode.
+
+**Resolution Steps**
+
+1. This error code informs the client of the behavior when seeking is not supported in SEEK_CONTINUOUS mode. The client does not need to handle this.
+
+## 5410003 Super Resolution Is Not Supported
+
+**Error Message**
+
+Super resolution not supported.
+
+**Error Description**
+
+The media source or device does not support super resolution.
+
+**Possible Causes**
+
+Super resolution is available only for non-HDR and non-DRM videos with a resolution of 1080p or lower. If the media source does not meet the super resolution requirements or the current device does not support super resolution, this error is reported when an API related to super resolution is called.
+
+**Resolution Steps**
+
+Do not call super resolution related APIs for the media source on the current device.
+
 ## 5411001 Host Resolution or Connection Error
 
 **Error Message**
@@ -332,7 +386,7 @@ No certificate provided, invalid certificate, or expired certificate.
 
 **Error Message**
 
-Unsupportted request.
+Unsupported request.
 
 **Error Description**
 
@@ -346,3 +400,22 @@ Client request parameters are incorrect or exceed processing capacity.
 
 1. Verify if the client request parameters are correct.
 2. Destroy the current instance and recreate it. If recreation fails, stop the related operations.
+
+## 5411012 Request Not Supported Due to HTTP Plaintext Interception
+
+**Error Message**
+
+Http cleartext traffic is not permitted.
+
+**Error Description**
+
+HTTP plaintext access is not allowed.
+
+**Possible Causes**
+
+The client has configured **forbidding HTTP plaintext access** for the related domain name in the **network_config.json** file.
+
+**Resolution Steps**
+
+1. Check whether HTTP plaintext access interception is performed for the related domain name in the **network_config.json** file.
+2. If interception is not required, configure the domain name permission by referring to the plain text HTTP access permission configuration.
