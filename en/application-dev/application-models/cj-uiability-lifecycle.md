@@ -14,7 +14,7 @@ The UIAbility lifecycle consists of four states: Create, Foreground, Background,
 
 **Figure 1** UIAbility Lifecycle States
 
-![Ability-Life-Cycle](figures/Ability-Life-Cycle.png)<!-- ToBeReviewd -->
+![UIAbility-Life-Cycle](figures/ability-life-cycle.png)<!-- ToBeReviewd -->
 
 ## Lifecycle State Descriptions
 

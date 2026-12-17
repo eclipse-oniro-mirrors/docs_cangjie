@@ -14,7 +14,7 @@ UIAbility的生命周期包括Create、Foreground、Background、Destroy四个�
 
 **图1** UIAbility生命周期状态
 
-![Ability-Life-Cycle](figures/Ability-Life-Cycle.png)<!-- ToBeReviewd -->
+![UIAbility-Life-Cycle](figures/ability-life-cycle.png)<!-- ToBeReviewd -->
 
 ## 生命周期状态说明
 
