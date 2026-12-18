@@ -3799,7 +3799,7 @@ public static func setRenderProcessMode(mode: RenderProcessMode): Unit
 
 **功能：** 设置 ArkWeb 渲染子进程模式。开发者可根据应用对内存占用和渲染进程隔离的要求选择合适的模式。
 
-可调用 getRenderProcessMode() 查看当前设备的 ArkWeb 渲染子进程模式。枚举值 0 表示单渲染子进程模式，1 表示多渲染子进程模式。默认情况下，手机使用单渲染子进程模式，平板和 PC/2-in-1 设备使用多渲染子进程模式。如果传入 RenderProcessMode 枚举值之外的无效值，默认使用多渲染子进程模式。
+枚举值 Single 表示单渲染子进程模式，Multiple 表示多渲染子进程模式。默认情况下，手机使用单渲染子进程模式，平板和 PC/2-in-1 设备使用多渲染子进程模式。如果传入 RenderProcessMode 枚举值之外的无效值，默认使用多渲染子进程模式。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

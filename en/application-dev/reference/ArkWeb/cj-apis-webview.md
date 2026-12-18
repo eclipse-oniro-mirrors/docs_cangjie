@@ -3578,7 +3578,7 @@ public static func setRenderProcessMode(mode: RenderProcessMode): Unit
 
 **Function:** Sets the ArkWeb rendering subprocess mode. You can select the appropriate mode based on the app's requirements for memory usage and rendering process isolation.
 
-You can call getRenderProcessMode() to view the ArkWeb rendering subprocess mode of the current device. The enumerated value **0** indicates the single render subprocess mode, and **1** indicates the multi-render subprocess mode. By default, mobile phones use the single render subprocess mode, and tablets and PC/2-in-1 devices use the multi-render subprocess mode. If an invalid number other than the enumerated value of **RenderProcessMode** is passed, the multi-render subprocess mode is used by default.
+**RenderProcessMode** enumerated value **Single** indicates the single render subprocess mode, and **Multiple** indicates the multi-render subprocess mode. By default, mobile phones use the single render subprocess mode, and tablets and PC/2-in-1 devices use the multi-render subprocess mode. If an invalid number other than the enumerated value of **RenderProcessMode** is passed, the multi-render subprocess mode is used by default.
 
 **System Capability:** SystemCapability.Web.Webview.Core
 

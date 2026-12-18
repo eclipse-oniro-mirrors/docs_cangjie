@@ -1048,7 +1048,9 @@ import kit.TestKit.*
 
 let driver: Driver = Driver.create()
 let window: Option<UiWindow> = driver.findWindow(WindowFilter(active: true))
-```### func fling(Point, Point, Int32, Int32)
+```
+
+### func fling(Point, Point, Int32, Int32)
 
 ```cangjie
 public func fling(from: Point, to: Point, stepLen: Int32, speed: Int32): Unit
@@ -2060,7 +2062,7 @@ public func checkable(b!: Bool = true): On
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies whether the control can be checked. true: checkable, false: not checkable. Default is false. |
+| b | Bool | No | true | **Named parameter.** Specifies whether the control can be checked. true: checkable, false: not checkable. Default is false. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2114,7 +2116,7 @@ public func checked(b!: Bool = true): On
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the checked state of the control. true: checked, false: unchecked. Default is false. |
+| b | Bool | No | true | **Named parameter.** Specifies the checked state of the control. true: checked, false: unchecked. Default is false. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2168,7 +2170,7 @@ public func clickable(b!: Bool = true): On
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the clickable state of the control. true: clickable, false: not clickable. Default is true. |
+| b | Bool | No | true | **Named parameter.** Specifies the clickable state of the control. true: clickable, false: not clickable. Default is true. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2214,7 +2216,7 @@ public func description(val: String, pattern!: MatchPattern = MatchPattern.Equal
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| val | String | Yes | - | The description attribute of the control. |
+| val | String | Yes | - | The description attribute of the control. <!--RP2--><!--RP2End-->|
 | pattern | [MatchPattern](#enum-matchpattern) | No | MatchPattern.Equals | **Named parameter.** Specifies the text matching pattern. Default is EQUALS. |
 
 **Return Value:**
@@ -2269,7 +2271,7 @@ public func enabled(b!: Bool = true): On
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the enabled state of the control. true: enabled, false: disabled. Default is true. |
+| b | Bool | No | true | **Named parameter.** Specifies the enabled state of the control. true: enabled, false: disabled. Default is true. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2323,7 +2325,7 @@ public func focused(b!: Bool = true): On
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the focused state of the control. true: focused, false: not focused. Default is true. |
+| b | Bool | No | true | **Named parameter.** Specifies the focused state of the control. true: focused, false: not focused. Default is true. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2377,7 +2379,7 @@ public func id(id: String): On
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| id | String | Yes | - | The id value of the specified control. |
+| id | String | Yes | - | The id value of the specified control. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2413,7 +2415,9 @@ class TestExample00 {
         let on: On = On().id("123") // Specifies the id attribute of the target control.
     }
 }
-```### func inWindow(String)
+```
+
+### func inWindow(String)
 
 ```cangjie
 public func inWindow(bundleName: String): On
@@ -2429,7 +2433,7 @@ public func inWindow(bundleName: String): On
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| bundleName | String | Yes | - | The package name of the application window. |
+| bundleName | String | Yes | - | The package name of the application window. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2593,7 +2597,7 @@ public func longClickable(b!: Bool = true): On
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the long-clickable state of the control: true for long-clickable, false for non-long-clickable. Default is true. |
+| b | Bool | No | true | **Named parameter.** Specifies the long-clickable state of the control: true for long-clickable, false for non-long-clickable. Default is true. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2647,7 +2651,7 @@ public func onType(tp: String): On
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| tp | String | Yes | - | Specifies the control type. |
+| tp | String | Yes | - | Specifies the control type. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2701,7 +2705,7 @@ public func scrollable(b!: Bool = true): On
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the scrollable state of the control: true for scrollable, false for non-scrollable. Default is true. |
+| b | Bool | No | true | **Named parameter.** Specifies the scrollable state of the control: true for scrollable, false for non-scrollable. Default is true. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2755,7 +2759,7 @@ public func selected(b!: Bool = true): On
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| b | Bool | No | true | **Named parameter.** Specifies the selected state of the control: true for selected, false for unselected. Default is true. |
+| b | Bool | No | true | **Named parameter.** Specifies the selected state of the control: true for selected, false for unselected. Default is true. <!--RP2--><!--RP2End-->|
 
 **Return Value:**
 
@@ -2809,7 +2813,7 @@ public func text(txt: String, pattern!: MatchPattern = MatchPattern.Equals): On
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| txt | String | Yes | - | Specifies the control text for matching the target control text. |
+| txt | String | Yes | - | Specifies the control text for matching the target control text. <!--RP2--><!--RP2End-->|
 | pattern | [MatchPattern](#enum-matchpattern) | No | MatchPattern.Equals | **Named parameter.** Specifies the text matching pattern. Default is EQUALS. |
 
 **Return Value:**
@@ -2893,7 +2897,9 @@ class TestExample00 {
         let on2: On = On().text("123").within(on1) // Finds the child component with text "123" within the Scroller
     }
 }
-```## class Point
+```
+
+## class Point
 
 ```cangjie
 public class Point {
@@ -3888,7 +3894,9 @@ import kit.TestKit.*
 let driver: Driver = Driver.create()
 let window: Option<UiWindow> = driver.findWindow(WindowFilter(active: true))
 window?.split()
-```## class WindowFilter
+```
+
+## class WindowFilter
 
 ```cangjie
 public class WindowFilter {
