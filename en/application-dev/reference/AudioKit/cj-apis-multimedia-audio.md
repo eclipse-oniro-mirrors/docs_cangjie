@@ -665,7 +665,7 @@ func example(obj: AudioCapturer) {
 public func offPeriodReach(callback!: ?Callback1Argument<Int64> = None): Unit
 ```
 
-**Function:** Unsubscribes from mark reached events.
+**Function:** Unsubscribes from period reached events.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -975,7 +975,7 @@ func example(obj: AudioCapturer, frame: Int64, callback: Callback1Argument<Int64
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**Function:** Reports a callback every specified number of recorded frames. Unsubscribe before registering another callback.
+**Function:** Subscribes to period reached events. The callback is invoked each time the capturer records `frame` frames. Unsubscribe before registering another callback.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Capturer
 
@@ -2728,7 +2728,7 @@ func example(obj: AudioRenderer) {
 public func offPeriodReach(callback!: ?Callback1Argument<Int64> = None): Unit
 ```
 
-**Function:** Unsubscribes from mark reached events.
+**Function:** Unsubscribes from period reached events.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3030,7 +3030,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<AudioStreamDeviceCh
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**Function:** Reports a callback every specified number of rendered frames. A nonpositive frame value is ignored. A repeated registration keeps the first callback and interval.
+**Function:** Subscribes to period reached events. The callback is invoked each time the renderer plays `frame` frames. Registration is skipped if `frame` is zero or negative. Repeated registrations keep the original callback and frame interval.
 
 **System Capability:** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3942,7 +3942,7 @@ public class AudioRendererOptions {
 public mut prop privacyType: AudioPrivacyType
 ```
 
-**Function:** Indicates whether the audio stream can be recorded by other applications. The default value is 0.
+**Function:** Indicates whether the audio stream can be recorded by other applications. The default value is `AudioPrivacyType.PrivacyTypePublic`.
 
 **Type:** [AudioPrivacyType](#enum-audioprivacytype)
 
@@ -4002,7 +4002,7 @@ public init(rendererInfo: AudioRendererInfo, streamInfo: AudioStreamInfo, privac
 | :--- | :--- | :--- | :--- |
 | rendererInfo | [AudioRendererInfo](#class-audiorendererinfo) | Yes | Audio renderer information. |
 | streamInfo | [AudioStreamInfo](#class-audiostreaminfo) | Yes | Audio stream information. |
-| privacyType | ?[AudioPrivacyType](#enum-audioprivacytype) | No | **Named parameter.** Indicates whether the audio stream can be recorded by other applications. The default value is 0. Default value: `None`. |
+| privacyType | ?[AudioPrivacyType](#enum-audioprivacytype) | No | **Named parameter.** Specifies whether the audio stream can be recorded by other applications. The default argument is `None`. If omitted or set to `None`, the `privacyType` property is initialized to `AudioPrivacyType.PrivacyTypePublic`. |
 
 **Example:**
 
@@ -4313,7 +4313,7 @@ public func offDeviceChange(callback!: ?Callback1Argument<DeviceChangeAction> = 
 
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in [on('deviceChange')](#func-ondevicechangedeviceflag-callback1argumentdevicechangeaction). When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
+| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | No | **Named parameter.** Callback function. When a callback function is passed, only the listening event corresponding to this callback is canceled, and the callback must be the same function bound in [`onDeviceChange()`](#func-ondevicechangedeviceflag-callback1argumentdevicechangeaction). When no parameter is passed, all subscribed listening events of this event type are canceled. Default value: `None`. |
 
 **Example:**
 
@@ -5087,7 +5087,7 @@ public class AudioStreamInfo {
 public mut prop channelLayout: AudioChannelLayout
 ```
 
-**Function:** Audio channel layout. The default value is 0x0.
+**Function:** Audio channel layout. The default value is `AudioChannelLayout.ChLayoutUnknown`.
 
 **Type:** [AudioChannelLayout](#enum-audiochannellayout)
 
@@ -5181,7 +5181,7 @@ public init(channels: AudioChannel, encodingType: AudioEncodingType, sampleForma
 | encodingType | [AudioEncodingType](#enum-audioencodingtype) | Yes | Audio encoding format. |
 | sampleFormat | [AudioSampleFormat](#enum-audiosampleformat) | Yes | Audio sampling format. |
 | samplingRate | [AudioSamplingRate](#enum-audiosamplingrate) | Yes | Sampling rate of the audio file, in Hz. [AudioSamplingRate](#enum-audiosamplingrate) can be passed. |
-| channelLayout | ?[AudioChannelLayout](#enum-audiochannellayout) | No | **Named parameter.** Audio channel layout. The default value is 0x0. Default value: `None`. |
+| channelLayout | ?[AudioChannelLayout](#enum-audiochannellayout) | No | **Named parameter.** Specifies the audio channel layout. The default argument is `None`. If omitted or set to `None`, the `channelLayout` property is initialized to `AudioChannelLayout.ChLayoutUnknown`. |
 
 **Example:**
 
@@ -5995,7 +5995,7 @@ public func getVolumeGroupManagerSync(groupId: Int32): AudioVolumeGroupManager
 
 | Parameter | Type | Mandatory | Description |
 | :--- | :--- | :--- | :--- |
-| groupId | Int32 | Yes | Volume group ID. `Default_VOLUME_GROUP_ID` is used by default. |
+| groupId | Int32 | Yes | Volume group ID. Pass `DEFAULT_VOLUME_GROUP_ID` to obtain the manager for the default volume group. |
 
 **Return Value:**
 
@@ -8699,7 +8699,7 @@ public enum InterruptForceType {
 
 **Function:** This information is obtained when an audio interrupt is detected (that is, when an [InterruptEvent](#class-interruptevent) is received).
 
-This type indicates whether the audio interruption has been forcibly executed by the system. The specific operation information (such as audio pause or stop) can be obtained through [InterruptHint](#enum-interrupthint). For details about the audio interruption policy, see [Audio Focus Introduction](../../media/audio/cj-audio-session.md).
+This type indicates whether the system enforced the audio interruption. Read [InterruptEvent.hintType](#prop-hinttype) to identify the operation, such as pausing or stopping playback. See [InterruptHint](#enum-interrupthint) for possible values.
 
 **Extended Types:**
 
@@ -8752,7 +8752,7 @@ public enum InterruptHint {
 
 This type indicates the specific operation to be performed on the audio stream according to the focus policy (such as pause or volume adjustment).
 
-You can determine whether the operation has been forcibly executed by the system based on the [InterruptForceType](#enum-interruptforcetype) information in the InterruptEvent. For details, see [Audio Focus Introduction](../../media/audio/cj-audio-session.md).
+Check [InterruptEvent.forceType](#prop-forcetype) to determine whether the system enforced the operation. See [InterruptForceType](#enum-interruptforcetype) for possible values.
 
 **Extended Types:**
 

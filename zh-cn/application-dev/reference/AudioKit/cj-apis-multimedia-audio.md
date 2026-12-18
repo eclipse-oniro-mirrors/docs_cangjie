@@ -666,7 +666,7 @@ func example(obj: AudioCapturer) {
 public func offPeriodReach(callback!: ?Callback1Argument<Int64> = None): Unit
 ```
 
-**功能：** 取消监听标记到达事件。
+**功能：** 取消监听周期帧事件。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -977,7 +977,7 @@ func example(obj: AudioCapturer, frame: Int64, callback: Callback1Argument<Int64
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 每录制指定帧数通知一次。注册其他回调前需要先取消已有监听。
+**功能：** 监听周期帧事件。每录制 `frame` 帧触发一次回调。注册其他回调前需要先取消已有监听。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -2733,7 +2733,7 @@ func example(obj: AudioRenderer) {
 public func offPeriodReach(callback!: ?Callback1Argument<Int64> = None): Unit
 ```
 
-**功能：** 取消监听标记到达事件。
+**功能：** 取消监听周期帧事件。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3035,7 +3035,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<AudioStreamDeviceCh
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 每播放指定帧数通知一次。帧值小于或等于 0 时不注册。重复注册时保留首次设置的回调和帧间隔。
+**功能：** 监听周期帧事件。每播放 `frame` 帧触发一次回调。`frame` 小于或等于 0 时不注册。重复注册时保留首次设置的回调和帧间隔。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3151,7 +3151,7 @@ public func onWriteData(callback: AudioRendererWriteDataCallback): Unit
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| callback | [AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | 是 | 回调函数，参数为待填充的音频缓冲区。 |
+| callback | [AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | 是 | - | 回调函数，参数为待填充的音频缓冲区。 |
 
 **异常：**
 
@@ -3951,7 +3951,7 @@ public class AudioRendererOptions {
 public mut prop privacyType: AudioPrivacyType
 ```
 
-**功能：** 表示音频流是否可以被其他应用录制，默认值为0。
+**功能：** 表示音频流是否可以被其他应用录制。默认值为 `AudioPrivacyType.PrivacyTypePublic`。
 
 **类型：** [AudioPrivacyType](#enum-audioprivacytype)
 
@@ -4011,7 +4011,7 @@ public init(rendererInfo: AudioRendererInfo, streamInfo: AudioStreamInfo, privac
 | :--- | :--- | :--- | :--- | :--- |
 | rendererInfo | [AudioRendererInfo](#class-audiorendererinfo) | 是 | - | 音频渲染器信息。 |
 | streamInfo | [AudioStreamInfo](#class-audiostreaminfo) | 是 | - | 音频流信息。 |
-| privacyType | ?[AudioPrivacyType](#enum-audioprivacytype) | 否 | None | **命名参数。** 表示音频流是否可以被其他应用录制，默认值为0。 |
+| privacyType | ?[AudioPrivacyType](#enum-audioprivacytype) | 否 | `None` | **命名参数。** 指定音频流是否可以被其他应用录制。省略此参数或传入 `None` 时，`privacyType` 属性初始化为 `AudioPrivacyType.PrivacyTypePublic`。 |
 
 **示例：**
 
@@ -4323,7 +4323,7 @@ public func offDeviceChange(callback!: ?Callback1Argument<DeviceChangeAction> = 
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[on('deviceChange')](#func-ondevicechangedeviceflag-callback1argumentdevicechangeaction)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
+| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[DeviceChangeAction](#class-devicechangeaction)> | 否 | None | **命名参数。** 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[`onDeviceChange()`](#func-ondevicechangedeviceflag-callback1argumentdevicechangeaction)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
 **示例：**
 
@@ -5098,7 +5098,7 @@ public class AudioStreamInfo {
 public mut prop channelLayout: AudioChannelLayout
 ```
 
-**功能：** 音频声道布局，默认值为0x0。
+**功能：** 音频声道布局。默认值为 `AudioChannelLayout.ChLayoutUnknown`。
 
 **类型：** [AudioChannelLayout](#enum-audiochannellayout)
 
@@ -5192,7 +5192,7 @@ public init(channels: AudioChannel, encodingType: AudioEncodingType, sampleForma
 | encodingType | [AudioEncodingType](#enum-audioencodingtype) | 是 | - | 音频编码格式。 |
 | sampleFormat | [AudioSampleFormat](#enum-audiosampleformat) | 是 | - | 音频采样格式。 |
 | samplingRate | [AudioSamplingRate](#enum-audiosamplingrate) | 是 | - | 音频文件的采样率，单位为赫兹（Hz）。支持传入[AudioSamplingRate](#enum-audiosamplingrate)。 |
-| channelLayout | ?[AudioChannelLayout](#enum-audiochannellayout) | 否 | None | **命名参数。** 音频声道布局，默认值为0x0。 |
+| channelLayout | ?[AudioChannelLayout](#enum-audiochannellayout) | 否 | `None` | **命名参数。** 指定音频声道布局。省略此参数或传入 `None` 时，`channelLayout` 属性初始化为 `AudioChannelLayout.ChLayoutUnknown`。 |
 
 **示例：**
 
@@ -6009,7 +6009,7 @@ public func getVolumeGroupManagerSync(groupId: Int32): AudioVolumeGroupManager
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| groupId | Int32 | 是 | - | 音量组ID，默认使用Default_VOLUME_GROUP_ID。 |
+| groupId | Int32 | 是 | - | 音量组 ID。查询默认音量组时，传入 `DEFAULT_VOLUME_GROUP_ID`。 |
 
 **返回值：**
 
@@ -8716,7 +8716,7 @@ public enum InterruptForceType {
 
 **功能：** 当用户监听到音频中断（即收到[InterruptEvent](#class-interruptevent)事件）时，获取此信息。
 
-此类型表示音频打断是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[InterruptHint](#enum-interrupthint)获取。关于音频打断策略的详细说明可参考文档[音频焦点介绍](../../media/audio/cj-audio-session.md)。
+此类型表示音频打断是否已由系统强制执行。具体操作（如暂停或停止）可从 [InterruptEvent.hintType](#prop-hinttype) 读取，取值参见 [InterruptHint](#enum-interrupthint)。
 
 **扩展：**
 
@@ -8769,7 +8769,7 @@ public enum InterruptHint {
 
 此类型表示根据焦点策略，对音频流执行的具体操作（如暂停、调整音量等）。
 
-可以结合InterruptEvent中的[InterruptForceType](#enum-interruptforcetype)信息，判断该操作是否已由系统强制执行。详情请参阅文档[音频焦点介绍](../../media/audio/cj-audio-session.md)。
+可通过 [InterruptEvent.forceType](#prop-forcetype) 判断该操作是否已由系统强制执行，取值参见 [InterruptForceType](#enum-interruptforcetype)。
 
 **扩展：**
 
