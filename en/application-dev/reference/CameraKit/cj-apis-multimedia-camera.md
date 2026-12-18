@@ -4577,12 +4577,12 @@ public prop metadataObjectType: MetadataObjectType
 ### prop timestamp
 
 ```cangjie
-public prop timestamp: Int32
+public prop timestamp: Int64
 ```
 
 **Description:** Timestamp, in nanoseconds.
 
-**Type:** Int32
+**Type:** Int64
 
 **Accessibility:** Read-only
 
