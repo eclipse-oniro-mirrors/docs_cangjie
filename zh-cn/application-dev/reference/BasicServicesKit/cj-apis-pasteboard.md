@@ -485,7 +485,7 @@ try {
     let pixelMap = createPixelMap(colors,
         InitializationOptions(Size(2, 2), editable: true, pixelFormat: PixelMapFormat.Rgba8888))
     let data = createData(MIMETYPE_PIXELMAP, PasteDataValueType.PixelMapValue(pixelMap))
-    let primary = data.getPrimaryPixelMap()
+    let primary = data.getPrimaryPixelMap() // 没有 PixelMap 内容时会抛出 BusinessException，由下方 catch 捕获
     Hilog.info(0, "test", "PixelMap width: ${primary.getImageInfo().size.width}")
 } catch (e: BusinessException) {
     Hilog.error(0, "test", "Code: ${e.code}, message: ${e.message}")
@@ -1005,13 +1005,15 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 | localOnly | Bool | 是 | 配置剪贴板内容是否为“仅在本地”，true表示仅在本地有效，false表示允许跨设备传输。默认值为false。其值会被shareOption属性覆盖，推荐使用[ShareOption](#enum-shareoption)属性。 |
 | shareOption | [ShareOption](#enum-shareoption) | 是 | 指示剪贴板数据可以粘贴到的范围，默认值为 ShareOption.Localdevice。与localOnly属性互斥，设置shareOption会影响localOnly的实际值。 |
 
+> 说明：构造 PasteDataProperty 时必须显式传入全部 5 个参数，未提供构造参数默认值；上表中的“默认值”描述的是对应属性在 setProperty 前的初始语义，不是可省略的构造参数默认值。
+
 ## class PasteDataRecord
 
 ```cangjie
 public class PasteDataRecord {}
 ```
 
-**功能：** 对于剪贴板中内容记录的抽象定义，称之为条目。剪贴板内容部分由一个或者多个条目构成，例如一条文本内容、一份HTML、一个URI或者一个PixelMap。PasteDataRecord 只能通过 createRecord 或 PasteData 的 getRecord 获取，不能直接构造。默认数据类型由 mimeType 表示，其它类型通过 getTypes 查询、getData 读取；可通过 addEntry 向记录中添加额外类型。
+**功能：** 对于剪贴板中内容记录的抽象定义，称之为条目。剪贴板内容部分由一个或者多个条目构成，例如一条文本内容、一份HTML、一个URI或者一个PixelMap。PasteDataRecord 只能通过 createRecord 或 PasteData 的 getRecord 获取，不能直接构造。默认数据类型由 mimeType 表示，其它类型通过 getTypes 查询、getData 读取；可通过 addEntry 向记录中添加额外类型。PasteDataRecord 的默认数据类型在创建时确定，mimeType 为只读属性；创建后不支持修改默认数据类型。addEntry 只能添加额外类型，不会改变默认数据类型，如需指定默认类型，应在创建 PasteDataRecord 时传入正确的 MIME 类型。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1059,8 +1061,8 @@ public func addEntry(mimeType: String, value: PasteDataValueType): Unit
 
 import kit.BasicServicesKit.*
 
-let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
-record.addEntry(MIMETYPE_TEXT_HTML, StringValue("<p>html text</p>"))
+let record = createRecord(MIMETYPE_TEXT_PLAIN, PasteDataValueType.StringValue("plain text"))
+record.addEntry(MIMETYPE_TEXT_HTML, PasteDataValueType.StringValue("<p>html text</p>"))
 ```
 
 ### func getTypes()
@@ -1088,7 +1090,7 @@ public func getTypes(): Array<String>
 
 import kit.BasicServicesKit.*
 
-let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let record = createRecord(MIMETYPE_TEXT_PLAIN, PasteDataValueType.StringValue("plain text"))
 let types = record.getTypes()
 ```
 
@@ -1098,7 +1100,7 @@ let types = record.getTypes()
 public func getData(mimeType: String, callback: AsyncCallback<PasteDataValueType>): Unit
 ```
 
-**功能：** 从 PasteDataRecord 中读取指定类型的数据。如果 PasteDataRecord 中不存在指定的 MIME 类型，回调的 err 和 data 均为 None。
+**功能：** 从 PasteDataRecord 中读取指定类型的数据，结果通过回调函数异步返回。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1120,7 +1122,7 @@ import kit.BasicServicesKit.*
 import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
-let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let record = createRecord(MIMETYPE_TEXT_PLAIN, PasteDataValueType.StringValue("plain text"))
 let callback: AsyncCallback<PasteDataValueType> = {
     err: Option<BusinessException>, data: Option<PasteDataValueType> => match (err) {
         case Some(e) => Hilog.error(0, "test", "getData failed. Code: ${e.code}")
@@ -1343,7 +1345,7 @@ public func hasDataType(mimeType: String): Bool
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码说明文档](../cj-errorcode-universal.md)和[剪贴板错误码](./cj-errorcode-pasteboard.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[剪贴板错误码](./cj-errorcode-pasteboard.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
