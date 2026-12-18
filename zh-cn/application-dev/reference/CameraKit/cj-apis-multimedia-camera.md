@@ -4601,12 +4601,12 @@ public prop metadataObjectType: MetadataObjectType
 ### prop timestamp
 
 ```cangjie
-public prop timestamp: Int32
+public prop timestamp: Int64
 ```
 
 **功能：** 时间戳，单位为纳秒。
 
-**类型：** Int32
+**类型：** Int64
 
 **读写能力：** 只读
 
