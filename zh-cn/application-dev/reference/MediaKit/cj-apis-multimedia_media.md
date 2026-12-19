@@ -6087,12 +6087,12 @@ public class EncoderInfo {}
 ### prop bitRate
 
 ```cangjie
-public mut prop bitRate: ?Range
+public mut prop bitRate: ?EncoderInfoRange
 ```
 
 **功能：** 比特率，包含该编码器的最大和最小值。单位为比特每秒（bit/s）。
 
-**类型：** ?[Range](#class-range)
+**类型：** ?[EncoderInfoRange](#class-encoderinforange)
 
 **读写能力：** 可读写
 
@@ -6103,12 +6103,12 @@ public mut prop bitRate: ?Range
 ### prop channels
 
 ```cangjie
-public mut prop channels: ?Range
+public mut prop channels: ?EncoderInfoRange
 ```
 
 **功能：** 音频采集声道数，包含声道数的最大和最小值，仅音频编码器拥有。
 
-**类型：** ?[Range](#class-range)
+**类型：** ?[EncoderInfoRange](#class-encoderinforange)
 
 **读写能力：** 可读写
 
@@ -6135,12 +6135,12 @@ public mut prop encoderType: String
 ### prop frameRate
 
 ```cangjie
-public mut prop frameRate: ?Range
+public mut prop frameRate: ?EncoderInfoRange
 ```
 
 **功能：** 视频帧率，包含帧率的最大和最小值，仅视频编码器拥有。单位为帧率（FPS）。
 
-**类型：** ?[Range](#class-range)
+**类型：** ?[EncoderInfoRange](#class-encoderinforange)
 
 **读写能力：** 可读写
 
@@ -6151,12 +6151,12 @@ public mut prop frameRate: ?Range
 ### prop height
 
 ```cangjie
-public mut prop height: ?Range
+public mut prop height: ?EncoderInfoRange
 ```
 
 **功能：** 视频帧的高度，包含高度的最大和最小值，仅视频编码器拥有。单位为像素（px）。
 
-**类型：** ?[Range](#class-range)
+**类型：** ?[EncoderInfoRange](#class-encoderinforange)
 
 **读写能力：** 可读写
 
@@ -6199,12 +6199,12 @@ public mut prop sampleRate: ?Array<Int32>
 ### prop width
 
 ```cangjie
-public mut prop width: ?Range
+public mut prop width: ?EncoderInfoRange
 ```
 
 **功能：** 视频帧的宽度，包含宽度的最大和最小值，仅视频编码器拥有。单位为像素（px）。
 
-**类型：** ?[Range](#class-range)
+**类型：** ?[EncoderInfoRange](#class-encoderinforange)
 
 **读写能力：** 可读写
 
@@ -6663,10 +6663,10 @@ try {
 
 ```
 
-## class Range
+## class EncoderInfoRange
 
 ```cangjie
-public class Range {}
+public class EncoderInfoRange {}
 ```
 
 **功能：** 表示一个类型的范围。

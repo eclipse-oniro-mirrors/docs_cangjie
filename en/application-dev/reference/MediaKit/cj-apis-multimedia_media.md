@@ -6092,12 +6092,12 @@ public class EncoderInfo {}
 ### prop bitRate
 
 ```cangjie
-public mut prop bitRate: ?Range
+public mut prop bitRate: ?EncoderInfoRange
 ```
 
 **Function:** Bit rate, including the maximum and minimum values of the encoder. The unit is bit/s.
 
-**Type:** ?[Range](#class-range)
+**Type:** ?[EncoderInfoRange](#class-encoderinforange)
 
 **Read/Write Capability:** Readable and Writable
 
@@ -6108,12 +6108,12 @@ public mut prop bitRate: ?Range
 ### prop channels
 
 ```cangjie
-public mut prop channels: ?Range
+public mut prop channels: ?EncoderInfoRange
 ```
 
 **Function:** Number of audio collection channels, including the maximum and minimum values of the number of channels. Only audio encoders have this property.
 
-**Type:** ?[Range](#class-range)
+**Type:** ?[EncoderInfoRange](#class-encoderinforange)
 
 **Read/Write Capability:** Readable and Writable
 
@@ -6140,12 +6140,12 @@ public mut prop encoderType: String
 ### prop frameRate
 
 ```cangjie
-public mut prop frameRate: ?Range
+public mut prop frameRate: ?EncoderInfoRange
 ```
 
 **Function:** Video frame rate, including the maximum and minimum values of the frame rate. Only video encoders have this property. The unit is frames per second (FPS).
 
-**Type:** ?[Range](#class-range)
+**Type:** ?[EncoderInfoRange](#class-encoderinforange)
 
 **Read/Write Capability:** Readable and Writable
 
@@ -6156,12 +6156,12 @@ public mut prop frameRate: ?Range
 ### prop height
 
 ```cangjie
-public mut prop height: ?Range
+public mut prop height: ?EncoderInfoRange
 ```
 
 **Function:** Video frame height, including the maximum and minimum values of the height. Only video encoders have this property. The unit is pixels (px).
 
-**Type:** ?[Range](#class-range)
+**Type:** ?[EncoderInfoRange](#class-encoderinforange)
 
 **Read/Write Capability:** Readable and Writable
 
@@ -6204,12 +6204,12 @@ public mut prop sampleRate: ?Array<Int32>
 ### prop width
 
 ```cangjie
-public mut prop width: ?Range
+public mut prop width: ?EncoderInfoRange
 ```
 
 **Function:** Video frame width, including the maximum and minimum values of the width. Only video encoders have this property. The unit is pixels (px).
 
-**Type:** ?[Range](#class-range)
+**Type:** ?[EncoderInfoRange](#class-encoderinforange)
 
 **Read/Write Capability:** Readable and Writable
 
@@ -6668,10 +6668,10 @@ try {
 
 ```
 
-## class Range
+## class EncoderInfoRange
 
 ```cangjie
-public class Range {}
+public class EncoderInfoRange {}
 ```
 
 **Function:** Represents the range of a type.
