@@ -1292,7 +1292,7 @@ class WebView {
     let webController = WebviewController()
     func build() {
         Column(space: 10) {
-            Button("accessBackward").onClick(
+            Button("accessForward").onClick(
                 {
                     evt =>
                         try {
@@ -1568,7 +1568,7 @@ class EntryView {
 public static func customizeSchemes(schemes: Array<WebCustomScheme>): Unit
 ```
 
-**Function:** Grants the cross-origin request and fetch request permissions for custom protocols to the web kernel. When the Web performs a cross-origin fetch of a custom protocol, the fetch request can be intercepted by the onInterceptRequest event, so that developers can further process the request. It is recommended to call this API before any **Web** component is initialized.
+**Function:** Grants the cross-origin request and fetch request permissions for custom protocols to the web kernel. When the Web performs a cross-origin fetch of a custom protocol, the fetch request can be intercepted by the [onInterceptRequest](../arkui-cj/cj-web-web.md) event, so that developers can further process the request. It is recommended to call this API before any **Web** component is initialized.
 
 **System Capability:** SystemCapability.Web.Webview.Core
 
@@ -2208,10 +2208,10 @@ class EntryView {
     let webController = WebviewController()
     func build() {
         Column(space: 10) {
-            Button("getOriginalUrl")
+            Button("getPageHeight")
             .onClick {
                 evt =>
-                Hilog.info(0, "cangjieTest", "getOriginalUrl")
+                Hilog.info(0, "cangjieTest", "getPageHeight")
                 let height = webController.getPageHeight()
             }.width(400.px).height(150.px)
         }
@@ -3094,7 +3094,7 @@ class EntryView {
                     AppLog.info("refresh")
                     webController.refresh()
                 }.width(400.px).height(150.px)
-                Button("proxy").onClick {
+                Button("registerJavaScriptProxy").onClick {
                     evt =>
                     AppLog.info("registerJavaScriptProxy")
                     let funcA1 = {
@@ -3143,9 +3143,9 @@ class EntryView {
                     AppLog.info("deleteJavaScriptRegister")
                     webController.deleteJavaScriptRegister("testObjA")
                 }.width(400.px).height(150.px)
-                Button("runProxy").onClick {
+                Button("runJavaScript").onClick {
                     evt =>
-                    AppLog.info("runProxy")
+                    AppLog.info("runJavaScript")
                     webController.runJavaScript("testObjA.testFunA2('someData')", callback)
                     webController.runJavaScript("testObjB.testFunB2('someData')", callback)
                 }.width(400.px).height(150.px)
@@ -3472,7 +3472,7 @@ class WebView {
     let webController = WebviewController()
     func build() {
         Column(space: 10) {
-            Button("zoomOut").onClick(
+            Button("requestFocus").onClick(
                 {
                     evt =>
                         try {

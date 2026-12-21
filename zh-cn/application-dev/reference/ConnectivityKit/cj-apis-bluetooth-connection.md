@@ -486,7 +486,7 @@ public func setDevicePinCode(deviceId: String, code: String, callback: AsyncCall
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |deviceId|String|是|-|蓝牙设备地址。示例中的地址需替换为实际获取到的设备地址。|
-|code|String|是|-|用户输入的配对 PIN 码。|
+|code|String|是|-|用户输入的配对 PIN 码，该字符串的字符个数范围为(0, 16]， 例如：“12345”。|
 |callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit\>|是|-|操作结果回调。成功时 error 为 None、data 为 Some(())；失败时 error 为 BusinessException、data 为 None。|
 
 **异常：**

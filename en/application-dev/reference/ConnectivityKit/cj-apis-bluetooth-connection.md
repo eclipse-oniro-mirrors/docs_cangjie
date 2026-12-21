@@ -486,7 +486,7 @@ public func setDevicePinCode(deviceId: String, code: String, callback: AsyncCall
 |Name|Type|Mandatory|Default Value|Description|
 |:---|:---|:---|:---|:---|
 |deviceId|String|Yes|-|Bluetooth device address. Replace the example address with an address obtained from the device APIs.|
-|code|String|Yes|-|Pairing PIN entered by the user.|
+|code|String|Yes|-|Pairing PIN entered by the user. The character count range is (0, 16], for example: "12345".|
 |callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Unit\>|Yes|-|Operation-result callback. On success, error is None and data is Some(()). On failure, error contains a BusinessException and data is None.|
 
 **Exceptions:**

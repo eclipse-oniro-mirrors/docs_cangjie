@@ -1441,7 +1441,7 @@ class WebView {
     let webController = WebviewController()
     func build() {
         Column(space: 10) {
-            Button("accessBackward").onClick(
+            Button("accessForward").onClick(
                 {
                     evt =>
                         try {
@@ -1754,7 +1754,7 @@ class WebView {
 public static func customizeSchemes(schemes: Array<WebCustomScheme>): Unit
 ```
 
-**功能：** 向 Web 内核注册自定义协议的跨域请求和抓取请求权限。当 Web 发起自定义协议的跨域抓取时，抓取请求可被 onInterceptRequest 事件拦截，开发者可进一步处理该请求。建议在任何 Web 组件初始化之前调用该接口。
+**功能：** 向 Web 内核注册自定义协议的跨域请求和抓取请求权限。当 Web 发起自定义协议的跨域抓取时，抓取请求可被 [onInterceptRequest](../arkui-cj/cj-web-web.md) 事件拦截，开发者可进一步处理该请求。建议在任何 Web 组件初始化之前调用该接口。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2309,10 +2309,10 @@ class WebView {
     let webController = WebviewController()
     func build() {
         Column(space: 10) {
-            Button("getOriginalUrl").onClick(
+            Button("getPageHeight").onClick(
                 {
                     evt =>
-                        Hilog.info(0, "cangjieTest", "getOriginalUrl")
+                        Hilog.info(0, "cangjieTest", "getPageHeight")
                         let height = webController.getPageHeight()
                 }
             ).width(400.px).height(150.px)
@@ -3298,7 +3298,7 @@ class WebView {
                             webController.reload()
                     }
                 ).width(400.px).height(150.px)
-                Button("proxy").onClick(
+                Button("registerJavaScriptProxy").onClick(
                     {
                         evt =>
                             Hilog.info(0, "test", "registerJavaScriptProxy")
@@ -3344,10 +3344,10 @@ class WebView {
                             }
                     }
                 ).width(400.px).height(150.px)
-                Button("runProxy").onClick(
+                Button("runJavaScript").onClick(
                     {
                         evt =>
-                            Hilog.info(0, "test", "runProxy")
+                            Hilog.info(0, "test", "runJavaScript")
                             webController.runJavaScript("testObjA.testFunA2('someData')", callback)
                             webController.runJavaScript("testObjB.testFunB2('someData')", callback)
                     }
@@ -3613,7 +3613,7 @@ class WebView {
     let webController = WebviewController()
     func build() {
         Column(space: 10) {
-            Button("zoomOut").onClick(
+            Button("requestFocus").onClick(
                 {
                     evt =>
                         try {

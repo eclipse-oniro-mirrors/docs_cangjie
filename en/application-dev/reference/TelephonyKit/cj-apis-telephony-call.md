@@ -72,10 +72,10 @@ The formatted phone number will be a standard numeric string, e.g., "138 xxxx xx
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types; |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Operation failed. Cannot connect to service. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -129,10 +129,10 @@ The phone number to be formatted must match the provided country code. For examp
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types; |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Operation failed. Cannot connect to service. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -176,7 +176,7 @@ public static func getCallState(): CallState
 
   | Error Code ID | Error Message |
   | :---- | :--- |
-  | 8300001 | Parameter error. |
+  | 8300001 | The input parameter value is out of range. |
 
 **Example:**
 
@@ -300,10 +300,10 @@ public static func isEmergencyPhoneNumber(phoneNumber: String, options!: Emergen
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types; |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Operation failed. Cannot connect to service. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -348,10 +348,10 @@ public static func makeCall(phoneNumber: String): Unit
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types; |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Operation failed. Cannot connect to service. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -397,10 +397,10 @@ public static func makeCall(context: UIAbilityContext, phoneNumber: String): Uni
   | Error Code ID | Error Message |
   | :---- | :--- |
   | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types; |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Operation failed. Cannot connect to service. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error code. |
+  | 8300999 | Internal error. |
 
 **Example:**
 

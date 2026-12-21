@@ -45,7 +45,7 @@ public func sppListen(name: String, options: SppOptions, callback: AsyncCallback
 
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-|name|String|Yes|-|Service name.|
+|name|String|Yes|-|Service name. The character count range is [0, 256].|
 |options|[SppOptions](#class-sppoptions)|Yes|-|Listening parameters.|
 |callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallback)\<Int32>|Yes|-|Callback function. Returns the server socket ID on success. The valid value is a non-negative integer.|
 

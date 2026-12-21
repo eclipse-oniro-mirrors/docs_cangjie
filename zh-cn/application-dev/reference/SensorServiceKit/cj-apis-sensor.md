@@ -3304,7 +3304,7 @@ public func getGeomagneticInfo(locationOptions: LocationOptions, timeMillis: Int
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 |:--- |:--- |:--- |:--- |:--- |
 | locationOptions | [LocationOptions](#class-locationoptions) | 是 | - | 地理位置信息，包括经度、纬度和海拔高度。 |
-| timeMillis | Int64 | 是 | - | 获取磁偏角的时间，unix时间戳，单位毫秒。 |
+| timeMillis | Int64 | 是 | - | 获取磁偏角的时间，unix时间戳，表示自1970-01-01 00:00:00 UTC以来的毫秒数。单位：ms（毫秒）。取值范围：正整数。|
 | callback | AsyncCallback\<[GeomagneticResponse](#class-geomagneticresponse)\> | 是 | - | 回调函数，返回地磁场信息。 |
 
 **异常：**
@@ -3453,7 +3453,7 @@ public func getAngleVariation(currentRotationMatrix: Array<Float32>, preRotation
 |:--- |:--- |:--- |:--- |:--- |
 | currentRotationMatrix | Array\<Float32> | 是 | - | 当前旋转矩阵。 |
 | preRotationMatrix | Array\<Float32> | 是 | - | 相对旋转矩阵。 |
-| callback | AsyncCallback\<Array\<Float32>> | 是 | - | 回调函数，返回绕z、x、y轴方向的旋转角度。 |
+| callback | AsyncCallback\<Array\<Float32>> | 是 | - | 回调函数，返回绕z、x、y轴方向的旋转角度，单位：°（度）。|
 
 **异常：**
 

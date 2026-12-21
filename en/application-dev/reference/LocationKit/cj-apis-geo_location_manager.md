@@ -3065,7 +3065,7 @@ public func offLocationChange(callback!: ?Callback1Argument<Location> = None): U
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Location\> | No | None | **Named parameter.** Callback for which the subscription is to be canceled. If this parameter is not specified, all subscriptions are canceled. |
+| callback | ?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Location\> | No | None | **Named parameter.** This callback must be the same as the callback passed in to onLocationChange; otherwise, the unsubscription fails. If this parameter is not specified, all subscriptions are canceled. |
 
 **Exceptions:**
 

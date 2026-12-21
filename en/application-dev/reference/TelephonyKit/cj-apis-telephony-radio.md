@@ -44,9 +44,7 @@ public func getISOCountryCodeForNetworkSync(slotId: Int32): String
 
 | Type | Description |
 | :--- | :--- |
-| String | Returns the ISO country code of the country where the registered network is located, for example, CN (China). If the device is not registered with any network, an empty string is returned. |
-
-An invalid slot ID returns an empty string. An empty string means that no network country code is available; it does not distinguish between an unregistered network, an invalid slot, and other causes.
+| String | Returns the ISO country code of the country where the registered network is located, for example, CN (China). If the device is not registered with any network or the slot ID is invalid, an empty string is returned, indicating that no network country code is available. This does not distinguish between an unregistered network, an invalid slot, and other causes. |
 
 **Example:**
 
@@ -89,10 +87,10 @@ public func getNetworkSelectionMode(slotId: Int32, callback: AsyncCallback<Netwo
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -145,10 +143,10 @@ public func getNetworkState(slotId: Int32, callback: AsyncCallback<NetworkState>
   | Error Code ID | Error Message |
   | :--- | :--- |
   | 201 | Permission denied. |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -201,10 +199,10 @@ public func getNetworkState(callback: AsyncCallback<NetworkState>): Unit
   | Error Code ID | Error Message |
   | :--- | :--- |
   | 201 | Permission denied. |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -254,10 +252,10 @@ public func getPrimarySlotId(callback: AsyncCallback<Int32>): Unit
 
   | Error Code ID | Error Message |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **Example:**
 
@@ -306,9 +304,7 @@ public func getRadioTechSync(slotId: Int32): NetworkRadioTech
 
 | Type | Description |
 | :--- | :--- |
-| [NetworkRadioTech](#class-networkradiotech) | Returns the currently connected CS domain and PS domain technologies. The CS domain is the circuit switched domain, and the PS domain is the packet switched domain. |
-
-In the current version, an invalid slot ID or a failed radio technology query returns an object with both csRadioTech and psRadioTech set to RadioTechnologyUnknown, rather than reporting these query failures through a business exception. This value can also indicate an unknown technology and does not identify a specific error.
+| [NetworkRadioTech](#class-networkradiotech) | Returns the CS domain and PS domain radio access technologies for the SIM card in the specified slot. The CS domain is the circuit switched domain, and the PS domain is the packet switched domain. In the current version, an invalid slot ID or a failed radio technology query (including permission denial) returns an object with both csRadioTech and psRadioTech set to RadioTechnologyUnknown, rather than reporting these query failures through a business exception. |
 
 **Example:**
 
@@ -587,7 +583,7 @@ public class SignalInformation {}
 public mut prop dBm: Int32
 ```
 
-**Description:** Network signal strength. The value range is [-140, 140].
+**Description:** Network signal strength. The value range is [-140, 140], and the corresponding [signalLevel](#prop-signallevel) range is [0, 5]. An out-of-range value returns an error.
 
 **Type:** Int32
 
@@ -603,7 +599,7 @@ public mut prop dBm: Int32
 public mut prop signalLevel: Int32
 ```
 
-**Description:** Network signal strength level. The value range is [0, 5].
+**Description:** Network signal strength level. The value range is [0, 5], and the corresponding [dBm](#prop-dbm) range is [-140, 140]. An out-of-range value returns an error.
 
 **Type:** Int32
 

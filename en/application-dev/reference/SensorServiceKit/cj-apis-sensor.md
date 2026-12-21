@@ -3254,7 +3254,7 @@ public func getGeomagneticInfo(locationOptions: LocationOptions, timeMillis: Int
 | Parameter Name   | Type                                                                      | Required | Default | Description                                                              |
 |:---------------- |:------------------------------------------------------------------------- |:-------- |:------- |:----------------------------------------------------------------------- |
 | locationOptions  | [LocationOptions](#class-locationoptions)                                 | Yes      | -       | Geographic location, including the longitude, latitude, and altitude.   |
-| timeMillis       | Int64                                                                     | Yes      | -       | Time when the magnetic declination is obtained. The value is a Unix timestamp, in ms. |
+| timeMillis       | Int64                                                                     | Yes      | -       | Time when the magnetic declination is obtained. The value is a Unix timestamp, indicating the number of milliseconds since 1970-01-01 00:00:00 UTC. Unit: ms (millisecond). Value range: positive integer. |
 | callback         | AsyncCallback\<[GeomagneticResponse](#class-geomagneticresponse)\>        | Yes      | -       | Callback used to return the geomagnetic field.                           |
 
 **Exceptions:**

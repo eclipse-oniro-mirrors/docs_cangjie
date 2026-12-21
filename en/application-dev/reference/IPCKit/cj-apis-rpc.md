@@ -2795,7 +2795,7 @@ public func writeByte(val: Int8): Unit
 
 | Parameter | Type | Required | Default | Description                     |
 | :-------- | :--- | :------- | :------ | :------------------------------ |
-| val       | Int8 | Yes      | -       | The byte value to write.        |
+| val       | Int8 | Yes      | -       | The byte value to write. Value range: [0, 255]. When the value exceeds this range, it is automatically truncated to 8 bits, which may cause data precision loss. Check the value range before passing it in.        |
 
 **Exceptions:**
 
@@ -2838,7 +2838,7 @@ public func writeByteArray(byteArray: Array<Int8>): Unit
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| byteArray | Array\<Int8> | Yes | - | The byte array to be written. |
+| byteArray | Array\<Int8> | Yes | - | The byte array to be written, used for batch transmission of byte sequence data. The array cannot be empty. The value range of each element is [0, 255]. Values exceeding this range may cause data truncation. |
 
 **Exceptions:**
 
@@ -2883,7 +2883,7 @@ public func writeChar(val: UInt8): Unit
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| val | UInt8 | Yes | - | The single character value to be written. |
+| val | UInt8 | Yes | - | The single character value to be written. Value range: [0, 65535], corresponding to the Unicode character encoding range. Values exceeding this range may cause character encoding exceptions. |
 
 **Exceptions:**
 
@@ -3201,7 +3201,7 @@ public func writeInt(val: Int32): Unit
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| val | Int32 | Yes | - | The integer value to be written. |
+| val | Int32 | Yes | - | The integer value to be written. Value range: [-2^31, 2^31-1]. Suitable for transmitting standard integer data (such as counters, index values, and configuration parameters). Values exceeding this range will cause data truncation or write failure. For small-range values (0-255 or -128-127), use writeByte for better efficiency. For small-range integers (-32768-32767), use writeShort. For large integers, use writeLong. |
 
 **Exceptions:**
 
@@ -3244,7 +3244,7 @@ public func writeIntArray(intArray: Array<Int32>): Unit
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| intArray | Array\<Int32> | Yes | - | The integer array to be written. |
+| intArray | Array\<Int32> | Yes | - | The integer array to be written. Value range of array elements: [-2^31, 2^31-1]. Values exceeding this range will cause data truncation or write failure. |
 
 **Exceptions:**
 
@@ -3334,7 +3334,7 @@ public func writeLong(val: Int64): Unit
 
 | Parameter | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| val | Int64 | Yes | - | The long integer value to be written. |
+| val | Int64 | Yes | - | The long integer value to be written. Value range: [-2^63, 2^63-1]. Values exceeding this range will cause data truncation or write failure. Select an appropriate type (writeByte/writeShort/writeInt/writeLong) based on the value range to improve transmission efficiency. |
 
 **Exceptions:**
 
@@ -3651,7 +3651,7 @@ public func writeShort(val: Int16): Unit
 
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| val | Int16 | Yes | - | The short integer value to be written. |
+| val | Int16 | Yes | - | The short integer value to be written. Value range: [-2^15, 2^15-1]. Suitable for transmitting small-range integer data (such as port numbers and identifier IDs). Values exceeding this range will cause data truncation or write failure. For the range 0-255, use writeByte. For standard integers, use writeInt. For large integers, use writeLong. |
 
 **Exceptions:**
 

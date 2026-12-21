@@ -328,7 +328,7 @@ createSoundPool(3, rendererInfo, callback)
 public class AVDataSrcDescriptor {
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
     )
 }
 ```
@@ -342,12 +342,12 @@ public class AVDataSrcDescriptor {
 ### prop callback
 
 ```cangjie
-public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
+public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
 ```
 
 **功能：** 用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。
 
-**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>
+**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array<UInt8>, UInt32, Int64, Int32>
 
 **读写能力：** 可读写
 
@@ -371,12 +371,12 @@ public mut prop fileSize: Int64
 
 **起始版本：** 26.1.0
 
-### init(Int64, Callback3ArgumentWithReturn\<ArrayBuffer, UInt32, Int64, Int32>)
+### init(Int64, Callback3ArgumentWithReturn\<Array<UInt8>, UInt32, Int64, Int32>)
 
 ```cangjie
 public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
     )
 ```
 
@@ -391,7 +391,7 @@ public init(
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |fileSize|Int64|是|-|待播放文件大小（字节），-1代表大小未知。如果fileSize设置为-1，播放模式类似于直播，不能进行seek及setSpeed操作，不能设置loop属性，因此不能重新播放。|
-|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
+|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array<UInt8>, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
 
 **示例：**
 
@@ -401,14 +401,13 @@ public init(
 // index.cj
 
 import kit.MediaKit.AVDataSrcDescriptor
-import kit.CangjieKit.ArrayBuffer
 import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback3ArgumentWithReturn
 import kit.PerformanceAnalysisKit.Hilog
 
-class DataSourceCallback <: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> {
+class DataSourceCallback <: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> {
     public init() {}
-    public open func invoke(err: ?BusinessException, buffer: ArrayBuffer, length: UInt32, pos: Int64): Int32 {
+    public open func invoke(err: ?BusinessException, buffer: Array<UInt8>, length: UInt32, pos: Int64): Int32 {
         if (let Some(e) <- err) {
             Hilog.error(0, "MediaDemo", e.message)
             return -2
@@ -695,7 +694,7 @@ public class AVMetadata {}
 public mut prop album: ?String
 ```
 
-**功能：** 专辑的标题。不支持AVRecorder设置该属性。
+**功能：** 专辑的标题
 
 **类型：** ?String
 
@@ -711,7 +710,7 @@ public mut prop album: ?String
 public mut prop albumArtist: ?String
 ```
 
-**功能：** 专辑的艺术家。不支持AVRecorder设置该属性。
+**功能：** 专辑的艺术家
 
 **类型：** ?String
 
@@ -727,7 +726,7 @@ public mut prop albumArtist: ?String
 public mut prop artist: ?String
 ```
 
-**功能：** 媒体资源的艺术家。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的艺术家
 
 **类型：** ?String
 
@@ -743,7 +742,7 @@ public mut prop artist: ?String
 public mut prop author: ?String
 ```
 
-**功能：** 媒体资源的作者。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的作者
 
 **类型：** ?String
 
@@ -759,7 +758,7 @@ public mut prop author: ?String
 public mut prop composer: ?String
 ```
 
-**功能：** 媒体资源的作曲家。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的作曲家
 
 **类型：** ?String
 
@@ -791,7 +790,7 @@ public mut prop customInfo: ?HashMap<String, String>
 public mut prop dateTime: ?String
 ```
 
-**功能：** 媒体资源的创建时间。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的创建时间
 
 **类型：** ?String
 
@@ -807,7 +806,7 @@ public mut prop dateTime: ?String
 public mut prop dateTimeFormat: ?String
 ```
 
-**功能：** 媒体资源的创建时间，按YYYY-MM-DD HH:mm:ss格式输出。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的创建时间，按YYYY-MM-DD HH:mm:ss格式输出
 
 **类型：** ?String
 
@@ -823,7 +822,7 @@ public mut prop dateTimeFormat: ?String
 public mut prop duration: ?String
 ```
 
-**功能：** 媒体资源的时长。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的时长
 
 **类型：** ?String
 
@@ -855,7 +854,7 @@ public mut prop genre: ?String
 public mut prop hasAudio: ?String
 ```
 
-**功能：** 媒体资源是否包含音频。不支持AVRecorder设置该属性。
+**功能：** 媒体资源是否包含音频
 
 **类型：** ?String
 
@@ -871,7 +870,7 @@ public mut prop hasAudio: ?String
 public mut prop hasVideo: ?String
 ```
 
-**功能：** 媒体资源是否包含视频。不支持AVRecorder设置该属性。
+**功能：** 媒体资源是否包含视频
 
 **类型：** ?String
 
@@ -887,7 +886,7 @@ public mut prop hasVideo: ?String
 public mut prop hdrType: ?HdrType
 ```
 
-**功能：** 媒体资源的HDR类型。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的HDR类型
 
 **类型：** ?[HdrType](#enum-hdrtype)
 
@@ -919,7 +918,7 @@ public mut prop location: ?Location
 public mut prop mimeType: ?String
 ```
 
-**功能：** 媒体资源的mime类型。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的mime类型
 
 **类型：** ?String
 
@@ -935,7 +934,7 @@ public mut prop mimeType: ?String
 public mut prop sampleRate: ?String
 ```
 
-**功能：** 音频的采样率，单位为赫兹（Hz）。不支持AVRecorder设置该属性。
+**功能：** 音频的采样率，单位为赫兹（Hz）
 
 **类型：** ?String
 
@@ -951,7 +950,7 @@ public mut prop sampleRate: ?String
 public mut prop title: ?String
 ```
 
-**功能：** 媒体资源的标题。当前版本为只读参数。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的标题。
 
 **类型：** ?String
 
@@ -967,7 +966,7 @@ public mut prop title: ?String
 public mut prop trackCount: ?String
 ```
 
-**功能：** 媒体资源的轨道数量。不支持AVRecorder设置该属性。
+**功能：** 媒体资源的轨道数量
 
 **类型：** ?String
 
@@ -983,7 +982,7 @@ public mut prop trackCount: ?String
 public mut prop videoHeight: ?String
 ```
 
-**功能：** 视频的高度，单位为像素（px）。不支持AVRecorder设置该属性。
+**功能：** 视频的高度，单位为像素（px）
 
 **类型：** ?String
 
@@ -1015,7 +1014,7 @@ public mut prop videoOrientation: ?String
 public mut prop videoWidth: ?String
 ```
 
-**功能：** 视频的宽度，单位为像素（px）。不支持AVRecorder设置该属性。
+**功能：** 视频的宽度，单位为像素（px）
 
 **类型：** ?String
 
@@ -1180,7 +1179,7 @@ public class AVPlayer {}
 public mut prop audioInterruptMode: ?InterruptMode
 ```
 
-**功能：** 音频焦点模型，默认ShareMode，动态属性。 只允许在prepared、playing、paused或completed状态下设置。 在第一次调用play()之前设置， 以便此后中断模式生效。 音频焦点事件：设置audioInterruptMode后，当多个音视频资源同时播放时，会根据音频焦点模型触发audioInterrupt事件。
+**功能：** 音频焦点模型，默认ShareMode，动态属性。只允许在prepared、playing、paused或completed状态下设置。在第一次调用play()之前设置，以便此后中断模式生效。音频焦点事件：设置audioInterruptMode后，当多个音视频资源同时播放时，会根据音频焦点模型触发audioInterrupt事件。
 
 **类型：** ?InterruptMode
 
@@ -1196,7 +1195,7 @@ public mut prop audioInterruptMode: ?InterruptMode
 public mut prop audioRendererInfo: ?AudioRendererInfo
 ```
 
-**功能：** 设置音频渲染信息。若媒体源包含视频，则usage默认值为StreamUsageMovie，否则usage默认值为StreamUsageMusic。rendererFlags默认值为0。若默认usage不满足需求，则须主动配置audio.AudioRendererInfo。 只允许在initialized状态下设置。 在第一次调用prepare()之前设置，以便音频渲染器信息在之后生效。 制约关系：- audioRendererInfo的usage变动时，会导致audioEffectMode恢复为默认值。 - 调用setLoudnessGain前需要设置audioRendererInfo，且usage参数必须是StreamUsageMusic、StreamUsageMovie或StreamUsageAudiobook。
+**功能：** 设置音频渲染信息。若媒体源包含视频，则usage默认值为StreamUsageMovie，否则usage默认值为StreamUsageMusic，rendererFlags默认值为0。若默认usage不满足需求，则须主动配置AudioRendererInfo。只允许在initialized状态下设置，并在第一次调用prepare()之前设置，以便音频渲染器信息在之后生效。制约关系：audioRendererInfo的usage变动时，会导致audioEffectMode恢复为默认值；调用setLoudnessGain前需要设置audioRendererInfo，且usage参数必须是StreamUsageMusic、StreamUsageMovie或StreamUsageAudiobook。
 
 **类型：** ?AudioRendererInfo
 
@@ -1228,7 +1227,7 @@ public prop currentTime: Int32
 public mut prop dataSrc: ?AVDataSrcDescriptor
 ```
 
-**功能：** 流式媒体资源描述，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 使用场景：应用播放从远端下载到本地的文件，在应用未下载完整音视频资源时，提前播放已获取的资源数据。若将已获取的资源数据写入到本地文件中，同时从本地文件中读取数据，即可实现边播边缓存的能力。 支持的视频格式（mp4、mpeg-ts、mkv）。 支持的音频格式（m4a、aac、mp3、ogg、wav、flac、amr、ape）。 使用示例： 假设用户正在从远端服务器获取音视频媒体文件，希望下载到本地的同时播放已经下载好的部分： 1.用户需要获取媒体文件的总大小size（单位为字节），获取不到时设置为-1。 2.用户需要实现回调函数func用于填写数据，如果size = -1，则func形式为：func(buffer: ArrayBuffer, length: number)，此时播放器只会按照顺序获取数据；否则func形式为：func(buffer: ArrayBuffer, length: number, pos: number)，播放器会按需跳转并获取数据。 3.用户设置AVDataSrcDescriptor {fileSize = size, callback = func}。 注意事项： 如果播放的是mp4/m4a格式用户需要保证moov字段（媒体信息字段）在mdat字段（媒体数据字段）之前，或者moov之前的字段小于10M，否则会导致解析失败无法播放。
+**功能：** 流式媒体资源描述，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 使用场景：应用播放从远端下载到本地的文件，在应用未下载完整音视频资源时，提前播放已获取的资源数据。若将已获取的资源数据写入到本地文件中，同时从本地文件中读取数据，即可实现边播边缓存的能力。 支持的视频格式（mp4、mpeg-ts、mkv）。 支持的音频格式（m4a、aac、mp3、ogg、wav、flac、amr、ape）。 使用示例： 假设用户正在从远端服务器获取音视频媒体文件，希望下载到本地的同时播放已经下载好的部分： 1.用户需要获取媒体文件的总大小size（单位为字节），获取不到时设置为-1。 2.用户需要实现回调函数func用于填写数据，如果size = -1，则func形式为：func(buffer: Array<UInt8>, length: number)，此时播放器只会按照顺序获取数据；否则func形式为：func(buffer: Array<UInt8>, length: number, pos: number)，播放器会按需跳转并获取数据。 3.用户设置AVDataSrcDescriptor {fileSize = size, callback = func}。 注意事项： 如果播放的是mp4/m4a格式用户需要保证moov字段（媒体信息字段）在mdat字段（媒体数据字段）之前，或者moov之前的字段小于10M，否则会导致解析失败无法播放。
 
 **类型：** ?[AVDataSrcDescriptor](#class-avdatasrcdescriptor)
 
@@ -2717,7 +2716,7 @@ public func onError(callback: Callback0Argument): Unit
   | 5400104 | Time out. |
   | 5400105 | Service died. |
   | 5400106 | Unsupported format. |
-  | 5410002 | Seek continuous unsupported. |
+  | 5410002 | Seek continuous is unsupported. |
   | 5411001 | IO can not find host. |
   | 5411002 | IO connection timeout. |
   | 5411003 | IO network abnormal. |
@@ -3500,8 +3499,7 @@ createAVPlayer { _, instance =>
 public func seek(timeMs: Int32, mode!: ?SeekMode = None): Unit
 ```
 
-**功能：** 跳转到指定播放位置，只能在prepared/playing/paused/completed状态调用，可以通过on('seekDone')事件确认是否生效。
-注意：
+**功能：** 跳转到指定播放位置，只能在prepared/playing/paused/completed状态调用，可以通过[onSeekDone](#func-onseekdonecallback1argumentint32)事件确认是否生效。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -3735,7 +3733,7 @@ createAVPlayer { _, instance =>
 public func setVolume(volume: Float32): Unit
 ```
 
-**功能：** 设置媒体播放音量，只能在prepared/playing/paused/completed状态调用，可以通过on('volumeChange')事件确认是否生效。
+**功能：** 设置媒体播放音量，只能在prepared/playing/paused/completed状态调用，可以通过[onVolumeChange](#func-onvolumechangecallback1argumentfloat32)事件确认是否生效。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -4862,7 +4860,7 @@ public mut prop audioSourceType: ?AudioSourceType
 public mut prop fileGenerationMode: ?FileGenerationMode
 ```
 
-**功能：** 创建媒体文件的模式，配合on('photoAssetAvailable')监听使用。
+**功能：** 创建媒体文件的模式。
 
 **类型：** ?[FileGenerationMode](#enum-filegenerationmode)
 
@@ -4926,7 +4924,7 @@ public mut prop profile: AVRecorderProfile
 public mut prop rotation: ?Int32
 ```
 
-**功能：** 录制的视频旋转角度，单位为度（°）。mp4格式支持0°、90°、180°和270°，默认值为0°。 建议使用[AVMetadata](#class-avmetadata).videoOrientation替代。 如果同时设置两个值，将会采用[AVMetadata](#class-avmetadata).videoOrientation。
+**功能：** 录制的视频旋转角度，单位为度（°）。mp4格式支持0°、90°、180°和270°，默认值为0°。
 
 **类型：** ?Int32
 
@@ -4996,7 +4994,7 @@ public init(
 |url|String|是|-|录制输出URL：fd://xx (fd number)，必要参数。|
 |audioSourceType|?[AudioSourceType](#enum-audiosourcetype)|否|None|**命名参数。** 选择录制的音频源类型。选择音频录制时必填。|
 |videoSourceType|?[VideoSourceType](#enum-videosourcetype)|否|None|**命名参数。** 选择录制的视频源类型。选择视频录制时必填。|
-|fileGenerationMode|?[FileGenerationMode](#enum-filegenerationmode)|否|None|**命名参数。** 创建媒体文件的模式，配合on('photoAssetAvailable')监听使用。|
+|fileGenerationMode|?[FileGenerationMode](#enum-filegenerationmode)|否|None|**命名参数。** 创建媒体文件的模式。|
 |metadata|?[AVMetadata](#class-avmetadata)|否|None|**命名参数。** 设置元数据信息。详细内容请参考 [AVMetadata](#class-avmetadata)。|
 |maxDuration|?Int32|否|None|**命名参数。** 设置录制的最大时长，单位为秒，有效值取值范围[1, 2^31-1]，无效输入会重置为最大值。录制到达设定时长后，录制会自动停止，并通过stateChange回调录制状态，[AVRecorderState](#enum-avrecorderstate) = 'stopped'，[StateChangeReason](#enum-statechangereason) = Background。|
 
@@ -5992,7 +5990,7 @@ public mut prop videoCodec: ?CodecMimeType
 public mut prop videoFrameHeight: ?Int32
 ```
 
-**功能：** 输出视频帧的高，单位为像素（px），下限为240，且不得大于源视频帧的高，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的高。
+**功能：** 输出视频帧的高，单位为像素（px），取值范围为[240, 2160]，且不得大于源视频帧的高，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的高。
 
 **类型：** ?Int32
 
@@ -6008,7 +6006,7 @@ public mut prop videoFrameHeight: ?Int32
 public mut prop videoFrameWidth: ?Int32
 ```
 
-**功能：** 输出视频帧的宽，单位为像素（px），下限为240，且不得大于源视频帧的宽，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的宽。
+**功能：** 输出视频帧的宽，单位为像素（px），取值范围为[240, 3840]，且不得大于源视频帧的宽，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的宽。
 
 **类型：** ?Int32
 
@@ -6047,8 +6045,8 @@ public init(
 |fileFormat|?[ContainerFormatType](#enum-containerformattype)|是|-|**命名参数。** 输出视频文件的封装格式，当前支持MP4（视频转码）与M4A（纯音频转码）。|
 |videoBitrate|?Int32|否|None|**命名参数。** 输出视频的码率，单位为比特率（bps）。默认码率按输出视频的分辨率设置，[240p, 480P]默认码率值为1Mbps，(480P, 720P]默认码率值为2Mbps，(720P, 1080P]默认码率值为4Mbps，1080P及以上默认值为8Mbps。|
 |videoCodec|?[CodecMimeType](#enum-codecmimetype)|否|None|**命名参数。** 输出视频的编码格式，当前仅支持AVC和HEVC。若源视频编码格式为HEVC，则默认设置为HEVC，否则默认设置为AVC。|
-|videoFrameWidth|?Int32|否|None|**命名参数。** 输出视频帧的宽，单位为像素（px），下限为240，且不得大于源视频帧的宽，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的宽。|
-|videoFrameHeight|?Int32|否|None|**命名参数。** 输出视频帧的高，单位为像素（px），下限为240，且不得大于源视频帧的高，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的高。|
+|videoFrameWidth|?Int32|否|None|**命名参数。** 输出视频帧的宽，单位为像素（px），取值范围为[240, 3840]，且不得大于源视频帧的宽，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的宽。|
+|videoFrameHeight|?Int32|否|None|**命名参数。** 输出视频帧的高，单位为像素（px），取值范围为[240, 2160]，且不得大于源视频帧的高，超出范围将在prepare阶段被拒绝。默认设置为源视频帧的高。|
 
 **示例：**
 
@@ -6716,11 +6714,9 @@ public class SoundPool {}
 **功能：** 音频池提供了短音频的加载、播放、音量设置、循环设置、停止播放、资源卸载等功能。SoundPool适用于游戏音效、UI交互音效、通知音等需要快速响应和低延迟播放的场景。
 - 当前页面仅包含本模块的系统接口，其他公开接口参考SoundPool（音频池）。
 - 在使用SoundPool实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。
-- on('loadComplete')：监听资源加载完成。建议开发者监听此回调以确保音频在加载完成后进行播放。
-- on('playFinishedWithStreamId')：监听播放完成，同时返回播放结束的音频的streamId。
-- on('playFinished')：监听播放完成。
-- on('error')：监听错误事件。
-- on('errorOccurred')：监听错误事件，同时返回errorInfo。
+- [onLoadComplete](#func-onloadcompletecallback1argumentint32)：监听资源加载完成。建议开发者监听此回调以确保音频在加载完成后进行播放。
+- [onPlayFinished](#func-onplayfinishedcallback0argument)：监听播放完成。
+- [onError](#func-onerrorcallback0argument)：监听错误事件。
 - SoundPool目前不支持后台播放、设置音频打断等音频焦点策略和跳过音频头尾的静音帧。SoundPool低时延播放可参考[使用SoundPool播放短音频](../../media/media/cj-soundpool.md)。
 SoundPool需要和本模块配合使用，需要先通过createSoundPool完成音频池实例的创建。
 
@@ -8129,7 +8125,7 @@ AudioMp3
 AudioRaw
 ```
 
-**功能：** 表示音频/RAW类型。 起始版本： 26.0.0
+**功能：** 表示音频/RAW类型。
 
 **系统能力：** SystemCapability.Multimedia.Media.Core
 
@@ -8654,7 +8650,7 @@ SeekClosest
 SeekContinuous
 ```
 
-**功能：** 该模式提供了一种画面平滑流畅变化的Seek体验，应用可以结合进度条控件持续调用Seek方法，AVPlayer根据Seek调用持续流畅地更新画面。 应用可以调用isSeekContinuousSupported方法根据返回结果感知视频源是否支持该模式Seek。 对于不支持该Seek模式的视频源调用该模式Seek时，会上报AverrSeekContinuousUnsupported错误（参考AVErrorCode），同时画面更新的流畅性会降低。 该Seek模式不会触发on('seekDone')事件。 当应用需要退出该模式下的Seek时，需要调用`seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)`来结束该模式下的Seek。
+**功能：** 该模式提供了一种画面平滑流畅变化的Seek体验，应用可以结合进度条控件持续调用Seek方法，AVPlayer根据Seek调用持续流畅地更新画面。 应用可以调用isSeekContinuousSupported方法根据返回结果感知视频源是否支持该模式Seek。 对于不支持该Seek模式的视频源调用该模式Seek时，会上报AverrSeekContinuousUnsupported错误（参考AVErrorCode），同时画面更新的流畅性会降低。 该Seek模式不会触发[onSeekDone](#func-onseekdonecallback1argumentint32)事件。 当应用需要退出该模式下的Seek时，需要调用`seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)`来结束该模式下的Seek。
 
 **系统能力：** SystemCapability.Multimedia.Media.Core
 
