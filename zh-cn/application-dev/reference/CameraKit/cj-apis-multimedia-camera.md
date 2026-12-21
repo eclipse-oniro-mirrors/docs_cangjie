@@ -2730,6 +2730,7 @@ public func open(): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
+  | 7400102 | Operation not allowed. |
   | 7400107 | Can not use camera cause of conflict. |
   | 7400108 | Camera disabled cause of security reason. |
   | 7400201 | Camera service fatal error. |
@@ -5162,7 +5163,6 @@ public func capture(): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
-  | 7400101 | Parameter missing or parameter type incorrect. |
   | 7400104 | Session not running. |
   | 7400201 | Camera service fatal error. |
 

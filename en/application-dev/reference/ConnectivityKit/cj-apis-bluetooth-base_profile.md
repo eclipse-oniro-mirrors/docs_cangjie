@@ -176,16 +176,6 @@ func off(eventType: ProfileCallbackType, callback: CallbackObject): Unit
 | eventType | [ProfileCallbackType](#enum-profilecallbacktype) | Yes | - | Callback event type. |
 | callback | [CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject) | Yes | - | Callback event. |
 
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [Bluetooth Service Subsystem Error Codes](./cj-errorcode-bluetooth_manager.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.2. Incorrect parameter types. 3. Parameter verification failed. |
-  | 801 | Capability not supported. |
-
 **Example:**
 
 <!-- compile -->
@@ -234,16 +224,6 @@ func off(eventType: ProfileCallbackType): Unit
 | Parameter | Type | Mandatory | Default Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | eventType | [ProfileCallbackType](#enum-profilecallbacktype) | Yes | - | Callback event type. |
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [Bluetooth Service Subsystem Error Codes](./cj-errorcode-bluetooth_manager.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.2. Incorrect parameter types. 3. Parameter verification failed. |
-  | 801 | Capability not supported. |
 
 **Example:**
 
@@ -294,16 +274,6 @@ func on(eventType: ProfileCallbackType, callback: Callback1Argument<StateChangeP
 | :--- | :--- | :--- | :--- | :--- |
 | eventType | [ProfileCallbackType](#enum-profilecallbacktype) | Yes | - | Pass `CONNECTIONSTATECHANGE` to indicate the connection state change event type. |
 | callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callbackobject)\<[StateChangeParam](#class-statechangeparam)> | Yes | - | Represents the input parameter of the callback function. |
-
-**Exceptions:**
-
-- BusinessException: Corresponding error codes are listed in the table below. For details, see [Universal Error Codes](../cj-errorcode-universal.md).
-
-  | Error Code ID | Error Message |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.2. Incorrect parameter types. 3. Parameter verification failed. |
-  | 801 | Capability not supported. |
 
 **Example:**
 
@@ -546,7 +516,9 @@ public func toString(): String
 
 | Type | Description |
 | :---- | :---- |
-| String | String representation of the connection failure reason. |## enum ProfileCallbackType
+| String | String representation of the connection failure reason. |
+
+## enum ProfileCallbackType
 
 ```cangjie
 public enum ProfileCallbackType <: Equatable<ProfileCallbackType> & Hashable & ToString {

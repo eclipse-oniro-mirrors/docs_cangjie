@@ -22,10 +22,6 @@
 import kit.ArkData.*
 ```
 
-## 权限列表
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
 ## 使用说明
 
 API示例代码使用说明：

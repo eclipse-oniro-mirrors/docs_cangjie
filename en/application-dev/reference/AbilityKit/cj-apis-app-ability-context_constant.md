@@ -14,14 +14,6 @@ ContextConstant provides enumerations related to Context, including file partiti
 import kit.AbilityKit.*
 ```
 
-## Permission List
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## Usage Instructions
 
 API sample code usage instructions:

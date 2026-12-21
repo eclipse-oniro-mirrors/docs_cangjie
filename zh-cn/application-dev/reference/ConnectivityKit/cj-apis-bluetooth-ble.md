@@ -192,16 +192,6 @@ public func off(eventType: BluetoothBleCallbackType, callback!: ?CallbackObject 
 |eventType|[BluetoothBleCallbackType](#enum-bluetoothblecallbacktype)|是|-|回调事件。|
 |callback|?[CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject)|否|None|**命名参数。**  表示取消订阅BLE事件。不填该参数则取消订阅该type对应的所有回调。|
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[蓝牙服务子系统错误码](./cj-errorcode-bluetooth_manager.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-  | 2900099 | Operation failed. |
-
 **示例：**
 
 <!-- compile -->
@@ -252,16 +242,6 @@ public func on(eventType: BluetoothBleCallbackType, callback: Callback1Argument<
 |eventType|[BluetoothBleCallbackType](#enum-bluetoothblecallbacktype)|是|-|事件回调类型，支持的事件为AdvertisingStateChange，表示广播状态事件。<br>当调用[startAdvertising](#func-startadvertisingadvertisingparams)、[stopAdvertising](#func-stopadvertisinguint32)，广播状态改变时，均会触发该事件。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[AdvertisingStateChangeInfo](#class-advertisingstatechangeinfo)>|是|-|指定订阅的回调函数，会携带广播状态信息。|
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[蓝牙服务子系统错误码](./cj-errorcode-bluetooth_manager.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-  | 2900099 | Operation failed. |
-
 **示例：**
 
 <!-- compile -->
@@ -308,16 +288,6 @@ public func on(eventType: BluetoothBleCallbackType, callback: Callback1Argument<
 |:---|:---|:---|:---|:---|
 |eventType|[BluetoothBleCallbackType](#enum-bluetoothblecallbacktype)|是|-|事件回调类型，支持的事件为BleDeviceFind，表示BLE设备扫描结果上报事件。<br>当调用[startAdvertising](#func-startadvertisingadvertisingparams) 后，开始BLE扫描，若扫描到BLE设备，触发该事件。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Array\<[ScanResult](#class-scanresult)>>|是|-|指定订阅的回调函数，会携带扫描结果的集合。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[蓝牙服务子系统错误码](./cj-errorcode-bluetooth_manager.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-  | 2900099 | Operation failed. |
 
 **示例：**
 
@@ -2331,15 +2301,6 @@ public func off(eventType: BluetoothBleGattClientDeviceCallbackType, callback!: 
 |eventType|[BluetoothBleGattClientDeviceCallbackType](#enum-bluetoothblegattclientdevicecallbacktype)|是|-|特征值变化事件。|
 |callback|?[CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject)|否|None|**命名参数。**  取消订阅 client 端蓝牙低功耗设备事件。不填该参数则取消订阅该type对应的所有回调。|
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
 **示例：**
 
 <!-- compile only -->
@@ -2391,15 +2352,6 @@ public func on(eventType: BluetoothBleGattClientDeviceCallbackType, callback: Ca
 |:---|:---|:---|:---|:---|
 |eventType|[BluetoothBleGattClientDeviceCallbackType](#enum-bluetoothblegattclientdevicecallbacktype)|是|-|事件回调类型，支持的事件为BleCharacteristicChange，表示server端特征值变化事件。<br>当client端收到server端特征值内容变更的通知或者指示时，触发该事件。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[BleCharacteristic](#class-blecharacteristic)>|是|-|指定订阅的回调函数，会携带server端变化后的特征值内容。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **示例：**
 
@@ -2453,15 +2405,6 @@ public func on(
 |eventType|[BluetoothBleGattClientDeviceCallbackType](#enum-bluetoothblegattclientdevicecallbacktype)|是|-|事件回调类型，支持的事件为BleConnectionStateChange，表示连接状态变化事件。<br>client和server端之间的连接状态发生变化时，触发该事件。<br>当client端调用[connect](#func-connect)或[disconnect](#func-disconnect)时，可能引起连接状态生变化。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[BleConnectionChangeState](#class-bleconnectionchangestate)>|是|-|指定订阅的回调函数，会携带连接状态信息。|
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
 **示例：**
 
 <!-- compile only -->
@@ -2510,15 +2453,6 @@ public func on(eventType: BluetoothBleGattClientDeviceCallbackType, callback: Ca
 |:---|:---|:---|:---|:---|
 |eventType|[BluetoothBleGattClientDeviceCallbackType](#enum-bluetoothblegattclientdevicecallbacktype)|是|-|事件回调类型，支持的事件为ClientBleMtuChange，表示MTU大小变更事件。<br>当调用[setBleMtuSize](#func-setblemtusizeint32)方法，client端发起MTU大小协商后，会触发该事件。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Int32>|是|-|指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **示例：**
 
@@ -3803,15 +3737,6 @@ public func off(eventType: BluetoothBleGattServerCallbackType, callback!: ?Callb
 |eventType|[BluetoothBleGattServerCallbackType](#enum-bluetoothblegattservercallbacktype)|是|-|回调事件。|
 |callback|?[CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject)|否|None|**命名参数。**  表示取消订阅BLE事件。不填该参数则取消订阅该type对应的所有回调。|
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
 **示例：**
 
 <!-- compile -->
@@ -3860,15 +3785,6 @@ public func on(eventType: BluetoothBleGattServerCallbackType, callback: Callback
 |:---|:---|:---|:---|:---|
 |eventType|[BluetoothBleGattServerCallbackType](#enum-bluetoothblegattservercallbacktype)|是|-|事件回调类型，支持的事件为CharacteristicRead，表示特征值读请求事件。<br>当收到client端设备的读取特征值请求时，触发该事件。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[CharacteristicReadRequest](#class-characteristicreadrequest)>|是|-|指定订阅的回调函数，会携带client端发送的读请求数据。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **示例：**
 
@@ -4236,15 +4152,6 @@ public func on(eventType: BluetoothBleGattServerCallbackType, callback: Callback
 |:---|:---|:---|:---|:---|
 |eventType|[BluetoothBleGattServerCallbackType](#enum-bluetoothblegattservercallbacktype)|是|-|事件回调类型，支持的事件为ServerBleMtuChange，表示MTU状态变化事件。<br>当收到了client端发起了MTU协商请求时，触发该事件。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Int32>|是|-|指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **示例：**
 

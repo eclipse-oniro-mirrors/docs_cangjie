@@ -14,14 +14,6 @@ This module defines the result codes and data returned after an Ability is start
 import kit.AbilityKit.*
 ```
 
-## Permission List
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## Usage Guidelines
 
 API sample code usage guidelines:

@@ -14,14 +14,6 @@ ability_stage模块提供AbilityStage相关的功能，包括AbilityStage的创�
 import kit.AbilityKit.*
 ```
 
-## 权限列表
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## 使用说明
 
 API示例代码使用说明：

@@ -14,16 +14,6 @@ webview模块提供web控制能力，组件提供网页显示的能力。
 import kit.ArkWeb.*
 ```
 
-## 权限列表
-
-ohos.permission.APPROXIMATELY_LOCATION
-
-ohos.permission.LOCATION
-
-ohos.permission.LOCATION_IN_BACKGROUND
-
-ohos.permission.INTERNET
-
 ## 使用说明
 
 API示例代码使用说明：

@@ -16,14 +16,6 @@ Want是对象间信息传递的载体，可以用于应用组件间的信息传�
 import kit.AbilityKit.*
 ```
 
-## 权限列表
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## 使用说明
 
 API示例代码使用说明：

@@ -1811,7 +1811,6 @@ public static func deleteAssets(context: UIAbilityContext, assets: Array<PhotoAs
   | 错误码ID | 错误信息 |
   | :---- | :--- |
   | 201 | Permission denied. |
-  | 14000002 | The uri format is incorrect or does not exist. |
   | 14000011 | System inner fail. |
 
 **示例：**
@@ -1922,6 +1921,7 @@ public func addResource(resourceType: ResourceType, fileUri: String): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :--- |
+  | 13900002 | The file corresponding to the URI is not in the app sandbox. |
   | 14000011 | System inner fail. |
   | 14000016 | Operation Not Support. |
 

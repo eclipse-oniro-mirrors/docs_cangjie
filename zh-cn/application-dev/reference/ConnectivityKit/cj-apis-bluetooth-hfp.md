@@ -210,15 +210,6 @@ public func off(eventType: ProfileCallbackType, callback: CallbackObject): Unit
 |eventType|[ProfileCallbackType](./cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype)|是|-|回调事件类型。|
 |callback|[CallbackObject](../arkinterop/cj-api-callback_invoke.md#class-callbackobject)|是|-|回调事件。|
 
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
-
 **示例：**
 
 <!-- compile -->
@@ -267,15 +258,6 @@ public func off(eventType: ProfileCallbackType): Unit
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |eventType|[ProfileCallbackType](./cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype)|是|-|回调事件类型。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **示例：**
 
@@ -326,15 +308,6 @@ public func on(eventType: ProfileCallbackType, callback: Callback1Argument<State
 |:---|:---|:---|:---|:---|
 |eventType|[ProfileCallbackType](./cj-apis-bluetooth-base_profile.md#enum-profilecallbacktype)|是|-|填写ConnectionStateChange，表示连接状态变化事件类型。|
 |callback|[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<[StateChangeParam](cj-apis-bluetooth-base_profile.md#class-statechangeparam)>|是|-|表示回调函数的入参。|
-
-**异常：**
-
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)。
-
-  | 错误码ID | 错误信息 |
-  | :---- | :--- |
-  | 201 | Permission denied. |
-  | 801 | Capability not supported. |
 
 **示例：**
 

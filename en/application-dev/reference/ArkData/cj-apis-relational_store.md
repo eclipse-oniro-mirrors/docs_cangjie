@@ -22,10 +22,6 @@ This module provides the following common functionalities related to relational 
 import kit.ArkData.*
 ```
 
-## Permission List
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
 ## Usage Instructions
 
 API example code usage instructions:

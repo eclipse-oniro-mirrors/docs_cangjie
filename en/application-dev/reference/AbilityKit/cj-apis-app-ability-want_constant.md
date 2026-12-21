@@ -14,14 +14,6 @@ AbilityConstant provides enumerations related to Ability, including application 
 import kit.AbilityKit.*
 ```
 
-## Permission List
-
-ohos.permission.DISTRIBUTED_DATASYNC
-
-ohos.permission.PREPARE_APP_TERMINATE
-
-ohos.permission.PRIVACY_WINDOW
-
 ## Usage Instructions
 
 API sample code usage instructions:
