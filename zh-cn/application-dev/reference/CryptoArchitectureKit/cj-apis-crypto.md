@@ -1950,7 +1950,7 @@ public func getEncodedDer(format: String): DataBlob
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|用于指定当前密钥格式。支持EC密钥，format取值支持"PKCS8"。|
+|format|String|是|-|用于指定当前密钥格式。支持EC密钥，format取值支持"PKCS8"。支持RSA密钥，format取值支持"PKCS1"和"PKCS8"。支持ML-DSA和ML-KEM密钥，format取值支持"PKCS8"。|
 
 **返回值：**
 
@@ -2011,7 +2011,7 @@ public func getEncodedPem(format: String): String
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|指定的获取密钥字符串的编码格式。支持RSA密钥，format取值支持"PKCS8"或"PKCS1"。|
+|format|String|是|-|指定的获取密钥字符串的编码格式。支持RSA密钥，format取值支持"PKCS8"或"PKCS1"。支持EC密钥，format取值支持"PKCS8"或"EC"。支持ML-DSA和ML-KEM密钥，format取值支持"PKCS8"。|
 
 **返回值：**
 
@@ -2278,7 +2278,7 @@ public func getEncodedDer(format: String): DataBlob
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|用于指定当前密钥格式。支持EC密钥，format取值支持"X509|COMPRESSED"和"X509|UNCOMPRESSED"。|
+|format|String|是|-|用于指定当前密钥格式。支持EC密钥，format取值支持"X509|COMPRESSED"和"X509|UNCOMPRESSED"。支持RSA密钥，format取值支持"PKCS1"和"X509"。支持ML-DSA和ML-KEM密钥，format取值支持"X509"。|
 
 **返回值：**
 
@@ -2339,7 +2339,7 @@ public func getEncodedPem(format: String): String
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|指定密钥编码的格式，例如 "X.509"、"PKCS8"。|
+|format|String|是|-|指定的获取密钥字符串的编码格式。支持RSA密钥，format取值支持"X509"或"PKCS1"。支持EC、ML-DSA和ML-KEM密钥，format取值支持"X509"。|
 
 **返回值：**
 
