@@ -108,10 +108,10 @@ public func offIccAccountInfoChange(callback!: ?Callback0Argument = None): Unit
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -157,10 +157,10 @@ public func offNetworkStateChange(callback!: ?Callback1Argument<NetworkState> = 
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -206,10 +206,10 @@ public func offSignalInfoChange(callback!: ?Callback1Argument<Array<SignalInform
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -255,10 +255,10 @@ public func offSimStateChange(callback!: ?Callback1Argument<Array<SimStateData>>
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -380,10 +380,10 @@ public func onIccAccountInfoChange(callback: Callback0Argument, options!: ?Obser
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -455,10 +455,10 @@ public func onNetworkStateChange(callback: Callback1Argument<NetworkState>, opti
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 201 | Permission denied. |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -527,10 +527,10 @@ public func onSignalInfoChange(callback: Callback1Argument<Array<SignalInformati
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 
@@ -603,10 +603,10 @@ public func onSimStateChange(callback: Callback1Argument<Array<SimStateData>>, o
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
-  | 8300001 | Invalid parameter value. |
+  | 8300001 | The input parameter value is out of range. |
   | 8300002 | Service connection failed. |
   | 8300003 | System internal error. |
-  | 8300999 | Unknown error. |
+  | 8300999 | Internal error. |
 
 **示例：**
 

@@ -321,10 +321,10 @@ public func addRecord(mimeType: String, value: PasteDataValueType): Unit
 
 **参数：**
 
-| 参数名 | 类型 | 必填 | 说明 |
-| :--- | :--- | :--- | :--- |
-| mimeType | String | 是 | 数据的MIME类型，长度不能超过1024字节。 |
-| value | [PasteDataValueType](#enum-pastedatavaluetype) | 是 | 数据内容，设置后更新剪贴板内容的属性信息，包括时间戳、数据类型、粘贴范围等。 |
+| 参数名 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| mimeType | String | 是 | - | 数据的MIME类型，取值范围：长度不超过1024字节。 |
+| value | [PasteDataValueType](#enum-pastedatavaluetype) | 是 | - | 数据内容，设置后更新剪贴板内容的属性信息，包括时间戳、数据类型、粘贴范围等。 |
 
 **示例：**
 

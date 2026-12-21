@@ -58,7 +58,7 @@ public func createGroup(config: WifiP2pConfig): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -109,7 +109,7 @@ public func getP2pLocalDevice(callback: AsyncCallback<WifiP2pDevice>): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -168,7 +168,7 @@ public func getP2pPeerDevices(callback: AsyncCallback<Array<WifiP2pDevice>>): Un
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -287,7 +287,7 @@ public func getP2pLinkedInfo(callback: AsyncCallback<WifiP2pLinkedInfo>): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -639,7 +639,7 @@ public func addCandidateConfig(config: WifiDeviceConfig, callback: AsyncCallback
 
 **功能：** 添加候选网络配置，结果通过回调函数异步返回。
 
-- 将指定的Wi-Fi设备配置添加为候选网络，添加后的网络在没有连接记录的情况下无法触发自动回连，可以通过connectToCandidateConfig或connectToCandidateConfigWithUserAction方法实现候选网络连接，页面确认连接成功后，可实现自动回连。
+- 将指定的Wi-Fi设备配置添加为候选网络，添加后的网络在没有连接记录的情况下无法触发自动回连，可以通过connectToCandidateConfig实现候选网络连接，页面确认连接成功后，可实现自动回连。
 - 候选网络属于应用维度添加的网络配置，和系统网络配置是相互隔离的，在系统Wi-Fi页面不可见。
 
 **需要权限：** ohos.permission.SET_WIFI_INFO
@@ -814,7 +814,7 @@ public func isFeatureSupported(featureId: Int64): Bool
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|featureId|Int64|是|-|特性ID值。|
+|featureId|Int64|是|-|特性ID值。取值范围：0x0008表示Wi-Fi Direct特性。|
 
 **返回值：**
 
@@ -920,7 +920,7 @@ public func getSignalLevel(rssi: Int32, band: Int32): UInt32
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |rssi|Int32|是|-|热点的信号强度(dBm)。|
-|band|Int32|是|-|Wi-Fi接入点的频段，1表示2.4GHz；2表示5GHz。|
+|band|Int32|是|-|Wi-Fi接入点的频段。取值范围：1表示2.4GHz；2表示5GHz；3表示6GHz；4表示60GHz。|
 
 **返回值：**
 
@@ -1139,7 +1139,7 @@ public func p2pCancelConnect(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -1188,7 +1188,7 @@ public func p2pConnect(config: WifiP2pConfig): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -1232,7 +1232,7 @@ public func removeGroup(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -1336,7 +1336,7 @@ public func startDiscoverDevices(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -1366,7 +1366,8 @@ public func startScan(): Unit
 
 - 应用程序在前台运行时，两分钟内最多可扫描四次。
 - 在后台运行时，三十分钟内最多可扫描一次。
-- 通过on('wifiScanStateChange')订阅扫描状态变更事件，监听扫描完成通知。
+- 超出上述频率限制时，本次调用不生效，不会抛出异常。
+- 推荐通过[on](#func-onwificallbacktype-callback1argumentint32)(WifiScanStateChange)订阅扫描状态变更事件，监听扫描完成通知后获取扫描结果，避免频繁调用startScan。
 
 **需要权限：** ohos.permission.SET_WIFI_INFO
 
@@ -1426,7 +1427,7 @@ public func stopDiscoverDevices(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **示例：**
 
@@ -2255,7 +2256,7 @@ public mut prop networkId: Int32
 public mut prop withUserAction: ?Bool
 ```
 
-**功能：** 连接时是否提示用户进行信任确认。true 表示提示用户确认，false 表示不提示用户确认，默认值为 false。
+**功能：** 连接时是否提示用户进行信任确认。true表示提示用户确认，false表示不提示用户确认。为None时等同于false。
 
 **类型：** ?Bool
 
@@ -2269,7 +2270,7 @@ public mut prop withUserAction: ?Bool
 public mut prop userActionTimeout: ?Int32
 ```
 
-**功能：** 等待用户确认的时间，单位为秒，取值范围为 1 到 30，默认值为 10。
+**功能：** 等待用户确认的时间，单位为秒，取值范围为1到30。为None时默认值为10。传入超出取值范围的值时，抛出异常，错误码为2501007。
 
 **类型：** ?Int32
 
@@ -2283,7 +2284,7 @@ public mut prop userActionTimeout: ?Int32
 public mut prop addNetworkToSystem: ?Bool
 ```
 
-**功能：** 是否将建议网络添加到系统网络中。true 表示添加到系统网络，false 表示保持为建议网络，默认值为 false。
+**功能：** 是否将网络添加到系统网络中。true表示添加到系统网络，false表示保持为候选网络。为None时等同于false。设置为true后，该网络将被加入系统网络且不能再通过候选网络接口取回。
 
 **类型：** ?Bool
 
@@ -2400,7 +2401,7 @@ public mut prop rssi: Int32
 public mut prop band: Int32
 ```
 
-**功能：** Wi-Fi接入点的频段，1表示2.4GHz；2表示5GHz。
+**功能：** Wi-Fi接入点的频段。取值范围：1表示2.4GHz；2表示5GHz；3表示6GHz；4表示60GHz。
 
 **类型：** Int32
 
@@ -2944,7 +2945,7 @@ public class WifiScanInfo {
 public var band: Int32
 ```
 
-**功能：**  WLAN接入点的频段，1:2.4GHZ；2:5GHZ。
+**功能：** Wi-Fi接入点的频段。取值范围：1表示2.4GHz；2表示5GHz；3表示6GHz；4表示60GHz。
 
 **类型：** Int32
 

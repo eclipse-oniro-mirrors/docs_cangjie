@@ -58,7 +58,7 @@ public func createGroup(config: WifiP2pConfig): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -109,7 +109,7 @@ public func getP2pLocalDevice(callback: AsyncCallback<WifiP2pDevice>): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -168,7 +168,7 @@ public func getP2pPeerDevices(callback: AsyncCallback<Array<WifiP2pDevice>>): Un
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -287,7 +287,7 @@ public func getP2pLinkedInfo(callback: AsyncCallback<WifiP2pLinkedInfo>): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -639,7 +639,7 @@ public func addCandidateConfig(config: WifiDeviceConfig, callback: AsyncCallback
 
 **Description:** Adds a candidate network configuration. The result is returned asynchronously through a callback function.
 
-- The specified Wi-Fi device configuration is added as a candidate network. After being added, the network cannot trigger automatic reconnection if there is no connection record. You can use connectToCandidateConfig or connectToCandidateConfigWithUserAction to connect to the candidate network. Once the connection is confirmed on the page, automatic reconnection can be implemented.
+- The specified Wi-Fi device configuration is added as a candidate network. After being added, the network cannot trigger automatic reconnection if there is no connection record. You can use connectToCandidateConfig to connect to the candidate network. Once the connection is confirmed on the page, automatic reconnection can be implemented.
 - Candidate networks are network configurations added at the application level. They are isolated from system network configurations and are invisible on the system Wi-Fi page.
 
 **Required Permission:** ohos.permission.SET_WIFI_INFO
@@ -814,7 +814,7 @@ public func isFeatureSupported(featureId: Int64): Bool
 
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| featureId | Int64 | Yes | - | Feature ID value. |
+| featureId | Int64 | Yes | - | Feature ID value. The value 0x0008 indicates the Wi-Fi Direct feature. |
 
 **Return Value:**
 
@@ -920,7 +920,7 @@ public func getSignalLevel(rssi: Int32, band: Int32): UInt32
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | rssi | Int32 | Yes | - | Signal strength of the hotspot (dBm). |
-| band | Int32 | Yes | - | Band of the Wi-Fi access point. 1 indicates 2.4 GHz; 2 indicates 5 GHz. |
+| band | Int32 | Yes | - | Band of the Wi-Fi access point. The value range is: 1 for 2.4 GHz; 2 for 5 GHz; 3 for 6 GHz; 4 for 60 GHz. |
 
 **Return Value:**
 
@@ -1139,7 +1139,7 @@ public func p2pCancelConnect(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -1188,7 +1188,7 @@ public func p2pConnect(config: WifiP2pConfig): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -1232,7 +1232,7 @@ public func removeGroup(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -1336,7 +1336,7 @@ public func startDiscoverDevices(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -1366,7 +1366,8 @@ public func startScan(): Unit
 
 - When the application runs in the foreground, it can scan at most four times within two minutes.
 - When it runs in the background, it can scan at most once within thirty minutes.
-- Subscribe to scan state change events through on('wifiScanStateChange') to listen for scan completion notifications.
+- If the frequency limit is exceeded, this call does not take effect and no exception is thrown.
+- Subscribe to scan state change events through [on](#func-onwificallbacktype-callback1argumentint32)(WifiScanStateChange) to get scan results after receiving scan completion notifications, avoiding frequent startScan calls.
 
 **Required Permission:** ohos.permission.SET_WIFI_INFO
 
@@ -1426,7 +1427,7 @@ public func stopDiscoverDevices(): Unit
   | 201 | Permission denied. |
   | 801 | Capability not supported. |
   | 2801000 | Operation failed. |
-  | 2801001 | Wi-Fi STA disabled. |
+  | 2801001 | Wi-Fi P2P disabled. |
 
 **Example:**
 
@@ -2298,7 +2299,7 @@ public mut prop networkId: Int32
 public mut prop withUserAction: ?Bool
 ```
 
-**Functionality:** Whether to prompt the user for trust confirmation during connection. true indicates that the user is prompted for confirmation, false indicates that the user is not prompted for confirmation, and the default value is false.
+**Functionality:** Whether to prompt the user for trust confirmation during connection. true indicates that the user is prompted for confirmation, false indicates that the user is not prompted for confirmation. When set to None, it is equivalent to false.
 
 **Type:** ?Bool
 
@@ -2312,7 +2313,7 @@ public mut prop withUserAction: ?Bool
 public mut prop userActionTimeout: ?Int32
 ```
 
-**Functionality:** Time to wait for user confirmation, in seconds. The value range is 1 to 30, and the default value is 10.
+**Functionality:** Time to wait for user confirmation, in seconds. The value range is 1 to 30. When set to None, the default value is 10. If the value is out of range, an exception is thrown with error code 2501007.
 
 **Type:** ?Int32
 
@@ -2326,7 +2327,7 @@ public mut prop userActionTimeout: ?Int32
 public mut prop addNetworkToSystem: ?Bool
 ```
 
-**Functionality:** Whether to add the suggested network to system networks. true indicates that the network is added to system networks, false indicates that it remains a suggested network, and the default value is false.
+**Functionality:** Whether to add the suggested network to system networks. true indicates that the network is added to system networks, false indicates that it remains a suggested network. When set to None, it is equivalent to false. When set to true, the network will be added to the system network and cannot be retrieved through the candidate network interface.
 
 **Type:** ?Bool
 
@@ -2443,7 +2444,7 @@ public mut prop rssi: Int32
 public mut prop band: Int32
 ```
 
-**Functionality:** Band of the Wi-Fi access point. 1 indicates 2.4 GHz, and 2 indicates 5 GHz.
+**Functionality:** Band of the Wi-Fi access point. The value range is: 1 for 2.4 GHz; 2 for 5 GHz; 3 for 6 GHz; 4 for 60 GHz.
 
 **Type:** Int32
 
@@ -2987,7 +2988,7 @@ public class WifiScanInfo {
 public var band: Int32
 ```
 
-**Functionality:** The frequency band of the WLAN access point, where 1: 2.4GHz; 2: 5GHz.
+**Functionality:** The frequency band of the Wi-Fi access point. The value range is: 1 for 2.4 GHz; 2 for 5 GHz; 3 for 6 GHz; 4 for 60 GHz.
 
 **Type:** Int32
 

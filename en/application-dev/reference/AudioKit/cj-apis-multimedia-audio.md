@@ -3144,9 +3144,9 @@ public func onWriteData(callback: AudioRendererWriteDataCallback): Unit
 
 **Parameters:**
 
-| Parameter | Type | Mandatory | Description |
-| :--- | :--- | :--- | :--- |
-| callback | [AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | Yes | Callback that receives an audio buffer to fill. |
+| Parameter | Type | Mandatory | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| callback | [AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | Yes | - | Callback used to fill the audio buffer. |
 
 **Exceptions:**
 

@@ -3612,7 +3612,7 @@ public init(
 )
 ```
 
-**功能：** 构造PhotoSelectOptions对象。各参数未设置（None）时的默认行为：mimeType默认为IMAGE_VIDEO_TYPE，maxSelectNumber默认值为50，isSearchSupported/isPhotoTakingSupported/isPreviewForSingleSelectionSupported/isEditSupported默认值为true，isOriginalSupported默认值为false。
+**功能：** 构造PhotoSelectOptions对象。各参数未设置（None）时的默认行为：mimeType默认为IMAGE_VIDEO_TYPE，maxSelectNumber默认值为50，isOriginalSupported默认值为false。
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -3624,12 +3624,12 @@ public init(
 |:---|:---|:---|:---|:---|
 |mimeType|?[PhotoViewMimeTypes](#enum-photoviewmimetypes)|否|None| **命名参数。** 可选择的媒体文件类型，未设置时默认为IMAGE_VIDEO_TYPE。|
 |maxSelectNumber|?Int32|否|None| **命名参数。** 可选择媒体文件的最大数量，未设置时默认值为50，最大值为500。|
-|isSearchSupported|?Bool|否|None| **命名参数。** 图片是否可搜索，未设置时默认值为true。|
-|isPhotoTakingSupported|?Bool|否|None| **命名参数。** 是否支持拍照，未设置时默认值为true。|
+|isSearchSupported|?Bool|否|None| **命名参数。** 图片是否可搜索。|
+|isPhotoTakingSupported|?Bool|否|None| **命名参数。** 是否支持拍照。|
 |recommendationOptions|?[RecommendationOptions](#class-recommendationoptions)|否|None| **命名参数。** 图片推荐选项。|
 |preselectedUris|?Array\<String>|否|None| **命名参数。** 预选择的图片uri。|
-|isPreviewForSingleSelectionSupported|?Bool|否|None| **命名参数。** 选中单张图片时是否启用全图预览，未设置时默认值为true。|
-|isEditSupported|?Bool|否|None| **命名参数。** 图片是否可编辑，未设置时默认值为true。|
+|isPreviewForSingleSelectionSupported|?Bool|否|None| **命名参数。** 选中单张图片时是否启用全图预览。|
+|isEditSupported|?Bool|否|None| **命名参数。** 图片是否可编辑。|
 |isOriginalSupported|?Bool|否|None| **命名参数。** 是否显示选择原图的按钮，未设置时默认值为false。|
 |subWindowName|?String|否|None| **命名参数。** 子窗口的名称。|
 
@@ -3726,13 +3726,13 @@ public func select(option: PhotoSelectOptions, callback: AsyncCallback<PhotoSele
 |option|[PhotoSelectOptions](#class-photoselectoptions)|是|photoPicker选择选项。|
 |callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|是|callback返回photoPicker选择后的结果集。|
 
-**错误码：**
+**异常：**
 
-以下错误码的详细介绍请参见[通用错误码](../cj-errorcode-universal.md)和[文件管理错误码](../CoreFileKit/cj-errorcode-filemanagement.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[文件管理错误码](../CoreFileKit/cj-errorcode-filemanagement.md)。
 
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------------------- |
-| 13900042 | Unknown error. |
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 13900042 | Unknown error. |
 
 **示例：**
 
@@ -3783,13 +3783,13 @@ public func select(callback: AsyncCallback<PhotoSelectResult>): Unit
 |:---|:---|:---|:---|
 |callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|是|callback返回photoPicker选择后的结果集。|
 
-**错误码：**
+**异常：**
 
-以下错误码的详细介绍请参见[通用错误码](../cj-errorcode-universal.md)和[文件管理错误码](../CoreFileKit/cj-errorcode-filemanagement.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)：对应错误码如下表，详见[通用错误码](../cj-errorcode-universal.md)和[文件管理错误码](../CoreFileKit/cj-errorcode-filemanagement.md)。
 
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------------------- |
-| 13900042 | Unknown error. |
+  | 错误码ID | 错误信息 |
+  | :---- | :--- |
+  | 13900042 | Unknown error. |
 
 **示例：**
 
@@ -3930,7 +3930,7 @@ public class TextContextInfo {
 public mut prop text: ?String
 ```
 
-**功能：** 用于推荐图片的文本。文本长度不能超过250个字符，默认值为空字符串。
+**功能：** 用于推荐图片的文本。文本长度不能超过250个字符，未设置时为None。在推荐流程中，None与空字符串的处理等价。
 
 **类型：** ?String
 

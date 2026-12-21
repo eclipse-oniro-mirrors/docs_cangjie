@@ -3065,7 +3065,7 @@ public init(
 )
 ```
 
-**Description:** Constructor of PhotoSelectOptions. Default behavior when a parameter is None: mimeType defaults to IMAGE_VIDEO_TYPE, maxSelectNumber defaults to 50, isSearchSupported/isPhotoTakingSupported/isPreviewForSingleSelectionSupported/isEditSupported default to true, isOriginalSupported defaults to false.
+**Description:** Constructor of PhotoSelectOptions. Default behavior when a parameter is None: mimeType defaults to IMAGE_VIDEO_TYPE, maxSelectNumber defaults to 50, isOriginalSupported defaults to false.
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -3077,12 +3077,12 @@ public init(
 |:---|:---|:---|:---|:---|
 |mimeType|?[PhotoViewMimeTypes](#enum-photoviewmimetypes)|No|None| **Named parameter.** Type of the media file to select. IMAGE_VIDEO_TYPE is used by default.|
 |maxSelectNumber|?Int32|No|None| **Named parameter.** Maximum number of media files that can be selected. The default value is 50, and the maximum value is 500.|
-|isSearchSupported|?Bool|No|None| **Named parameter.** Whether the image is searchable. The default value is true.|
-|isPhotoTakingSupported|?Bool|No|None| **Named parameter.** Whether photo taking is supported. The default value is true.|
+|isSearchSupported|?Bool|No|None| **Named parameter.** Whether the image is searchable.|
+|isPhotoTakingSupported|?Bool|No|None| **Named parameter.** Whether photo taking is supported.|
 |recommendationOptions|?[RecommendationOptions](#class-recommendationoptions)|No|None| **Named parameter.** Image recommendation options.|
 |preselectedUris|?Array\<String>|No|None| **Named parameter.** URI of the preselected image.|
-|isPreviewForSingleSelectionSupported|?Bool|No|None| **Named parameter.** Whether to enable full image preview if a single image is selected. The default value is true.|
-|isEditSupported|?Bool|No|None| **Named parameter.** Whether the image can be edited. The default value is true.|
+|isPreviewForSingleSelectionSupported|?Bool|No|None| **Named parameter.** Whether to enable full image preview if a single image is selected.|
+|isEditSupported|?Bool|No|None| **Named parameter.** Whether the image can be edited.|
 |isOriginalSupported|?Bool|No|None| **Named parameter.** Whether to display the button for selecting the original image. The default value is false.|
 |subWindowName|?String|No|None| **Named parameter.** Name of the child window.|
 
@@ -3179,13 +3179,13 @@ public func select(option: PhotoSelectOptions, callback: AsyncCallback<PhotoSele
 |option|[PhotoSelectOptions](#class-photoselectoptions)|Yes|photoPicker selection options.|
 |callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|Yes|The callback returns the result set after the photoPicker selection.|
 
-**Error codes:**
+**Exceptions:**
 
-For details about the error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [File Management Error Codes](../CoreFileKit/cj-errorcode-filemanagement.md).
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): The error codes are as follows. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [File Management Error Codes](../CoreFileKit/cj-errorcode-filemanagement.md).
 
-| Error ID | Error Message |
-| -------- | ---------------------------------------- |
-| 13900042 | Unknown error. |
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 13900042 | Unknown error. |
 
 **Example:**
 
@@ -3236,13 +3236,13 @@ public func select(callback: AsyncCallback<PhotoSelectResult>): Unit
 |:---|:---|:---|:---|
 |callback|AsyncCallback\<[PhotoSelectResult](#class-photoselectresult)>|Yes|The callback returns the result set after the photoPicker selection.|
 
-**Error codes:**
+**Exceptions:**
 
-For details about the error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [File Management Error Codes](../CoreFileKit/cj-errorcode-filemanagement.md).
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): The error codes are as follows. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [File Management Error Codes](../CoreFileKit/cj-errorcode-filemanagement.md).
 
-| Error ID | Error Message |
-| -------- | ---------------------------------------- |
-| 13900042 | Unknown error. |
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 13900042 | Unknown error. |
 
 **Example:**
 
@@ -3384,7 +3384,7 @@ public class TextContextInfo {
 public mut prop text: ?String
 ```
 
-**Description:** Text based on which images are recommended. The text cannot exceed 250 characters. The default value is an empty string.
+**Description:** Text based on which images are recommended. The text cannot exceed 250 characters. When not set, the value is None. In the recommendation flow, None and an empty string are handled equivalently.
 
 **Type:** ?String
 

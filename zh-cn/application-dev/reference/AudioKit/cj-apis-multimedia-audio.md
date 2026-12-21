@@ -3151,7 +3151,7 @@ public func onWriteData(callback: AudioRendererWriteDataCallback): Unit
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| callback | [AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | 是 | 回调函数，参数为待填充的音频缓冲区。 |
+| callback | [AudioRendererWriteDataCallback](#type-audiorendererwritedatacallback) | 是 | - | 回调函数，参数为待填充的音频缓冲区。 |
 
 **异常：**
 

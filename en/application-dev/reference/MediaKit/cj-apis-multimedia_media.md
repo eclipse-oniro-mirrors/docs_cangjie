@@ -332,7 +332,7 @@ createSoundPool(3, rendererInfo, callback)
 public class AVDataSrcDescriptor {
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
     )
 }
 ```
@@ -346,12 +346,12 @@ public class AVDataSrcDescriptor {
 ### prop callback
 
 ```cangjie
-public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
+public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
 ```
 
 **Function:** User-defined callback function used to fill in data. - buffer: the memory to be filled, mandatory. - length: the maximum length of the memory to be filled, mandatory. - pos: the position of the filled data in the resource file, optional. When fileSize is set to -1, this parameter is not allowed. - Return value, a number, indicating the length of the filled data. Returning -1 indicates the end of the stream, and returning -2 indicates an unrecoverable error.
 
-**Type:** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32>
+**Type:** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array<UInt8>, UInt32, Int64, Int32>
 
 **Read/Write Capability:** Readable and Writable
 
@@ -375,12 +375,12 @@ public mut prop fileSize: Int64
 
 **Since:** 26.1.0
 
-### init(Int64, Callback3ArgumentWithReturn\<ArrayBuffer, UInt32, Int64, Int32>)
+### init(Int64, Callback3ArgumentWithReturn\<Array<UInt8>, UInt32, Int64, Int32>)
 
 ```cangjie
 public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
     )
 ```
 
@@ -395,7 +395,7 @@ public init(
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | fileSize | Int64 | Yes | - | Size of the file to be played, in bytes. -1 indicates that the size is unknown. If fileSize is set to -1, the playback mode is similar to live streaming, seek and setSpeed operations cannot be performed, and the loop attribute cannot be set, so playback cannot be restarted. |
-| callback | [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<ArrayBuffer, UInt32, Int64, Int32> | Yes | - | User-defined callback function used to fill in data. - buffer: the memory to be filled, mandatory. - length: the maximum length of the memory to be filled, mandatory. - pos: the position of the filled data in the resource file, optional. When fileSize is set to -1, this parameter is not allowed. - Return value, a number, indicating the length of the filled data. Returning -1 indicates the end of the stream, and returning -2 indicates an unrecoverable error. |
+| callback | [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array<UInt8>, UInt32, Int64, Int32> | Yes | - | User-defined callback function used to fill in data. - buffer: the memory to be filled, mandatory. - length: the maximum length of the memory to be filled, mandatory. - pos: the position of the filled data in the resource file, optional. When fileSize is set to -1, this parameter is not allowed. - Return value, a number, indicating the length of the filled data. Returning -1 indicates the end of the stream, and returning -2 indicates an unrecoverable error. |
 
 **Example:**
 
@@ -405,14 +405,13 @@ public init(
 // index.cj
 
 import kit.MediaKit.AVDataSrcDescriptor
-import kit.CangjieKit.ArrayBuffer
 import kit.CangjieKit.BusinessException
 import kit.CangjieKit.Callback3ArgumentWithReturn
 import kit.PerformanceAnalysisKit.Hilog
 
-class DataSourceCallback <: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> {
+class DataSourceCallback <: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> {
     public init() {}
-    public open func invoke(err: ?BusinessException, buffer: ArrayBuffer, length: UInt32, pos: Int64): Int32 {
+    public open func invoke(err: ?BusinessException, buffer: Array<UInt8>, length: UInt32, pos: Int64): Int32 {
         if (let Some(e) <- err) {
             Hilog.error(0, "MediaDemo", e.message)
             return -2
@@ -699,7 +698,7 @@ public class AVMetadata {}
 public mut prop album: ?String
 ```
 
-**Function:** Title of the album. AVRecorder does not support setting this property.
+**Function:** Title of the album.
 
 **Type:** ?String
 
@@ -715,7 +714,7 @@ public mut prop album: ?String
 public mut prop albumArtist: ?String
 ```
 
-**Function:** Artist of the album. AVRecorder does not support setting this property.
+**Function:** Artist of the album.
 
 **Type:** ?String
 
@@ -731,7 +730,7 @@ public mut prop albumArtist: ?String
 public mut prop artist: ?String
 ```
 
-**Function:** Artist of the media resource. AVRecorder does not support setting this property.
+**Function:** Artist of the media resource.
 
 **Type:** ?String
 
@@ -747,7 +746,7 @@ public mut prop artist: ?String
 public mut prop author: ?String
 ```
 
-**Function:** Author of the media resource. AVRecorder does not support setting this property.
+**Function:** Author of the media resource.
 
 **Type:** ?String
 
@@ -763,7 +762,7 @@ public mut prop author: ?String
 public mut prop composer: ?String
 ```
 
-**Function:** Composer of the media resource. AVRecorder does not support setting this property.
+**Function:** Composer of the media resource.
 
 **Type:** ?String
 
@@ -795,7 +794,7 @@ public mut prop customInfo: ?HashMap<String, String>
 public mut prop dateTime: ?String
 ```
 
-**Function:** Creation time of the media resource. AVRecorder does not support setting this property.
+**Function:** Creation time of the media resource.
 
 **Type:** ?String
 
@@ -811,7 +810,7 @@ public mut prop dateTime: ?String
 public mut prop dateTimeFormat: ?String
 ```
 
-**Function:** Creation time of the media resource, output in the format YYYY-MM-DD HH:mm:ss. AVRecorder does not support setting this property.
+**Function:** Creation time of the media resource, output in the format YYYY-MM-DD HH:mm:ss.
 
 **Type:** ?String
 
@@ -827,7 +826,7 @@ public mut prop dateTimeFormat: ?String
 public mut prop duration: ?String
 ```
 
-**Function:** Duration of the media resource. AVRecorder does not support setting this property.
+**Function:** Duration of the media resource.
 
 **Type:** ?String
 
@@ -859,7 +858,7 @@ public mut prop genre: ?String
 public mut prop hasAudio: ?String
 ```
 
-**Function:** Whether the media resource contains audio. AVRecorder does not support setting this property.
+**Function:** Whether the media resource contains audio.
 
 **Type:** ?String
 
@@ -875,7 +874,7 @@ public mut prop hasAudio: ?String
 public mut prop hasVideo: ?String
 ```
 
-**Function:** Whether the media resource contains video. AVRecorder does not support setting this property.
+**Function:** Whether the media resource contains video.
 
 **Type:** ?String
 
@@ -891,7 +890,7 @@ public mut prop hasVideo: ?String
 public mut prop hdrType: ?HdrType
 ```
 
-**Function:** HDR type of the media resource. AVRecorder does not support setting this property.
+**Function:** HDR type of the media resource.
 
 **Type:** ?[HdrType](#enum-hdrtype)
 
@@ -923,7 +922,7 @@ public mut prop location: ?Location
 public mut prop mimeType: ?String
 ```
 
-**Function:** MIME type of the media resource. AVRecorder does not support setting this property.
+**Function:** MIME type of the media resource.
 
 **Type:** ?String
 
@@ -939,7 +938,7 @@ public mut prop mimeType: ?String
 public mut prop sampleRate: ?String
 ```
 
-**Function:** Audio sampling rate, in hertz (Hz). AVRecorder does not support setting this property.
+**Function:** Audio sampling rate, in hertz (Hz).
 
 **Type:** ?String
 
@@ -955,7 +954,7 @@ public mut prop sampleRate: ?String
 public mut prop title: ?String
 ```
 
-**Function:** Title of the media resource. In the current version, this is a read-only parameter. AVRecorder does not support setting this property.
+**Function:** Title of the media resource. In the current version, this is a read-only parameter.
 
 **Type:** ?String
 
@@ -971,7 +970,7 @@ public mut prop title: ?String
 public mut prop trackCount: ?String
 ```
 
-**Function:** Number of tracks in the media resource. AVRecorder does not support setting this property.
+**Function:** Number of tracks in the media resource.
 
 **Type:** ?String
 
@@ -987,7 +986,7 @@ public mut prop trackCount: ?String
 public mut prop videoHeight: ?String
 ```
 
-**Function:** Video height, in pixels (px). AVRecorder does not support setting this property.
+**Function:** Video height, in pixels (px).
 
 **Type:** ?String
 
@@ -1019,7 +1018,7 @@ public mut prop videoOrientation: ?String
 public mut prop videoWidth: ?String
 ```
 
-**Function:** Video width, in pixels (px). AVRecorder does not support setting this property.
+**Function:** Video width, in pixels (px).
 
 **Type:** ?String
 
@@ -1201,7 +1200,7 @@ public mut prop audioInterruptMode: ?InterruptMode
 public mut prop audioRendererInfo: ?AudioRendererInfo
 ```
 
-**Function:** Sets the audio renderer information. If the media source contains video, the default usage is StreamUsageMovie; otherwise, the default usage is StreamUsageMusic. The default value of rendererFlags is 0. If the default usage does not meet the requirements, audio.AudioRendererInfo must be configured proactively. It can be set only in the initialized state. Set it before calling prepare() for the first time so that the audio renderer information takes effect later. Constraints: - When the usage of audioRendererInfo changes, audioEffectMode is restored to the default value. - Before calling setLoudnessGain, audioRendererInfo must be set, and the usage parameter must be StreamUsageMusic, StreamUsageMovie, or StreamUsageAudiobook.
+**Function:** Sets the audio renderer information. If the media source contains video, the default usage is StreamUsageMovie; otherwise, the default usage is StreamUsageMusic, and the default value of rendererFlags is 0. If the default usage does not meet the requirements, AudioRendererInfo must be configured proactively. It can be set only in the initialized state, and should be set before calling prepare() for the first time so that the audio renderer information takes effect later. Constraints: When the usage of audioRendererInfo changes, audioEffectMode is restored to the default value; before calling setLoudnessGain, audioRendererInfo must be set, and the usage parameter must be StreamUsageMusic, StreamUsageMovie, or StreamUsageAudiobook.
 
 **Type:** ?AudioRendererInfo
 
@@ -1233,7 +1232,7 @@ public prop currentTime: Int32
 public mut prop dataSrc: ?AVDataSrcDescriptor
 ```
 
-**Function:** Streaming media resource descriptor. It can be set only in the idle state. If it is not set, the player has no playback source and cannot play. Usage scenario: the application plays a file downloaded from the remote end to the local end, and plays the obtained resource data in advance when the complete audio/video resource has not been downloaded. If the obtained resource data is written to a local file and read from the local file at the same time, the capability of playing while caching can be implemented. Supported video formats (mp4, mpeg-ts, mkv). Supported audio formats (m4a, aac, mp3, ogg, wav, flac, amr, ape). Usage example: assume that the user is obtaining an audio/video media file from a remote server and wants to play the downloaded part while downloading to the local end: 1. The user needs to obtain the total size of the media file (in bytes) and set it to -1 if the size cannot be obtained. 2. The user needs to implement the callback function func for filling data. If size = -1, the form of func is: func(buffer: ArrayBuffer, length: number), and the player obtains data only in order; otherwise, the form of func is: func(buffer: ArrayBuffer, length: number, pos: number), and the player seeks and obtains data as required. 3. The user sets AVDataSrcDescriptor {fileSize = size, callback = func}. Precautions: if the mp4/m4a format is played, the user must ensure that the moov field (media information field) is before the mdat field (media data field), or that the fields before moov are less than 10 MB; otherwise, parsing fails and playback cannot be performed.
+**Function:** Streaming media resource descriptor. It can be set only in the idle state. If it is not set, the player has no playback source and cannot play. Usage scenario: the application plays a file downloaded from the remote end to the local end, and plays the obtained resource data in advance when the complete audio/video resource has not been downloaded. If the obtained resource data is written to a local file and read from the local file at the same time, the capability of playing while caching can be implemented. Supported video formats (mp4, mpeg-ts, mkv). Supported audio formats (m4a, aac, mp3, ogg, wav, flac, amr, ape). Usage example: assume that the user is obtaining an audio/video media file from a remote server and wants to play the downloaded part while downloading to the local end: 1. The user needs to obtain the total size of the media file (in bytes) and set it to -1 if the size cannot be obtained. 2. The user needs to implement the callback function func for filling data. If size = -1, the form of func is: func(buffer: Array<UInt8>, length: number), and the player obtains data only in order; otherwise, the form of func is: func(buffer: Array<UInt8>, length: number, pos: number), and the player seeks and obtains data as required. 3. The user sets AVDataSrcDescriptor {fileSize = size, callback = func}. Precautions: if the mp4/m4a format is played, the user must ensure that the moov field (media information field) is before the mdat field (media data field), or that the fields before moov are less than 10 MB; otherwise, parsing fails and playback cannot be performed.
 
 **Type:** ?[AVDataSrcDescriptor](#class-avdatasrcdescriptor)
 
@@ -2722,7 +2721,7 @@ public func onError(callback: Callback0Argument): Unit
   | 5400104 | Time out. |
   | 5400105 | Service died. |
   | 5400106 | Unsupported format. |
-  | 5410002 | Seek continuous unsupported. |
+  | 5410002 | Seek continuous is unsupported. |
   | 5411001 | IO can not find host. |
   | 5411002 | IO connection timeout. |
   | 5411003 | IO network abnormal. |
@@ -3505,8 +3504,7 @@ createAVPlayer { _, instance =>
 public func seek(timeMs: Int32, mode!: ?SeekMode = None): Unit
 ```
 
-**Function:** Seeks to a specified playback position. It can be called only in the prepared/playing/paused/completed state. Whether the seek takes effect can be confirmed through the on('seekDone') event.
-Note:
+**Function:** Seeks to a specified playback position. It can be called only in the prepared/playing/paused/completed state. Whether the seek takes effect can be confirmed through the [onSeekDone](#func-onseekdonecallback1argumentint32) event.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -3740,7 +3738,7 @@ createAVPlayer { _, instance =>
 public func setVolume(volume: Float32): Unit
 ```
 
-**Function:** Sets the media playback volume. It can be called only in the prepared/playing/paused/completed state. Whether it takes effect can be confirmed through the on('volumeChange') event.
+**Function:** Sets the media playback volume. It can be called only in the prepared/playing/paused/completed state. Whether it takes effect can be confirmed through the [onVolumeChange](#func-onvolumechangecallback1argumentfloat32) event.
 
 **System Capability:** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -4867,7 +4865,7 @@ public mut prop audioSourceType: ?AudioSourceType
 public mut prop fileGenerationMode: ?FileGenerationMode
 ```
 
-**Function:** Mode for creating a media file. It is used together with the on('photoAssetAvailable') listener.
+**Function:** Mode for creating a media file.
 
 **Type:** ?[FileGenerationMode](#enum-filegenerationmode)
 
@@ -4931,7 +4929,7 @@ public mut prop profile: AVRecorderProfile
 public mut prop rotation: ?Int32
 ```
 
-**Function:** Video rotation angle for recording, in degrees (°). The MP4 format supports 0°, 90°, 180°, and 270°, and the default value is 0°. You are advised to use [AVMetadata](#class-avmetadata).videoOrientation instead. If both values are set, [AVMetadata](#class-avmetadata).videoOrientation is used.
+**Function:** Video rotation angle for recording, in degrees (°). The MP4 format supports 0°, 90°, 180°, and 270°, and the default value is 0°.
 
 **Type:** ?Int32
 
@@ -5001,7 +4999,7 @@ public init(
 | url | String | Yes | - | Recording output URL: fd://xx (fd number). This is a mandatory parameter. |
 | audioSourceType | ?[AudioSourceType](#enum-audiosourcetype) | No | None | **Named parameter.** Selects the audio source type for recording. This parameter is mandatory for audio recording. |
 | videoSourceType | ?[VideoSourceType](#enum-videosourcetype) | No | None | **Named parameter.** Selects the video source type for recording. This parameter is mandatory for video recording. |
-| fileGenerationMode | ?[FileGenerationMode](#enum-filegenerationmode) | No | None | **Named parameter.** Mode for creating a media file. It is used together with the on('photoAssetAvailable') listener. |
+| fileGenerationMode | ?[FileGenerationMode](#enum-filegenerationmode) | No | None | **Named parameter.** Mode for creating a media file. |
 | metadata | ?[AVMetadata](#class-avmetadata) | No | None | **Named parameter.** Sets metadata information. For details, see [AVMetadata](#class-avmetadata). |
 | maxDuration | ?Int32 | No | None | **Named parameter.** Sets the maximum recording duration, in seconds. The valid value range is [1, 2^31-1]. Invalid input is reset to the maximum value. When the recording reaches the specified duration, it automatically stops and the recording state is reported through the stateChange callback, with [AVRecorderState](#enum-avrecorderstate) = 'stopped' and [StateChangeReason](#enum-statechangereason) = Background. |
 
@@ -5997,7 +5995,7 @@ public mut prop videoCodec: ?CodecMimeType
 public mut prop videoFrameHeight: ?Int32
 ```
 
-**Function:** Height of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the height of the source video frame; values out of range are rejected in the prepare phase. The default value is the height of the source video frame.
+**Function:** Height of the output video frame, in pixels (px). The value range is [240, 2160], and the value cannot exceed the height of the source video frame; values out of range are rejected in the prepare phase. The default value is the height of the source video frame.
 
 **Type:** ?Int32
 
@@ -6013,7 +6011,7 @@ public mut prop videoFrameHeight: ?Int32
 public mut prop videoFrameWidth: ?Int32
 ```
 
-**Function:** Width of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the width of the source video frame; values out of range are rejected in the prepare phase. The default value is the width of the source video frame.
+**Function:** Width of the output video frame, in pixels (px). The value range is [240, 3840], and the value cannot exceed the width of the source video frame; values out of range are rejected in the prepare phase. The default value is the width of the source video frame.
 
 **Type:** ?Int32
 
@@ -6052,8 +6050,8 @@ public init(
 | fileFormat | ?[ContainerFormatType](#enum-containerformattype) | Yes | - | **Named parameter.** Container format of the output video file. Currently, MP4 (video transcoding) and M4A (audio-only transcoding) are supported. |
 | videoBitrate | ?Int32 | No | None | **Named parameter.** Bit rate of the output video, in bit rate (bps). The default bit rate is set based on the resolution of the output video. The default bit rate is 1 Mbps for [240p, 480P], 2 Mbps for (480P, 720P], 4 Mbps for (720P, 1080P], and 8 Mbps for 1080P and above. |
 | videoCodec | ?[CodecMimeType](#enum-codecmimetype) | No | None | **Named parameter.** Encoding format of the output video. Currently, only AVC and HEVC are supported. If the source video encoding format is HEVC, the default value is HEVC; otherwise, the default value is AVC. |
-| videoFrameWidth | ?Int32 | No | None | **Named parameter.** Width of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the width of the source video frame; values out of range are rejected in the prepare phase. The default value is the width of the source video frame. |
-| videoFrameHeight | ?Int32 | No | None | **Named parameter.** Height of the output video frame, in pixels (px). The lower limit is 240, and the value cannot exceed the height of the source video frame; values out of range are rejected in the prepare phase. The default value is the height of the source video frame. |
+| videoFrameWidth | ?Int32 | No | None | **Named parameter.** Width of the output video frame, in pixels (px). The value range is [240, 3840], and the value cannot exceed the width of the source video frame; values out of range are rejected in the prepare phase. The default value is the width of the source video frame. |
+| videoFrameHeight | ?Int32 | No | None | **Named parameter.** Height of the output video frame, in pixels (px). The value range is [240, 2160], and the value cannot exceed the height of the source video frame; values out of range are rejected in the prepare phase. The default value is the height of the source video frame. |
 
 **Example:**
 
@@ -6721,11 +6719,9 @@ public class SoundPool {}
 **Function:** The audio pool provides functions such as loading, playing, volume setting, loop setting, stop playing, and resource unloading of short audio. SoundPool is applicable to scenarios that require quick response and low-latency playback, such as game sound effects, UI interaction sound effects, and notification sounds.
 - This page contains only the system APIs of this module. For other public APIs, see SoundPool (Audio Pool).
 - When using methods of a SoundPool instance, developers are advised to register related callbacks and proactively obtain the current state changes.
-- on('loadComplete'): listens for resource loading completion. Developers are advised to listen for this callback to ensure that audio is played after loading is complete.
-- on('playFinishedWithStreamId'): listens for playback completion and returns the streamId of the audio that has finished playing.
-- on('playFinished'): listens for playback completion.
-- on('error'): listens for error events.
-- on('errorOccurred'): listens for error events and returns errorInfo.
+- [onLoadComplete](#func-onloadcompletecallback1argumentint32): listens for resource loading completion. Developers are advised to listen for this callback to ensure that audio is played after loading is complete.
+- [onPlayFinished](#func-onplayfinishedcallback0argument): listens for playback completion.
+- [onError](#func-onerrorcallback0argument): listens for error events.
 - SoundPool currently does not support background playback, audio interruption setting, or other audio focus policies, and cannot skip silent frames at the beginning or end of audio. For low-latency playback with SoundPool, see [Playing Short Audio with SoundPool](../../media/media/cj-soundpool.md).
 SoundPool must be used together with this module. You need to create an audio pool instance through createSoundPool first.
 
@@ -8134,7 +8130,7 @@ AudioMp3
 AudioRaw
 ```
 
-**Function:** Audio/RAW type. Since: 26.0.0.
+**Function:** Audio/RAW type.
 
 **System Capability:** SystemCapability.Multimedia.Media.Core
 
@@ -8659,7 +8655,7 @@ SeekClosest
 SeekContinuous
 ```
 
-**Function:** This mode provides a seek experience with smooth and continuous picture changes. Applications can call the seek method continuously together with a progress bar control, and AVPlayer continuously updates the picture smoothly based on the seek calls. Applications can call the isSeekContinuousSupported method to learn from the return result whether the video source supports this seek mode. If this seek mode is used for a video source that does not support it, the AverrSeekContinuousUnsupported error is reported (see AVErrorCode), and the smoothness of picture updates is reduced. This seek mode does not trigger the on('seekDone') event. When an application needs to exit the seek in this mode, it must call `seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)` to end the seek in this mode.
+**Function:** This mode provides a seek experience with smooth and continuous picture changes. Applications can call the seek method continuously together with a progress bar control, and AVPlayer continuously updates the picture smoothly based on the seek calls. Applications can call the isSeekContinuousSupported method to learn from the return result whether the video source supports this seek mode. If this seek mode is used for a video source that does not support it, the AverrSeekContinuousUnsupported error is reported (see AVErrorCode), and the smoothness of picture updates is reduced. This seek mode does not trigger the [onSeekDone](#func-onseekdonecallback1argumentint32) event. When an application needs to exit the seek in this mode, it must call `seek(-1, [SeekMode](#enum-seekmode).SeekContinuous)` to end the seek in this mode.
 
 **System Capability:** SystemCapability.Multimedia.Media.Core
 

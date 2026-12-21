@@ -1849,7 +1849,7 @@ public prop format: String
 
 **读写能力：** 只读
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework.Key
 
 **起始版本：** 26.1.0
 
@@ -1865,7 +1865,7 @@ public prop algName: String
 
 **读写能力：** 只读
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework.Key
 
 **起始版本：** 26.1.0
 
@@ -1950,7 +1950,7 @@ public func getEncodedDer(format: String): DataBlob
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|指定密钥编码的格式，例如 "PKCS8"、"X.509"。|
+|format|String|是|-|用于指定当前密钥格式。支持EC密钥，format取值支持"PKCS8"。|
 
 **返回值：**
 
@@ -2011,7 +2011,7 @@ public func getEncodedPem(format: String): String
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|指定密钥编码的格式，例如 "PKCS8"、"X.509"。|
+|format|String|是|-|指定的获取密钥字符串的编码格式。支持RSA密钥，format取值支持"PKCS8"或"PKCS1"。|
 
 **返回值：**
 
@@ -2064,7 +2064,7 @@ public func getEncoded(): DataBlob
 
 **功能：** 获取私钥的编码数据。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework.Key
 
 **起始版本：** 26.1.0
 
@@ -2177,7 +2177,7 @@ public prop format: String
 
 **读写能力：** 只读
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework.Key
 
 **起始版本：** 26.1.0
 
@@ -2193,7 +2193,7 @@ public prop algName: String
 
 **读写能力：** 只读
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework.Key
 
 **起始版本：** 26.1.0
 
@@ -2278,7 +2278,7 @@ public func getEncodedDer(format: String): DataBlob
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|format|String|是|-|指定密钥编码的格式，例如 "X.509"、"PKCS8"。|
+|format|String|是|-|用于指定当前密钥格式。支持EC密钥，format取值支持"X509|COMPRESSED"和"X509|UNCOMPRESSED"。|
 
 **返回值：**
 
@@ -2392,7 +2392,7 @@ public func getEncoded(): DataBlob
 
 **功能：** 获取公钥的编码数据。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework.Key
 
 **起始版本：** 26.1.0
 
@@ -4115,7 +4115,7 @@ public enum ResultSpec {
 
 **功能：** 非对称密钥参数返回值的枚举，用于包装不同类型的密钥参数返回值。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4127,7 +4127,7 @@ BigintValue(BigInt)
 
 **功能：** 表示返回值为BigInt类型的密钥参数。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4139,7 +4139,7 @@ Int32Value(Int32)
 
 **功能：** 表示返回值为Int32类型的密钥参数。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4151,7 +4151,7 @@ StringValue(String)
 
 **功能：** 表示返回值为String类型的密钥参数。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4163,7 +4163,7 @@ Uint8ArrayValue(UInt8Array)
 
 **功能：** 表示返回值为[UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array)类型的密钥参数。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4175,7 +4175,7 @@ public operator func !=(other: ResultSpec): Bool
 
 **功能：** 判断两个枚举值是否不相等。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4199,7 +4199,7 @@ public operator func ==(other: ResultSpec): Bool
 
 **功能：** 判断两个枚举值是否相等。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 
@@ -4223,7 +4223,7 @@ public func toString(): String
 
 **功能：** 获取枚举的说明。
 
-**系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**系统能力：** SystemCapability.Security.CryptoFramework
 
 **起始版本：** 26.1.0
 

@@ -3129,7 +3129,7 @@ public func offLocationChange(callback!: ?Callback1Argument<Location> = None): U
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Location\>|否|None|**命名参数。** 需要取消订阅的回调函数。不填写时取消所有订阅。|
+|callback|?[Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<Location\>|否|None|**命名参数。** 该回调函数需要与onLocationChange接口传入的回调函数保持一致，否则取消订阅失败若无此参数，则取消所有订阅。|
 
 **异常：**
 

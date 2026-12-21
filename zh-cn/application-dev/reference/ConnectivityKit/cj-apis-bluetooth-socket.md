@@ -45,7 +45,7 @@ public func sppListen(name: String, options: SppOptions, callback: AsyncCallback
 
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
-|name|String|是|-|服务名称。|
+|name|String|是|-|服务的名称，该字符串的字符个数范围为[0, 256]。|
 |options|[SppOptions](#class-sppoptions)|是|-|监听参数。|
 |callback|[AsyncCallback](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)\<Int32>|是|-|回调函数。创建成功时返回服务端套接字 ID，有效值为非负整数。|
 

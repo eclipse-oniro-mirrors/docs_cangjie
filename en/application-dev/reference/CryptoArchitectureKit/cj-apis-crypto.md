@@ -2470,7 +2470,7 @@ public prop format: String
 
 **Read-Write Capability:** Read-only
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework.Key
 
 **Since:** 26.1.0
 
@@ -2486,7 +2486,7 @@ public prop algName: String
 
 **Read-Write Capability:** Read-only
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework.Key
 
 **Since:** 26.1.0
 
@@ -2571,7 +2571,7 @@ public func getEncodedDer(format: String): DataBlob
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the key encoding format, for example "PKCS8", "X.509". |
+| format | String | Yes | - | Specifies the current key format. EC keys are supported, with the format value "PKCS8". From API version 26.0.0, RSA keys are supported, with the format values "PKCS1" and "PKCS8". From API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value "PKCS8". |
 
 **Return Value:**
 
@@ -2632,7 +2632,7 @@ public func getEncodedPem(format: String): String
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the key encoding format, for example "PKCS8", "X.509". |
+| format | String | Yes | - | Specifies the encoding format for obtaining the key string. RSA keys are supported, with the format values "PKCS8" or "PKCS1". From API version 26.0.0, EC keys are supported, with the format values "PKCS8" or "EC". From API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value "PKCS8". |
 
 **Return Value:**
 
@@ -2685,7 +2685,7 @@ public func getEncoded(): DataBlob
 
 **Function:** Gets the encoded data of the private key.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework.Key
 
 **Since:** 26.1.0
 
@@ -2798,7 +2798,7 @@ public prop format: String
 
 **Read-Write Capability:** Read-only
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework.Key
 
 **Since:** 26.1.0
 
@@ -2814,7 +2814,7 @@ public prop algName: String
 
 **Read-Write Capability:** Read-only
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework.Key
 
 **Since:** 26.1.0
 
@@ -2899,7 +2899,7 @@ public func getEncodedDer(format: String): DataBlob
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the key encoding format, for example "X.509", "PKCS8". |
+| format | String | Yes | - | Specifies the current key format. EC keys are supported, with the format values "X509|COMPRESSED" and "X509|UNCOMPRESSED". From API version 26.0.0, RSA keys are supported, with the format values "PKCS1" and "X509". From API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value "X509". |
 
 **Return Value:**
 
@@ -3013,7 +3013,7 @@ public func getEncoded(): DataBlob
 
 **Function:** Gets the encoded data of the public key.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework.Key
 
 **Since:** 26.1.0
 
@@ -4123,7 +4123,7 @@ public enum ResultSpec {
 
 **Function:** Enumeration of asymmetric key parameter return values, used to wrap different types of key parameter return values.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4135,7 +4135,7 @@ BigintValue(BigInt)
 
 **Function:** Indicates that the return value is a key parameter of BigInt type.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4147,7 +4147,7 @@ Int32Value(Int32)
 
 **Function:** Indicates that the return value is a key parameter of Int32 type.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4159,7 +4159,7 @@ StringValue(String)
 
 **Function:** Indicates that the return value is a key parameter of String type.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4171,7 +4171,7 @@ Uint8ArrayValue(UInt8Array)
 
 **Function:** Indicates that the return value is a key parameter of [UInt8Array](../arkinterop/cj-api-array_buffer.md#class-uint8array) type.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4183,7 +4183,7 @@ public operator func !=(other: ResultSpec): Bool
 
 **Function:** Determines whether two enum values are not equal.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4207,7 +4207,7 @@ public operator func ==(other: ResultSpec): Bool
 
 **Function:** Determines whether two enum values are equal.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
@@ -4231,7 +4231,7 @@ public func toString(): String
 
 **Function:** Gets the description of the enumeration.
 
-**System Capability:** SystemCapability.Security.CryptoFramework.Key.AsymKey
+**System Capability:** SystemCapability.Security.CryptoFramework
 
 **Since:** 26.1.0
 
