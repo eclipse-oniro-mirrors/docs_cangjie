@@ -2571,7 +2571,7 @@ public func getEncodedDer(format: String): DataBlob
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the current key format. EC keys are supported, with the format value "PKCS8". From API version 26.0.0, RSA keys are supported, with the format values "PKCS1" and "PKCS8". From API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value "PKCS8". |
+| format | String | Yes | - | Specifies the current key format. EC keys are supported, with the format value "PKCS8". RSA keys are supported, with the format values "PKCS1" and "PKCS8". ML-DSA and ML-KEM keys are supported, with the format value "PKCS8". |
 
 **Return Value:**
 
@@ -2632,7 +2632,7 @@ public func getEncodedPem(format: String): String
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the encoding format for obtaining the key string. RSA keys are supported, with the format values "PKCS8" or "PKCS1". From API version 26.0.0, EC keys are supported, with the format values "PKCS8" or "EC". From API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value "PKCS8". |
+| format | String | Yes | - | Specifies the encoding format for obtaining the key string. RSA keys are supported, with the format values "PKCS8" or "PKCS1". EC keys are supported, with the format values "PKCS8" or "EC". ML-DSA and ML-KEM keys are supported, with the format value "PKCS8". |
 
 **Return Value:**
 
@@ -2899,7 +2899,7 @@ public func getEncodedDer(format: String): DataBlob
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the current key format. EC keys are supported, with the format values "X509|COMPRESSED" and "X509|UNCOMPRESSED". From API version 26.0.0, RSA keys are supported, with the format values "PKCS1" and "X509". From API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value "X509". |
+| format | String | Yes | - | Specifies the current key format. EC keys are supported, with the format values "X509|COMPRESSED" and "X509|UNCOMPRESSED". RSA keys are supported, with the format values "PKCS1" and "X509". ML-DSA and ML-KEM keys are supported, with the format value "X509". |
 
 **Return Value:**
 
@@ -2960,7 +2960,7 @@ public func getEncodedPem(format: String): String
 
 | Parameter Name | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| format | String | Yes | - | Specifies the key encoding format, for example "X.509", "PKCS8". |
+| format | String | Yes | - | Specifies the encoding format for obtaining the key string. RSA keys are supported, with the format values "X509" or "PKCS1". EC, ML-DSA, and ML-KEM keys are supported, with the format value "X509". |
 
 **Return Value:**
 
