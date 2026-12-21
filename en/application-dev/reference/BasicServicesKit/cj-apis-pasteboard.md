@@ -899,6 +899,8 @@ public class PasteDataProperty {
 
 **Description:** Defines the properties of all content entries in the pasteboard, including the timestamp, data type, paste range, and additional data. These properties can be set to the pasteboard only through the [setProperty](#func-setpropertypastedataproperty) method.
 
+> Note: All five parameters must be explicitly passed when constructing PasteDataProperty; no constructor argument default values are provided. The default values described in the table are the initial property semantics before setProperty, not default constructor arguments.
+
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
 **Initial Version:** 26.1.0
@@ -1004,8 +1006,6 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 | timestamp | Int64 | Yes | - | Timestamp when the pasteboard data is written (unit: number of ns since boot). |
 | localOnly | Bool | Yes | - | Configures whether the pasteboard content is "local only". true indicates that the content is valid only locally, and false indicates that cross-device transmission is allowed. The default value is false. This value is overwritten by the shareOption property. You are advised to use the [ShareOption](#enum-shareoption) property. |
 | shareOption | [ShareOption](#enum-shareoption) | Yes | - | Indicates the range to which the pasteboard data can be pasted. The default value is ShareOption.Localdevice. This property is mutually exclusive with the localOnly property. Setting shareOption affects the actual value of localOnly. |
-
-> Note: All five parameters must be explicitly passed when constructing PasteDataProperty; no constructor argument default values are provided. The default values described in the table are the initial property semantics before setProperty, not default constructor arguments.
 
 ## class PasteDataRecord
 

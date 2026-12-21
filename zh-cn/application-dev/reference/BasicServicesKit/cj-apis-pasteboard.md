@@ -899,6 +899,8 @@ public class PasteDataProperty {
 
 **功能：** 定义剪贴板中所有内容条目的属性，包含时间戳、数据类型、粘贴范围以及一些附加数据等，该属性必须通过[setProperty](#func-setpropertypastedataproperty)方法，才能设置到剪贴板中。
 
+> 说明：构造 PasteDataProperty 时必须显式传入全部 5 个参数，未提供构造参数默认值；上表中的“默认值”描述的是对应属性在 setProperty 前的初始语义，不是可省略的构造参数默认值。
+
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **起始版本：** 26.1.0
@@ -1004,8 +1006,6 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 | timestamp | Int64 | 是 | 剪贴板数据的写入时间戳（单位：已开机时间的ns数）。 |
 | localOnly | Bool | 是 | 配置剪贴板内容是否为“仅在本地”，true表示仅在本地有效，false表示允许跨设备传输。默认值为false。其值会被shareOption属性覆盖，推荐使用[ShareOption](#enum-shareoption)属性。 |
 | shareOption | [ShareOption](#enum-shareoption) | 是 | 指示剪贴板数据可以粘贴到的范围，默认值为 ShareOption.Localdevice。与localOnly属性互斥，设置shareOption会影响localOnly的实际值。 |
-
-> 说明：构造 PasteDataProperty 时必须显式传入全部 5 个参数，未提供构造参数默认值；上表中的“默认值”描述的是对应属性在 setProperty 前的初始语义，不是可省略的构造参数默认值。
 
 ## class PasteDataRecord
 
