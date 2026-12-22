@@ -485,7 +485,7 @@ try {
     let pixelMap = createPixelMap(colors,
         InitializationOptions(Size(2, 2), editable: true, pixelFormat: PixelMapFormat.Rgba8888))
     let data = createData(MIMETYPE_PIXELMAP, PasteDataValueType.PixelMapValue(pixelMap))
-    let primary = data.getPrimaryPixelMap()
+    let primary = data.getPrimaryPixelMap() // Throws BusinessException when there is no PixelMap content; caught below
     Hilog.info(0, "test", "PixelMap width: ${primary.getImageInfo().size.width}")
 } catch (e: BusinessException) {
     Hilog.error(0, "test", "Code: ${e.code}, message: ${e.message}")
@@ -899,6 +899,8 @@ public class PasteDataProperty {
 
 **Description:** Defines the properties of all content entries in the pasteboard, including the timestamp, data type, paste range, and additional data. These properties can be set to the pasteboard only through the [setProperty](#func-setpropertypastedataproperty) method.
 
+> Note: All five parameters must be explicitly passed when constructing PasteDataProperty; no constructor argument default values are provided. The default values described in the table are the initial property semantics before setProperty, not default constructor arguments.
+
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
 **Initial Version:** 26.1.0
@@ -1011,7 +1013,7 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 public class PasteDataRecord {}
 ```
 
-**Description:** Abstract definition of a content record in the pasteboard, called an entry. The pasteboard content consists of one or more entries, such as a text content, an HTML content, a URI, or a PixelMap. A PasteDataRecord can be obtained only through createRecord or PasteData.getRecord and cannot be constructed directly. The default data type is represented by mimeType. Other types are queried by getTypes and read by getData. You can use addEntry to add extra types to the record.
+**Description:** Abstract definition of a content record in the pasteboard, called an entry. The pasteboard content consists of one or more entries, such as a text content, an HTML content, a URI, or a PixelMap. A PasteDataRecord can be obtained only through createRecord or PasteData.getRecord and cannot be constructed directly. The default data type is represented by mimeType. Other types are queried by getTypes and read by getData. You can use addEntry to add extra types to the record. The default data type of a PasteDataRecord is determined when the record is created, and the mimeType property is read-only. After creation, the default data type cannot be modified. addEntry only adds extra types and does not change the default data type; specify the correct default data type when creating the PasteDataRecord.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
@@ -1059,8 +1061,8 @@ public func addEntry(mimeType: String, value: PasteDataValueType): Unit
 
 import kit.BasicServicesKit.*
 
-let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
-record.addEntry(MIMETYPE_TEXT_HTML, StringValue("<p>html text</p>"))
+let record = createRecord(MIMETYPE_TEXT_PLAIN, PasteDataValueType.StringValue("plain text"))
+record.addEntry(MIMETYPE_TEXT_HTML, PasteDataValueType.StringValue("<p>html text</p>"))
 ```
 
 ### func getTypes()
@@ -1088,7 +1090,7 @@ public func getTypes(): Array<String>
 
 import kit.BasicServicesKit.*
 
-let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let record = createRecord(MIMETYPE_TEXT_PLAIN, PasteDataValueType.StringValue("plain text"))
 let types = record.getTypes()
 ```
 
@@ -1098,7 +1100,7 @@ let types = record.getTypes()
 public func getData(mimeType: String, callback: AsyncCallback<PasteDataValueType>): Unit
 ```
 
-**Description:** Obtains data of the specified type from the PasteDataRecord. If the specified MIME type does not exist in the PasteDataRecord, both **err** and **data** are **None**.
+**Description:** Obtains data of the specified type from the PasteDataRecord and returns the result asynchronously through the callback function.
 
 **System Capability:** SystemCapability.MiscServices.Pasteboard
 
@@ -1120,7 +1122,7 @@ import kit.BasicServicesKit.*
 import kit.CangjieKit.*
 import kit.PerformanceAnalysisKit.Hilog
 
-let record = createRecord(MIMETYPE_TEXT_PLAIN, StringValue("plain text"))
+let record = createRecord(MIMETYPE_TEXT_PLAIN, PasteDataValueType.StringValue("plain text"))
 let callback: AsyncCallback<PasteDataValueType> = {
     err: Option<BusinessException>, data: Option<PasteDataValueType> => match (err) {
         case Some(e) => Hilog.error(0, "test", "getData failed. Code: ${e.code}")
@@ -1343,7 +1345,7 @@ public func hasDataType(mimeType: String): Bool
 
 **Exceptions:**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): The corresponding error codes are listed in the following table. For details, see [Universal Error Codes](../cj-errorcode-universal.md) and [Pasteboard Error Codes](./cj-errorcode-pasteboard.md).
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): The corresponding error codes are listed in the following table. For details, see [Pasteboard Error Codes](./cj-errorcode-pasteboard.md).
 
   | Error Code ID | Error Message |
   | :--- | :--- |
