@@ -3313,7 +3313,6 @@ public func play(callback: AsyncCallback<Unit>): Unit
 
   | 错误码ID | 错误信息 |
   | :---- | :---- |
-  | 801 | Capability not supported. Return by callback. |
   | 5400102 | Operation not allowed. Return by callback. |
 
 **示例：**
