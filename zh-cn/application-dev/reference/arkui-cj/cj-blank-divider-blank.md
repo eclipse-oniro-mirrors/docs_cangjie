@@ -26,7 +26,7 @@ import kit.ArkUI.*
 public init(min!: ?Length = None)
 ```
 
-**功能：** 创建一个 Blank 组件。
+**功能：** 创建一个Blank组件。
 
 > **说明：**
 >

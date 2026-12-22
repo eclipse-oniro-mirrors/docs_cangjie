@@ -41,7 +41,7 @@
     }
     ```
 
-3. 在 **cangjie->types->libohos_app_cangjie_entry->Index.d.ts** 文件中，提供互操作的接口声明：
+3. 在**cangjie->types->libohos_app_cangjie_entry->Index.d.ts**文件中，提供互操作的接口声明：
 
     ```typescript
     // entry/src/main/cangjie/types/libohos_app_cangjie_entry/Index.d.ts
@@ -61,7 +61,7 @@
 
 ### 数组求和示例
 
-以数组求和 `sumArray` 为例，演示 ArkTS 数组作为参数传入仓颉的处理方式：参数通过 `asArray()` 转换为 `JSArray` 引用后，可通过 `size` 属性获取长度、通过下标遍历元素。
+以数组求和`sumArray`为例，演示ArkTS数组作为参数传入仓颉的处理方式：参数通过`asArray()`转换为`JSArray`引用后，可通过`size`属性获取长度、通过下标遍历元素。
 
 1. 仓颉侧函数实现：
 
@@ -92,7 +92,7 @@
     }
     ```
 
-2. 在 `cangjie->types->libohos_app_cangjie_entry->Index.d.ts` 文件中，提供互操作的接口声明：
+2. 在`cangjie->types->libohos_app_cangjie_entry->Index.d.ts`文件中，提供互操作的接口声明：
 
     ```typescript
     // entry/src/main/cangjie/types/libohos_app_cangjie_entry/Index.d.ts
@@ -112,12 +112,12 @@
 
 上述流程中，仓颉侧定义的要导出的函数中通过互操作库使用了最基础的仓颉类型，其余类型可以参照章节[仓颉访问 ArkTS 数据](./cj-operating_ArkTS_data.md)和[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)。其中：
 
-- 对象/Record 属性的读写示例，参见[操作 ArkTS 的普通对象](./cj-operating_ArkTS_data.md#操作-arkts-的普通对象)。
-- 使用 `JSModule.registerFunc` 注册导出函数（含 class 外普通函数）的示例，参见[自定义函数](./operating_cangjie_objects.md#自定义函数)。
+- 对象/Record属性的读写示例，参见[操作 ArkTS 的普通对象](./cj-operating_ArkTS_data.md#操作-arkts-的普通对象)。
+- 使用`JSModule.registerFunc`注册导出函数（含class外普通函数）的示例，参见[自定义函数](./operating_cangjie_objects.md#自定义函数)。
 
 在同一个仓颉模块中（同一个包及其子包中）需遵循如下规则，否则可能出现符号覆盖：
 
-- 使用 JSModule.registerModule、JSModule.registerClass、JSModule.registerFunc 注册到 JSModule 中的函数、interface、class 不能同名。
+- 使用JSModule.registerModule、JSModule.registerClass、JSModule.registerFunc注册到JSModule中的函数、interface、class不能同名。
 
   错误示例：
 
@@ -132,7 +132,7 @@
   }
   ```
 
-- 使用 JSModule.registerModule、JSModule.registerClass、JSModule.registerFunc 注册到 JSModule 中的函数、interface、class 和使用 `@Interop` 修饰的函数、interface、class 不能同名。
+- 使用JSModule.registerModule、JSModule.registerClass、JSModule.registerFunc注册到JSModule中的函数、interface、class和使用`@Interop`修饰的函数、interface、class不能同名。
 
   错误示例：
 

@@ -275,7 +275,7 @@ SimStateUnknown
 extend CardType <: Equatable<CardType>
 ```
 
-**功能：** 为 CardType 类型扩展 Equatable\<CardType> 接口，支持相等比较。
+**功能：** 为CardType类型扩展Equatable\<CardType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -291,7 +291,7 @@ extend CardType <: Equatable<CardType>
 public operator func ==(other: CardType): Bool
 ```
 
-**功能：** 判断两个 CardType 是否相等。
+**功能：** 判断两个CardType是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -315,7 +315,7 @@ public operator func ==(other: CardType): Bool
 public operator func !=(other: CardType): Bool
 ```
 
-**功能：** 判断两个 CardType 是否不相等。
+**功能：** 判断两个CardType是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -339,7 +339,7 @@ public operator func !=(other: CardType): Bool
 extend CardType <: ToString
 ```
 
-**功能：** 为 CardType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为CardType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -373,7 +373,7 @@ public func toString(): String
 extend SimState <: Equatable<SimState>
 ```
 
-**功能：** 为 SimState 类型扩展 Equatable\<SimState> 接口，支持相等比较。
+**功能：** 为SimState类型扩展Equatable\<SimState> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -389,7 +389,7 @@ extend SimState <: Equatable<SimState>
 public operator func ==(other: SimState): Bool
 ```
 
-**功能：** 判断两个 SimState 是否相等。
+**功能：** 判断两个SimState是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -413,7 +413,7 @@ public operator func ==(other: SimState): Bool
 public operator func !=(other: SimState): Bool
 ```
 
-**功能：** 判断两个 SimState 是否不相等。
+**功能：** 判断两个SimState是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -437,7 +437,7 @@ public operator func !=(other: SimState): Bool
 extend SimState <: ToString
 ```
 
-**功能：** 为 SimState 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为SimState类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

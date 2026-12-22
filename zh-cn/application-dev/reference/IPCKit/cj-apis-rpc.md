@@ -711,7 +711,7 @@ try {
 public class MessageSequence {}
 ```
 
-**功能：**  在RPC或IPC过程中，发送方可以使用MessageSequence提供的写方法，将待发送的数据以特定格式写入该对象。接收方可以使用MessageSequence提供的读方法从该对象中读取特定格式的数据。数据格式包括：基础类型及数组、IPC对象、接口描述符和自定义序列化对象。读取顺序必须与写入顺序一致，否则会导致数据解析错误。
+**功能：** 在RPC或IPC过程中，发送方可以使用MessageSequence提供的写方法，将待发送的数据以特定格式写入该对象。接收方可以使用MessageSequence提供的读方法从该对象中读取特定格式的数据。数据格式包括：基础类型及数组、IPC对象、接口描述符和自定义序列化对象。读取顺序必须与写入顺序一致，否则会导致数据解析错误。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -3949,7 +3949,7 @@ try {
 public func writeUInt32Array(buf: Array<UInt32>): Unit
 ```
 
-**功能：**  将Array\<UInt32>类型数据写入MessageSequence对象。
+**功能：** 将Array\<UInt32>类型数据写入MessageSequence对象。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 

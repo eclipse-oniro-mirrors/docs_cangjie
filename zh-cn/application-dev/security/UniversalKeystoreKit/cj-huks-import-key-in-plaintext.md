@@ -21,7 +21,7 @@
 
 3. 调用[importKeyItem](../../reference/UniversalKeystoreKit/cj-apis-security_huks.md#func-importkeyitemstring-huksoptions)，传入密钥别名和密钥属性集，即可导入密钥。
 
-    HuksParam和HuksOptions的含义参考：[HuksParam](../../reference/UniversalKeystoreKit/cj-apis-security_huks.md#class-huksparam) 和 [HuksOptions](../../reference/UniversalKeystoreKit/cj-apis-security_huks.md#class-huksoptions)
+    HuksParam和HuksOptions的含义参考：[HuksParam](../../reference/UniversalKeystoreKit/cj-apis-security_huks.md#class-huksparam)和[HuksOptions](../../reference/UniversalKeystoreKit/cj-apis-security_huks.md#class-huksoptions)
 
 ### 导入AES256密钥
 

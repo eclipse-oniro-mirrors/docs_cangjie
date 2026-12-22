@@ -418,7 +418,7 @@ try {
 public func on(event: HttpRequestEvent, callback: Callback1Argument<HashMap<String, String>>): Unit
 ```
 
-**功能：** 订阅HTTP Response Header 事件。
+**功能：** 订阅HTTP Response Header事件。
 
 **系统能力：** SystemCapability.Communication.NetStack
 
@@ -705,7 +705,7 @@ try {
 public func once(event: HttpRequestEvent, callback: Callback1Argument<HashMap<String, String>>): Unit
 ```
 
-**功能：** 订阅HTTP Response Header 事件，只能触发一次。触发之后，订阅器就会被移除。
+**功能：** 订阅HTTP Response Header事件，只能触发一次。触发之后，订阅器就会被移除。
 
 **系统能力：** SystemCapability.Communication.NetStack
 

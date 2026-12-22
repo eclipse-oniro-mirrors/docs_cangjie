@@ -1,9 +1,9 @@
 # ArkTS 侧使用互操作代码
 
-此章节介绍如何在 ArkTS 中使用互操作代码，有两种方式：
+此章节介绍如何在ArkTS中使用互操作代码，有两种方式：
 
-- 使用 import 语法加载仓颉模块。
-- 使用 loadNativeModule 接口加载仓颉模块。
+- 使用import语法加载仓颉模块。
+- 使用loadNativeModule接口加载仓颉模块。
 
 ## 方式一：使用 import 语法加载仓颉模块
 
@@ -11,15 +11,15 @@
 
 > **说明：**
 >
-> 使用 import 语法加载仓颉模块的方式和使用 import 语法加载 native 模块方式一致，详细介绍请参见：<!--RP1-->[静态方式加载 native 模块](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/arkts-utils/arkts-import-native-module.md)<!--RP1End-->。
+> 使用import语法加载仓颉模块的方式和使用import语法加载native模块方式一致，详细介绍请参见：<!--RP1-->[静态方式加载 native 模块](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/arkts-utils/arkts-import-native-module.md)<!--RP1End-->。
 
-下面为使用 import 语法加载仓颉 ohos_app_cangjie_entry 模块并调用 addNumber 接口的示例：
+下面为使用import语法加载仓颉ohos_app_cangjie_entry模块并调用addNumber接口的示例：
 
-1. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+1. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
 2. 仓颉侧互操作接口的实现：
 
-    - 实现互操作接口 addNumber：
+    - 实现互操作接口addNumber：
 
         <!-- compile -->
         ```cangjie
@@ -56,14 +56,14 @@
         }
         ```
 
-    - 在 types->libohos_app_cangjie_entry 文件夹下的 Index.d.ts 文件中，提供 ArkTS 侧接口声明：
+    - 在types->libohos_app_cangjie_entry文件夹下的Index.d.ts文件中，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libohos_app_cangjie_entry/Index.d.ts
         export declare function addNumber(a: number, b: number): number;
         ```
 
-    - 在 types->libohos_app_cangjie_entry 文件夹下的 oh-package.json5 文件中将 Index.d.ts 与仓颉模块对应的 so 库关联起来：
+    - 在types->libohos_app_cangjie_entry文件夹下的oh-package.json5文件中将Index.d.ts与仓颉模块对应的so库关联起来：
 
         > **说明：**
         >
@@ -79,7 +79,7 @@
         }
         ```
 
-3. 在 ArkTS 模块内的 oh-package.json5 文件中的 dependencies 字段配置对仓颉模块对应的 so 库的依赖：
+3. 在ArkTS模块内的oh-package.json5文件中的dependencies字段配置对仓颉模块对应的so库的依赖：
 
     > **说明：**
     >
@@ -96,7 +96,7 @@
     }
     ```
 
-4. ArkTS 侧使用 import 语法直接导入仓颉模块，并调用仓颉 addNumber 接口：
+4. ArkTS侧使用import语法直接导入仓颉模块，并调用仓颉addNumber接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -109,26 +109,26 @@
 
 ### 使用 import 语法加载仓颉三方库并调用接口
 
-下面为使用 import 语法加载仓颉三方库 libapplication.so 并调用 addNumber 接口的示例：
+下面为使用import语法加载仓颉三方库libapplication.so并调用addNumber接口的示例：
 
 > **说明：**
 >
-> 假设仓颉三方库 libapplication.so 已经实现了 addNumber 接口可供 ArkTS 侧调用。
+> 假设仓颉三方库libapplication.so已经实现了addNumber接口可供ArkTS侧调用。
 
-1. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+1. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
-2. 在 ArkTS 工程新建 libs->arm64-v8a 目录，将仓颉三方库 libapplication.so 拷贝到 ArkTS 工程的 libs->arm64-v8a 目录下。
+2. 在ArkTS工程新建libs->arm64-v8a目录，将仓颉三方库libapplication.so拷贝到ArkTS工程的libs->arm64-v8a目录下。
 
-3. 在 ArkTS 侧创建仓颉三方库 libapplication.so 接口声明。
+3. 在ArkTS侧创建仓颉三方库libapplication.so接口声明。
 
-    - 在 types->libapplication 文件夹下新建 Index.d.ts 文件，提供 ArkTS 侧接口声明：
+    - 在types->libapplication文件夹下新建Index.d.ts文件，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libapplication/Index.d.ts
         export declare function addNumber(a: number, b: number): number;
         ```
 
-    - 在 types->libapplication 文件夹下新建 oh-package.json5 文件，将 Index.d.ts 与仓颉三方库 libapplication.so 关联起来：
+    - 在types->libapplication文件夹下新建oh-package.json5文件，将Index.d.ts与仓颉三方库libapplication.so关联起来：
 
         ```json
         // entry/src/main/cangjie/types/libapplication/oh-package.json5
@@ -140,7 +140,7 @@
         }
         ```
 
-4. 在 ArkTS 模块内的 oh-package.json5 文件中声明 so 库的根目录路径。
+4. 在ArkTS模块内的oh-package.json5文件中声明so库的根目录路径。
 
     ```json
     // entry/oh-package.json5
@@ -153,7 +153,7 @@
     }
     ```
 
-5. ArkTS 侧使用 import 语法直接导入仓颉三方库 libapplication.so，并调用仓颉 addNumber 接口：
+5. ArkTS侧使用import语法直接导入仓颉三方库libapplication.so，并调用仓颉addNumber接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉三方库的名称，该名称需要和互操作接口所在的包名一致
@@ -166,11 +166,11 @@
 
 ### 使用 import 语法加载仓颉静态库模块并调用接口
 
-1. 在 ArkTS 工程中创建仓颉静态库模块 cangjielib，详情请参见[添加仓颉静态库模块](./add_cangjie_module.md)。
+1. 在ArkTS工程中创建仓颉静态库模块cangjielib，详情请参见[添加仓颉静态库模块](./add_cangjie_module.md)。
 
 2. 仓颉侧互操作接口的实现：
 
-    - 实现互操作接口 addNumber：
+    - 实现互操作接口addNumber：
 
         <!-- compile -->
         ```cangjie
@@ -208,14 +208,14 @@
         }
         ```
 
-    - 在 cangjielib->src->main->cangjie->types->libohos_app_cangjie_cangjielib 文件夹下的 Index.d.ts 文件中，提供 ArkTS 侧接口声明：
+    - 在cangjielib->src->main->cangjie->types->libohos_app_cangjie_cangjielib文件夹下的Index.d.ts文件中，提供ArkTS侧接口声明：
 
         ```typescript
         // cangjielib/src/main/cangjie/types/libohos_app_cangjie_cangjielib/Index.d.ts
         export declare function addNumber(a: number, b: number): number;
         ```
 
-    - 在 cangjielib->src->main->cangjie->types->libohos_app_cangjie_cangjielib 文件夹下的 oh-package.json5 文件中将 Index.d.ts 与仓颉模块对应的 so 库关联起来：
+    - 在cangjielib->src->main->cangjie->types->libohos_app_cangjie_cangjielib文件夹下的oh-package.json5文件中将Index.d.ts与仓颉模块对应的so库关联起来：
 
         > **说明：**
         >
@@ -231,7 +231,7 @@
         }
         ```
 
-3. 在 ArkTS 模块内的 oh-package.json5 文件中的 dependencies 字段配置对仓颉静态库模块的依赖：
+3. 在ArkTS模块内的oh-package.json5文件中的dependencies字段配置对仓颉静态库模块的依赖：
 
     ```json
     // entry/oh-package.json5
@@ -245,7 +245,7 @@
     }
     ```
 
-4. ArkTS 侧使用 import 语法直接导入仓颉模块，并调用仓颉 addNumber 接口：
+4. ArkTS侧使用import语法直接导入仓颉模块，并调用仓颉addNumber接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -260,22 +260,22 @@
 
 > **说明：**
 >
-> 假设有本地 HAR 包 cangjielib.har 中包含 libohos_app_cangjie_cangjielib.so，在该 so 中已经实现了 addNumber 接口可供 ArkTS 侧调用。
+> 假设有本地HAR包cangjielib.har中包含libohos_app_cangjie_cangjielib.so，在该so中已经实现了addNumber接口可供ArkTS侧调用。
 
-1. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+1. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
-2. 将本地 HAR 包 cangjielib.har 拷贝到 ArkTS 工程的 libs 目录下。
+2. 将本地HAR包cangjielib.har拷贝到ArkTS工程的libs目录下。
 
-3. 在 ArkTS 侧创建 libohos_app_cangjie_cangjielib.so 接口声明。
+3. 在ArkTS侧创建libohos_app_cangjie_cangjielib.so接口声明。
 
-    - 在 types->libohos_app_cangjie_cangjielib 文件夹下新建 Index.d.ts 文件，提供 ArkTS 侧接口声明：
+    - 在types->libohos_app_cangjie_cangjielib文件夹下新建Index.d.ts文件，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libohos_app_cangjie_cangjielib/Index.d.ts
         export declare function addNumber(a: number, b: number): number;
         ```
 
-    - 在 types->libohos_app_cangjie_cangjielib 文件夹下新建 oh-package.json5 文件，将 Index.d.ts 与仓颉库 libohos_app_cangjie_cangjielib.so 关联起来：
+    - 在types->libohos_app_cangjie_cangjielib文件夹下新建oh-package.json5文件，将Index.d.ts与仓颉库libohos_app_cangjie_cangjielib.so关联起来：
 
         ```json
         // entry/src/main/cangjie/types/libohos_app_cangjie_cangjielib/oh-package.json5
@@ -287,7 +287,7 @@
         }
         ```
 
-4. 在 ArkTS 模块内的 oh-package.json5 文件中声明 HAR 包和 so 的根目录路径。
+4. 在ArkTS模块内的oh-package.json5文件中声明HAR包和so的根目录路径。
 
     ```json
     // entry/oh-package.json5
@@ -301,7 +301,7 @@
     }
     ```
 
-5. ArkTS 侧使用 import 语法直接导入仓颉模块，并调用仓颉 addNumber 接口：
+5. ArkTS侧使用import语法直接导入仓颉模块，并调用仓颉addNumber接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -316,13 +316,13 @@
 
 > **说明：**
 >
-> 假设 ArkTS 需要加载仓颉三方库 A 中的 returnA 接口，且三方库 A 中的 returnA 接口依赖三方库 B 的 returnB 接口。
+> 假设ArkTS需要加载仓颉三方库A中的returnA接口，且三方库A中的returnA接口依赖三方库B的returnB接口。
 
 #### 方案一：通过cjpm.toml 配置三方库依赖
 
-1. 在 ArkTS 工程中新建 package_a 和 package_b 目录，在 package_a 目录下创建 a.cj 和 cjpm.toml 文件，在 package_b 目录下创建 b.cj 和 cjpm.toml 文件。
+1. 在ArkTS工程中新建package_a和package_b目录，在package_a目录下创建a.cj和cjpm.toml文件，在package_b目录下创建b.cj和cjpm.toml文件。
 
-    - a.cj 文件
+    - a.cj文件
 
         <!-- compile -arkts_import_cangjie-example1 -->
         <!-- cfg="libpackage_b.so" -->
@@ -349,7 +349,7 @@
         }
         ```
 
-    - b.cj 文件
+    - b.cj文件
 
         <!-- compile -arkts_import_cangjie-example1 -->
         <!-- cfg="-p package_b --output-type=dylib" -->
@@ -362,7 +362,7 @@
         }
         ```
 
-    - 在三方库 A 的 cjpm.toml 的 dependencies 字段添加对三方库 B 的依赖：
+    - 在三方库A的cjpm.toml的dependencies字段添加对三方库B的依赖：
 
         ```toml
         # package_a/cjpm.toml
@@ -371,18 +371,18 @@
             path = "../package_b"
         ```
 
-2. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+2. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
-3. 在 ArkTS 侧创建仓颉三方库 A 接口声明。
+3. 在ArkTS侧创建仓颉三方库A接口声明。
 
-    - 在 types->libpackage_a 文件夹下新建 Index.d.ts 文件，提供 ArkTS 侧接口声明：
+    - 在types->libpackage_a文件夹下新建Index.d.ts文件，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libpackage_a/Index.d.ts
         export declare function returnA(): string;
         ```
 
-    - 在 types->libpackage_a 文件夹下新建 oh-package.json5 文件，将 Index.d.ts 与仓颉三方库 A 关联起来。
+    - 在types->libpackage_a文件夹下新建oh-package.json5文件，将Index.d.ts与仓颉三方库A关联起来。
 
         ```json
         // entry/src/main/cangjie/types/libpackage_a/oh-package.json5
@@ -394,7 +394,7 @@
         }
         ```
 
-4. 在 ArkTS 模块内的 oh-package.json5 文件中声明仓颉三方库 A 的根目录路径：
+4. 在ArkTS模块内的oh-package.json5文件中声明仓颉三方库A的根目录路径：
 
     ```json
     // entry/oh-package.json5
@@ -407,7 +407,7 @@
     }
     ```
 
-5. 在 entry 模块内的 cjpm.toml 文件中的 dependencies 字段声明仓颉三方库 A 的路径：
+5. 在entry模块内的cjpm.toml文件中的dependencies字段声明仓颉三方库A的路径：
 
     ```toml
     # entry/cjpm.toml
@@ -416,7 +416,7 @@
         path = "../package_a"
     ```
 
-6. ArkTS 侧使用 import 语法直接导入仓颉三方库 A，并调用仓颉 returnA 接口：
+6. ArkTS侧使用import语法直接导入仓颉三方库A，并调用仓颉returnA接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉三方库的名称，该名称需要和互操作接口所在的包名一致
@@ -429,9 +429,9 @@
 
 #### 方案二：三方库 B 作为三方库 A 的子包
 
-1. 在 ArkTS 工程中新建 package_a 和 package_a->package_b 目录，在 package_a 目录下创建 a.cj 和 cjpm.toml 文件，在 package_b 目录下创建 b.cj 文件。
+1. 在ArkTS工程中新建package_a和package_a->package_b目录，在package_a目录下创建a.cj和cjpm.toml文件，在package_b目录下创建b.cj文件。
 
-    - a.cj 文件
+    - a.cj文件
 
         <!-- compile -arkts_import_cangjie-example2 -->
         <!-- cfg="libpackage_a.package_b.so" -->
@@ -458,7 +458,7 @@
         }
         ```
 
-    - b.cj 文件
+    - b.cj文件
 
         <!-- compile -arkts_import_cangjie-example2 -->
         <!-- cfg="-p package_b --output-type=dylib" -->
@@ -471,18 +471,18 @@
         }
         ```
 
-2. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+2. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
-3. 在 ArkTS 侧创建仓颉三方库 A 接口声明。
+3. 在ArkTS侧创建仓颉三方库A接口声明。
 
-    - 在 types->libpackage_a 文件夹下新建 Index.d.ts 文件，提供 ArkTS 侧接口声明：
+    - 在types->libpackage_a文件夹下新建Index.d.ts文件，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libpackage_a/Index.d.ts
         export declare function returnA(): string;
         ```
 
-    - 在 types->libpackage_a 文件夹下新建 oh-package.json5 文件，将 Index.d.ts 与仓颉三方库 A 关联起来。
+    - 在types->libpackage_a文件夹下新建oh-package.json5文件，将Index.d.ts与仓颉三方库A关联起来。
 
         ```json
         // entry/src/main/cangjie/types/libpackage_a/oh-package.json5
@@ -494,7 +494,7 @@
         }
         ```
 
-4. 在 ArkTS 模块内的 oh-package.json5 文件中声明仓颉三方库 A 的根目录路径：
+4. 在ArkTS模块内的oh-package.json5文件中声明仓颉三方库A的根目录路径：
 
     ```json
     // entry/oh-package.json5
@@ -507,7 +507,7 @@
     }
     ```
 
-5. 在 entry 模块内的 cjpm.toml 文件中的 dependencies 字段声明仓颉三方库 A 的路径：
+5. 在entry模块内的cjpm.toml文件中的dependencies字段声明仓颉三方库A的路径：
 
     ```toml
     # entry/cjpm.toml
@@ -516,7 +516,7 @@
         path = "../package_a"
     ```
 
-6. ArkTS 侧使用 import 语法直接导入仓颉三方库 A，并调用仓颉 returnA 接口：
+6. ArkTS侧使用import语法直接导入仓颉三方库A，并调用仓颉returnA接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉三方库的名称，该名称需要和互操作接口所在的包名一致
@@ -529,7 +529,7 @@
 
 #### 方案三：三方库 B 作为一个模块，编译成 har 包
 
-1. 在 ArkTS 工程中创建仓颉静态库模块 package_b，详情请参见[添加仓颉静态库模块](./add_cangjie_module.md)。在模块 package_b 下声明 returnB 接口：
+1. 在ArkTS工程中创建仓颉静态库模块package_b，详情请参见[添加仓颉静态库模块](./add_cangjie_module.md)。在模块package_b下声明returnB接口：
 
     <!-- compile -arkts_import_cangjie-example3 -->
     <!-- cfg="-p ohos_app_cangjie_package_b --output-type=dylib" -->
@@ -542,7 +542,7 @@
     }
     ```
 
-2. 在 ArkTS 模块内的 oh-package.json5 文件中的 dependencies 字段配置对仓颉静态库模块 package_b 的依赖：
+2. 在ArkTS模块内的oh-package.json5文件中的dependencies字段配置对仓颉静态库模块package_b的依赖：
 
     ```json
     // entry/oh-package.json5
@@ -555,9 +555,9 @@
     }
     ```
 
-3. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+3. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
-4. 在 cangjie 文件夹下新建 package_a 目录，在 package_a 目录下新建 src->a.cj 文件 和 cjpm.toml 文件。
+4. 在cangjie文件夹下新建package_a目录，在package_a目录下新建src->a.cj文件和cjpm.toml文件。
 
     - a.cj
 
@@ -587,7 +587,7 @@
         }
         ```
 
-    - 在三方库 A 的 cjpm.toml 的 dependencies 字段添加对三方库 B 的依赖：
+    - 在三方库A的cjpm.toml的dependencies字段添加对三方库B的依赖：
 
         ```toml
         # entry/src/main/cangjie/package_a/cjpm.toml
@@ -596,16 +596,16 @@
             path = "../package_b"
         ```
 
-5. 在 ArkTS 侧创建仓颉三方库 A 接口声明。
+5. 在ArkTS侧创建仓颉三方库A接口声明。
 
-    - 在 types->libpackage_a 文件夹下新建 Index.d.ts 文件，提供 ArkTS 侧接口声明：
+    - 在types->libpackage_a文件夹下新建Index.d.ts文件，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libpackage_a/Index.d.ts
         export declare function returnA(): string;
         ```
 
-    - 在 types->libpackage_a 文件夹下新建 oh-package.json5 文件，将 Index.d.ts 与仓颉三方库 A 关联起来。
+    - 在types->libpackage_a文件夹下新建oh-package.json5文件，将Index.d.ts与仓颉三方库A关联起来。
 
         ```json
         // entry/src/main/cangjie/types/libpackage_a/oh-package.json5
@@ -617,7 +617,7 @@
         }
         ```
 
-6. 在 ArkTS 模块内的 oh-package.json5 文件中声明仓颉三方库 A 和静态库模块 package_b 的路径：
+6. 在ArkTS模块内的oh-package.json5文件中声明仓颉三方库A和静态库模块package_b的路径：
 
     ```json
     // entry/oh-package.json5
@@ -631,7 +631,7 @@
     }
     ```
 
-7. 在 entry 模块内的 cjpm.toml 文件中的 dependencies 字段声明仓颉三方库 A 的路径：
+7. 在entry模块内的cjpm.toml文件中的dependencies字段声明仓颉三方库A的路径：
 
     ```toml
     # entry/cjpm.toml
@@ -640,7 +640,7 @@
         path = "../package_a"
     ```
 
-8. ArkTS 侧使用 import 语法直接导入仓颉三方库 A，并调用仓颉 returnA 接口：
+8. ArkTS侧使用import语法直接导入仓颉三方库A，并调用仓颉returnA接口：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉三方库的名称，该名称需要和互操作接口所在的包名一致
@@ -655,15 +655,15 @@
 
 > **说明：**
 >
-> loadNativeModule 接口详细介绍请参考：<!--RP2-->[同步方式动态加载 native 模块](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/arkts-utils/js-apis-load-native-module.md)<!--RP2End-->
+> loadNativeModule接口详细介绍请参考：<!--RP2-->[同步方式动态加载 native 模块](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/arkts-utils/js-apis-load-native-module.md)<!--RP2End-->
 
-下面为使用 loadNativeModule 接口加载仓颉 ohos_app_cangjie_entry 模块并调用 addNumber 函数的示例：
+下面为使用loadNativeModule接口加载仓颉ohos_app_cangjie_entry模块并调用addNumber函数的示例：
 
-1. 在 ArkTS 工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
+1. 在ArkTS工程中创建仓颉模块，详情请参见[在 ArkTS 工程中添加仓颉模块](./add_cangjie_module.md)。
 
 2. 仓颉侧互操作接口的实现：
 
-    - 实现互操作接口 addNumber：
+    - 实现互操作接口addNumber：
 
         <!-- compile -->
         ```cangjie
@@ -700,14 +700,14 @@
         }
         ```
 
-    - 在 types->libohos_app_cangjie_entry 文件夹下的 Index.d.ts 文件中，提供 ArkTS 侧接口声明：
+    - 在types->libohos_app_cangjie_entry文件夹下的Index.d.ts文件中，提供ArkTS侧接口声明：
 
         ```typescript
         // entry/src/main/cangjie/types/libohos_app_cangjie_entry/Index.d.ts
         export declare function addNumber(a: number, b: number): number;
         ```
 
-    - 在 types->libohos_app_cangjie_entry 文件夹下的 oh-package.json5 文件中将 Index.d.ts 与仓颉模块对应的 so 库关联起来：
+    - 在types->libohos_app_cangjie_entry文件夹下的oh-package.json5文件中将Index.d.ts与仓颉模块对应的so库关联起来：
 
         > **说明：**
         >
@@ -723,7 +723,7 @@
         }
         ```
 
-3. 在 ArkTS 模块内的 oh-package.json5 文件中的 dependencies 字段配置对仓颉模块对应的 so 库的依赖：
+3. 在ArkTS模块内的oh-package.json5文件中的dependencies字段配置对仓颉模块对应的so库的依赖：
 
     > **说明：**
     >
@@ -740,7 +740,7 @@
     }
     ```
 
-4. ArkTS 侧使用 loadNativeModule 加载 libohos_app_cangjie_entry.so，调用仓颉 addNumber 接口：
+4. ArkTS侧使用loadNativeModule加载libohos_app_cangjie_entry.so，调用仓颉addNumber接口：
 
     ```typescript
     // 使用 loadNativeModule 接口加载仓颉动态库

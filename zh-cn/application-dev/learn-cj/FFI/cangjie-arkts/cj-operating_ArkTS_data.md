@@ -1,17 +1,17 @@
 # 仓颉访问 ArkTS 数据
 
-此章节详细介绍通过 JSValue 类型使用 ArkTS 数据。
+此章节详细介绍通过JSValue类型使用ArkTS数据。
 
 ## 使用方法
 
-1. 获取 JSValue 对应的 ArkTS 类型
+1. 获取JSValue对应的ArkTS类型
 
-   从 ArkTS 传过来的参数，其原始类型是`JSValue`，这是一个匿名类型的数据，首先需要获取其类型。获取类型有以下两种方式：
+   从ArkTS传过来的参数，其原始类型是`JSValue`，这是一个匿名类型的数据，首先需要获取其类型。获取类型有以下两种方式：
 
-   - 通过 `JSValue.typeof()` 获取其类型枚举 `JSType`。
-   - 通过其他途径（包括但不限于阅读 ArkTS 源码、参考文档等）知晓其类型，然后通过类型校验接口来验证，比如判断是否是 number 类型 `JSValue.isNumber()`。
+   - 通过`JSValue.typeof()`获取其类型枚举`JSType`。
+   - 通过其他途径（包括但不限于阅读ArkTS源码、参考文档等）知晓其类型，然后通过类型校验接口来验证，比如判断是否是number类型`JSValue.isNumber()`。
 
-   `typeof()` 的使用示例如下：
+   `typeof()`的使用示例如下：
 
    <!-- compile -->
    ```cangjie
@@ -32,9 +32,9 @@
    }
    ```
 
-   `JSType` 可选值包括：`JSType.UNDEFINED`、`JSType.NULL`、`JSType.NUMBER`、`JSType.BOOLEAN`、`JSType.BIGINT`、`JSType.STRING`、`JSType.SYMBOL`、`JSType.OBJECT`、`JSType.FUNCTION`、`JSType.EXTERNAL`。
+   `JSType`可选值包括：`JSType.UNDEFINED`、`JSType.NULL`、`JSType.NUMBER`、`JSType.BOOLEAN`、`JSType.BIGINT`、`JSType.STRING`、`JSType.SYMBOL`、`JSType.OBJECT`、`JSType.FUNCTION`、`JSType.EXTERNAL`。
 
-   `JSValue` 提供的类型校验接口如下表，均返回 `Bool`：
+   `JSValue`提供的类型校验接口如下表，均返回`Bool`：
 
    | 校验接口        | 说明                       | 对应 ArkTS 类型 |
    | --------------- | -------------------------- | --------------- |
@@ -53,11 +53,11 @@
    | isClass()       | 是否为 class（构造函数）   | class           |
    | isExternal()    | 是否为仓颉对象的外部包装   | -               |
 
-2. 使用 JSValue
+2. 使用JSValue
 
-   获取 JSValue 类型之后，可以将 `JSValue` 转换为对应的仓颉类型或 ArkTS 引用。
+   获取JSValue类型之后，可以将`JSValue`转换为对应的仓颉类型或ArkTS引用。
 
-   - 转换为仓颉类型。此时仓颉数据为 ArkTS 数据的拷贝，ArkTS 数据可能在仓颉变量生命周期中释放。例如 ArkTS string 转换为仓颉 String，`let a: String = arg0.toString()`。`JSValue` 提供的转换接口如下表：
+   - 转换为仓颉类型。此时仓颉数据为ArkTS数据的拷贝，ArkTS数据可能在仓颉变量生命周期中释放。例如ArkTS string转换为仓颉String，`let a: String = arg0.toString()`。`JSValue`提供的转换接口如下表：
 
      | 转换接口         | 仓颉类型 | 说明                                   |
      | ---------------- | -------- | -------------------------------------- |
@@ -68,7 +68,7 @@
      | toUtf16String()  | String   | 以 UTF-16 编码转换 ArkTS string        |
      | toFloat64()      | Float64  | 转换 ArkTS number（JSNumber 专属接口） |
 
-   - 转换为 ArkTS 引用。此时仓颉数据为 ArkTS 数据的引用，ArkTS 数据不能在仓颉变量生命周期中释放。比如一个 ArkTS string 转换为 JSString，`let b: JSString = arg0.asString()`。`JSValue` 提供的引用转换接口如下表（转换前建议先用对应的 `isXxx()` 校验类型，类型不符会抛出异常）：
+   - 转换为ArkTS引用。此时仓颉数据为ArkTS数据的引用，ArkTS数据不能在仓颉变量生命周期中释放。比如一个ArkTS string转换为JSString，`let b: JSString = arg0.asString()`。`JSValue`提供的引用转换接口如下表（转换前建议先用对应的`isXxx()`校验类型，类型不符会抛出异常）：
 
      | 转换接口    | 引用类型   | 对应 ArkTS 类型 |
      | ----------- | ---------- | --------------- |
@@ -84,13 +84,13 @@
      | asFunction() | JSFunction | function       |
      | asPromise() | JSPromise  | Promise         |
 
-   - 将 ArkTS 引用转换回 `JSValue`，使用引用类型的 `toJSValue()` 接口，例如 `let c: JSValue = b.toJSValue()`。
+   - 将ArkTS引用转换回`JSValue`，使用引用类型的`toJSValue()`接口，例如`let c: JSValue = b.toJSValue()`。
 
-3. 构造仓颉类型的 ArkTS 数据
+3. 构造仓颉类型的ArkTS数据
 
-   通过仓颉类型来构造 ArkTS 数据，是通过 JSContext 的方法类来构造的。以 `number` 为例，创建一个 ArkTS `number` 需向 `context.number` 接口传入具体数值，例如 `let a = context.number(1.0)`。
+   通过仓颉类型来构造ArkTS数据，是通过JSContext的方法类来构造的。以`number`为例，创建一个ArkTS `number`需向`context.number`接口传入具体数值，例如`let a = context.number(1.0)`。
 
-   常用的构造接口如下表（均通过互操作函数参数中的 `context` 调用，构造结果需再调用 `.toJSValue()` 才能作为 `JSValue` 使用）：
+   常用的构造接口如下表（均通过互操作函数参数中的`context`调用，构造结果需再调用`.toJSValue()`才能作为`JSValue`使用）：
 
    | 构造接口                   | ArkTS 类型 | 示例                                    |
    | -------------------------- | ---------- | --------------------------------------- |
@@ -103,7 +103,7 @@
    | context.undefined()        | undefined  | `context.undefined().toJSValue()`       |
    | context.null()             | null       | `context.null().toJSValue()`            |
 
-   ArkTS 主要数据类型对应到仓颉类型的映射如下：
+   ArkTS主要数据类型对应到仓颉类型的映射如下：
 
 | ArkTS 类型 | 引用类型    | typeof 类型      |
 | ---------- | ----------- | ---------------- |
@@ -168,7 +168,7 @@
     export declare function addByObject(args: CustomObject): number;
     ```
 
-3. ArkTS 调用函数：
+3. ArkTS调用函数：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -179,11 +179,11 @@
     console.log("result = " + result);
     ```
 
-除了可以从对象上读取属性外，还可以对属性赋值或创建新属性，操作方式为 `JSObject[key] = value`，其中 key 可以是仓颉 String、JSString 或 JSSymbol 类型，value 是 JSValue 类型。
+除了可以从对象上读取属性外，还可以对属性赋值或创建新属性，操作方式为`JSObject[key] = value`，其中key可以是仓颉String、JSString或JSSymbol类型，value是JSValue类型。
 
-对于 `Record<string, number>` 这类对象参数与返回值的场景，读写方式与普通对象一致：读取时先通过 `asObject()` 转为 `JSObject`，再用 `obj[key]` 取属性值；返回时通过 `context.object()` 创建对象并逐个设置属性。完整示例如下：
+对于`Record<string, number>`这类对象参数与返回值的场景，读写方式与普通对象一致：读取时先通过`asObject()`转为`JSObject`，再用`obj[key]`取属性值；返回时通过`context.object()`创建对象并逐个设置属性。完整示例如下：
 
-1. 仓颉函数实现（读取 Record 属性）：
+1. 仓颉函数实现（读取Record属性）：
 
     <!-- compile -->
     ```cangjie
@@ -231,7 +231,7 @@
     export declare function nativeCreateRecord(): Record<string, number>;
     ```
 
-3. ArkTS 调用函数：
+3. ArkTS调用函数：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -249,15 +249,15 @@
 
 > **说明：**
 >
-> 通过 `JSObject[key] = value` 定义属性时，该属性可写、可枚举、可配置。
-> 更多参见 [JavaScript 标准内置对象](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object)。
+> 通过`JSObject[key] = value`定义属性时，该属性可写、可枚举、可配置。
+> 更多参见[JavaScript 标准内置对象](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object)。
 
 **值得注意的是：**
 
 1. 对属性赋值在以下几种场景会失败，失败之后没有异常或日志：
 
-   1. 目标对象是 sealed 对象，由 `Object.seal()` 接口创建的对象具有不可修改的特性，无法创建新的属性和修改原有属性。
-   2. 目标属性的 writable 是 false ，由 `Object.defineProperty(object, key, {writable: false, value: xxx})` 定义属性时，可以指定属性是否可写。
+   1. 目标对象是sealed对象，由`Object.seal()`接口创建的对象具有不可修改的特性，无法创建新的属性和修改原有属性。
+   2. 目标属性的writable是false ，由`Object.defineProperty(object, key, {writable: false, value: xxx})`定义属性时，可以指定属性是否可写。
 
 2. 对于一个未知对象，可以枚举出该对象的可枚举属性：
 
@@ -270,17 +270,17 @@
    }
    ```
 
-3. 创建一个新的 ArkTS 对象，可以通过 `JSContext.object()` 来创建。
+3. 创建一个新的ArkTS对象，可以通过`JSContext.object()`来创建。
 
-4. 对于 ArkTS 运行时，有一个特殊的 ArkTS 全局对象，在任何 ArkTS 代码里都可以直接访问该对象下的属性，在仓颉侧可以通过 `JSContext.global` 来访问。
+4. 对于ArkTS运行时，有一个特殊的ArkTS全局对象，在任何ArkTS代码里都可以直接访问该对象下的属性，在仓颉侧可以通过`JSContext.global`来访问。
 
 ### 操作 ArkTS 的 sendable 对象
 
-ArkTS 提供了 sendable 对象类型，在并发通信时支持通过引用传递来解决大量对象并发通信的诉求。
+ArkTS提供了sendable对象类型，在并发通信时支持通过引用传递来解决大量对象并发通信的诉求。
 
-仓颉侧操作 sendable 对象和普通的 ArkTS 对象是一致的。
+仓颉侧操作sendable对象和普通的ArkTS对象是一致的。
 
-在 ArkTS 侧定义一个 sendable 对象：
+在ArkTS侧定义一个sendable对象：
 
 ```typescript
 // 函数定义
@@ -298,7 +298,7 @@ class SendableTestClass {
 }
 ```
 
-在仓颉侧操作 sendable 对象：
+在仓颉侧操作sendable对象：
 
 <!-- compile -->
 ```cangjie
@@ -328,7 +328,7 @@ let EXPORT_MODULE = JSModule.registerModule {
 }
 ```
 
-在 Index.d.ts 文件中，提供互操作的接口声明：
+在Index.d.ts文件中，提供互操作的接口声明：
 
 ```typescript
 // libohos_app_cangjie_entry.so 对应的 Index.d.ts
@@ -337,7 +337,7 @@ export declare function readNumber(data: SendableTestClass): number;
 interface SendableTestClass {}
 ```
 
-在 ArkTS 侧构建 sendable 对象：
+在ArkTS侧构建sendable对象：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -352,7 +352,7 @@ console.log("result = " + result);
 
 ### ArkTS 异步锁
 
-为了解决多并发实例间的数据竞争问题， ArkTS 语言基础库引入了异步锁能力。为了开发者的开发效率， AsyncLock 对象支持跨并发实例引用传递，具体可参考<!--RP1-->[异步锁](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/arkts-utils/arkts-async-lock-introduction.md)<!--RP1End-->。本节重点介绍异步锁结合 sendable 对象的场景。
+为了解决多并发实例间的数据竞争问题， ArkTS语言基础库引入了异步锁能力。为了开发者的开发效率， AsyncLock对象支持跨并发实例引用传递，具体可参考<!--RP1-->[异步锁](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/arkts-utils/arkts-async-lock-introduction.md)<!--RP1End-->。本节重点介绍异步锁结合sendable对象的场景。
 
 仓颉侧实现：
 
@@ -397,7 +397,7 @@ let EXPORT_MODULE = JSModule.registerModule {
 }
 ```
 
-在 Index.d.ts 文件中，提供互操作的接口声明：
+在Index.d.ts文件中，提供互操作的接口声明：
 
 ```typescript
 // libohos_app_cangjie_entry.so对应的Index.d.ts
@@ -407,7 +407,7 @@ export declare function readName(data: Some): Promise<string>;
 interface Some {}
 ```
 
-在 entry->src->main->ets 中创建一个文件 workerTest.ets，主线程代码如下：
+在entry->src->main->ets中创建一个文件workerTest.ets，主线程代码如下：
 
 ```typescript
 // workerTest.ets
@@ -476,7 +476,7 @@ export async function startTestWorker() {
 }
 ```
 
-在 entry->src->main->ets 中创建一个 workers 文件夹，在 workers 中创建 Workers.ets 文件，代码如下：
+在entry->src->main->ets中创建一个workers文件夹，在workers中创建Workers.ets文件，代码如下：
 
 ```typescript
 // Workers.ets
@@ -514,7 +514,7 @@ async function beginTask(some: Some) {
 }
 ```
 
-在 ArkTS 侧启动 Worker：
+在ArkTS侧启动Worker：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -528,10 +528,10 @@ startTestWorker();
 
 #### 普通函数调用
 
-获取一个 ArkTS 函数后（通过参数传递，全局变量传递，从 ArkTS 数据集合里获取如从数组通过索引获取元素），可以在仓颉里直接调用。
-该示例是先从 ArkTS 调用仓颉函数，然后在仓颉函数的实现里回调 ArkTS 函数。
+获取一个ArkTS函数后（通过参数传递，全局变量传递，从ArkTS数据集合里获取如从数组通过索引获取元素），可以在仓颉里直接调用。
+该示例是先从ArkTS调用仓颉函数，然后在仓颉函数的实现里回调ArkTS函数。
 
-1. ArkTS 调用仓颉：
+1. ArkTS调用仓颉：
 
     ```typescript
     // libohos_app_cangjie_entry.so对应的Index.d.ts
@@ -548,7 +548,7 @@ startTestWorker();
     });
     ```
 
-2. 仓颉代码中回调 ArkTS 函数：
+2. 仓颉代码中回调ArkTS函数：
 
     <!-- compile -->
     ```cangjie
@@ -580,7 +580,7 @@ startTestWorker();
 
 #### 带 this 指针的函数调用
 
-这个用例里的函数是不带 this 指针的，针对需要 this 指针的方法调用，可以通过命名参数 `thisArg` 来指定。
+这个用例里的函数是不带this指针的，针对需要this指针的方法调用，可以通过命名参数`thisArg`来指定。
 
 <!-- compile -->
 ```cangjie
@@ -592,7 +592,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 }
 ```
 
-在 ArkTS 代码里，可以通过 `对象.方法(...)` 来进行调用，这时会隐式传递 this 指针。
+在ArkTS代码里，可以通过`对象.方法(...)`来进行调用，这时会隐式传递this指针。
 
 ```typescript
 class Someone {

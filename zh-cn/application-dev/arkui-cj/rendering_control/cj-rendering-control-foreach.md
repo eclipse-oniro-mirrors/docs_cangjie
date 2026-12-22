@@ -177,11 +177,11 @@ class EntryView {
 
 ![changenumthree.gif](figures/changenumthree.gif)
 
-从本例可以看出[@State](../state_management/cj-macro-state.md)能够监听到简单数据类型数组数据源 simpleList 数组项的变化。
+从本例可以看出[@State](../state_management/cj-macro-state.md)能够监听到简单数据类型数组数据源simpleList数组项的变化。
 
-1. 当 simpleList 数组项发生变化时，会触发 ForEach 进行重新渲染。
-2. ForEach 遍历新的数据源 ['one', 'two', 'new three']，并生成对应的键值one、two和new three。
-3. 其中，键值one和two在上次渲染中已经存在，所以 ForEach 复用了对应的组件并进行了渲染。对于第三个数组项 "new three"，由于其通过键值生成规则 item 生成的键值new three在上次渲染中不存在，因此 ForEach 为该数组项创建了一个新的组件。
+1. 当simpleList数组项发生变化时，会触发ForEach进行重新渲染。
+2. ForEach遍历新的数据源 ['one', 'two', 'new three']，并生成对应的键值one、two和new three。
+3. 其中，键值one和two在上次渲染中已经存在，所以ForEach复用了对应的组件并进行了渲染。对于第三个数组项 "new three"，由于其通过键值生成规则item生成的键值new three在上次渲染中不存在，因此ForEach为该数组项创建了一个新的组件。
 
 ## 使用场景
 
@@ -390,7 +390,7 @@ class EntryView {
 - 尽量避免在最终的键值生成规则中包含数据项索引index，以防止出现[渲染结果非预期](#渲染结果非预期)和[渲染性能降低](#渲染性能降低)。如果业务确实需要使用index，例如列表需要通过index进行条件渲染，开发者需要接受ForEach在改变数据源后重新创建组件所带来的性能损耗。
 - 基本数据类型的数据项没有唯一ID属性。如果使用基本数据类型本身作为键值，必须确保数组项无重复。因此，对于数据源会发生变化的场景，建议将基本数据类型数组转化为具备唯一ID属性的对象数据类型数组，再使用唯一ID属性作为键值。
 - 对于以上限制规则，index参数存在的意义为：index是开发者保证键值唯一性的最终手段；对数据项进行修改时，由于itemGenerator中的item参数是不可修改的，所以须用index索引值对数据源进行修改，进而触发UI重新渲染。
-- ForEach在下列容器组件 [List](../../reference/arkui-cj/cj-scroll-swipe-list.md)、[Grid](../../reference/arkui-cj/cj-scroll-swipe-grid.md)、[Swiper](../../reference/arkui-cj/cj-scroll-swipe-swiper.md)内使用的时候，不要与LazyForEach 混用。 以List为例，同时包含ForEach、LazyForEach的情形是不推荐的。
+- ForEach在下列容器组件[List](../../reference/arkui-cj/cj-scroll-swipe-list.md)、[Grid](../../reference/arkui-cj/cj-scroll-swipe-grid.md)、[Swiper](../../reference/arkui-cj/cj-scroll-swipe-swiper.md)内使用的时候，不要与LazyForEach混用。 以List为例，同时包含ForEach、LazyForEach的情形是不推荐的。
 - 数组项是对象数据类型的情况下，不建议用内容相同的数组项替换旧的数组项。
 
 ## 不推荐案例

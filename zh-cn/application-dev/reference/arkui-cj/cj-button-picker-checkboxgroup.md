@@ -209,7 +209,7 @@ public init(
 public type OnCheckboxGroupChangeCallback = (CheckboxGroupResult) -> Unit
 ```
 
-**功能：** (CheckboxGroupResult) -> Unit 的类型别名。
+**功能：** (CheckboxGroupResult) -> Unit的类型别名。
 
 **类型：** ([CheckboxGroupResult](#class-checkboxgroupresult)) -> Unit
 

@@ -6,7 +6,7 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-以下错误码可通过 `BusinessException.code` 读取。例如，创建录音对象失败时，可在 `createAudioCapturer()` 的完成回调读取错误码。查询单个接口可能返回的错误码时，请参见 [Audio API 参考](cj-apis-multimedia-audio.md)。
+以下错误码可通过`BusinessException.code`读取。例如，创建录音对象失败时，可在`createAudioCapturer()`的完成回调读取错误码。查询单个接口可能返回的错误码时，请参见[Audio API 参考](cj-apis-multimedia-audio.md)。
 
 通用错误码请参见[通用错误码说明](../cj-errorcode-universal.md)。
 
@@ -32,7 +32,7 @@ Memory allocation failure.
 
 Unsupported state.
 
-当前状态不允许执行该操作。通过 `state` 查询状态，并在前一个生命周期操作完成后调用后续接口。
+当前状态不允许执行该操作。通过`state`查询状态，并在前一个生命周期操作完成后调用后续接口。
 
 ## 6800104 参数值不受支持
 
@@ -64,4 +64,4 @@ Too many audio streams.
 
 System error.
 
-音频操作失败，可能涉及参数校验、权限、音频状态、焦点申请或底层服务处理。以接口的错误码说明和系统日志为准。例如，创建录音流时传入 `SourceTypeInvalid`，或麦克风权限未授予，都可能通过完成回调返回此错误。请检查录音源、PCM 参数和授权状态。
+音频操作失败，可能涉及参数校验、权限、音频状态、焦点申请或底层服务处理。以接口的错误码说明和系统日志为准。例如，创建录音流时传入`SourceTypeInvalid`，或麦克风权限未授予，都可能通过完成回调返回此错误。请检查录音源、PCM参数和授权状态。

@@ -1,8 +1,8 @@
 # 仓颉应用中使用 ArkTS
 
-在开发仓颉应用时，可以通过互操作调用 ArkTS 已有库，复用 ArkTS 丰富的库生态。仓颉应用中不支持增加 ArkTS 页面，但支持增加 ArkTS 模块。
+在开发仓颉应用时，可以通过互操作调用ArkTS已有库，复用ArkTS丰富的库生态。仓颉应用中不支持增加ArkTS页面，但支持增加ArkTS模块。
 
-ArkTS 库主要分为 NAPI（Node.js API）系统模块与三方库模块两类，仓颉侧均已支持调用：
+ArkTS库主要分为NAPI（Node.js API）系统模块与三方库模块两类，仓颉侧均已支持调用：
 
 | ArkTS 库类型 | 说明 | 调用方式 |
 |:--- |:--- |:--- |
@@ -11,5 +11,5 @@ ArkTS 库主要分为 NAPI（Node.js API）系统模块与三方库模块两类�
 
 > **说明：**
 >
-> - 部分常用系统模块已提供仓颉原生 API（例如相册管理模块的仓颉 API 可参见 [ohos.file.photoAccessHelper](../../../reference/MediaLibraryKit/cj-apis-file-photo_access_helper.md)）。若目标模块已有仓颉原生 API，建议优先直接使用仓颉原生 API，无需通过互操作调用。
-> - 调用需要传入 context 入参的 ArkTS 接口（如相机选择器的 pick 方法）时，context 需由 ArkTS 侧传入仓颉侧，参见[仓颉-ArkTS 互操作辅助库](./cj-arkts_auxiliary_lib.md)。
+> - 部分常用系统模块已提供仓颉原生API（例如相册管理模块的仓颉API可参见[ohos.file.photoAccessHelper](../../../reference/MediaLibraryKit/cj-apis-file-photo_access_helper.md)）。若目标模块已有仓颉原生API，建议优先直接使用仓颉原生API，无需通过互操作调用。
+> - 调用需要传入context入参的ArkTS接口（如相机选择器的pick方法）时，context需由ArkTS侧传入仓颉侧，参见[仓颉-ArkTS 互操作辅助库](./cj-arkts_auxiliary_lib.md)。

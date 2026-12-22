@@ -22,7 +22,7 @@ ohos.permission.MANAGE_BLUETOOTH
 
 ## 使用说明
 
-示例中的设备地址须替换为实际通过设备发现等接口获取到的地址。示例需按应用场景完成权限声明与授权；设置配对确认还需 MANAGE_BLUETOOTH 权限。
+示例中的设备地址须替换为实际通过设备发现等接口获取到的地址。示例需按应用场景完成权限声明与授权；设置配对确认还需MANAGE_BLUETOOTH权限。
 
 ## func getProfileConnectionState(?ProfileId)
 
@@ -30,7 +30,7 @@ ohos.permission.MANAGE_BLUETOOTH
 public func getProfileConnectionState(profileId!: ?ProfileId = None): ProfileConnectionState
 ```
 
-**功能：** 获取本机蓝牙 Profile 协议的连接状态。传入 profileId 时返回指定协议的连接状态。不传该参数时，若任一 Profile 已连接，则返回 StateConnected；否则返回 StateDisconnected。
+**功能：** 获取本机蓝牙Profile协议的连接状态。传入profileId时返回指定协议的连接状态。不传该参数时，若任一Profile已连接，则返回StateConnected；否则返回StateDisconnected。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -88,7 +88,7 @@ try {
 public func pairDevice(deviceId: String, callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 向指定远端设备发起配对。通过 callback 返回本次操作的结果；回调成功不表示绑定已完成，绑定状态变化可通过 onBondStateChange 获取。
+**功能：** 向指定远端设备发起配对。通过callback返回本次操作的结果；回调成功不表示绑定已完成，绑定状态变化可通过onBondStateChange获取。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -421,9 +421,9 @@ try {
 public func setDevicePairingConfirmation(deviceId: String, accept: Bool): Unit
 ```
 
-**功能：** 确认或拒绝与指定设备的配对请求。accept 为 true 表示接受，false 表示拒绝。应用需具备相应权限。
+**功能：** 确认或拒绝与指定设备的配对请求。accept为true表示接受，false表示拒绝。应用需具备相应权限。
 
-**需要权限：** ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
+**需要权限：** ohos.permission.ACCESS_BLUETOOTH和ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -473,7 +473,7 @@ try {
 public func setDevicePinCode(deviceId: String, code: String, callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 配对过程中需要用户输入 PIN 码时，提交该 PIN 码。操作结果通过 callback 返回。
+**功能：** 配对过程中需要用户输入PIN码时，提交该PIN码。操作结果通过callback返回。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -532,7 +532,7 @@ try {
 public func setBluetoothScanMode(mode: ScanMode, duration: Int32): Unit
 ```
 
-**功能：** 设置本机蓝牙扫描模式，即本机是否可被发现或可被连接。duration 表示保持可发现状态的时长，单位为秒。该接口与启动设备发现不同。
+**功能：** 设置本机蓝牙扫描模式，即本机是否可被发现或可被连接。duration表示保持可发现状态的时长，单位为秒。该接口与启动设备发现不同。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -634,7 +634,7 @@ try {
 public func startBluetoothDiscovery(): Unit
 ```
 
-**功能：** 启动蓝牙设备发现。扫描结果通过 onBluetoothDeviceFind 上报；应用应先订阅结果事件，再开始发现。
+**功能：** 启动蓝牙设备发现。扫描结果通过onBluetoothDeviceFind上报；应用应先订阅结果事件，再开始发现。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -1015,7 +1015,7 @@ try {
 public func onPinRequired(callback: Callback1Argument<PinRequiredParam>): Unit
 ```
 
-**功能：** 订阅配对过程中的 PIN 请求事件。回调携带设备地址和配对码；应用应结合配对场景处理，不能仅因收到事件就无条件接受配对。
+**功能：** 订阅配对过程中的PIN请求事件。回调携带设备地址和配对码；应用应结合配对场景处理，不能仅因收到事件就无条件接受配对。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -1075,7 +1075,7 @@ try {
 public func offPinRequired(callback!: ?Callback1Argument<PinRequiredParam> = None): Unit
 ```
 
-**功能：** 取消订阅配对 PIN 请求事件。传入已注册的同一回调对象可取消指定订阅；不传参数则取消该事件的全部订阅。
+**功能：** 取消订阅配对PIN请求事件。传入已注册的同一回调对象可取消指定订阅；不传参数则取消该事件的全部订阅。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -1434,7 +1434,7 @@ public class BatteryInfo {
 public mut prop batteryLevel: Int32
 ```
 
-**功能：** 设备电量，-1 表示无电量信息。
+**功能：** 设备电量，-1表示无电量信息。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -1448,7 +1448,7 @@ public mut prop batteryLevel: Int32
 public mut prop leftEarBatteryLevel: Int32
 ```
 
-**功能：** 左耳电量，-1 表示无电量信息。
+**功能：** 左耳电量，-1表示无电量信息。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -1476,7 +1476,7 @@ public mut prop leftEarChargeState: DeviceChargeState
 public mut prop rightEarBatteryLevel: Int32
 ```
 
-**功能：** 右耳电量，-1 表示无电量信息。
+**功能：** 右耳电量，-1表示无电量信息。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -1504,7 +1504,7 @@ public mut prop rightEarChargeState: DeviceChargeState
 public mut prop boxBatteryLevel: Int32
 ```
 
-**功能：** 充电盒电量，-1 表示无电量信息。
+**功能：** 充电盒电量，-1表示无电量信息。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -2004,7 +2004,7 @@ RemoteDeviceDown
 AuthFailure
 ```
 
-**功能：** 认证失败，例如 PIN 码错误。
+**功能：** 认证失败，例如PIN码错误。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 

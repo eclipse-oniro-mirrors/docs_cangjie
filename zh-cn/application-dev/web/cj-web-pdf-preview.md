@@ -18,7 +18,7 @@ PDF文档预览加载过程中，若涉及网络文档获取，请在module.json
 ]
 ```
 
-在下面的示例中，Web组件创建时指定默认加载的网络PDF文档 `www.example.com/test.pdf`，该地址为示例，使用时需替换为真实可访问地址:
+在下面的示例中，Web组件创建时指定默认加载的网络PDF文档`www.example.com/test.pdf`，该地址为示例，使用时需替换为真实可访问地址:
 
 <!-- compile -->
 

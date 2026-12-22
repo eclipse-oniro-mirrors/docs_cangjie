@@ -2,11 +2,11 @@
 
 ## 多引擎实例上下文敏感
 
-**【规则】** 禁止跨引擎实例访问 JS 对象。
+**【规则】** 禁止跨引擎实例访问JS对象。
 
-多引擎实例场景下，每个 JS 对象（如 JSValue 及其子类的实例）都绑定于创建它的引擎实例（JSContext）。不同引擎实例之间相互独立，不能共享 JS 对象。如果在非所属引擎中访问 JS 对象，可能会导致程序崩溃。
+多引擎实例场景下，每个JS对象（如JSValue及其子类的实例）都绑定于创建它的引擎实例（JSContext）。不同引擎实例之间相互独立，不能共享JS对象。如果在非所属引擎中访问JS对象，可能会导致程序崩溃。
 
-在仓颉-ArkTS 互操作库中，早期的访问 JS 对象的相关接口需要开发者手动传入 JSContext，调用时需要确保传入正确实例。这类接口已标记为“废弃（deprecated）”，建议统一使用不含 JSContext 参数的新接口，由接口实现本身来自动选择正确的引擎实例。
+在仓颉-ArkTS互操作库中，早期的访问JS对象的相关接口需要开发者手动传入JSContext，调用时需要确保传入正确实例。这类接口已标记为“废弃（deprecated）”，建议统一使用不含JSContext参数的新接口，由接口实现本身来自动选择正确的引擎实例。
 
 **错误示例：**
 
@@ -78,11 +78,11 @@ let EXPORT_MODULE = JSModule.registerModule {
 
 ## 异常处理
 
-**【规则】** 使用 try 语句捕获并处理跨语言调用异常。
+**【规则】** 使用try语句捕获并处理跨语言调用异常。
 
-在跨语言函数调用中，被调用侧（callee）抛出的异常会通过互操作库自动转换为调用侧（caller）可捕获的异常。调用侧应使用 try 语句进行异常捕获和处理，避免程序出错或崩溃。
+在跨语言函数调用中，被调用侧（callee）抛出的异常会通过互操作库自动转换为调用侧（caller）可捕获的异常。调用侧应使用try语句进行异常捕获和处理，避免程序出错或崩溃。
 
-**正确示例（在 ArkTS 侧捕获仓颉异常）：**
+**正确示例（在ArkTS侧捕获仓颉异常）：**
 
 仓颉侧代码：
 
@@ -103,7 +103,7 @@ let EXPORT_MODULE = JSModule.registerModule {
 }
 ```
 
-ArkTS 侧代码：
+ArkTS侧代码：
 
 ```javascript
 interface CJLib {
@@ -120,7 +120,7 @@ function doSth(lib: CJLib): void {
 }
 ```
 
-**正确示例（在仓颉侧捕获 ArkTS 异常）：**
+**正确示例（在仓颉侧捕获ArkTS异常）：**
 
 仓颉侧代码：
 
@@ -146,7 +146,7 @@ let EXPORT_MODULE = JSModule.registerModule {
 }
 ```
 
-ArkTS 侧代码：
+ArkTS侧代码：
 
 ```javascript
 interface CJLib {
@@ -162,9 +162,9 @@ function doSth(lib: CJLib): void {
 
 ## 正确的使用 JSContext.external 接口创建的 JS Object
 
-**【规则】** 正确的使用 JSContext.external 接口创建的 JS Object。
+**【规则】** 正确的使用JSContext.external接口创建的JS Object。
 
-通过 JSContext.external 创建的 JSExternal 对象，在 ArkTS 侧类型为 undefined，不应直接作为接口参数使用。建议将 JSExternal 对象绑定到一个 JSObject 上，通过对象封装隐藏内部数据，提升接口的安全性与可维护性。
+通过JSContext.external创建的JSExternal对象，在ArkTS侧类型为undefined，不应直接作为接口参数使用。建议将JSExternal对象绑定到一个JSObject上，通过对象封装隐藏内部数据，提升接口的安全性与可维护性。
 
 **错误示例：**
 
@@ -235,7 +235,7 @@ class Data <: SharedObject {
 }
 ```
 
-仓颉侧代码对应的 ArkTS 接口声明：
+仓颉侧代码对应的ArkTS接口声明：
 
 ```javascript
 export declare function createData(): undefined;
@@ -243,7 +243,7 @@ export declare function setDataId(data: undefined, value: number): void;
 export declare function getDataId(data: undefined): number;
 ```
 
-ArkTS 侧代码：
+ArkTS侧代码：
 
 ```javascript
 import { createData, setDataId, getDataId } from "libohos_app_cangjie_entry.so";
@@ -331,7 +331,7 @@ class Data <: SharedObject {
 }
 ```
 
-仓颉侧代码对应的 ArkTS 接口声明：
+仓颉侧代码对应的ArkTS接口声明：
 
 ```javascript
 export declare interface Data {
@@ -342,7 +342,7 @@ export declare interface Data {
 export declare function createData(): Data;
 ```
 
-ArkTS 侧代码：
+ArkTS侧代码：
 
 ```javascript
 import { createData } from "libohos_app_cangjie_entry.so";
@@ -409,7 +409,7 @@ let EXPORT_MODULE = JSModule.registerModule {
 }
 ```
 
-仓颉侧代码对应的 ArkTS 接口声明：
+仓颉侧代码对应的ArkTS接口声明：
 
 ```javascript
 export declare interface CJData {
@@ -420,7 +420,7 @@ export declare interface CJData {
 export declare function createCJData(): CJData;
 ```
 
-ArkTS 侧代码：
+ArkTS侧代码：
 
 ```javascript
 import { createCJData, CJData } from "libohos_app_cangjie_entry.so"
@@ -433,12 +433,12 @@ data.callback = () => {
 
 上述例子中引用成环的原因如下：
 
-1. ArkTS 侧创建的 CJData 对象 **data** 底层通过 external 持有仓颉对象
-2. 仓颉对象（CJData 类型）持有 **callback** 变量
-3. **callback** 捕获 ArkTS 侧的 callback 函数
-4. ArkTS 侧的 callback 函数捕获了 ArkTS 侧创建的 CJData 对象 **data**
+1. ArkTS侧创建的CJData对象**data**底层通过external持有仓颉对象
+2. 仓颉对象（CJData类型）持有**callback**变量
+3. **callback**捕获ArkTS侧的callback函数
+4. ArkTS侧的callback函数捕获了ArkTS侧创建的CJData对象**data**
 
-假设上述场景为业务场景需要，那么开发者需要在 data.callback 执行完成之后及时将 data.callback 置空，即可解除环形引用。示例如下：
+假设上述场景为业务场景需要，那么开发者需要在data.callback执行完成之后及时将data.callback置空，即可解除环形引用。示例如下：
 
 <!-- compile -->
 ```cangjie
@@ -450,12 +450,12 @@ data.callback = () = {}
 
 ## ArkTS 主线程中调用的仓颉接口中，不能在主线程中阻塞等待 spawn(UIThread) 的执行结果
 
-**【规则】** ArkTS 主线程中调用的仓颉接口中，不能在主线程中阻塞等待 spawn(UIThread) 的执行结果，否则会造成死锁，触发 App Freeze 故障。
+**【规则】** ArkTS主线程中调用的仓颉接口中，不能在主线程中阻塞等待spawn(UIThread) 的执行结果，否则会造成死锁，触发App Freeze故障。
 
-ArkTS 主线程中调用的仓颉接口时，仓颉代码中可能会通过 spawn(UIThread) 表达式向主线程抛一个异步任务，该操作通常用于将仓颉接口的执行结果返回给 ArkTS 侧。开发者需要注意，不能在主线程中阻塞等待 spawn(UIThread) 的执行结果，否则会造成死锁，触发 App Freeze 故障（APP_INPUT_BLOCK）。常见的阻塞行为包括但不限于：
+ArkTS主线程中调用的仓颉接口时，仓颉代码中可能会通过spawn(UIThread) 表达式向主线程抛一个异步任务，该操作通常用于将仓颉接口的执行结果返回给ArkTS侧。开发者需要注意，不能在主线程中阻塞等待spawn(UIThread) 的执行结果，否则会造成死锁，触发App Freeze故障（APP_INPUT_BLOCK）。常见的阻塞行为包括但不限于：
 
-- 使用 future.get() 等待 spawn(UIThread) 表达式返回值；
-- 使用 Mutex 的 lock() 接口获取会在 spawn(UIThread) 的任务中释放的锁。
+- 使用future.get() 等待spawn(UIThread) 表达式返回值；
+- 使用Mutex的lock() 接口获取会在spawn(UIThread) 的任务中释放的锁。
 
 **错误示例：**
 
@@ -478,7 +478,7 @@ public func testCJ(): Unit {
 }
 ```
 
-ArkTS 侧代码：
+ArkTS侧代码：
 
 ```javascript
 import { testCJ } from "libohos_app_cangjie_entry.so"
@@ -494,14 +494,14 @@ struct Index {
 
 ## 仓颉与 ArkTS 互操作逻辑要求在与 ArkTS 运行时绑定的系统线程上执行
 
-**【规则】** 在仓颉调用 ArkTS 时，所有涉及 ArkTS 数据访问或接口调用的操作，需要运行在 ArkTS 运行时绑定的系统线程上。否则将触发 JSThreadMisMatch 异常。
+**【规则】** 在仓颉调用ArkTS时，所有涉及ArkTS数据访问或接口调用的操作，需要运行在ArkTS运行时绑定的系统线程上。否则将触发JSThreadMisMatch异常。
 
-仓颉线程是用户态线程，运行时会将仓颉线程调度到系统线程上执行，因此仓颉程序默认不会绑定在特定系统线程执行；而仓颉与 ArkTS 互操作逻辑要求运行在与 ArkTS 运行时绑定的系统线程上，因此开发者进行互操作时，需要关注互操作发生的线程，如果在非 ArkTS 线程，开发者需要使用互操作库提供的接口切换到 ArkTS 线程执行。开发者可以使用以下接口来保证互操作逻辑的正确执行：
+仓颉线程是用户态线程，运行时会将仓颉线程调度到系统线程上执行，因此仓颉程序默认不会绑定在特定系统线程执行；而仓颉与ArkTS互操作逻辑要求运行在与ArkTS运行时绑定的系统线程上，因此开发者进行互操作时，需要关注互操作发生的线程，如果在非ArkTS线程，开发者需要使用互操作库提供的接口切换到ArkTS线程执行。开发者可以使用以下接口来保证互操作逻辑的正确执行：
 
-- 使用 JSContext.isInBindThread() 判断当前线程是否可以执行互操作接口；
+- 使用JSContext.isInBindThread() 判断当前线程是否可以执行互操作接口；
 - 如需切换线程执行，可使用：
-    - JSContext.postJSTask { ... } 创建在 ArkTS 线程执行的任务。
-    - 如果 ArkTS 被部署在主线程上，开发者可以使用 spawn(UIThread) 语法使互操作逻辑所在线程被调度到主线程执行。
+    - JSContext.postJSTask { ... } 创建在ArkTS线程执行的任务。
+    - 如果ArkTS被部署在主线程上，开发者可以使用spawn(UIThread) 语法使互操作逻辑所在线程被调度到主线程执行。
 
 **错误示例：**
 
@@ -589,7 +589,7 @@ let EXPORT_MODULE = JSModule.registerModule {
 }
 ```
 
-**正确示例（spawn(UIThread) 使用示例）：**
+**正确示例（spawn(UIThread)使用示例）：**
 
 仓颉代码：
 
@@ -632,9 +632,9 @@ let EXPORT_MODULE = JSModule.registerModule {
 
 ## 仓颉应用中只能在主线程上使用 JSRuntime() 创建 ArkTS 运行时
 
-**【规则】** 仓颉应用中只能在主线程上使用 JSRuntime() 创建 ArkTS 运行时。
+**【规则】** 仓颉应用中只能在主线程上使用JSRuntime() 创建ArkTS运行时。
 
-线程环境要求 JSRuntime 绑定一个系统线程，所有互操作接口只能在这个系统线程上调用，否则会出现未定义的行为。然而仓颉的线程与系统线程不是 1：1 绑定的关系，导致在仓颉 spawn 出来的仓颉线程里创建的 JSRuntime，在仓颉视角里为同步调用，而在 ArkTS 的视角里会出现线程切换，进而触发未定义行为或崩溃。因此限制只能在系统线程上创建 JSRuntime 而不能在仓颉线程里创建 JSRuntime。
+线程环境要求JSRuntime绑定一个系统线程，所有互操作接口只能在这个系统线程上调用，否则会出现未定义的行为。然而仓颉的线程与系统线程不是1：1绑定的关系，导致在仓颉spawn出来的仓颉线程里创建的JSRuntime，在仓颉视角里为同步调用，而在ArkTS的视角里会出现线程切换，进而触发未定义行为或崩溃。因此限制只能在系统线程上创建JSRuntime而不能在仓颉线程里创建JSRuntime。
 
 **错误示例：**
 

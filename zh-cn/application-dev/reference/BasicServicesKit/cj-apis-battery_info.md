@@ -472,7 +472,7 @@ public operator func !=(other: BatteryChargeState): Bool
 public operator func ==(other: BatteryChargeState): Bool
 ```
 
-**功能：**  对电池充电状态进行判等。
+**功能：** 对电池充电状态进行判等。
 
 **系统能力：** SystemCapability.PowerManager.BatteryManager.Core
 
@@ -539,7 +539,7 @@ public enum BatteryHealthState <: Equatable<BatteryHealthState> & ToString {
 Cold
 ```
 
-**功能：**  表示电池健康状态为低温。
+**功能：** 表示电池健康状态为低温。
 
 **系统能力：** SystemCapability.PowerManager.BatteryManager.Core
 

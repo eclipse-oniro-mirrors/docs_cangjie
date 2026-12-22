@@ -130,7 +130,7 @@ public func onChange(callback: ?OnCheckboxChangeCallback): This
 public type OnCheckboxChangeCallback = (Bool) -> Unit
 ```
 
-**功能：** (Bool) -> Unit 的类型别名。
+**功能：** (Bool) -> Unit的类型别名。
 
 **类型：** (Bool) -> Unit
 

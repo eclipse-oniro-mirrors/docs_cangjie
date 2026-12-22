@@ -1570,7 +1570,7 @@ public func toDataURL(imageType!: ?String = None, quality!: ?Float64 = None): St
 public func createImageData(sw: ?Float64, sh: ?Float64): ImageData
 ```
 
-**功能：** 创建新的、空白的、指定大小的ImageData 对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
+**功能：** 创建新的、空白的、指定大小的ImageData对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

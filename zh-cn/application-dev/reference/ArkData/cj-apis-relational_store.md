@@ -2224,7 +2224,7 @@ try {
 public func executeSql(sql: String, bindArgs!: Array<RelationalStoreValueType> = []): Unit
 ```
 
-**功能：**  执行指定的SQL语句，语句中的各种表达式和操作符之间的关系操作符号不超过1000个。
+**功能：** 执行指定的SQL语句，语句中的各种表达式和操作符之间的关系操作符号不超过1000个。
 
 此接口不支持执行查询、附加数据库和事务操作，可以使用[querySql](#func-querysqlstring-arrayrelationalstorevaluetype)、[query](#func-queryrdbpredicates-arraystring)、[beginTransaction](#func-begintransaction)、[commit](#func-commit)等接口代替。
 
@@ -3527,7 +3527,7 @@ try {
 public func getLong(columnIndex: Int32): Int64
 ```
 
-**功能：** 以Int64形式获取当前行中指定列的值，如果当前列的数据类型为INTEGER、DOUBLE、TEXT、BLOB类型，会转成Int64类型返回指定值，如果该列内容为空时，会返回0，其他类型则返回14800000。如果当前列的数据类型为INTEGER，值大于 2^53 - 1 或小于 -(2^53 - 1) 且不希望丢失精度，建议使用[getString](#func-getstringint32)接口获取。如果当前列的数据类型为DOUBLE且不希望丢失精度，建议使用[getDouble](#func-getdoubleint32)接口获取。
+**功能：** 以Int64形式获取当前行中指定列的值，如果当前列的数据类型为INTEGER、DOUBLE、TEXT、BLOB类型，会转成Int64类型返回指定值，如果该列内容为空时，会返回0，其他类型则返回14800000。如果当前列的数据类型为INTEGER，值大于2^53 - 1或小于 -(2^53 - 1) 且不希望丢失精度，建议使用[getString](#func-getstringint32)接口获取。如果当前列的数据类型为DOUBLE且不希望丢失精度，建议使用[getDouble](#func-getdoubleint32)接口获取。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4372,7 +4372,7 @@ public var enableSemanticIndex: Bool
 public var encrypt: Bool
 ```
 
-**功能：**  指定数据库是否加密。
+**功能：** 指定数据库是否加密。
 
 true：加密。
 
@@ -4739,7 +4739,7 @@ public enum ConflictResolution {
 OnConflictAbort
 ```
 
-**功能：** 表示当冲突发生时，中止当前SQL语句，并撤销当前 SQL 语句所做的任何更改，但是由同一事务中先前的 SQL 语句引起的更改被保留并且事务保持活动状态。
+**功能：** 表示当冲突发生时，中止当前SQL语句，并撤销当前SQL语句所做的任何更改，但是由同一事务中先前的SQL语句引起的更改被保留并且事务保持活动状态。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4751,7 +4751,7 @@ OnConflictAbort
 OnConflictFail
 ```
 
-**功能：** 表示当冲突发生时，中止当前 SQL 语句。但它不会撤销失败的 SQL 语句的先前更改，也不会结束事务。
+**功能：** 表示当冲突发生时，中止当前SQL语句。但它不会撤销失败的SQL语句的先前更改，也不会结束事务。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4763,7 +4763,7 @@ OnConflictFail
 OnConflictIgnore
 ```
 
-**功能：** 表示当冲突发生时，跳过包含违反约束的行并继续处理 SQL 语句的后续行。
+**功能：** 表示当冲突发生时，跳过包含违反约束的行并继续处理SQL语句的后续行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 

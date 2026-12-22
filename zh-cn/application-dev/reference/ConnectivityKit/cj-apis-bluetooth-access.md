@@ -20,9 +20,9 @@ ohos.permission.ACCESS_BLUETOOTH
 
 ## 使用说明
 
-示例需要按应用场景完成权限声明与授权。示例中的 `// index.cj` 表示代码放置位置，具体工程配置请参见[仓颉示例代码说明](../cj-development-intro.md#仓颉示例代码说明)。
+示例需要按应用场景完成权限声明与授权。示例中的`// index.cj`表示代码放置位置，具体工程配置请参见[仓颉示例代码说明](../cj-development-intro.md#仓颉示例代码说明)。
 
-开启或关闭蓝牙的调用返回，不代表蓝牙状态切换已经完成。需要观察实际状态时，请使用 [getState](#func-getstate) 或订阅 [onStateChange](#func-onstatechangecallback1argumentbluetoothstate)。
+开启或关闭蓝牙的调用返回，不代表蓝牙状态切换已经完成。需要观察实际状态时，请使用[getState](#func-getstate)或订阅[onStateChange](#func-onstatechangecallback1argumentbluetoothstate)。
 
 ## func enableBluetooth()
 
@@ -30,7 +30,7 @@ ohos.permission.ACCESS_BLUETOOTH
 public func enableBluetooth(): Unit
 ```
 
-**功能：** 开启蓝牙。建议先通过 [getState](#func-getstate) 查询当前状态，在 [StateOff](#stateoff) 状态下调用；通过 [onStateChange](#func-onstatechangecallback1argumentbluetoothstate) 观察状态变化。
+**功能：** 开启蓝牙。建议先通过[getState](#func-getstate)查询当前状态，在[StateOff](#stateoff)状态下调用；通过[onStateChange](#func-onstatechangecallback1argumentbluetoothstate)观察状态变化。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -73,7 +73,7 @@ try {
 public func disableBluetooth(): Unit
 ```
 
-**功能：** 关闭蓝牙。通过 [onStateChange](#func-onstatechangecallback1argumentbluetoothstate) 观察状态变化。
+**功能：** 关闭蓝牙。通过[onStateChange](#func-onstatechangecallback1argumentbluetoothstate)观察状态变化。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -163,7 +163,7 @@ try {
 public func onStateChange(callback: Callback1Argument<BluetoothState>): Unit
 ```
 
-**功能：** 订阅本端蓝牙开关状态变化事件，回调携带新的 BluetoothState。
+**功能：** 订阅本端蓝牙开关状态变化事件，回调携带新的BluetoothState。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -355,7 +355,7 @@ StateTurningOff
 StateBleTurningOn
 ```
 
-**功能：** 正在开启 BLE 模式。
+**功能：** 正在开启BLE模式。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 

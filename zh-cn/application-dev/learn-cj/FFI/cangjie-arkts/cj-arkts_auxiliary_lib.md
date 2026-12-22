@@ -1,8 +1,8 @@
 # 仓颉-ArkTS 互操作辅助库
 
-为了帮助开发者更加方便地编写仓颉-ArkTS 互操作代码，仓颉还提供了互操作辅助库。辅助库提供了更加丰富的 API 供开发者调用，提供数据类型转换和互操作相关的公共辅助功能函数，其接口列表请参见 [ohos.ark_interop_helper](../../../reference/arkinterop/cj-apis-ark_interop_helper.md)。
+为了帮助开发者更加方便地编写仓颉-ArkTS互操作代码，仓颉还提供了互操作辅助库。辅助库提供了更加丰富的API供开发者调用，提供数据类型转换和互操作相关的公共辅助功能函数，其接口列表请参见[ohos.ark_interop_helper](../../../reference/arkinterop/cj-apis-ark_interop_helper.md)。
 
-在仓颉应用里使用 ArkTS 存量库场景中，当开发者想要调用的 ArkTS 模块中的接口需要传入一个 context 入参时，context 需由 ArkTS 侧传入仓颉侧使用。以 ArkTS <!--RP1-->[相机选择器](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-camera-kit/js-apis-cameraPicker.md)<!--RP1End--> 模块的 pick 方法为例，其声明如下，第一个参数类型为 common.Context。
+在仓颉应用里使用ArkTS存量库场景中，当开发者想要调用的ArkTS模块中的接口需要传入一个context入参时，context需由ArkTS侧传入仓颉侧使用。以ArkTS <!--RP1-->[相机选择器](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-camera-kit/js-apis-cameraPicker.md)<!--RP1End--> 模块的pick方法为例，其声明如下，第一个参数类型为common.Context。
 
 ```typescript
 declare namespace cameraPicker {
@@ -11,21 +11,21 @@ declare namespace cameraPicker {
 }
 ```
 
-context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧将其保存为安全引用（JSObject），调用接口时直接作为入参使用即可。
+context经过互操作边界后已经是互操作可用的JSValue，仓颉侧将其保存为安全引用（JSObject），调用接口时直接作为入参使用即可。
 
 > **说明：**
 >
-> 仓颉侧持有的 UIAbilityContext 实例无法转换为互操作可用的入参，因此此类带 context 入参的 ArkTS 接口需在仓颉与ArkTS混合工程中调用；纯仓颉工程（如 [Cangjie] Empty Ability 模板，UIAbility 由仓颉侧实现）中没有 ArkTS 侧传入 context，不支持此调用方式。
+> 仓颉侧持有的UIAbilityContext实例无法转换为互操作可用的入参，因此此类带context入参的ArkTS接口需在仓颉与ArkTS混合工程中调用；纯仓颉工程（如 [Cangjie] Empty Ability模板，UIAbility由仓颉侧实现）中没有ArkTS侧传入context，不支持此调用方式。
 
 ## 完整使用示例
 
-下面以在仓颉与ArkTS混合工程中调用相机选择器的 pick 方法实现拍照为例，说明完整使用链路。相机选择器属于系统 Picker，由系统独立进程实现，调用 pick 接口**无需申请相机权限**（若使用 Camera Kit 开发自定义相机，则需申请 ohos.permission.CAMERA 权限）。此外，pick 接口必须在界面 UIAbility 中调用（即应用处于前台时），否则无法启动 cameraPicker 应用。
+下面以在仓颉与ArkTS混合工程中调用相机选择器的pick方法实现拍照为例，说明完整使用链路。相机选择器属于系统Picker，由系统独立进程实现，调用pick接口**无需申请相机权限**（若使用Camera Kit开发自定义相机，则需申请ohos.permission.CAMERA权限）。此外，pick接口必须在界面UIAbility中调用（即应用处于前台时），否则无法启动cameraPicker应用。
 
 > **说明：**
 >
-> cameraPicker 是系统模块，其接口声明由系统提供，仓颉侧通过 `requireSystemNativeModule` 导入后即可直接调用，无需手动编写声明文件；只有仓颉侧导出给 ArkTS 使用的接口才需要编写 Index.d.ts 声明文档（参见[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)）。
+> cameraPicker是系统模块，其接口声明由系统提供，仓颉侧通过`requireSystemNativeModule`导入后即可直接调用，无需手动编写声明文件；只有仓颉侧导出给ArkTS使用的接口才需要编写Index.d.ts声明文档（参见[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)）。
 
-1. 参照[构建第一个仓颉与ArkTS混合应用](./cj-quick-start-first-cangjie-hybrid-app.md)创建一个仓颉与ArkTS混合工程，或参照[在已有ArkTS工程中增量使用仓颉](./cj-quick-start-first-cangjie-hybrid-module.md)在已有ArkTS工程中使能仓颉。以 entry 混合模块为例，与本示例相关的工程目录结构如下：
+1. 参照[构建第一个仓颉与ArkTS混合应用](./cj-quick-start-first-cangjie-hybrid-app.md)创建一个仓颉与ArkTS混合工程，或参照[在已有ArkTS工程中增量使用仓颉](./cj-quick-start-first-cangjie-hybrid-module.md)在已有ArkTS工程中使能仓颉。以entry混合模块为例，与本示例相关的工程目录结构如下：
 
    ```text
    entry
@@ -50,7 +50,7 @@ context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧�
    └── oh-package.json5
    ```
 
-2. 仓颉侧定义接收 context 的导出函数。打开 **entry > src > main > cangjie > index.cj**，导入依赖模块并注册接收 context 的函数（注册方式与[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)一致）。
+2. 仓颉侧定义接收context的导出函数。打开**entry > src > main > cangjie > index.cj**，导入依赖模块并注册接收context的函数（注册方式与[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)一致）。
 
    <!-- compile -arkts_auxiliary_lib-example1 -->
    ```cangjie
@@ -75,7 +75,7 @@ context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧�
    let _ = JSModule.registerFunc("setAbilityContext", setAbilityContext)
    ```
 
-3. 在仓颉模块对应的 `Index.d.ts` 中补充接口声明。
+3. 在仓颉模块对应的`Index.d.ts`中补充接口声明。
 
    ```typescript
    // libohos_app_cangjie_entry.so 对应的 Index.d.ts
@@ -84,7 +84,7 @@ context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧�
    export declare function setAbilityContext(context: common.UIAbilityContext): void;
    ```
 
-4. ArkTS 侧在 UIAbility 的 onCreate 回调中调用，把 context 传给仓颉侧保存（导入的动态库名称需与仓颉包名一致，参见[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)）。
+4. ArkTS侧在UIAbility的onCreate回调中调用，把context传给仓颉侧保存（导入的动态库名称需与仓颉包名一致，参见[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)）。
 
    ```typescript
    // EntryAbility.ets
@@ -100,7 +100,7 @@ context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧�
    }
    ```
 
-5. 继续编辑 **index.cj**，添加调用相机选择器的互操作函数并注册。
+5. 继续编辑**index.cj**，添加调用相机选择器的互操作函数并注册。
 
    <!-- compile -arkts_auxiliary_lib-example1 -->
    ```cangjie
@@ -131,13 +131,13 @@ context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧�
    let _ = JSModule.registerFunc("takePhoto", takePhoto)
    ```
 
-6. 在 `Index.d.ts` 中补充 takePhoto 的接口声明。
+6. 在`Index.d.ts`中补充takePhoto的接口声明。
 
    ```typescript
    export declare function takePhoto(): void;
    ```
 
-7. 在 ArkTS 页面中添加“拍照”按钮触发调用。
+7. 在ArkTS页面中添加“拍照”按钮触发调用。
 
    ```typescript
    // Index.ets
@@ -164,7 +164,7 @@ context 经过互操作边界后已经是互操作可用的 JSValue，仓颉侧�
    }
    ```
 
-8. 点击 DevEco Studio 界面中的运行按钮运行应用，在应用界面点击“拍照”按钮，系统拉起相机界面；完成拍照并确认后返回应用，可在 Log 窗口看到输出的拍照结果 URI（未指定 saveUri 时，拍摄内容默认存入媒体库，resultUri 为公共媒体路径）。
+8. 点击DevEco Studio界面中的运行按钮运行应用，在应用界面点击“拍照”按钮，系统拉起相机界面；完成拍照并确认后返回应用，可在Log窗口看到输出的拍照结果URI（未指定saveUri时，拍摄内容默认存入媒体库，resultUri为公共媒体路径）。
 
    ```text
    takePhoto resultUri: file://media/Photo/...

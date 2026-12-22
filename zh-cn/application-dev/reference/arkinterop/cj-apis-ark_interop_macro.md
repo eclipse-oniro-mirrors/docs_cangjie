@@ -14,7 +14,7 @@
 import ohos.ark_interop_macro.*
 ```
 
-使用本模块的 `@Interop` 宏时，必须直接导入宏包 `ohos.ark_interop_macro`。宏在编译期展开，编译器仅识别直接导入的宏包，不支持通过 Kit 包重新导出后使用。
+使用本模块的`@Interop`宏时，必须直接导入宏包`ohos.ark_interop_macro`。宏在编译期展开，编译器仅识别直接导入的宏包，不支持通过Kit包重新导出后使用。
 
 ## @Interop 宏
 
@@ -22,7 +22,7 @@ import ohos.ark_interop_macro.*
 public macro Interop(attrTokens: Tokens, input: Tokens): Tokens
 ```
 
-**功能：** 自动生成 ArkTS 声明文件及互操作层代码，详见[仓颉-ArkTS 声明式互操作宏](../../learn-cj/FFI/cangjie-arkts/cj-arkts_interoperability_macro.md)。
+**功能：** 自动生成ArkTS声明文件及互操作层代码，详见[仓颉-ArkTS 声明式互操作宏](../../learn-cj/FFI/cangjie-arkts/cj-arkts_interoperability_macro.md)。
 
 **示例：**
 

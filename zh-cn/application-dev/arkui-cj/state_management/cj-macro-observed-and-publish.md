@@ -141,8 +141,8 @@ class EntryView {
    b. @Publish装饰的成员变量会交由包装类ObservedProperty管理，该包装类将自己注册给@Observed装饰的class，使框架能够监听该成员变量的读取和赋值。
 
 2. 当@Observed装饰的class中@Publish装饰的属性改变时：
-   a. 当状态变量被使用时，将触发ObservedProperty中的 get函数，记录与该状态变量相关的组件id，为后续状态变量改变后修改组件做准备。
-   b. 当状态变量被改变时，将触发ObservedProperty中的 set函数，然后遍历依赖它的组件UI，通知数据更新，并根据需要更新的组件id数组重新渲染UI。
+   a. 当状态变量被使用时，将触发ObservedProperty中的get函数，记录与该状态变量相关的组件id，为后续状态变量改变后修改组件做准备。
+   b. 当状态变量被改变时，将触发ObservedProperty中的set函数，然后遍历依赖它的组件UI，通知数据更新，并根据需要更新的组件id数组重新渲染UI。
 
 ## 限制条件
 

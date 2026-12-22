@@ -360,7 +360,7 @@ hdc client（客户端）在PC1中运行，hdc server（服务端）在PC2中运
 
    > **说明：**
    >
-   > 当命令行中明确使用 -s 参数指定服务端口时，系统将忽略OHOS_HDC_SERVER_PORT环境变量中定义的端口设置。
+   > 当命令行中明确使用-s参数指定服务端口时，系统将忽略OHOS_HDC_SERVER_PORT环境变量中定义的端口设置。
 
 2. 连接步骤
 
@@ -846,7 +846,7 @@ PC端支持的端口转发类型：tcp。
 
    > **说明：**
    >
-   > 在未指定 -p 参数的情况下直接执行 command 命令时，客户端将首先检查本地是否已有运行的服务进程。若系统未检测到运行的服务进程，客户端将自动启动服务进程，并建立连接以传递命令；若系统检测到运行的服务进程，客户端将直接与该后台服务建立连接并下发相应的命令。
+   > 在未指定-p参数的情况下直接执行command命令时，客户端将首先检查本地是否已有运行的服务进程。若系统未检测到运行的服务进程，客户端将自动启动服务进程，并建立连接以传递命令；若系统检测到运行的服务进程，客户端将直接与该后台服务建立连接并下发相应的命令。
 
 4. 使用前台启动模式启动服务进程，命令格式如下：
 
@@ -870,8 +870,8 @@ PC端支持的端口转发类型：tcp。
 
    > **说明：**
    >
-   > 使用前台启动参数时，可通过附加 -s 参数来指定服务进程的网络监听参数。如果既没有使用 -s 指定网络监听参数，也没有配置环境变量OHOS_HDC_SERVER_PORT配置监听端口，系统将采用默认网络监听参数:127.0.0.1:8710。
-   > 在服务进程前台启动模式下，系统默认的日志输出等级设置为 LOG_DEBUG。如需变更日志等级，可通过结合使用 -l 参数来进行相应的调整。
+   > 使用前台启动参数时，可通过附加-s参数来指定服务进程的网络监听参数。如果既没有使用-s指定网络监听参数，也没有配置环境变量OHOS_HDC_SERVER_PORT配置监听端口，系统将采用默认网络监听参数:127.0.0.1:8710。
+   > 在服务进程前台启动模式下，系统默认的日志输出等级设置为LOG_DEBUG。如需变更日志等级，可通过结合使用-l参数来进行相应的调整。
    > 在运行环境中，仅允许单一的服务进程实例存在。若运行环境中已存在一个活跃的后台服务进程，那么尝试在前台启动新的服务进程实例将不会成功。
 
 ## 设备操作
@@ -1358,7 +1358,7 @@ linux环境可以选择开启非root用户USB设备操作权限，方法如下�
 
 **现象描述：**
 
-使用命令行执行hdc.exe/hdc 二进制文件无法运行。
+使用命令行执行hdc.exe/hdc二进制文件无法运行。
 
 **可能原因&解决方法：**
 
@@ -1389,7 +1389,7 @@ Invalid bundle name: _bundlename_
 
 **错误描述：**
 
-命令`hdc shell [-b bundlename] [command]`指定的 bundlename 不是已安装的可调试应用包名，或应用目录不存在。
+命令`hdc shell [-b bundlename] [command]`指定的bundlename不是已安装的可调试应用包名，或应用目录不存在。
 
 **可能原因：**
 
@@ -1403,7 +1403,7 @@ Invalid bundle name: _bundlename_
 
 - 场景一：确认命令指定包名的应用已安装到设备上。
 
-   a.可执行`hdc shell "bm dump -a | grep bundlename"`查询对应包名的应用是否已安装到设备上，预期返回信息为 bundlename；
+   a.可执行`hdc shell "bm dump -a | grep bundlename"`查询对应包名的应用是否已安装到设备上，预期返回信息为bundlename；
 
    以应用名`com.example.myapplication`为例，查询命令如下：
 
@@ -1419,7 +1419,7 @@ Invalid bundle name: _bundlename_
 
    b.如应用为可调试应用，但未安装到设备上，可执行`hdc install [app_path]`安装应用；
 
-   c.如应用不是可调试应用，而是release类型的应用，将不支持指定 bundlename 执行命令相关功能。
+   c.如应用不是可调试应用，而是release类型的应用，将不支持指定bundlename执行命令相关功能。
 
 - 场景二：确认命令指定的应用是以debug模式构建的可调试应用，可执行`hdc shell "bm dump -n bundlename | grep debug"`查询，预期返回信息为`"appProvisionType": "debug", "debug": true`。
 
@@ -1473,11 +1473,11 @@ Unsupport interactive shell command option
 
 **可能原因：**
 
-命令`hdc shell [-b bundlename] [command]`指定的 command 参数为空值。
+命令`hdc shell [-b bundlename] [command]`指定的command参数为空值。
 
 **处理步骤：**
 
-确认命令的 command 参数不为空值，详细使用方法参见[执行交互命令介绍](#执行交互命令)。
+确认命令的command参数不为空值，详细使用方法参见[执行交互命令介绍](#执行交互命令)。
 
 ### E003003 不支持的命令行参数
 
@@ -1487,7 +1487,7 @@ Unsupported shell option: option
 
 **错误描述：**
 
-命令`hdc shell [-b bundlename] [command]`存在不支持的命令行参数 option 。
+命令`hdc shell [-b bundlename] [command]`存在不支持的命令行参数option 。
 
 **可能原因：**
 
@@ -1527,11 +1527,11 @@ The parameter is missing, correct your input by referring below: Usage
 
 **可能原因：**
 
-命令指定-b选项时，缺少 bundlename、 command 参数，参数详细释义参见[执行交互命令介绍](#执行交互命令)。
+命令指定-b选项时，缺少bundlename、 command参数，参数详细释义参见[执行交互命令介绍](#执行交互命令)。
 
 **处理步骤：**
 
-确认命令的 bundlename 、 command 参数均不为空。
+确认命令的bundlename 、 command参数均不为空。
 
 ### E005101 （文件传输）指定的包名非法
 
@@ -1541,7 +1541,7 @@ Invalid bundle name: bundlename
 
 **错误描述：**
 
-命令`hdc file send/recv [-b bundlename] [localpath] [remotepath]`指定的 bundlename 不是已安装的可调试应用包名，或应用目录不存在。
+命令`hdc file send/recv [-b bundlename] [localpath] [remotepath]`指定的bundlename不是已安装的可调试应用包名，或应用目录不存在。
 
 **可能原因：**
 
@@ -1559,18 +1559,18 @@ Remote path: remotepath is invalid, it is out of the application directory.
 
 **错误描述：**
 
-命令`hdc file send [-b bundlename] [localpath] [remotepath]`指定的 remotepath 表示的路径不存在或者已超出应用数据目录。
+命令`hdc file send [-b bundlename] [localpath] [remotepath]`指定的remotepath表示的路径不存在或者已超出应用数据目录。
 
-命令`hdc file recv [-b bundlename] [remotepath] [localpath]`指定的 remotepath 表示的路径不存在或者已超出应用数据目录。
+命令`hdc file recv [-b bundlename] [remotepath] [localpath]`指定的remotepath表示的路径不存在或者已超出应用数据目录。
 
 **可能原因：**
 
 - 场景一：路径不存在。
-- 场景二：参数 remotepath 包含`..`跳转符号，处理跳转后，实际目录超出了应用数据根目录。
+- 场景二：参数remotepath包含`..`跳转符号，处理跳转后，实际目录超出了应用数据根目录。
 
 **处理步骤：**
 
-检查参数 remotepath 指定的应用数据目录相对路径是否真实存在。
+检查参数remotepath指定的应用数据目录相对路径是否真实存在。
 
 ### E005003 （文件传输）缺少参数
 
@@ -1586,11 +1586,11 @@ The parameter is missing, correct your input by referring below: Usage
 
 **可能原因：**
 
-命令指定-b选项时，缺少 bundlename、 localpath、 remotepath 参数，参数详细释义参见[文件传输命令介绍](#文件传输)。
+命令指定-b选项时，缺少bundlename、 localpath、 remotepath参数，参数详细释义参见[文件传输命令介绍](#文件传输)。
 
 **处理步骤：**
 
-确认命令的 bundlename、localpath、remotepath 参数均不为空。
+确认命令的bundlename、localpath、remotepath参数均不为空。
 
 ### E005004 SDK或者设备系统版本不支持-b选项
 
@@ -1600,7 +1600,7 @@ SDK/Device ROM doesn't support -b option.
 
 **错误描述：**
 
-hdc file send/recv 命令带-b选项时，SDK中的hdc或设备系统版本不支持该选项。
+hdc file send/recv命令带-b选项时，SDK中的hdc或设备系统版本不支持该选项。
 
 **可能原因：**
 

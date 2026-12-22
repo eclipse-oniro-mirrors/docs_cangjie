@@ -6,21 +6,21 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-`@Provide` 和 `@Consume`，应用于与后代组件的双向数据同步，应用于状态数据在多个层级之间传递的场景。不同于上文提到的父子组件之间通过命名参数机制传递，`@Provide` 和 `@Consume` 摆脱参数传递机制的束缚，实现跨层级传递。
+`@Provide`和`@Consume`，应用于与后代组件的双向数据同步，应用于状态数据在多个层级之间传递的场景。不同于上文提到的父子组件之间通过命名参数机制传递，`@Provide`和`@Consume`摆脱参数传递机制的束缚，实现跨层级传递。
 
 其中`@Provide`装饰的变量是在祖先组件中，可以理解为被“提供”给后代的状态变量。`@Consume`装饰的变量是在后代组件中，去“消费（绑定）”祖先组件提供的变量。
 
-`@Provide` / `@Consume` 是跨组件层级的双向同步。在阅读 `@Provide` 和 `@Consume` 文档前，建议开发者对UI范式基本语法和自定义组件有基本的了解。建议提前阅读：[基本语法概述](../paradigm/cj-basic-syntax-overview.md)，[声明式UI描述](../paradigm/cj-declarative-ui-description.md)，[自定义组件-创建自定义组件](../paradigm/cj-create-custom-components.md)。
+`@Provide` / `@Consume`是跨组件层级的双向同步。在阅读`@Provide`和`@Consume`文档前，建议开发者对UI范式基本语法和自定义组件有基本的了解。建议提前阅读：[基本语法概述](../paradigm/cj-basic-syntax-overview.md)，[声明式UI描述](../paradigm/cj-declarative-ui-description.md)，[自定义组件-创建自定义组件](../paradigm/cj-create-custom-components.md)。
 
 ## 概述
 
 \@Provide / \@Consume装饰的状态变量有以下特性：
 
-- \@Provide 装饰的状态变量自动对其所有后代组件可用，即该变量被“provide”给它的后代组件。由此可见，\@Provide 的方便之处在于，开发者不需要多次在组件之间传递变量。
+- \@Provide装饰的状态变量自动对其所有后代组件可用，即该变量被“provide”给它的后代组件。由此可见，\@Provide的方便之处在于，开发者不需要多次在组件之间传递变量。
 
-- 后代通过使用 \@Consume 去获取 \@Provide 提供的变量，建立在 \@Provide 和 \@Consume 之间的双向数据同步，与 \@State / \@Link 不同的是，前者可以在多层级的父子组件之间传递。
+- 后代通过使用\@Consume去获取\@Provide提供的变量，建立在\@Provide和\@Consume之间的双向数据同步，与\@State / \@Link不同的是，前者可以在多层级的父子组件之间传递。
 
-- \@Provide 和 \@Consume 可以通过相同的变量名或者相同的变量别名绑定，需要类型相同，否则会发生类型隐式转换，从而导致应用行为异常。
+- \@Provide和\@Consume可以通过相同的变量名或者相同的变量别名绑定，需要类型相同，否则会发生类型隐式转换，从而导致应用行为异常。
 
 ```cangjie
 // 通过相同的变量名绑定
@@ -36,13 +36,13 @@ var id: Float64 = 0.0;
 var age: Float64;
 ```
 
-\@Provide 和 \@Consume通过相同的变量名或者相同的变量别名绑定时，\@Provide 装饰的变量和 \@Consume 装饰的变量是一对多的关系。如果在同一个自定义组件内，包括其子组件中声明多个同名或者同别名的 \@Provide 装饰的变量，\@Consume 声明的变量会向上查找匹配最近的 \@Provide 所修饰的变量。
+\@Provide和\@Consume通过相同的变量名或者相同的变量别名绑定时，\@Provide装饰的变量和\@Consume装饰的变量是一对多的关系。如果在同一个自定义组件内，包括其子组件中声明多个同名或者同别名的\@Provide装饰的变量，\@Consume声明的变量会向上查找匹配最近的\@Provide所修饰的变量。
 
-同时，如果 \@Provide 注解中声明了别名，则需要根据对应的别名声明绑定 \@Consume 变量，根据变量名无法找到对应key的 \@Provide 变量。
+同时，如果\@Provide注解中声明了别名，则需要根据对应的别名声明绑定\@Consume变量，根据变量名无法找到对应key的\@Provide变量。
 
 ## 宏说明
 
-`@State` 的规则同样适用于 `@Provide`。不同之处在于 `@Provide` 还作为多层后代的同步源。
+`@State`的规则同样适用于`@Provide`。不同之处在于`@Provide`还作为多层后代的同步源。
 
 |\@Provide|说明|
 |:---|:---|
@@ -256,7 +256,7 @@ class Child {
 
 1. 初始渲染：
    a. \@Provide装饰的变量会以Map的形式，传递给当前\@Provide所属组件的所有子组件。
-   b. 子组件中如果使用\@Consume 变量，则会在Map中查找是否有该变量名对应的@Provide的变量。如果无法找到，则会抛出运行时错误。
+   b. 子组件中如果使用\@Consume变量，则会在Map中查找是否有该变量名对应的@Provide的变量。如果无法找到，则会抛出运行时错误。
    c. 在初始化\@Consume变量时，如果在Map中有该变量名/alias（别名）对应的\@Provide的变量，则和\@State/\@Link的流程类似，\@Consume变量会在Map中查找到对应的\@Provide变量进行保存，并把自己注册给\@Provide。
 
 2. 当\@Provide装饰的数据变化时：
@@ -268,7 +268,7 @@ class Child {
 
 ## 限制条件
 
-1. \@Provide / \@Consume 的参数key必须为String字面量，否则编译期会报错。
+1. \@Provide / \@Consume的参数key必须为String字面量，否则编译期会报错。
 
     【反例】
 
@@ -291,7 +291,7 @@ class Child {
     var message: String = "Hello"
     ```
 
-2. \@Consume 装饰的变量不能本地初始化，也不能在构造参数中传入初始化，\@Consume 装饰的变量初始化不会起作用。\@Consume 仅能通过key来匹配对应的 \@Provide 变量进行初始化。
+2. \@Consume装饰的变量不能本地初始化，也不能在构造参数中传入初始化，\@Consume装饰的变量初始化不会起作用。\@Consume仅能通过key来匹配对应的\@Provide变量进行初始化。
 
     【反例】
 
@@ -358,7 +358,7 @@ class Child {
     }
     ```
 
-3. \@Provide的key（变量名与别名）重复定义时，\@Consume 会根据组件树向上查找并绑定最近的 \@Provide
+3. \@Provide的key（变量名与别名）重复定义时，\@Consume会根据组件树向上查找并绑定最近的\@Provide
 
     ```cangjie
     // 如果变量名重复，\@Consume 会绑定最后一个 \@Provide 修饰的变量。
@@ -378,7 +378,7 @@ class Child {
     var num: Int64 = 10
     ```
 
-4. 在初始化 \@Consume 变量时，如果开发者没有定义对应key的 \@Provide 变量，框架会抛出运行时错误，提示开发者初始化 \@Consume 变量失败，原因是无法找到其对应key（变量名或别名）的 \@Provide 变量。
+4. 在初始化\@Consume变量时，如果开发者没有定义对应key的\@Provide变量，框架会抛出运行时错误，提示开发者初始化\@Consume变量失败，原因是无法找到其对应key（变量名或别名）的\@Provide变量。
 
     【反例】
 
@@ -449,7 +449,7 @@ class Child {
 
 ## 使用场景
 
-在下面的示例是与后代组件双向同步状态 \@Provide 和 \@Consume 场景。当分别点击EntryView和ToDoItem组件内Button时，count的更改会双向同步在EntryView和ToDoItem中。
+在下面的示例是与后代组件双向同步状态\@Provide和\@Consume场景。当分别点击EntryView和ToDoItem组件内Button时，count的更改会双向同步在EntryView和ToDoItem中。
 
  <!-- run -->
 

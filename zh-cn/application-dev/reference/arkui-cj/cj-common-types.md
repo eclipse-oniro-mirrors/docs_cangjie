@@ -114,7 +114,7 @@ public interface Length {
 }
 ```
 
-**功能：** Float64、Int64、AppResource 均实现了 Length 接口类型。
+**功能：** Float64、Int64、AppResource均实现了Length接口类型。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -499,7 +499,7 @@ public interface ResourceColor {
 }
 ```
 
-**功能：** Color、UInt32、Int64、AppResource 均实现了 ResourceColor 接口类型。
+**功能：** Color、UInt32、Int64、AppResource均实现了ResourceColor接口类型。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -22053,7 +22053,7 @@ MultilineCenter
 public operator func ==(other: EllipsisMode): Bool
 ```
 
-**功能：** 比较两个 EllipsisMode 是否相等。
+**功能：** 比较两个EllipsisMode是否相等。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -22077,7 +22077,7 @@ public operator func ==(other: EllipsisMode): Bool
 public operator func !=(other: EllipsisMode): Bool
 ```
 
-**功能：** 比较两个 EllipsisMode 是否不相等。
+**功能：** 比较两个EllipsisMode是否不相等。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -22158,7 +22158,7 @@ Standard
 public operator func ==(other: DynamicRangeMode): Bool
 ```
 
-**功能：** 比较两个 DynamicRangeMode 是否相等。
+**功能：** 比较两个DynamicRangeMode是否相等。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -22182,7 +22182,7 @@ public operator func ==(other: DynamicRangeMode): Bool
 public operator func !=(other: DynamicRangeMode): Bool
 ```
 
-**功能：** 比较两个 DynamicRangeMode 是否不相等。
+**功能：** 比较两个DynamicRangeMode是否不相等。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

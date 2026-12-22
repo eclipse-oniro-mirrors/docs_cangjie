@@ -22,7 +22,7 @@ import kit.AudioKit.*
 
 ## 权限列表
 
-录音前须声明并获得 `ohos.permission.MICROPHONE`。请参见[录制音频](../../media/audio/cj-audio-recording.md)。
+录音前须声明并获得`ohos.permission.MICROPHONE`。请参见[录制音频](../../media/audio/cj-audio-recording.md)。
 
 ## 使用说明
 
@@ -82,14 +82,14 @@ public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCa
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-采样格式为 `AudioSampleFormat.SampleFormatInvalid` 时，接口在调度回调前同步抛出 `6800101`。录音配置无效、权限校验失败或系统错误导致底层创建失败时，通过回调的 `err` 返回 `6800301`。
+采样格式为`AudioSampleFormat.SampleFormatInvalid`时，接口在调度回调前同步抛出`6800101`。录音配置无效、权限校验失败或系统错误导致底层创建失败时，通过回调的`err`返回`6800301`。
 
 **示例：**
 
@@ -135,14 +135,14 @@ public func createAudioRenderer(options: AudioRendererOptions, callback: AsyncCa
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-采样格式为 `AudioSampleFormat.SampleFormatInvalid` 时，接口在调度回调前同步抛出 `6800101`。底层创建音频渲染器失败时，通过回调的 `err` 返回 `6800301`。
+采样格式为`AudioSampleFormat.SampleFormatInvalid`时，接口在调度回调前同步抛出`6800101`。底层创建音频渲染器失败时，通过回调的`err`返回`6800301`。
 
 **示例：**
 
@@ -225,7 +225,7 @@ public prop state: AudioState
 
 **功能：** 音频采集器状态。
 
-调用 `release()` 并收到成功回调后，读取原对象的此属性返回 `StateReleased`。
+调用`release()`并收到成功回调后，读取原对象的此属性返回`StateReleased`。
 
 **类型：** [AudioState](#enum-audiostate)
 
@@ -948,7 +948,7 @@ public func onMarkReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 | 6800101 | Parameter verification failed. |
 | 6800301 | System error. |
 
-帧值小于或等于 0 时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
+帧值小于或等于0时抛出`6800101`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -977,7 +977,7 @@ func example(obj: AudioCapturer, frame: Int64, callback: Callback1Argument<Int64
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 监听周期帧事件。每录制 `frame` 帧触发一次回调。注册其他回调前需要先取消已有监听。
+**功能：** 监听周期帧事件。每录制`frame`帧触发一次回调。注册其他回调前需要先取消已有监听。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -1000,7 +1000,7 @@ public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Uni
 | 6800103 | Unsupported state. |
 | 6800301 | System error. |
 
-帧值小于或等于 0 时抛出 `6800101`。已有周期帧监听时抛出 `6800103`。原生回调注册失败时抛出 `6800301`。
+帧值小于或等于0时抛出`6800101`。已有周期帧监听时抛出`6800103`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -1149,13 +1149,13 @@ public func release(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-释放音频采集器失败时，通过回调的 `err` 返回此错误。
+释放音频采集器失败时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -1198,13 +1198,13 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-此错误通过回调的 `err` 返回。可能原因包括状态检查失败、音频焦点申请失败或音频系统处理异常。具体原因请查阅系统日志。
+此错误通过回调的`err`返回。可能原因包括状态检查失败、音频焦点申请失败或音频系统处理异常。具体原因请查阅系统日志。
 
 **示例：**
 
@@ -1247,13 +1247,13 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-停止音频采集器失败时，通过回调的 `err` 返回此错误。
+停止音频采集器失败时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -1989,7 +1989,7 @@ public prop state: AudioState
 
 **功能：** 音频渲染器的状态。
 
-调用 `release()` 并收到成功回调后，读取原对象的此属性返回 `StateReleased`。
+调用`release()`并收到成功回调后，读取原对象的此属性返回`StateReleased`。
 
 **类型：** [AudioState](#enum-audiostate)
 
@@ -2019,13 +2019,13 @@ public func drain(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-排空播放缓冲区失败时，通过回调的 `err` 返回此错误。
+排空播放缓冲区失败时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -2075,7 +2075,7 @@ public func flush(callback: AsyncCallback<Unit>): Unit
   | 6800103 | Unsupported state. |
   | 6800301 | System error. |
 
-当前状态不允许刷新时，回调的 `err` 返回 `6800103`。音频渲染器不可用时，返回 `6800301`。
+当前状态不允许刷新时，回调的`err`返回`6800103`。音频渲染器不可用时，返回`6800301`。
 
 **示例：**
 
@@ -2118,13 +2118,13 @@ public func getAudioEffectMode(callback: AsyncCallback<AudioEffectMode>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-音频渲染器不可用时，通过回调的 `err` 返回此错误。
+音频渲染器不可用时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -3035,7 +3035,7 @@ func example(obj: AudioRenderer, callback: Callback1Argument<AudioStreamDeviceCh
 public func onPeriodReach(frame: Int64, callback: Callback1Argument<Int64>): Unit
 ```
 
-**功能：** 监听周期帧事件。每播放 `frame` 帧触发一次回调。`frame` 小于或等于 0 时不注册。重复注册时保留首次设置的回调和帧间隔。
+**功能：** 监听周期帧事件。每播放`frame`帧触发一次回调。`frame`小于或等于0时不注册。重复注册时保留首次设置的回调和帧间隔。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -3139,7 +3139,7 @@ public func onWriteData(callback: AudioRendererWriteDataCallback): Unit
 
 > **说明：**
 >
-> 回调收到待填充的缓冲区。填满后返回 `Some(AudioDataCallbackResult.Valid)`；本轮数据无效时返回 `Some(AudioDataCallbackResult.Invalid)`。返回 `None` 按有效数据处理。
+> 回调收到待填充的缓冲区。填满后返回`Some(AudioDataCallbackResult.Valid)`；本轮数据无效时返回`Some(AudioDataCallbackResult.Invalid)`。返回`None`按有效数据处理。
 >
 > 请尽快返回，并在回调之外进行播放控制或释放操作。
 
@@ -3204,13 +3204,13 @@ public func pause(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-暂停音频渲染器失败时，通过回调的 `err` 返回此错误。
+暂停音频渲染器失败时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -3258,13 +3258,13 @@ public func release(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-释放音频渲染器失败时，通过回调的 `err` 返回此错误。
+释放音频渲染器失败时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -3315,7 +3315,7 @@ public func setAudioEffectMode(mode: AudioEffectMode, callback: AsyncCallback<Un
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-音效模式无效时，回调的 `err` 返回 `6800101`。底层设置音效模式失败时，返回 `6800301`。
+音效模式无效时，回调的`err`返回`6800101`。底层设置音效模式失败时，返回`6800301`。
 
 **示例：**
 
@@ -3364,7 +3364,7 @@ public func setChannelBlendMode(mode: ChannelBlendMode): Unit
   | 6800101 | Parameter verification failed. |
   | 6800103 | Unsupported state. |
 
-无法转换声道混音模式时抛出 `6800101`。当前状态不允许设置时抛出 `6800103`。
+无法转换声道混音模式时抛出`6800101`。当前状态不允许设置时抛出`6800103`。
 
 **示例：**
 
@@ -3397,7 +3397,7 @@ public func setDefaultOutputDevice(deviceType: DeviceType, callback: AsyncCallba
 
 > **说明：**
 >
-> - 本接口适用于流用途为语音消息、VoIP 语音通话或 VoIP 视频通话的音频渲染器。支持听筒、扬声器和系统默认设备。
+> - 本接口适用于流用途为语音消息、VoIP语音通话或VoIP视频通话的音频渲染器。支持听筒、扬声器和系统默认设备。
 > - 播放时，已接入的蓝牙耳机或有线耳机等外接设备优先于此设置。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
@@ -3421,7 +3421,7 @@ public func setDefaultOutputDevice(deviceType: DeviceType, callback: AsyncCallba
   | 6800103 | Unsupported state. |
   | 6800301 | System error. |
 
-设备类型无效时同步抛出 `6800101`。流用途不受支持或设置默认输出设备失败时，回调的 `err` 返回 `6800103`。音频渲染器不可用时，返回 `6800301`。
+设备类型无效时同步抛出`6800101`。流用途不受支持或设置默认输出设备失败时，回调的`err`返回`6800103`。音频渲染器不可用时，返回`6800301`。
 
 **示例：**
 
@@ -3558,7 +3558,7 @@ public func setSpeed(speed: Float64): Unit
   | :--- | :--- |
   | 6800101 | Parameter verification failed. |
 
-倍速超出 [0.125, 4.0] 或为 NaN 时，同步抛出此异常。
+倍速超出 [0.125, 4.0] 或为NaN时，同步抛出此异常。
 
 **示例：**
 
@@ -3607,14 +3607,14 @@ public func setVolume(volume: Float64, callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800104 | Unsupported parameter value. |
   | 6800301 | System error. |
 
-音量小于 0.0 或大于 1.0 时，回调的 `err` 返回 `6800104`。底层设置音量失败时，返回 `6800301`。
+音量小于0.0 或大于 1.0 时，回调的`err`返回`6800104`。底层设置音量失败时，返回`6800301`。
 
 **示例：**
 
@@ -3665,7 +3665,7 @@ public func setVolumeWithRamp(volume: Float64, duration: Int32): Unit
   | 6800101 | Parameter verification failed. |
   | 6800103 | Unsupported state. |
 
-音量超出 [0.0, 1.0] 或为 NaN 时抛出 `6800101`。当前状态不允许此操作时抛出 `6800103`。
+音量超出 [0.0, 1.0] 或为NaN时抛出`6800101`。当前状态不允许此操作时抛出`6800103`。
 
 **示例：**
 
@@ -3707,13 +3707,13 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-此错误通过回调的 `err` 返回。可能原因包括状态检查失败、音频焦点申请失败或音频系统处理异常。具体原因请查阅系统日志。
+此错误通过回调的`err`返回。可能原因包括状态检查失败、音频焦点申请失败或音频系统处理异常。具体原因请查阅系统日志。
 
 **示例：**
 
@@ -3756,13 +3756,13 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception) 的错误码如下。详见 [Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
   | 6800301 | System error. |
 
-停止音频渲染器失败时，通过回调的 `err` 返回此错误。
+停止音频渲染器失败时，通过回调的`err`返回此错误。
 
 **示例：**
 
@@ -3951,7 +3951,7 @@ public class AudioRendererOptions {
 public mut prop privacyType: AudioPrivacyType
 ```
 
-**功能：** 表示音频流是否可以被其他应用录制。默认值为 `AudioPrivacyType.PrivacyTypePublic`。
+**功能：** 表示音频流是否可以被其他应用录制。默认值为`AudioPrivacyType.PrivacyTypePublic`。
 
 **类型：** [AudioPrivacyType](#enum-audioprivacytype)
 
@@ -4431,7 +4431,7 @@ public func onAvailableDeviceChange(deviceUsage: DeviceUsage, callback: Callback
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
+参数中的枚举值无法转换时抛出`6800101`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -4484,7 +4484,7 @@ public func onDeviceChange(deviceFlag: DeviceFlag, callback: Callback1Argument<D
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
+参数中的枚举值无法转换时抛出`6800101`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -4537,7 +4537,7 @@ public func onPreferOutputDeviceChangeForRendererInfo(rendererInfo: AudioRendere
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
+参数中的枚举值无法转换时抛出`6800101`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -4590,7 +4590,7 @@ public func onPreferredInputDeviceChangeForCapturerInfo(capturerInfo: AudioCaptu
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-参数中的枚举值无法转换时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
+参数中的枚举值无法转换时抛出`6800101`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -4685,7 +4685,7 @@ public func activateAudioSession(strategy: AudioSessionStrategy, callback: Async
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-并发模式无法转换时同步抛出 `6800101`。会话激活失败时，通过回调的 `err` 返回 `6800301`，例如焦点申请失败或音频服务进程退出。
+并发模式无法转换时同步抛出`6800101`。会话激活失败时，通过回调的`err`返回`6800301`，例如焦点申请失败或音频服务进程退出。
 
 **示例：**
 
@@ -4735,7 +4735,7 @@ public func deactivateAudioSession(callback: AsyncCallback<Unit>): Unit
   | :--- | :--- |
   | 6800301 | System error. |
 
-会话停用失败时，通过回调的 `err` 返回此错误，例如会话不存在、已释放或音频服务进程退出。
+会话停用失败时，通过回调的`err`返回此错误，例如会话不存在、已释放或音频服务进程退出。
 
 **示例：**
 
@@ -4940,7 +4940,7 @@ public func onAvailableDeviceChange(deviceUsage: DeviceUsage, callback: Callback
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-参数校验失败时抛出 `6800101`。原生回调注册失败时抛出 `6800301`。
+参数校验失败时抛出`6800101`。原生回调注册失败时抛出`6800301`。
 
 **示例：**
 
@@ -5098,7 +5098,7 @@ public class AudioStreamInfo {
 public mut prop channelLayout: AudioChannelLayout
 ```
 
-**功能：** 音频声道布局。默认值为 `AudioChannelLayout.ChLayoutUnknown`。
+**功能：** 音频声道布局。默认值为`AudioChannelLayout.ChLayoutUnknown`。
 
 **类型：** [AudioChannelLayout](#enum-audiochannellayout)
 
@@ -5587,7 +5587,7 @@ public prop timestamp: Int64
 public class AudioVolumeGroupManager {}
 ```
 
-**功能：** AudioVolumeGroupManager 提供铃声模式和麦克风状态的查询和监听、固定音量模式查询，以及输入和输出设备的最大电平查询。
+**功能：** AudioVolumeGroupManager提供铃声模式和麦克风状态的查询和监听、固定音量模式查询，以及输入和输出设备的最大电平查询。
 
 调用AudioVolumeGroupManager接口前，需先通过[getVolumeGroupManagerSync](#func-getvolumegroupmanagersyncint32)获取AudioVolumeGroupManager实例。
 
@@ -5623,7 +5623,7 @@ public func getMaxAmplitudeForInputDevice(inputDevice: AudioDeviceDescriptor, ca
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-设备无效时，回调的 `err` 返回 `6800101`。音量组管理器不可用或底层查询发生其他错误时，返回 `6800301`。
+设备无效时，回调的`err`返回`6800101`。音量组管理器不可用或底层查询发生其他错误时，返回`6800301`。
 
 **示例：**
 
@@ -5675,7 +5675,7 @@ public func getMaxAmplitudeForOutputDevice(outputDevice: AudioDeviceDescriptor, 
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-设备无效时，回调的 `err` 返回 `6800101`。音量组管理器不可用或底层查询发生其他错误时，返回 `6800301`。
+设备无效时，回调的`err`返回`6800101`。音量组管理器不可用或底层查询发生其他错误时，返回`6800301`。
 
 **示例：**
 
@@ -5985,7 +5985,7 @@ func example(obj: AudioVolumeGroupManager, callback: Callback1Argument<AudioRing
 public class AudioVolumeManager {}
 ```
 
-**功能：** AudioVolumeManager 用于获取指定音量组的管理器。
+**功能：** AudioVolumeManager用于获取指定音量组的管理器。
 
 调用AudioVolumeManager接口前，需先通过[getVolumeManager](#func-getvolumemanager)获取AudioVolumeManager实例。
 
@@ -6026,7 +6026,7 @@ public func getVolumeGroupManagerSync(groupId: Int32): AudioVolumeGroupManager
   | 6800101 | Parameter verification failed. |
   | 6800301 | System error. |
 
-指定的音量组无效或无法获取时抛出 `6800101`，音量管理器实例不可用时抛出 `6800301`。
+指定的音量组无效或无法获取时抛出`6800101`，音量管理器实例不可用时抛出`6800301`。
 
 **示例：**
 
@@ -8716,7 +8716,7 @@ public enum InterruptForceType {
 
 **功能：** 当用户监听到音频中断（即收到[InterruptEvent](#class-interruptevent)事件）时，获取此信息。
 
-此类型表示音频打断是否已由系统强制执行。具体操作（如暂停或停止）可从 [InterruptEvent.hintType](#prop-hinttype) 读取，取值参见 [InterruptHint](#enum-interrupthint)。
+此类型表示音频打断是否已由系统强制执行。具体操作（如暂停或停止）可从[InterruptEvent.hintType](#prop-hinttype)读取，取值参见[InterruptHint](#enum-interrupthint)。
 
 **扩展：**
 
@@ -8769,7 +8769,7 @@ public enum InterruptHint {
 
 此类型表示根据焦点策略，对音频流执行的具体操作（如暂停、调整音量等）。
 
-可通过 [InterruptEvent.forceType](#prop-forcetype) 判断该操作是否已由系统强制执行，取值参见 [InterruptForceType](#enum-interruptforcetype)。
+可通过[InterruptEvent.forceType](#prop-forcetype)判断该操作是否已由系统强制执行，取值参见[InterruptForceType](#enum-interruptforcetype)。
 
 **扩展：**
 
@@ -9296,7 +9296,7 @@ public type AudioRendererWriteDataCallback = Callback1ArgumentWithReturn<ArrayBu
 extend AudioChannel <: Equatable<AudioChannel>
 ```
 
-**功能：** 为 AudioChannel 类型扩展 Equatable\<AudioChannel> 接口，支持相等比较。
+**功能：** 为AudioChannel类型扩展Equatable\<AudioChannel> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9312,7 +9312,7 @@ extend AudioChannel <: Equatable<AudioChannel>
 public operator func ==(other: AudioChannel): Bool
 ```
 
-**功能：** 判断两个 AudioChannel 是否相等。
+**功能：** 判断两个AudioChannel是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9356,7 +9356,7 @@ func example(value: AudioChannel, other: AudioChannel) {
 public operator func !=(other: AudioChannel): Bool
 ```
 
-**功能：** 判断两个 AudioChannel 是否不相等。
+**功能：** 判断两个AudioChannel是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9400,7 +9400,7 @@ func example(value: AudioChannel, other: AudioChannel) {
 extend AudioChannel <: ToString
 ```
 
-**功能：** 为 AudioChannel 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioChannel类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9454,7 +9454,7 @@ func example(value: AudioChannel) {
 extend AudioChannelLayout <: Equatable<AudioChannelLayout>
 ```
 
-**功能：** 为 AudioChannelLayout 类型扩展 Equatable\<AudioChannelLayout> 接口，支持相等比较。
+**功能：** 为AudioChannelLayout类型扩展Equatable\<AudioChannelLayout> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9470,7 +9470,7 @@ extend AudioChannelLayout <: Equatable<AudioChannelLayout>
 public operator func ==(other: AudioChannelLayout): Bool
 ```
 
-**功能：** 判断两个 AudioChannelLayout 是否相等。
+**功能：** 判断两个AudioChannelLayout是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9514,7 +9514,7 @@ func example(value: AudioChannelLayout, other: AudioChannelLayout) {
 public operator func !=(other: AudioChannelLayout): Bool
 ```
 
-**功能：** 判断两个 AudioChannelLayout 是否不相等。
+**功能：** 判断两个AudioChannelLayout是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9558,7 +9558,7 @@ func example(value: AudioChannelLayout, other: AudioChannelLayout) {
 extend AudioChannelLayout <: ToString
 ```
 
-**功能：** 为 AudioChannelLayout 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioChannelLayout类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9612,7 +9612,7 @@ func example(value: AudioChannelLayout) {
 extend AudioConcurrencyMode <: Equatable<AudioConcurrencyMode>
 ```
 
-**功能：** 为 AudioConcurrencyMode 类型扩展 Equatable\<AudioConcurrencyMode> 接口，支持相等比较。
+**功能：** 为AudioConcurrencyMode类型扩展Equatable\<AudioConcurrencyMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9628,7 +9628,7 @@ extend AudioConcurrencyMode <: Equatable<AudioConcurrencyMode>
 public operator func ==(other: AudioConcurrencyMode): Bool
 ```
 
-**功能：** 判断两个 AudioConcurrencyMode 是否相等。
+**功能：** 判断两个AudioConcurrencyMode是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9672,7 +9672,7 @@ func example(value: AudioConcurrencyMode, other: AudioConcurrencyMode) {
 public operator func !=(other: AudioConcurrencyMode): Bool
 ```
 
-**功能：** 判断两个 AudioConcurrencyMode 是否不相等。
+**功能：** 判断两个AudioConcurrencyMode是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9716,7 +9716,7 @@ func example(value: AudioConcurrencyMode, other: AudioConcurrencyMode) {
 extend AudioConcurrencyMode <: ToString
 ```
 
-**功能：** 为 AudioConcurrencyMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioConcurrencyMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9770,7 +9770,7 @@ func example(value: AudioConcurrencyMode) {
 extend AudioDataCallbackResult <: Equatable<AudioDataCallbackResult>
 ```
 
-**功能：** 为 AudioDataCallbackResult 类型扩展 Equatable\<AudioDataCallbackResult> 接口，支持相等比较。
+**功能：** 为AudioDataCallbackResult类型扩展Equatable\<AudioDataCallbackResult> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9786,7 +9786,7 @@ extend AudioDataCallbackResult <: Equatable<AudioDataCallbackResult>
 public operator func ==(other: AudioDataCallbackResult): Bool
 ```
 
-**功能：** 判断两个 AudioDataCallbackResult 是否相等。
+**功能：** 判断两个AudioDataCallbackResult是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9830,7 +9830,7 @@ func example(value: AudioDataCallbackResult, other: AudioDataCallbackResult) {
 public operator func !=(other: AudioDataCallbackResult): Bool
 ```
 
-**功能：** 判断两个 AudioDataCallbackResult 是否不相等。
+**功能：** 判断两个AudioDataCallbackResult是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -9874,7 +9874,7 @@ func example(value: AudioDataCallbackResult, other: AudioDataCallbackResult) {
 extend AudioDataCallbackResult <: ToString
 ```
 
-**功能：** 为 AudioDataCallbackResult 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioDataCallbackResult类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9928,7 +9928,7 @@ func example(value: AudioDataCallbackResult) {
 extend AudioEffectMode <: Equatable<AudioEffectMode>
 ```
 
-**功能：** 为 AudioEffectMode 类型扩展 Equatable\<AudioEffectMode> 接口，支持相等比较。
+**功能：** 为AudioEffectMode类型扩展Equatable\<AudioEffectMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9944,7 +9944,7 @@ extend AudioEffectMode <: Equatable<AudioEffectMode>
 public operator func ==(other: AudioEffectMode): Bool
 ```
 
-**功能：** 判断两个 AudioEffectMode 是否相等。
+**功能：** 判断两个AudioEffectMode是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -9988,7 +9988,7 @@ func example(value: AudioEffectMode, other: AudioEffectMode) {
 public operator func !=(other: AudioEffectMode): Bool
 ```
 
-**功能：** 判断两个 AudioEffectMode 是否不相等。
+**功能：** 判断两个AudioEffectMode是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -10032,7 +10032,7 @@ func example(value: AudioEffectMode, other: AudioEffectMode) {
 extend AudioEffectMode <: ToString
 ```
 
-**功能：** 为 AudioEffectMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioEffectMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10086,7 +10086,7 @@ func example(value: AudioEffectMode) {
 extend AudioEncodingType <: Equatable<AudioEncodingType>
 ```
 
-**功能：** 为 AudioEncodingType 类型扩展 Equatable\<AudioEncodingType> 接口，支持相等比较。
+**功能：** 为AudioEncodingType类型扩展Equatable\<AudioEncodingType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10102,7 +10102,7 @@ extend AudioEncodingType <: Equatable<AudioEncodingType>
 public operator func ==(other: AudioEncodingType): Bool
 ```
 
-**功能：** 判断两个 AudioEncodingType 是否相等。
+**功能：** 判断两个AudioEncodingType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -10146,7 +10146,7 @@ func example(value: AudioEncodingType, other: AudioEncodingType) {
 public operator func !=(other: AudioEncodingType): Bool
 ```
 
-**功能：** 判断两个 AudioEncodingType 是否不相等。
+**功能：** 判断两个AudioEncodingType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -10190,7 +10190,7 @@ func example(value: AudioEncodingType, other: AudioEncodingType) {
 extend AudioEncodingType <: ToString
 ```
 
-**功能：** 为 AudioEncodingType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioEncodingType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10244,7 +10244,7 @@ func example(value: AudioEncodingType) {
 extend AudioErrors <: Equatable<AudioErrors>
 ```
 
-**功能：** 为 AudioErrors 类型扩展 Equatable\<AudioErrors> 接口，支持相等比较。
+**功能：** 为AudioErrors类型扩展Equatable\<AudioErrors> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10260,7 +10260,7 @@ extend AudioErrors <: Equatable<AudioErrors>
 public operator func ==(other: AudioErrors): Bool
 ```
 
-**功能：** 判断两个 AudioErrors 是否相等。
+**功能：** 判断两个AudioErrors是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -10304,7 +10304,7 @@ func example(value: AudioErrors, other: AudioErrors) {
 public operator func !=(other: AudioErrors): Bool
 ```
 
-**功能：** 判断两个 AudioErrors 是否不相等。
+**功能：** 判断两个AudioErrors是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -10348,7 +10348,7 @@ func example(value: AudioErrors, other: AudioErrors) {
 extend AudioErrors <: ToString
 ```
 
-**功能：** 为 AudioErrors 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioErrors类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10402,7 +10402,7 @@ func example(value: AudioErrors) {
 extend AudioPrivacyType <: Equatable<AudioPrivacyType>
 ```
 
-**功能：** 为 AudioPrivacyType 类型扩展 Equatable\<AudioPrivacyType> 接口，支持相等比较。
+**功能：** 为AudioPrivacyType类型扩展Equatable\<AudioPrivacyType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10418,7 +10418,7 @@ extend AudioPrivacyType <: Equatable<AudioPrivacyType>
 public operator func ==(other: AudioPrivacyType): Bool
 ```
 
-**功能：** 判断两个 AudioPrivacyType 是否相等。
+**功能：** 判断两个AudioPrivacyType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
 
@@ -10462,7 +10462,7 @@ func example(value: AudioPrivacyType, other: AudioPrivacyType) {
 public operator func !=(other: AudioPrivacyType): Bool
 ```
 
-**功能：** 判断两个 AudioPrivacyType 是否不相等。
+**功能：** 判断两个AudioPrivacyType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
 
@@ -10506,7 +10506,7 @@ func example(value: AudioPrivacyType, other: AudioPrivacyType) {
 extend AudioPrivacyType <: ToString
 ```
 
-**功能：** 为 AudioPrivacyType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioPrivacyType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10560,7 +10560,7 @@ func example(value: AudioPrivacyType) {
 extend AudioRendererRate <: Equatable<AudioRendererRate>
 ```
 
-**功能：** 为 AudioRendererRate 类型扩展 Equatable\<AudioRendererRate> 接口，支持相等比较。
+**功能：** 为AudioRendererRate类型扩展Equatable\<AudioRendererRate> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10576,7 +10576,7 @@ extend AudioRendererRate <: Equatable<AudioRendererRate>
 public operator func ==(other: AudioRendererRate): Bool
 ```
 
-**功能：** 判断两个 AudioRendererRate 是否相等。
+**功能：** 判断两个AudioRendererRate是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -10620,7 +10620,7 @@ func example(value: AudioRendererRate, other: AudioRendererRate) {
 public operator func !=(other: AudioRendererRate): Bool
 ```
 
-**功能：** 判断两个 AudioRendererRate 是否不相等。
+**功能：** 判断两个AudioRendererRate是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -10664,7 +10664,7 @@ func example(value: AudioRendererRate, other: AudioRendererRate) {
 extend AudioRendererRate <: ToString
 ```
 
-**功能：** 为 AudioRendererRate 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioRendererRate类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10718,7 +10718,7 @@ func example(value: AudioRendererRate) {
 extend AudioRingMode <: Equatable<AudioRingMode>
 ```
 
-**功能：** 为 AudioRingMode 类型扩展 Equatable\<AudioRingMode> 接口，支持相等比较。
+**功能：** 为AudioRingMode类型扩展Equatable\<AudioRingMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10734,7 +10734,7 @@ extend AudioRingMode <: Equatable<AudioRingMode>
 public operator func ==(other: AudioRingMode): Bool
 ```
 
-**功能：** 判断两个 AudioRingMode 是否相等。
+**功能：** 判断两个AudioRingMode是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Communication
 
@@ -10778,7 +10778,7 @@ func example(value: AudioRingMode, other: AudioRingMode) {
 public operator func !=(other: AudioRingMode): Bool
 ```
 
-**功能：** 判断两个 AudioRingMode 是否不相等。
+**功能：** 判断两个AudioRingMode是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Communication
 
@@ -10822,7 +10822,7 @@ func example(value: AudioRingMode, other: AudioRingMode) {
 extend AudioRingMode <: ToString
 ```
 
-**功能：** 为 AudioRingMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioRingMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10876,7 +10876,7 @@ func example(value: AudioRingMode) {
 extend AudioSampleFormat <: Equatable<AudioSampleFormat>
 ```
 
-**功能：** 为 AudioSampleFormat 类型扩展 Equatable\<AudioSampleFormat> 接口，支持相等比较。
+**功能：** 为AudioSampleFormat类型扩展Equatable\<AudioSampleFormat> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10892,7 +10892,7 @@ extend AudioSampleFormat <: Equatable<AudioSampleFormat>
 public operator func ==(other: AudioSampleFormat): Bool
 ```
 
-**功能：** 判断两个 AudioSampleFormat 是否相等。
+**功能：** 判断两个AudioSampleFormat是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -10936,7 +10936,7 @@ func example(value: AudioSampleFormat, other: AudioSampleFormat) {
 public operator func !=(other: AudioSampleFormat): Bool
 ```
 
-**功能：** 判断两个 AudioSampleFormat 是否不相等。
+**功能：** 判断两个AudioSampleFormat是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -10980,7 +10980,7 @@ func example(value: AudioSampleFormat, other: AudioSampleFormat) {
 extend AudioSampleFormat <: ToString
 ```
 
-**功能：** 为 AudioSampleFormat 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioSampleFormat类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11034,7 +11034,7 @@ func example(value: AudioSampleFormat) {
 extend AudioSamplingRate <: Equatable<AudioSamplingRate>
 ```
 
-**功能：** 为 AudioSamplingRate 类型扩展 Equatable\<AudioSamplingRate> 接口，支持相等比较。
+**功能：** 为AudioSamplingRate类型扩展Equatable\<AudioSamplingRate> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11050,7 +11050,7 @@ extend AudioSamplingRate <: Equatable<AudioSamplingRate>
 public operator func ==(other: AudioSamplingRate): Bool
 ```
 
-**功能：** 判断两个 AudioSamplingRate 是否相等。
+**功能：** 判断两个AudioSamplingRate是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11094,7 +11094,7 @@ func example(value: AudioSamplingRate, other: AudioSamplingRate) {
 public operator func !=(other: AudioSamplingRate): Bool
 ```
 
-**功能：** 判断两个 AudioSamplingRate 是否不相等。
+**功能：** 判断两个AudioSamplingRate是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11138,7 +11138,7 @@ func example(value: AudioSamplingRate, other: AudioSamplingRate) {
 extend AudioSamplingRate <: ToString
 ```
 
-**功能：** 为 AudioSamplingRate 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioSamplingRate类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11192,7 +11192,7 @@ func example(value: AudioSamplingRate) {
 extend AudioScene <: Equatable<AudioScene>
 ```
 
-**功能：** 为 AudioScene 类型扩展 Equatable\<AudioScene> 接口，支持相等比较。
+**功能：** 为AudioScene类型扩展Equatable\<AudioScene> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11208,7 +11208,7 @@ extend AudioScene <: Equatable<AudioScene>
 public operator func ==(other: AudioScene): Bool
 ```
 
-**功能：** 判断两个 AudioScene 是否相等。
+**功能：** 判断两个AudioScene是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Communication
 
@@ -11252,7 +11252,7 @@ func example(value: AudioScene, other: AudioScene) {
 public operator func !=(other: AudioScene): Bool
 ```
 
-**功能：** 判断两个 AudioScene 是否不相等。
+**功能：** 判断两个AudioScene是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Communication
 
@@ -11296,7 +11296,7 @@ func example(value: AudioScene, other: AudioScene) {
 extend AudioScene <: ToString
 ```
 
-**功能：** 为 AudioScene 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioScene类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11350,7 +11350,7 @@ func example(value: AudioScene) {
 extend AudioSessionDeactivatedReason <: Equatable<AudioSessionDeactivatedReason>
 ```
 
-**功能：** 为 AudioSessionDeactivatedReason 类型扩展 Equatable\<AudioSessionDeactivatedReason> 接口，支持相等比较。
+**功能：** 为AudioSessionDeactivatedReason类型扩展Equatable\<AudioSessionDeactivatedReason> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11366,7 +11366,7 @@ extend AudioSessionDeactivatedReason <: Equatable<AudioSessionDeactivatedReason>
 public operator func ==(other: AudioSessionDeactivatedReason): Bool
 ```
 
-**功能：** 判断两个 AudioSessionDeactivatedReason 是否相等。
+**功能：** 判断两个AudioSessionDeactivatedReason是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11410,7 +11410,7 @@ func example(value: AudioSessionDeactivatedReason, other: AudioSessionDeactivate
 public operator func !=(other: AudioSessionDeactivatedReason): Bool
 ```
 
-**功能：** 判断两个 AudioSessionDeactivatedReason 是否不相等。
+**功能：** 判断两个AudioSessionDeactivatedReason是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11454,7 +11454,7 @@ func example(value: AudioSessionDeactivatedReason, other: AudioSessionDeactivate
 extend AudioSessionDeactivatedReason <: ToString
 ```
 
-**功能：** 为 AudioSessionDeactivatedReason 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioSessionDeactivatedReason类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11508,7 +11508,7 @@ func example(value: AudioSessionDeactivatedReason) {
 extend AudioState <: Equatable<AudioState>
 ```
 
-**功能：** 为 AudioState 类型扩展 Equatable\<AudioState> 接口，支持相等比较。
+**功能：** 为AudioState类型扩展Equatable\<AudioState> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11524,7 +11524,7 @@ extend AudioState <: Equatable<AudioState>
 public operator func ==(other: AudioState): Bool
 ```
 
-**功能：** 判断两个 AudioState 是否相等。
+**功能：** 判断两个AudioState是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11568,7 +11568,7 @@ func example(value: AudioState, other: AudioState) {
 public operator func !=(other: AudioState): Bool
 ```
 
-**功能：** 判断两个 AudioState 是否不相等。
+**功能：** 判断两个AudioState是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11612,7 +11612,7 @@ func example(value: AudioState, other: AudioState) {
 extend AudioState <: ToString
 ```
 
-**功能：** 为 AudioState 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioState类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11666,7 +11666,7 @@ func example(value: AudioState) {
 extend AudioStreamDeviceChangeReason <: Equatable<AudioStreamDeviceChangeReason>
 ```
 
-**功能：** 为 AudioStreamDeviceChangeReason 类型扩展 Equatable\<AudioStreamDeviceChangeReason> 接口，支持相等比较。
+**功能：** 为AudioStreamDeviceChangeReason类型扩展Equatable\<AudioStreamDeviceChangeReason> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11682,7 +11682,7 @@ extend AudioStreamDeviceChangeReason <: Equatable<AudioStreamDeviceChangeReason>
 public operator func ==(other: AudioStreamDeviceChangeReason): Bool
 ```
 
-**功能：** 判断两个 AudioStreamDeviceChangeReason 是否相等。
+**功能：** 判断两个AudioStreamDeviceChangeReason是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -11726,7 +11726,7 @@ func example(value: AudioStreamDeviceChangeReason, other: AudioStreamDeviceChang
 public operator func !=(other: AudioStreamDeviceChangeReason): Bool
 ```
 
-**功能：** 判断两个 AudioStreamDeviceChangeReason 是否不相等。
+**功能：** 判断两个AudioStreamDeviceChangeReason是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -11770,7 +11770,7 @@ func example(value: AudioStreamDeviceChangeReason, other: AudioStreamDeviceChang
 extend AudioStreamDeviceChangeReason <: ToString
 ```
 
-**功能：** 为 AudioStreamDeviceChangeReason 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioStreamDeviceChangeReason类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11824,7 +11824,7 @@ func example(value: AudioStreamDeviceChangeReason) {
 extend ChannelBlendMode <: Equatable<ChannelBlendMode>
 ```
 
-**功能：** 为 ChannelBlendMode 类型扩展 Equatable\<ChannelBlendMode> 接口，支持相等比较。
+**功能：** 为ChannelBlendMode类型扩展Equatable\<ChannelBlendMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11840,7 +11840,7 @@ extend ChannelBlendMode <: Equatable<ChannelBlendMode>
 public operator func ==(other: ChannelBlendMode): Bool
 ```
 
-**功能：** 判断两个 ChannelBlendMode 是否相等。
+**功能：** 判断两个ChannelBlendMode是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11884,7 +11884,7 @@ func example(value: ChannelBlendMode, other: ChannelBlendMode) {
 public operator func !=(other: ChannelBlendMode): Bool
 ```
 
-**功能：** 判断两个 ChannelBlendMode 是否不相等。
+**功能：** 判断两个ChannelBlendMode是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -11928,7 +11928,7 @@ func example(value: ChannelBlendMode, other: ChannelBlendMode) {
 extend ChannelBlendMode <: ToString
 ```
 
-**功能：** 为 ChannelBlendMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为ChannelBlendMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11982,7 +11982,7 @@ func example(value: ChannelBlendMode) {
 extend DeviceChangeType <: Equatable<DeviceChangeType>
 ```
 
-**功能：** 为 DeviceChangeType 类型扩展 Equatable\<DeviceChangeType> 接口，支持相等比较。
+**功能：** 为DeviceChangeType类型扩展Equatable\<DeviceChangeType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11998,7 +11998,7 @@ extend DeviceChangeType <: Equatable<DeviceChangeType>
 public operator func ==(other: DeviceChangeType): Bool
 ```
 
-**功能：** 判断两个 DeviceChangeType 是否相等。
+**功能：** 判断两个DeviceChangeType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12042,7 +12042,7 @@ func example(value: DeviceChangeType, other: DeviceChangeType) {
 public operator func !=(other: DeviceChangeType): Bool
 ```
 
-**功能：** 判断两个 DeviceChangeType 是否不相等。
+**功能：** 判断两个DeviceChangeType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12086,7 +12086,7 @@ func example(value: DeviceChangeType, other: DeviceChangeType) {
 extend DeviceChangeType <: ToString
 ```
 
-**功能：** 为 DeviceChangeType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为DeviceChangeType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -12140,7 +12140,7 @@ func example(value: DeviceChangeType) {
 extend DeviceFlag <: Equatable<DeviceFlag>
 ```
 
-**功能：** 为 DeviceFlag 类型扩展 Equatable\<DeviceFlag> 接口，支持相等比较。
+**功能：** 为DeviceFlag类型扩展Equatable\<DeviceFlag> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -12156,7 +12156,7 @@ extend DeviceFlag <: Equatable<DeviceFlag>
 public operator func ==(other: DeviceFlag): Bool
 ```
 
-**功能：** 判断两个 DeviceFlag 是否相等。
+**功能：** 判断两个DeviceFlag是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12200,7 +12200,7 @@ func example(value: DeviceFlag, other: DeviceFlag) {
 public operator func !=(other: DeviceFlag): Bool
 ```
 
-**功能：** 判断两个 DeviceFlag 是否不相等。
+**功能：** 判断两个DeviceFlag是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12244,7 +12244,7 @@ func example(value: DeviceFlag, other: DeviceFlag) {
 extend DeviceFlag <: ToString
 ```
 
-**功能：** 为 DeviceFlag 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为DeviceFlag类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -12298,7 +12298,7 @@ func example(value: DeviceFlag) {
 extend DeviceRole <: Equatable<DeviceRole>
 ```
 
-**功能：** 为 DeviceRole 类型扩展 Equatable\<DeviceRole> 接口，支持相等比较。
+**功能：** 为DeviceRole类型扩展Equatable\<DeviceRole> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -12314,7 +12314,7 @@ extend DeviceRole <: Equatable<DeviceRole>
 public operator func ==(other: DeviceRole): Bool
 ```
 
-**功能：** 判断两个 DeviceRole 是否相等。
+**功能：** 判断两个DeviceRole是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12358,7 +12358,7 @@ func example(value: DeviceRole, other: DeviceRole) {
 public operator func !=(other: DeviceRole): Bool
 ```
 
-**功能：** 判断两个 DeviceRole 是否不相等。
+**功能：** 判断两个DeviceRole是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12402,7 +12402,7 @@ func example(value: DeviceRole, other: DeviceRole) {
 extend DeviceRole <: ToString
 ```
 
-**功能：** 为 DeviceRole 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为DeviceRole类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -12456,7 +12456,7 @@ func example(value: DeviceRole) {
 extend DeviceType <: Equatable<DeviceType>
 ```
 
-**功能：** 为 DeviceType 类型扩展 Equatable\<DeviceType> 接口，支持相等比较。
+**功能：** 为DeviceType类型扩展Equatable\<DeviceType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -12472,7 +12472,7 @@ extend DeviceType <: Equatable<DeviceType>
 public operator func ==(other: DeviceType): Bool
 ```
 
-**功能：** 判断两个 DeviceType 是否相等。
+**功能：** 判断两个DeviceType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12516,7 +12516,7 @@ func example(value: DeviceType, other: DeviceType) {
 public operator func !=(other: DeviceType): Bool
 ```
 
-**功能：** 判断两个 DeviceType 是否不相等。
+**功能：** 判断两个DeviceType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12560,7 +12560,7 @@ func example(value: DeviceType, other: DeviceType) {
 extend DeviceType <: ToString
 ```
 
-**功能：** 为 DeviceType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为DeviceType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -12614,7 +12614,7 @@ func example(value: DeviceType) {
 extend DeviceUsage <: Equatable<DeviceUsage>
 ```
 
-**功能：** 为 DeviceUsage 类型扩展 Equatable\<DeviceUsage> 接口，支持相等比较。
+**功能：** 为DeviceUsage类型扩展Equatable\<DeviceUsage> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -12630,7 +12630,7 @@ extend DeviceUsage <: Equatable<DeviceUsage>
 public operator func ==(other: DeviceUsage): Bool
 ```
 
-**功能：** 判断两个 DeviceUsage 是否相等。
+**功能：** 判断两个DeviceUsage是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12674,7 +12674,7 @@ func example(value: DeviceUsage, other: DeviceUsage) {
 public operator func !=(other: DeviceUsage): Bool
 ```
 
-**功能：** 判断两个 DeviceUsage 是否不相等。
+**功能：** 判断两个DeviceUsage是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -12718,7 +12718,7 @@ func example(value: DeviceUsage, other: DeviceUsage) {
 extend DeviceUsage <: ToString
 ```
 
-**功能：** 为 DeviceUsage 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为DeviceUsage类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -12772,7 +12772,7 @@ func example(value: DeviceUsage) {
 extend InterruptForceType <: Equatable<InterruptForceType>
 ```
 
-**功能：** 为 InterruptForceType 类型扩展 Equatable\<InterruptForceType> 接口，支持相等比较。
+**功能：** 为InterruptForceType类型扩展Equatable\<InterruptForceType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -12788,7 +12788,7 @@ extend InterruptForceType <: Equatable<InterruptForceType>
 public operator func ==(other: InterruptForceType): Bool
 ```
 
-**功能：** 判断两个 InterruptForceType 是否相等。
+**功能：** 判断两个InterruptForceType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -12832,7 +12832,7 @@ func example(value: InterruptForceType, other: InterruptForceType) {
 public operator func !=(other: InterruptForceType): Bool
 ```
 
-**功能：** 判断两个 InterruptForceType 是否不相等。
+**功能：** 判断两个InterruptForceType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -12876,7 +12876,7 @@ func example(value: InterruptForceType, other: InterruptForceType) {
 extend InterruptForceType <: ToString
 ```
 
-**功能：** 为 InterruptForceType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为InterruptForceType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -12930,7 +12930,7 @@ func example(value: InterruptForceType) {
 extend InterruptHint <: Equatable<InterruptHint>
 ```
 
-**功能：** 为 InterruptHint 类型扩展 Equatable\<InterruptHint> 接口，支持相等比较。
+**功能：** 为InterruptHint类型扩展Equatable\<InterruptHint> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -12946,7 +12946,7 @@ extend InterruptHint <: Equatable<InterruptHint>
 public operator func ==(other: InterruptHint): Bool
 ```
 
-**功能：** 判断两个 InterruptHint 是否相等。
+**功能：** 判断两个InterruptHint是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -12990,7 +12990,7 @@ func example(value: InterruptHint, other: InterruptHint) {
 public operator func !=(other: InterruptHint): Bool
 ```
 
-**功能：** 判断两个 InterruptHint 是否不相等。
+**功能：** 判断两个InterruptHint是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -13034,7 +13034,7 @@ func example(value: InterruptHint, other: InterruptHint) {
 extend InterruptHint <: ToString
 ```
 
-**功能：** 为 InterruptHint 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为InterruptHint类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -13088,7 +13088,7 @@ func example(value: InterruptHint) {
 extend InterruptMode <: Equatable<InterruptMode>
 ```
 
-**功能：** 为 InterruptMode 类型扩展 Equatable\<InterruptMode> 接口，支持相等比较。
+**功能：** 为InterruptMode类型扩展Equatable\<InterruptMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -13104,7 +13104,7 @@ extend InterruptMode <: Equatable<InterruptMode>
 public operator func ==(other: InterruptMode): Bool
 ```
 
-**功能：** 判断两个 InterruptMode 是否相等。
+**功能：** 判断两个InterruptMode是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Interrupt
 
@@ -13148,7 +13148,7 @@ func example(value: InterruptMode, other: InterruptMode) {
 public operator func !=(other: InterruptMode): Bool
 ```
 
-**功能：** 判断两个 InterruptMode 是否不相等。
+**功能：** 判断两个InterruptMode是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Interrupt
 
@@ -13192,7 +13192,7 @@ func example(value: InterruptMode, other: InterruptMode) {
 extend InterruptMode <: ToString
 ```
 
-**功能：** 为 InterruptMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为InterruptMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -13246,7 +13246,7 @@ func example(value: InterruptMode) {
 extend InterruptType <: Equatable<InterruptType>
 ```
 
-**功能：** 为 InterruptType 类型扩展 Equatable\<InterruptType> 接口，支持相等比较。
+**功能：** 为InterruptType类型扩展Equatable\<InterruptType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -13262,7 +13262,7 @@ extend InterruptType <: Equatable<InterruptType>
 public operator func ==(other: InterruptType): Bool
 ```
 
-**功能：** 判断两个 InterruptType 是否相等。
+**功能：** 判断两个InterruptType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -13306,7 +13306,7 @@ func example(value: InterruptType, other: InterruptType) {
 public operator func !=(other: InterruptType): Bool
 ```
 
-**功能：** 判断两个 InterruptType 是否不相等。
+**功能：** 判断两个InterruptType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Renderer
 
@@ -13350,7 +13350,7 @@ func example(value: InterruptType, other: InterruptType) {
 extend InterruptType <: ToString
 ```
 
-**功能：** 为 InterruptType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为InterruptType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -13404,7 +13404,7 @@ func example(value: InterruptType) {
 extend SourceType <: Equatable<SourceType>
 ```
 
-**功能：** 为 SourceType 类型扩展 Equatable\<SourceType> 接口，支持相等比较。
+**功能：** 为SourceType类型扩展Equatable\<SourceType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -13420,7 +13420,7 @@ extend SourceType <: Equatable<SourceType>
 public operator func ==(other: SourceType): Bool
 ```
 
-**功能：** 判断两个 SourceType 是否相等。
+**功能：** 判断两个SourceType是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -13464,7 +13464,7 @@ func example(value: SourceType, other: SourceType) {
 public operator func !=(other: SourceType): Bool
 ```
 
-**功能：** 判断两个 SourceType 是否不相等。
+**功能：** 判断两个SourceType是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -13508,7 +13508,7 @@ func example(value: SourceType, other: SourceType) {
 extend SourceType <: ToString
 ```
 
-**功能：** 为 SourceType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为SourceType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -13562,7 +13562,7 @@ func example(value: SourceType) {
 extend StreamUsage <: Equatable<StreamUsage>
 ```
 
-**功能：** 为 StreamUsage 类型扩展 Equatable\<StreamUsage> 接口，支持相等比较。
+**功能：** 为StreamUsage类型扩展Equatable\<StreamUsage> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -13578,7 +13578,7 @@ extend StreamUsage <: Equatable<StreamUsage>
 public operator func ==(other: StreamUsage): Bool
 ```
 
-**功能：** 判断两个 StreamUsage 是否相等。
+**功能：** 判断两个StreamUsage是否相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -13622,7 +13622,7 @@ func example(value: StreamUsage, other: StreamUsage) {
 public operator func !=(other: StreamUsage): Bool
 ```
 
-**功能：** 判断两个 StreamUsage 是否不相等。
+**功能：** 判断两个StreamUsage是否不相等。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -13666,7 +13666,7 @@ func example(value: StreamUsage, other: StreamUsage) {
 extend StreamUsage <: ToString
 ```
 
-**功能：** 为 StreamUsage 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为StreamUsage类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

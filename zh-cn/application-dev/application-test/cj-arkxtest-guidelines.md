@@ -144,7 +144,7 @@ UI测试基于单元测试，UI测试脚本在单元测试脚本上增加了对U
     }
     ```
 
-2. 在ohosTest > cangjie 文件夹下example_test.cj文件中编写具体测试代码。
+2. 在ohosTest > cangjie文件夹下example_test.cj文件中编写具体测试代码。
 
     <!-- compile -->
 

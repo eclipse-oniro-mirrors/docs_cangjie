@@ -34,7 +34,7 @@ public class Skill {
 }
 ```
 
-**功能：** skill标签对象，可以通过[getBundleInfoForSelf](./cj-apis-bundle_manager.md#static-func-getbundleinfoforselfint32)获取skill信息，其中入参bundleFlags至少包含 GET_BUNDLE_INFO_WITH_HAP_MODULE、GET_BUNDLE_INFO_WITH_ABILITY 和 GET_BUNDLE_INFO_WITH_SKILL。
+**功能：** skill标签对象，可以通过[getBundleInfoForSelf](./cj-apis-bundle_manager.md#static-func-getbundleinfoforselfint32)获取skill信息，其中入参bundleFlags至少包含GET_BUNDLE_INFO_WITH_HAP_MODULE、GET_BUNDLE_INFO_WITH_ABILITY和GET_BUNDLE_INFO_WITH_SKILL。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -133,7 +133,7 @@ public class SkillUri {
 public let host: String
 ```
 
-**功能：** 标识 URI 主机地址部分，仅当 scheme 存在时才生效。
+**功能：** 标识URI主机地址部分，仅当scheme存在时才生效。
 
 **类型：** String
 
@@ -149,7 +149,7 @@ public let host: String
 public let linkFeature: String
 ```
 
-**功能：** 标识 URI 提供的功能类型，用于实现应用间跳转，仅在AbilityInfo中存在。
+**功能：** 标识URI提供的功能类型，用于实现应用间跳转，仅在AbilityInfo中存在。
 
 **类型：** String
 
@@ -181,7 +181,7 @@ public let maxFilesSupported: Int32
 public let path: String
 ```
 
-**功能：** 标识 URI 路径部分，仅当 scheme 和 host 同时存在时才生效。
+**功能：** 标识URI路径部分，仅当scheme和host同时存在时才生效。
 
 **类型：** String
 
@@ -197,7 +197,7 @@ public let path: String
 public let pathRegex: String
 ```
 
-**功能：** 标识 URI 路径部分，用于正则匹配，仅当 scheme 和 host 同时存在时才生效。
+**功能：** 标识URI路径部分，用于正则匹配，仅当scheme和host同时存在时才生效。
 
 **类型：** String
 
@@ -213,7 +213,7 @@ public let pathRegex: String
 public let pathStartWith: String
 ```
 
-**功能：** 标识 URI 路径部分，用于前缀匹配，仅当 scheme 和 host 同时存在时才生效。
+**功能：** 标识URI路径部分，用于前缀匹配，仅当scheme和host同时存在时才生效。
 
 **类型：** String
 
@@ -229,7 +229,7 @@ public let pathStartWith: String
 public let port: Int32
 ```
 
-**功能：** 标识 URI 端口，仅当 scheme 和 host 同时存在时才生效。
+**功能：** 标识URI端口，仅当scheme和host同时存在时才生效。
 
 **类型：** Int32
 
@@ -245,7 +245,7 @@ public let port: Int32
 public let scheme: String
 ```
 
-**功能：** 标识 URI 协议名，常见的有http、https、file、ftp等。
+**功能：** 标识URI协议名，常见的有http、https、file、ftp等。
 
 **类型：** String
 
@@ -277,7 +277,7 @@ public let uriType: String
 public let utd: String
 ```
 
-**功能：** 标识与 Want 相匹配的 URI 的标准化数据类型，适用于分享等场景。
+**功能：** 标识与Want相匹配的URI的标准化数据类型，适用于分享等场景。
 
 **类型：** String
 

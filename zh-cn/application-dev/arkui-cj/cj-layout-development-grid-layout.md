@@ -58,7 +58,7 @@
     breakpoints: BreakPoints(value: [320.vp, 520.vp, 840.vp, 1080.vp])
     ```
 
-    表示启用xs、sm、md、lg、xl共5个断点，小于320.vp为xs，320.vp-520.vp为sm，520.vp-840.vp为  md，840.vp-1080.vp为lg，大于1080.vp为xl。
+    表示启用xs、sm、md、lg、xl共5个断点，小于320.vp为xs，320.vp-520.vp为sm，520.vp-840.vp为md，840.vp-1080.vp为lg，大于1080.vp为xl。
 
 - 栅格系统通过监听窗口或容器的尺寸变化进行断点，通过reference设置断点切换参考物。 考虑到应用可能以非全屏窗口的形式显示，以应用窗口宽度为参照物更为通用。
 

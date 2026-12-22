@@ -654,7 +654,7 @@ false，下载失败。
 
 下载到用户文件场景必须为true。
 
-设置为 `true` 时，不建议创建多个任务同时往同一个文件下载内容，会导致文件内容混乱。
+设置为`true`时，不建议创建多个任务同时往同一个文件下载内容，会导致文件内容混乱。
 
 **类型：** Bool
 
@@ -1467,7 +1467,7 @@ public let processed: Int64
 public let sizes: Array<Int64>
 ```
 
-**功能：** 任务中文件的大小，单位为字节（B）。在下载过程中，若服务器使用chunk方式传输导致无法从请求头中获取文件总大小时，sizes为 -1。
+**功能：** 任务中文件的大小，单位为字节（B）。在下载过程中，若服务器使用chunk方式传输导致无法从请求头中获取文件总大小时，sizes为-1。
 
 **类型：** Array\<Int64>
 
@@ -2415,9 +2415,9 @@ public enum BroadcastEvent <: ToString {
 }
 ```
 
-**功能：** 定义自定义系统事件。用户可以使用公共事件接口获取该事件。上传下载SA具有'ohos.permission.SEND_TASK_COMPLETE_EVENT' 该权限，用户可以配置事件的metadata 指向的二级配置文件来拦截其他事件发送者。
+**功能：** 定义自定义系统事件。用户可以使用公共事件接口获取该事件。上传下载SA具有'ohos.permission.SEND_TASK_COMPLETE_EVENT' 该权限，用户可以配置事件的metadata指向的二级配置文件来拦截其他事件发送者。
 
-使用CommonEventData 类型传输公共事件相关数据。成员的内容填写和[CommonEventData介绍](./cj-apis-common_event_manager.md) 介绍的有所区别，其中CommonEventData.code 表示任务的状态，目前为0x40 COMPLETE或0x41 FAILED; CommonEventData.data 表示任务的taskId。
+使用CommonEventData类型传输公共事件相关数据。成员的内容填写和[CommonEventData介绍](./cj-apis-common_event_manager.md)介绍的有所区别，其中CommonEventData.code表示任务的状态，目前为0x40 COMPLETE或0x41 FAILED; CommonEventData.data表示任务的taskId。
 
 **系统能力：** SystemCapability.Request.FileTransferAgent
 

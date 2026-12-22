@@ -28,7 +28,7 @@
 
 ### 在ForEach中使用ObservedArrayList
 
-开发过程中常将对象数组与[ForEach](../rendering_control/cj-rendering-control-foreach.md)结合使用，但写法不当会导致 UI 不刷新。
+开发过程中常将对象数组与[ForEach](../rendering_control/cj-rendering-control-foreach.md)结合使用，但写法不当会导致UI不刷新。
 
 <!-- run -->
 
@@ -83,7 +83,7 @@ class EntryView {
 
 ![developguide51](./figures/developguide51.gif)
 
-由于 ForEach 中生成的 item 是常量，因此在点击改变 item 内容时，无法触发 UI 刷新，尽管日志显示 item 的值已经改变（打印了“change font size”）。因此，需要使用 ObservedArrayList，配合 \@Publish 修饰自定义类属性来实现可观测能力。
+由于ForEach中生成的item是常量，因此在点击改变item内容时，无法触发UI刷新，尽管日志显示item的值已经改变（打印了“change font size”）。因此，需要使用ObservedArrayList，配合\@Publish修饰自定义类属性来实现可观测能力。
 
 <!-- run -->
 
@@ -140,6 +140,6 @@ class EntryView {
 
 ![developguide52](./figures/developguide52.gif)
 
-使用 \@Publish 修饰的自定义类属性，使 Text 组件内的 textStyles 变量具有可观测能力。更改 styleList 中的值时，会观测到 styleList 每一个 textStyles 对应 item 的 fontSize 值被改变，从而触发 UI 刷新。
+使用\@Publish修饰的自定义类属性，使Text组件内的textStyles变量具有可观测能力。更改styleList中的值时，会观测到styleList每一个textStyles对应item的fontSize值被改变，从而触发UI刷新。
 
 这是一个较为实用的使用状态管理进行刷新的开发方式。

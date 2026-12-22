@@ -2,7 +2,7 @@
 
 > **说明：**
 >
-> 为确保运行效果，本文以**DevEco Studio 5.0.2 Release** 和 **DevEco Studio-Cangjie Plugin 5.0.7.100 Beta1** 版本为例，点击[此处](https://developer.huawei.com/consumer/cn/download/)获取最新版本的下载链接。
+> 为确保运行效果，本文以**DevEco Studio 5.0.2 Release**和**DevEco Studio-Cangjie Plugin 5.0.7.100 Beta1**版本为例，点击[此处](https://developer.huawei.com/consumer/cn/download/)获取最新版本的下载链接。
 
 本文档适用于对仓颉语言、ArkTS语言、UI框架等有基本概念的OpenHarmony应用开发者。通过构建一个简单的具有页面跳转/返回功能的仓颉与ArkTS混合开发的应用（如下图所示），快速了解工程目录的主要文件，熟悉混合应用的开发流程。
 
@@ -82,7 +82,7 @@ Project_name
 
 > **说明：**
 >
-> 上图展示的是工程完成一次同步、编译构建后的目录结构。其中，`.hvigor`、`entry > build`、`entry > oh_modules`、`oh_modules` 等目录为工程同步或编译构建后自动生成，新建工程的初始目录中不包含这些内容。
+> 上图展示的是工程完成一次同步、编译构建后的目录结构。其中，`.hvigor`、`entry > build`、`entry > oh_modules`、`oh_modules`等目录为工程同步或编译构建后自动生成，新建工程的初始目录中不包含这些内容。
 
 其中关键文件信息如下：
 
@@ -96,13 +96,13 @@ Project_name
     - **src > main > ets > entrybackupability**：应用提供扩展的备份恢复能力。
     - **src > main > ets > pages**：应用/服务包含的页面。
     - **src > main > resources**：用于存放应用/服务所用到的资源文件，如图形、多媒体、字符串、布局文件等。
-    - **src > main > module.json5**：模块配置文件。主要包含 HAP 的配置信息、应用/服务在具体设备上的配置信息以及应用/服务的全局配置信息。
+    - **src > main > module.json5**：模块配置文件。主要包含HAP的配置信息、应用/服务在具体设备上的配置信息以及应用/服务的全局配置信息。
     - **build-profile.json5**：当前的模块信息 、编译信息配置项，包括buildOption、targets配置等。
     - **cjpm.toml**：仓颉的包管理配置文件，包括编译选项、依赖管理等。
     - **hvigorfile.ts**：模块级编译构建任务脚本。
     - **oh-package.json5**：用来描述包名、版本、入口文件（类型声明文件）和依赖项等信息。
-- **hvigor**：用于存放当前工程使用的 hvigor。
-    - **hvigor-config.json5**：指定工程全局使用的 hvigor 以及 hvigor 参数配置。
+- **hvigor**：用于存放当前工程使用的hvigor。
+    - **hvigor-config.json5**：指定工程全局使用的hvigor以及hvigor参数配置。
 - **oh_modules**：用于存放三方库依赖信息，包含应用/服务所依赖的第三方库文件。
 - **build-profile.json5**：应用级配置信息，包括签名、产品配置等。
 - **hvigorfile.ts**：应用级编译构建任务脚本。
@@ -184,11 +184,11 @@ Project_name
 >
 > 在仓颉与ArkTS混合开发场景中，仓颉页面不是一个真正意义上具有完整生命周期的页面，只能以组件的形式嵌入到ArkTS页面中，因此需要在ArkTS侧提供一个@Entry的页面作为容器，来加载仓颉页面组件。
 >
-> 仓颉与ArkTS混合UI的详细内容请参见 [混合开发](../../../arkui-cj/cj-appendix-hybrid.md)。若需在仓颉页面中渲染列表等更复杂的UI（如 List 渲染上千项数据），请参见[增加仓颉页面](./add_cangjie_page.md#在仓颉页面组件中使用-list-渲染列表数据)。
+> 仓颉与ArkTS混合UI的详细内容请参见[混合开发](../../../arkui-cj/cj-appendix-hybrid.md)。若需在仓颉页面中渲染列表等更复杂的UI（如List渲染上千项数据），请参见[增加仓颉页面](./add_cangjie_page.md#在仓颉页面组件中使用-list-渲染列表数据)。
 
 1. 创建仓颉页面。
 
-    - 在**Project**窗口，打开`entry > src > main`，右键单击**cangjie**文件夹，选择**New -> Cangjie HybridComponent File**，**Component name**命名为**Second**，**Language** 中选中**Cangjie**选项，**Type** 中选中**With ArkTS Wrapper**选项，如下图所示：
+    - 在**Project**窗口，打开`entry > src > main`，右键单击**cangjie**文件夹，选择**New -> Cangjie HybridComponent File**，**Component name**命名为**Second**，**Language**中选中**Cangjie**选项，**Type**中选中**With ArkTS Wrapper**选项，如下图所示：
 
        ![inputPageName](../../figures/inputPageName.png)
 
@@ -259,11 +259,11 @@ Project_name
 
        > **说明：**
        >
-       > 仓颉侧导入ArkUI相关能力的包名与DevEco Studio-Cangjie Plugin的版本相关。若示例中的 `import ohos.arkui.component.*`、`import ohos.arkui.state_management.*` 等导入语句报错，说明当前环境提供的包名与示例不一致，可尝试改用 `import ohos.component.*`、`import ohos.state_manage.*` 等与当前插件版本匹配的包名。
+       > 仓颉侧导入ArkUI相关能力的包名与DevEco Studio-Cangjie Plugin的版本相关。若示例中的`import ohos.arkui.component.*`、`import ohos.arkui.state_management.*`等导入语句报错，说明当前环境提供的包名与示例不一致，可尝试改用`import ohos.component.*`、`import ohos.state_manage.*`等与当前插件版本匹配的包名。
 
 2. 创建ArkTS侧仓颉页面的容器。
 
-    - 在 ArkTS 页面中嵌入仓颉页面。**src > main > ets > pages > second.ets**文件的示例如下：
+    - 在ArkTS页面中嵌入仓颉页面。**src > main > ets > pages > second.ets**文件的示例如下：
 
        ```typescript
        // second.ets
@@ -291,7 +291,7 @@ Project_name
     >
     > 开发者需要自行开发ArkTS代码作为容器来嵌入仓颉页面。
     >
-    > CJHybridComponent 并不要求为每个仓颉页面组件单独新建一个跳转页面。除本教程"新建 second.ets 并跳转"的方式外，也可以在**任意已有的 ArkTS 页面**（例如首页 Index.ets）中按需嵌入并调用仓颉页面组件，可将 CJHybridComponent 与其余 ArkTS 组件混合排布在同一个页面的任意位置，实现同一页面内 ArkTS 与仓颉 UI 的混合渲染。
+    > CJHybridComponent并不要求为每个仓颉页面组件单独新建一个跳转页面。除本教程"新建second.ets并跳转"的方式外，也可以在**任意已有的ArkTS页面**（例如首页Index.ets）中按需嵌入并调用仓颉页面组件，可将CJHybridComponent与其余ArkTS组件混合排布在同一个页面的任意位置，实现同一页面内ArkTS与仓颉UI的混合渲染。
 
 3. 配置第二个页面的路由。
 
@@ -447,9 +447,9 @@ Project_name
 
    > **说明：**
    >
-   > 若`Index.d.ts`文件中自动生成了本示例未涉及的接口声明（如 `export declare function testCJ(s: string): string`），且IDE显示报错，属于预期现象，不影响应用的编译与运行，可直接忽略；也可以手动删除该多余的声明。
+   > 若`Index.d.ts`文件中自动生成了本示例未涉及的接口声明（如`export declare function testCJ(s: string): string`），且IDE显示报错，属于预期现象，不影响应用的编译与运行，可直接忽略；也可以手动删除该多余的声明。
 
-   创建Cangjie Hybrid Ability混合工程之后，在模块下`entry > oh-package.json5`文件中会自动将 `libohos_app_cangjie_entry` 库添加到 `dependencies` 字段中作为依赖。`entry > oh-package.json5`文件如下所示：
+   创建Cangjie Hybrid Ability混合工程之后，在模块下`entry > oh-package.json5`文件中会自动将`libohos_app_cangjie_entry`库添加到`dependencies`字段中作为依赖。`entry > oh-package.json5`文件如下所示：
 
    ```json
    "dependencies": {
@@ -585,7 +585,7 @@ Project_name
 
 1. 若本地尚未创建模拟器，请先创建一个设备类型为**Phone**的模拟器，创建方法请参见[《创建模拟器》](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-emulator-create)。模拟器创建完成后，在DevEco Studio右上角的设备列表中，选中该设备。
 
-2. 仓颉工程默认编译架构为 `arm64-v8a`，因此在使用 `x86` 模拟器时（当前开发环境为 `Windows/x86_64` 或 `MacOS/x86_64` 时），仓颉工程及三方库需要编译出 `x86_64` 版本的so，请在仓颉模块的 `entry/build-profile.json5` 配置文件中，为 `cangjieOptions/abiFilters` 的值增加 `x86_64`，具体编译配置如下：
+2. 仓颉工程默认编译架构为`arm64-v8a`，因此在使用`x86`模拟器时（当前开发环境为`Windows/x86_64`或`MacOS/x86_64`时），仓颉工程及三方库需要编译出`x86_64`版本的so，请在仓颉模块的`entry/build-profile.json5`配置文件中，为`cangjieOptions/abiFilters`的值增加`x86_64`，具体编译配置如下：
 
     ```json
     "buildOption": { // 配置项目在构建过程中使用的相关配置

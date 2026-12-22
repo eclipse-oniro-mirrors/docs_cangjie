@@ -621,7 +621,7 @@ public class FieldNode {
 }
 ```
 
-**功能：** 表示 Schema 实例的节点，提供定义存储在数据库中的值的方法。
+**功能：** 表示Schema实例的节点，提供定义存储在数据库中的值的方法。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
 

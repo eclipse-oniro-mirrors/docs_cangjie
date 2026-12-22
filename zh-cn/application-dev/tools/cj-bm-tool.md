@@ -2271,15 +2271,15 @@ error: Check pluginDistributionID between plugin and host application failed.
 
 **错误描述**
 
-应用与插件的 pluginDistributionIDs 之间校验失败。
+应用与插件的pluginDistributionIDs之间校验失败。
 
 **可能原因**
 
-应用与插件的 pluginDistributionIDs 没有共同值，导致校验失败。
+应用与插件的pluginDistributionIDs没有共同值，导致校验失败。
 
 **处理步骤**
 
-重新配置应用或者插件<!--RP6-->[签名证书profile文件](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/security/app-provision-structure.md)<!--RP6End-->中的 pluginDistributionIDs。
+重新配置应用或者插件<!--RP6-->[签名证书profile文件](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/security/app-provision-structure.md)<!--RP6End-->中的pluginDistributionIDs。
 
 ### 9568433 应用缺少ohos.permission.SUPPORT_PLUGIN权限
 
@@ -2481,7 +2481,7 @@ error: Install parse ark native file failed.
 
 **错误描述：**
 
-安装时，解析 ark native SO文件失败。
+安装时，解析ark native SO文件失败。
 
 **可能原因：**
 
@@ -2577,11 +2577,11 @@ error: Failed to install the plugin because the plugin id failed to be parsed.
 
 **错误描述**
 
-插件的 pluginDistributionIDs 解析失败，导致安装失败。
+插件的pluginDistributionIDs解析失败，导致安装失败。
 
 **可能原因**
 
-插件签名信息中的 pluginDistributionIDs 配置不符合规范，导致解析失败。
+插件签名信息中的pluginDistributionIDs配置不符合规范，导致解析失败。
 
 **处理步骤**
 

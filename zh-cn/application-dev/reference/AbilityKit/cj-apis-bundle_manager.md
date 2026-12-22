@@ -1047,7 +1047,7 @@ public static const GET_BUNDLE_INFO_WITH_DISABLE: Int32 = 0x00000040
 public static const GET_BUNDLE_INFO_WITH_EXTENSION_ABILITY: Int32 = 0x00000008
 ```
 
-**功能：** 用于获取包含extensionAbility的bundleInfo，获取的bundleInfo不包含signatureInfo、applicationInfo、ability 和permission的信息。单独使用不生效，需要与GET_BUNDLE_INFO_WITH_HAP_MODULE一起使用。
+**功能：** 用于获取包含extensionAbility的bundleInfo，获取的bundleInfo不包含signatureInfo、applicationInfo、ability和permission的信息。单独使用不生效，需要与GET_BUNDLE_INFO_WITH_HAP_MODULE一起使用。
 
 **类型：** Int32
 
@@ -1550,7 +1550,7 @@ public static func getProfileByAbility(moduleName: String, abilityName: String, 
 
 **功能：** 根据给定的moduleName、abilityName和metadataName（module.json5中metadata标签下的name）获取自身相应配置文件的json格式字符串，返回对象为string数组。
 
->如果配置文件信息采用了资源引用格式，则返回值将保持资源引用格式（例如 $string:res_id），开发者可以通过[资源管理模块](../LocalizationKit/cj-apis-resource_manager.md)的相关接口，来获取引用的资源。
+>如果配置文件信息采用了资源引用格式，则返回值将保持资源引用格式（例如$string:res_id），开发者可以通过[资源管理模块](../LocalizationKit/cj-apis-resource_manager.md)的相关接口，来获取引用的资源。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 

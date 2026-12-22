@@ -1213,7 +1213,7 @@ public var resourceColor: ResourceColor
 public init(color!: ?ResourceColor = Color.Black)
 ```
 
-**功能：** BorderColor 构造函数。
+**功能：** BorderColor构造函数。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

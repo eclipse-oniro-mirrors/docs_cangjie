@@ -41,7 +41,7 @@ ArkTS运行时异常或调用的ArkTS函数发生异常。
 
 **可能原因**
 
-1. ArkTS 运行时异常如：StackOverflow。
+1. ArkTS运行时异常如：StackOverflow。
 2. 传参错误或ArkTS函数实现逻辑错误。
 
 **处理步骤**
@@ -87,7 +87,7 @@ Thread mismatch.
 
 **处理步骤**
 
-在进行互操作前用接口 JSContext.isBindThread() 来判断当前线程是否是ArkTS运行线程。
+在进行互操作前用接口JSContext.isBindThread() 来判断当前线程是否是ArkTS运行线程。
 
 ## 34300005 类型校验失败
 

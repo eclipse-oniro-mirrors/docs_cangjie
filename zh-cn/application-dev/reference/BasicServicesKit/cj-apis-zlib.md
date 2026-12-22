@@ -3203,7 +3203,7 @@ StreamError
 extend CompressFlushMode <: Equatable<CompressFlushMode>
 ```
 
-**功能：** 为 CompressFlushMode 类型扩展 Equatable\<CompressFlushMode> 接口，支持相等比较。
+**功能：** 为CompressFlushMode类型扩展Equatable\<CompressFlushMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -3267,7 +3267,7 @@ public operator func !=(other: CompressFlushMode): Bool
 extend CompressFlushMode <: ToString
 ```
 
-**功能：** 为 CompressFlushMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为CompressFlushMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -3301,7 +3301,7 @@ public func toString(): String
 extend CompressLevel <: Equatable<CompressLevel>
 ```
 
-**功能：** 为 CompressLevel 类型扩展 Equatable\<CompressLevel> 接口，支持相等比较。
+**功能：** 为CompressLevel类型扩展Equatable\<CompressLevel> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -3365,7 +3365,7 @@ public operator func !=(other: CompressLevel): Bool
 extend CompressLevel <: ToString
 ```
 
-**功能：** 为 CompressLevel 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为CompressLevel类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -3399,7 +3399,7 @@ public func toString(): String
 extend CompressMethod <: Equatable<CompressMethod>
 ```
 
-**功能：** 为 CompressMethod 类型扩展 Equatable\<CompressMethod> 接口，支持相等比较。
+**功能：** 为CompressMethod类型扩展Equatable\<CompressMethod> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -3463,7 +3463,7 @@ public operator func !=(other: CompressMethod): Bool
 extend CompressMethod <: ToString
 ```
 
-**功能：** 为 CompressMethod 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为CompressMethod类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -3497,7 +3497,7 @@ public func toString(): String
 extend CompressStrategy <: Equatable<CompressStrategy>
 ```
 
-**功能：** 为 CompressStrategy 类型扩展 Equatable\<CompressStrategy> 接口，支持相等比较。
+**功能：** 为CompressStrategy类型扩展Equatable\<CompressStrategy> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -3561,7 +3561,7 @@ public operator func !=(other: CompressStrategy): Bool
 extend CompressStrategy <: ToString
 ```
 
-**功能：** 为 CompressStrategy 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为CompressStrategy类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -3595,7 +3595,7 @@ public func toString(): String
 extend MemLevel <: Equatable<MemLevel>
 ```
 
-**功能：** 为 MemLevel 类型扩展 Equatable\<MemLevel> 接口，支持相等比较。
+**功能：** 为MemLevel类型扩展Equatable\<MemLevel> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -3659,7 +3659,7 @@ public operator func !=(other: MemLevel): Bool
 extend MemLevel <: ToString
 ```
 
-**功能：** 为 MemLevel 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为MemLevel类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -3693,7 +3693,7 @@ public func toString(): String
 extend ReturnStatus <: Equatable<ReturnStatus>
 ```
 
-**功能：** 为 ReturnStatus 类型扩展 Equatable\<ReturnStatus> 接口，支持相等比较。
+**功能：** 为ReturnStatus类型扩展Equatable\<ReturnStatus> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -3757,7 +3757,7 @@ public operator func !=(other: ReturnStatus): Bool
 extend ReturnStatus <: ToString
 ```
 
-**功能：** 为 ReturnStatus 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为ReturnStatus类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

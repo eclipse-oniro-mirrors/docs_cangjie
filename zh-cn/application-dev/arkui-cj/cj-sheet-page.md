@@ -157,7 +157,7 @@ onWillDismiss: {
 
 同理可以结合onWillSpringBackWhenDismiss接口实现更好的下滑体验。
 
-类比onWillDismiss，在声明了onWillSpringBackWhenDismiss后，半模态下滑时的回弹操作需要使用 SpringBackAction.springBack()处理，无此逻辑则不会回弹。
+类比onWillDismiss，在声明了onWillSpringBackWhenDismiss后，半模态下滑时的回弹操作需要使用SpringBackAction.springBack()处理，无此逻辑则不会回弹。
 
 具体代码如下，在半模态下滑的时候无需回弹。
 

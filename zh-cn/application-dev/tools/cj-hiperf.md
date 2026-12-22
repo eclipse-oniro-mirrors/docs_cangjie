@@ -6,7 +6,7 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-hiperf为开发人员提供用于调试的命令行工具，用于抓取特定程序或者系统的性能数据，类似内核的perf工具，该工具支持在 Windows/Linux/Mac 等操作系统上运行。
+hiperf为开发人员提供用于调试的命令行工具，用于抓取特定程序或者系统的性能数据，类似内核的perf工具，该工具支持在Windows/Linux/Mac等操作系统上运行。
 
 ## 环境要求
 
@@ -29,7 +29,7 @@ hiperf为开发人员提供用于调试的命令行工具，用于抓取特定�
 
 ## 帮助命令
 
-可使用 --help 查看帮助。
+可使用--help查看帮助。
 
 ```shell
 hiperf --help
@@ -72,7 +72,7 @@ hiperf [command] --help
 
 ## list命令
 
-可列出设备上支持的所有事件名称，事件名称用于 stat 和 record 的 -e 和 -g 参数。
+可列出设备上支持的所有事件名称，事件名称用于stat和record的-e和-g参数。
 
 **list命令参数说明：**
 
@@ -235,7 +235,7 @@ Process and Saving data...
 Usage: hiperf stat [options] [command [command-args]]
 ```
 
-下面展示了一个 stats 监听1273进程在CPU0上3秒的性能计数器命令。
+下面展示了一个stats监听1273进程在CPU0上3秒的性能计数器命令。
 
 ```shell
 hiperf stat -p 1273 -d 3 -c 0
@@ -334,7 +334,7 @@ hiperf report --limit-percent 1
 
 1. 采样。
 
-   由 command_script.py 完成，它是 report 命令的包装脚本。
+   由command_script.py完成，它是report命令的包装脚本。
 
    ```shell
    usage: command_script.py [-h]
@@ -343,13 +343,13 @@ hiperf report --limit-percent 1
                             [-o OUTPUT_PERF_DATA] [--not_hdc_root]
    ```
 
-   对指定包名采样，包名是 com.ohos.launch。
+   对指定包名采样，包名是com.ohos.launch。
 
    ```shell
    python command_script.py -app com.ohos.launch
    ```
 
-   对特定进程采样，进程名称是 hdcd。
+   对特定进程采样，进程名称是hdcd。
 
    ```shell
    python command_script.py -lp hdcd
@@ -357,7 +357,7 @@ hiperf report --limit-percent 1
 
 2. 收集符号表。
 
-   由 recv_binary_cache.py 完成，它主要根据 perf.data 里面记录的相关文件和库以及它们的 buildid， 在用户指定的路径中去寻找对应的 ELF 作为符号表文件用于回栈或者打印函数名等。
+   由recv_binary_cache.py完成，它主要根据perf.data里面记录的相关文件和库以及它们的buildid， 在用户指定的路径中去寻找对应的ELF作为符号表文件用于回栈或者打印函数名等。
 
    ```shell
    usage: recv_binary_cache.py [-h] [-i PERF_DATA] [-l LOCAL_LIB_DIR [LOCAL_LIB_DIR ...]]
@@ -369,17 +369,17 @@ hiperf report --limit-percent 1
    python recv_binary_cache.py -l Z:\OHOS_MASTER\out\ohos-arm-release\lib.unstripped  Z:\OHOS_MASTER\out\ohos-arm-release\exe.unstripped
    ```
 
-   对应的符号表文件会复制到 binary_cache 文件夹，优先检查用户给出的符号表位置，如果没有则复制设备中的文件。
+   对应的符号表文件会复制到binary_cache文件夹，优先检查用户给出的符号表位置，如果没有则复制设备中的文件。
 
 3. 生成火焰图。
 
-   由 make_report.py 完成，将采样后的数据导出为HTML展示页面。
+   由make_report.py完成，将采样后的数据导出为HTML展示页面。
 
    ```shell
    usage: make_report.py [-h] [-i PERF_DATA] [-r REPORT_HTML]
    ```
 
-   产生HTML文件，默认的文件名是 hiperf_report.html。
+   产生HTML文件，默认的文件名是hiperf_report.html。
 
    ```shell
    python make_report.py -i perf.data
