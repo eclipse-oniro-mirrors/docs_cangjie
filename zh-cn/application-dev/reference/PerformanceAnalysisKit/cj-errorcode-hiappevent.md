@@ -19,7 +19,6 @@ Function disabled. Possible caused by the param disable in ConfigOption is true.
 **错误描述**
 
 - 在调用write接口进行应用事件打点时，由于打点功能未开启，系统将忽略相关事件。
-- 在调用setEventParam接口设置事件自定义参数时，由于打点功能未开启，系统将忽略此次调用。
 
 **可能原因**
 
@@ -47,7 +46,6 @@ Invalid event domain. Possible causes: 1. Contain invalid characters; 2. Length 
 **错误描述**
 
 - 在调用write接口进行应用事件打点时，由于传入了非法的事件领域名称，系统将忽略相关事件。
-- 在调用setEventParam接口设置事件自定义参数时，由于传入了非法的事件领域名称，系统将忽略此次调用。
 
 **可能原因**
 
@@ -70,7 +68,6 @@ Invalid event name. Possible causes: 1. Contain invalid characters; 2. Length is
 **错误描述**
 
 - 在调用write接口进行应用事件打点时，由于传入了非法的事件名称，系统将忽略相关事件。
-- 在调用setEventParam接口设置事件自定义参数时，由于传入了非法的事件名称，系统将忽略此次调用。
 
 **可能原因**
 
@@ -111,12 +108,10 @@ Invalid string length of the event parameter.
 **错误描述**
 
 - 在调用write接口进行应用事件打点时，由于事件参数值传入了超长的字符串，系统将忽略相关事件参数。
-- 在调用setEventParam接口设置事件自定义参数时，由于传入了非法的事件参数值，系统将忽略此次调用。
 
 **可能原因**
 
 - 调用write接口传入的事件参数值中的字符串长度超过8*1024。
-- 调用setEventParam接口传入的事件自定义参数值的长度超过1024个字符。
 
 **处理步骤**
 
@@ -131,7 +126,6 @@ Invalid event parameter name. Possible causes: 1. Contain invalid characters; 2.
 **错误描述**
 
 - 在调用write接口进行应用事件打点时，由于传入了非法的事件参数名称，系统将忽略相关事件参数。
-- 在调用setEventParam接口设置事件自定义参数时，由于传入了非法的事件参数名称，系统将忽略此次调用。
 
 **可能原因**
 
@@ -171,7 +165,7 @@ The number of parameter keys exceeds the limit.
 
 **错误描述**
 
-在调用setEventParam接口设置事件自定义参数时，由于传入了非法的事件参数数量，系统将忽略此次调用。
+在调用write接口进行应用事件打点时，由于传入了非法的事件自定义参数数量，系统将忽略此次调用。
 
 **可能原因**
 

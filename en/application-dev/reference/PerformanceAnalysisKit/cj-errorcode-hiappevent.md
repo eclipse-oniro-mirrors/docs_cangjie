@@ -160,7 +160,7 @@ The number of parameter keys exceeds the limit.
 
 **Error Description**
 
-When calling the setEventParam interface to set custom event parameters, the system will ignore this call because an invalid number of event parameters was passed.
+When calling the write interface for application event logging, the system will ignore this call because an invalid number of custom event parameters was passed.
 
 **Possible Causes**
 

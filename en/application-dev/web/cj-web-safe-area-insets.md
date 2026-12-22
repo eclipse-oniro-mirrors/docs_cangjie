@@ -8,7 +8,9 @@
 
 ## Overview
 
-The safe area is defined as the display region of a page that, by default, does not overlap with system-defined non-safe areas (such as the status bar or navigation bar), ensuring that interfaces designed by developers are laid out within the safe area. However, when the Web component enables immersive mode, webpage elements may overlap with the status bar or navigation bar. As illustrated in Figure 1, the area enclosed by the red dashed line represents the safe area, while the top status bar, screen cutout area, and bottom navigation bar are defined as non-safe areas. When the Web component activates immersive effects, bottom elements on the webpage may overlap with the navigation bar.
+The safe area refers to the area on the screen that is not occluded by device hardware or system UI, and does not overlap with system non-safe areas (such as the status bar, cutout area, and navigation bar). The application layout is confined to the safe area by default, but the system provides immersive layout capabilities, allowing applications to extend the UI into non-safe areas through configuration.
+
+Under immersive effects, webpage elements in the Web component may be occluded by the status bar, cutout area, and navigation bar. In this case, web developers need to perform avoidance adaptation to ensure that key content such as text, forms, and interactive components on the webpage avoids non-safe areas, thereby ensuring that users can fully read and interact with the content.
 
 **Figure 1** Bottom elements overlapping with the navigation bar when immersive effects are enabled in the Web component
 
