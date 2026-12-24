@@ -628,7 +628,7 @@ public func doFinal(data: ?DataBlob): DataBlob
 
 根据对称加解密的模式不同，doFinal的输出有如下区别：
 
-- 对于GCM和CCM模式的对称加密：一次加密流程中，如果将每次update和doFinal的结果拼接起来，会得到“密文 + authTag”。即末尾的16字节（GCM模式）或12字节（CCM模式）是authTag，其余部分均为密文。也就是说，如果doFinal的data参数传入None，则doFinal的结果就是 authTag。
+- 对于GCM和CCM模式的对称加密：一次加密流程中，如果将每次update和doFinal的结果拼接起来，会得到“密文 + authTag”。即末尾的16字节（GCM模式）或12字节（CCM模式）是authTag，其余部分均为密文。也就是说，如果doFinal的data参数传入None，则doFinal的结果就是authTag。
 
   authTag需要填入解密时的[GcmParamsSpec](#class-gcmparamsspec)或[CcmParamsSpec](#class-ccmparamsspec)；密文则作为解密时的入参data。
 - 对于其他模式的对称加解密、GCM和CCM模式的对称解密：一次加/解密流程中，每一次update和doFinal的结果拼接起来，得到完整的明文/密文。
@@ -1752,7 +1752,7 @@ try {
 public func convertPemKey(callback: AsyncCallback<KeyPair>, pubKey!: Option<String> = None, priKey!: Option<String> = None): Unit
 ```
 
-**功能：** 异步将 PEM 格式的公钥和私钥字符串转换为非对称密钥对，通过回调返回结果。
+**功能：** 异步将PEM格式的公钥和私钥字符串转换为非对称密钥对，通过回调返回结果。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -1940,7 +1940,7 @@ try {
 public func getEncodedDer(format: String): DataBlob
 ```
 
-**功能：** 获取私钥的 DER 格式编码。
+**功能：** 获取私钥的DER格式编码。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2001,7 +2001,7 @@ try {
 public func getEncodedPem(format: String): String
 ```
 
-**功能：** 获取私钥的 PEM 格式编码。
+**功能：** 获取私钥的PEM格式编码。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2268,7 +2268,7 @@ try {
 public func getEncodedDer(format: String): DataBlob
 ```
 
-**功能：** 获取公钥的 DER 格式编码。
+**功能：** 获取公钥的DER格式编码。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2329,7 +2329,7 @@ try {
 public func getEncodedPem(format: String): String
 ```
 
-**功能：** 获取公钥的 PEM 格式编码。
+**功能：** 获取公钥的PEM格式编码。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Key.AsymKey
 
@@ -2579,7 +2579,7 @@ try {
 public func update(data: DataBlob, callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 异步追加待验签数据，通过回调返回结果。在 initialize 之后、verify 之前调用。
+**功能：** 异步追加待验签数据，通过回调返回结果。在initialize之后、verify之前调用。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Signature
 
@@ -2717,7 +2717,7 @@ try {
 public func verify(signatureData: DataBlob, callback: AsyncCallback<Bool>, data!: Option<DataBlob> = None): Unit
 ```
 
-**功能：** 异步验证签名是否匹配，通过回调返回验签结果。此重载适用于已通过 update 追加数据后调用，data 参数可为空。
+**功能：** 异步验证签名是否匹配，通过回调返回验签结果。此重载适用于已通过update追加数据后调用，data参数可为空。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Signature
 
@@ -2794,7 +2794,7 @@ try {
 public func recover(signatureData: DataBlob, callback: AsyncCallback<?DataBlob>): Unit
 ```
 
-**功能：** 异步从签名数据中恢复原始数据，通过回调返回结果。仅适用于 RSA 等支持签名恢复的算法。当恢复结果为空时，回调返回 None。
+**功能：** 异步从签名数据中恢复原始数据，通过回调返回结果。仅适用于RSA等支持签名恢复的算法。当恢复结果为空时，回调返回None。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Signature
 
@@ -2863,7 +2863,7 @@ try {
 public func setVerifySpec(itemType: SignSpecItem, itemValue: Int32): Unit
 ```
 
-**功能：** 设置验签参数，参数值为 Int32 类型。
+**功能：** 设置验签参数，参数值为Int32类型。
 
 **系统能力：** SystemCapability.Security.CryptoFramework.Signature
 

@@ -103,7 +103,7 @@ public const MIMETYPE_TEXT_WANT: String = "text/want"
 public func createData(mimeType: String, value: PasteDataValueType): PasteData
 ```
 
-**功能：** 根据一个 MIME 类型和对应的值，构建仅含一条 PasteDataRecord 的剪贴板内容对象。
+**功能：** 根据一个MIME类型和对应的值，构建仅含一条PasteDataRecord的剪贴板内容对象。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -145,7 +145,7 @@ try {
 public func createData(data: HashMap<String, PasteDataValueType>): PasteData
 ```
 
-**功能：** 构建包含多个数据类型的剪贴板内容对象。该对象仅含一条 PasteDataRecord，首个键值对的键为默认数据类型。HashMap 的遍历顺序不应作为业务依赖。
+**功能：** 构建包含多个数据类型的剪贴板内容对象。该对象仅含一条PasteDataRecord，首个键值对的键为默认数据类型。HashMap的遍历顺序不应作为业务依赖。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -386,7 +386,7 @@ try {
 public func getPrimaryHtml(): String
 ```
 
-**功能：** 获取首个 HTML 类型的内容。
+**功能：** 获取首个HTML类型的内容。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -458,7 +458,7 @@ try {
 public func getPrimaryPixelMap(): PixelMap
 ```
 
-**功能：** 获取首个 PixelMap 类型的内容。
+**功能：** 获取首个PixelMap类型的内容。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -534,7 +534,7 @@ try {
 public func getPrimaryUri(): String
 ```
 
-**功能：** 获取首个 URI 类型的内容。
+**功能：** 获取首个URI类型的内容。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -899,7 +899,7 @@ public class PasteDataProperty {
 
 **功能：** 定义剪贴板中所有内容条目的属性，包含时间戳、数据类型、粘贴范围以及一些附加数据等，该属性必须通过[setProperty](#func-setpropertypastedataproperty)方法，才能设置到剪贴板中。
 
-> 说明：构造 PasteDataProperty 时必须显式传入全部 5 个参数，未提供构造参数默认值；上表中的“默认值”描述的是对应属性在 setProperty 前的初始语义，不是可省略的构造参数默认值。
+> 说明：构造PasteDataProperty时必须显式传入全部5个参数，未提供构造参数默认值；上表中的“默认值”描述的是对应属性在setProperty前的初始语义，不是可省略的构造参数默认值。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -943,7 +943,7 @@ public prop mimeTypes: Array<String>
 public mut prop shareOption: ShareOption
 ```
 
-**功能：** 指示剪贴板数据可以粘贴到的范围，默认值为 ShareOption.Localdevice。与localOnly属性互斥，设置shareOption会影响localOnly的实际值。
+**功能：** 指示剪贴板数据可以粘贴到的范围，默认值为ShareOption.Localdevice。与localOnly属性互斥，设置shareOption会影响localOnly的实际值。
 
 **类型：** [ShareOption](#enum-shareoption)
 
@@ -1013,7 +1013,7 @@ public init(mimeTypes: Array<String>, tag: String, timestamp: Int64, localOnly: 
 public class PasteDataRecord {}
 ```
 
-**功能：** 对于剪贴板中内容记录的抽象定义，称之为条目。剪贴板内容部分由一个或者多个条目构成，例如一条文本内容、一份HTML、一个URI或者一个PixelMap。PasteDataRecord 只能通过 createRecord 或 PasteData 的 getRecord 获取，不能直接构造。默认数据类型由 mimeType 表示，其它类型通过 getTypes 查询、getData 读取；可通过 addEntry 向记录中添加额外类型。PasteDataRecord 的默认数据类型在创建时确定，mimeType 为只读属性；创建后不支持修改默认数据类型。addEntry 只能添加额外类型，不会改变默认数据类型，如需指定默认类型，应在创建 PasteDataRecord 时传入正确的 MIME 类型。
+**功能：** 对于剪贴板中内容记录的抽象定义，称之为条目。剪贴板内容部分由一个或者多个条目构成，例如一条文本内容、一份HTML、一个URI或者一个PixelMap。PasteDataRecord只能通过createRecord或PasteData的getRecord获取，不能直接构造。默认数据类型由mimeType表示，其它类型通过getTypes查询、getData读取；可通过addEntry向记录中添加额外类型。PasteDataRecord的默认数据类型在创建时确定，mimeType为只读属性；创建后不支持修改默认数据类型。addEntry只能添加额外类型，不会改变默认数据类型，如需指定默认类型，应在创建PasteDataRecord时传入正确的MIME类型。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1041,7 +1041,7 @@ public prop mimeType: String
 public func addEntry(mimeType: String, value: PasteDataValueType): Unit
 ```
 
-**功能：** 向 PasteDataRecord 添加一个额外类型的数据。添加的类型不是记录的默认类型，只能通过 getData 读取。
+**功能：** 向PasteDataRecord添加一个额外类型的数据。添加的类型不是记录的默认类型，只能通过getData读取。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1071,7 +1071,7 @@ record.addEntry(MIMETYPE_TEXT_HTML, PasteDataValueType.StringValue("<p>html text
 public func getTypes(): Array<String>
 ```
 
-**功能：** 获取 PasteDataRecord 中所有数据的类型。
+**功能：** 获取PasteDataRecord中所有数据的类型。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1100,7 +1100,7 @@ let types = record.getTypes()
 public func getData(mimeType: String, callback: AsyncCallback<PasteDataValueType>): Unit
 ```
 
-**功能：** 从 PasteDataRecord 中读取指定类型的数据，结果通过回调函数异步返回。
+**功能：** 从PasteDataRecord中读取指定类型的数据，结果通过回调函数异步返回。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1191,7 +1191,7 @@ try {
 public func getData(callback: AsyncCallback<PasteData>): Unit
 ```
 
-**功能：** 从系统剪贴板获取 PasteData。
+**功能：** 从系统剪贴板获取PasteData。
 
 应用使用自定义控件访问剪贴板内容需申请访问剪贴板权限。应用使用粘贴控件访问剪贴板内容，无需申请权限。
 
@@ -1409,7 +1409,7 @@ Hilog.info(0, "test", "result: ${result}")
 public func setData(data: PasteData, callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 向系统剪贴板写入 PasteData。
+**功能：** 向系统剪贴板写入PasteData。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1564,7 +1564,7 @@ Localdevice
 extend PasteDataValueType <: Equatable<PasteDataValueType>
 ```
 
-**功能：** 为 PasteDataValueType 类型扩展 Equatable\<PasteDataValueType> 接口，支持相等比较。
+**功能：** 为PasteDataValueType类型扩展Equatable\<PasteDataValueType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1580,7 +1580,7 @@ extend PasteDataValueType <: Equatable<PasteDataValueType>
 public operator func ==(other: PasteDataValueType): Bool
 ```
 
-**功能：** 判断两个 PasteDataValueType 是否相等。
+**功能：** 判断两个PasteDataValueType是否相等。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1604,7 +1604,7 @@ public operator func ==(other: PasteDataValueType): Bool
 public operator func !=(other: PasteDataValueType): Bool
 ```
 
-**功能：** 判断两个 PasteDataValueType 是否不相等。
+**功能：** 判断两个PasteDataValueType是否不相等。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1628,7 +1628,7 @@ public operator func !=(other: PasteDataValueType): Bool
 extend PasteDataValueType <: ToString
 ```
 
-**功能：** 为 PasteDataValueType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为PasteDataValueType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -1662,7 +1662,7 @@ public func toString(): String
 extend ShareOption <: Equatable<ShareOption>
 ```
 
-**功能：** 为 ShareOption 类型扩展 Equatable\<ShareOption> 接口，支持相等比较。
+**功能：** 为ShareOption类型扩展Equatable\<ShareOption> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1678,7 +1678,7 @@ extend ShareOption <: Equatable<ShareOption>
 public operator func ==(other: ShareOption): Bool
 ```
 
-**功能：** 判断两个 ShareOption 是否相等。
+**功能：** 判断两个ShareOption是否相等。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1702,7 +1702,7 @@ public operator func ==(other: ShareOption): Bool
 public operator func !=(other: ShareOption): Bool
 ```
 
-**功能：** 判断两个 ShareOption 是否不相等。
+**功能：** 判断两个ShareOption是否不相等。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1726,7 +1726,7 @@ public operator func !=(other: ShareOption): Bool
 extend ShareOption <: ToString
 ```
 
-**功能：** 为 ShareOption 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为ShareOption类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

@@ -18,7 +18,7 @@ import kit.TelephonyKit.*
 
 示例使用的接口均从26.1.0版本开始支持。将示例中的导入和函数定义添加到仓颉工程，在业务代码中调用对应的示例函数。
 
-异步接口的 `AsyncCallback<T>` 包含两个参数：错误信息 `Option<BusinessException>` 和结果 `Option<T>`。查询成功时，错误信息为 `None`、结果为 `Some(value)`；查询失败时，错误信息为 `Some(error)`、结果为 `None`。应在回调中处理查询错误，调用处的 `try/catch` 不能代替回调错误处理。
+异步接口的`AsyncCallback<T>`包含两个参数：错误信息`Option<BusinessException>`和结果`Option<T>`。查询成功时，错误信息为`None`、结果为`Some(value)`；查询失败时，错误信息为`Some(error)`、结果为`None`。应在回调中处理查询错误，调用处的`try/catch`不能代替回调错误处理。
 
 示例工程及配置模板详见[仓颉示例代码说明](../cj-development-intro.md#仓颉示例代码说明)。
 
@@ -1157,7 +1157,7 @@ RegStatePowerOff
 extend NetworkSelectionMode <: Equatable<NetworkSelectionMode>
 ```
 
-**功能：** 为 NetworkSelectionMode 类型扩展 Equatable\<NetworkSelectionMode> 接口，支持相等比较。
+**功能：** 为NetworkSelectionMode类型扩展Equatable\<NetworkSelectionMode> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1173,7 +1173,7 @@ extend NetworkSelectionMode <: Equatable<NetworkSelectionMode>
 public operator func ==(other: NetworkSelectionMode): Bool
 ```
 
-**功能：** 判断两个 NetworkSelectionMode 是否相等。
+**功能：** 判断两个NetworkSelectionMode是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1197,7 +1197,7 @@ public operator func ==(other: NetworkSelectionMode): Bool
 public operator func !=(other: NetworkSelectionMode): Bool
 ```
 
-**功能：** 判断两个 NetworkSelectionMode 是否不相等。
+**功能：** 判断两个NetworkSelectionMode是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1221,7 +1221,7 @@ public operator func !=(other: NetworkSelectionMode): Bool
 extend NetworkSelectionMode <: ToString
 ```
 
-**功能：** 为 NetworkSelectionMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为NetworkSelectionMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -1255,7 +1255,7 @@ public func toString(): String
 extend NetworkType <: Equatable<NetworkType>
 ```
 
-**功能：** 为 NetworkType 类型扩展 Equatable\<NetworkType> 接口，支持相等比较。
+**功能：** 为NetworkType类型扩展Equatable\<NetworkType> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1271,7 +1271,7 @@ extend NetworkType <: Equatable<NetworkType>
 public operator func ==(other: NetworkType): Bool
 ```
 
-**功能：** 判断两个 NetworkType 是否相等。
+**功能：** 判断两个NetworkType是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1295,7 +1295,7 @@ public operator func ==(other: NetworkType): Bool
 public operator func !=(other: NetworkType): Bool
 ```
 
-**功能：** 判断两个 NetworkType 是否不相等。
+**功能：** 判断两个NetworkType是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1319,7 +1319,7 @@ public operator func !=(other: NetworkType): Bool
 extend NetworkType <: ToString
 ```
 
-**功能：** 为 NetworkType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为NetworkType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -1353,7 +1353,7 @@ public func toString(): String
 extend NsaState <: Equatable<NsaState>
 ```
 
-**功能：** 为 NsaState 类型扩展 Equatable\<NsaState> 接口，支持相等比较。
+**功能：** 为NsaState类型扩展Equatable\<NsaState> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1369,7 +1369,7 @@ extend NsaState <: Equatable<NsaState>
 public operator func ==(other: NsaState): Bool
 ```
 
-**功能：** 判断两个 NsaState 是否相等。
+**功能：** 判断两个NsaState是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1393,7 +1393,7 @@ public operator func ==(other: NsaState): Bool
 public operator func !=(other: NsaState): Bool
 ```
 
-**功能：** 判断两个 NsaState 是否不相等。
+**功能：** 判断两个NsaState是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1417,7 +1417,7 @@ public operator func !=(other: NsaState): Bool
 extend NsaState <: ToString
 ```
 
-**功能：** 为 NsaState 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为NsaState类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -1451,7 +1451,7 @@ public func toString(): String
 extend RadioTechnology <: Equatable<RadioTechnology>
 ```
 
-**功能：** 为 RadioTechnology 类型扩展 Equatable\<RadioTechnology> 接口，支持相等比较。
+**功能：** 为RadioTechnology类型扩展Equatable\<RadioTechnology> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1467,7 +1467,7 @@ extend RadioTechnology <: Equatable<RadioTechnology>
 public operator func ==(other: RadioTechnology): Bool
 ```
 
-**功能：** 判断两个 RadioTechnology 是否相等。
+**功能：** 判断两个RadioTechnology是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1491,7 +1491,7 @@ public operator func ==(other: RadioTechnology): Bool
 public operator func !=(other: RadioTechnology): Bool
 ```
 
-**功能：** 判断两个 RadioTechnology 是否不相等。
+**功能：** 判断两个RadioTechnology是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1515,7 +1515,7 @@ public operator func !=(other: RadioTechnology): Bool
 extend RadioTechnology <: ToString
 ```
 
-**功能：** 为 RadioTechnology 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为RadioTechnology类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -1549,7 +1549,7 @@ public func toString(): String
 extend RegState <: Equatable<RegState>
 ```
 
-**功能：** 为 RegState 类型扩展 Equatable\<RegState> 接口，支持相等比较。
+**功能：** 为RegState类型扩展Equatable\<RegState> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1565,7 +1565,7 @@ extend RegState <: Equatable<RegState>
 public operator func ==(other: RegState): Bool
 ```
 
-**功能：** 判断两个 RegState 是否相等。
+**功能：** 判断两个RegState是否相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1589,7 +1589,7 @@ public operator func ==(other: RegState): Bool
 public operator func !=(other: RegState): Bool
 ```
 
-**功能：** 判断两个 RegState 是否不相等。
+**功能：** 判断两个RegState是否不相等。
 
 **系统能力：** SystemCapability.Telephony.CoreService
 
@@ -1613,7 +1613,7 @@ public operator func !=(other: RegState): Bool
 extend RegState <: ToString
 ```
 
-**功能：** 为 RegState 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为RegState类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

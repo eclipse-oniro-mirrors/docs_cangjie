@@ -375,7 +375,7 @@ class MyUIAbility <: UIAbility {
 public mut prop area: AreaMode
 ```
 
-**功能：** 文件分区信息，按加密等级[AreaMode](./cj-apis-app-ability-context_constant.md#enum-areamode) 进行分区。
+**功能：** 文件分区信息，按加密等级[AreaMode](./cj-apis-app-ability-context_constant.md#enum-areamode)进行分区。
 
 **类型：** [AreaMode](./cj-apis-app-ability-context_constant.md#enum-areamode)
 

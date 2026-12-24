@@ -26,7 +26,7 @@
 
    ![cangjieConfig](../../figures/cangjieConfig.png)
 
-4. 单击 **Finish**，完成工程创建，工具会自动生成基础示例代码和相关资源。<!--Del-->
+4. 单击**Finish**，完成工程创建，工具会自动生成基础示例代码和相关资源。<!--Del-->
 
 5. 在完成创建HarmonyOS工程后，根据如下操作修改工程级build-profile.json5文件（即与entry同级）中相关字段：
    
@@ -95,15 +95,15 @@ Project_name
 - **entry**：仓颉工程模块，编译构建生成一个HAP包。
     - **src > main > cangjie**：用于存放仓颉源码。
     - **src > main > resources**：用于存放应用/服务所用到的资源文件，如图形、多媒体、字符串、布局文件等。关于资源文件，请参见[资源分类与访问](../cj-ide-resource-categories-and-access.md)。
-    - **src > main > module.json5**：stage 模块配置文件，主要包含 HAP 的配置信息、应用在具体设备上的配置信息以及应用的全局配置信息。
+    - **src > main > module.json5**：stage模块配置文件，主要包含HAP的配置信息、应用在具体设备上的配置信息以及应用的全局配置信息。
     - **build-profile.json5**：当前的模块信息 、编译信息配置项，包括buildOption、targets配置等。
     - **hvigorfile.ts**：模块级编译构建任务脚本。
     - **cjpm.toml**：仓颉的包管理配置文件。
     - **oh-package.json5**：用来描述包名、版本、入口文件（类型声明文件）和依赖项等信息。
     - **src > ohosTest**：存放仓颉测试源码，用于仓颉Instrument Test。
     - **src > test**：存放仓颉测试源码，用于仓颉Local Test。
-- **hvigor**：用于存放当前工程使用的 hvigor。
-    - **hvigor-config.json5**：指定工程全局使用的 hvigor 以及 hvigor 参数配置。
+- **hvigor**：用于存放当前工程使用的hvigor。
+    - **hvigor-config.json5**：指定工程全局使用的hvigor以及hvigor参数配置。
 - **oh_modules**：用于存放三方库依赖信息，包含应用/服务所依赖的第三方库文件。
 - **build-profile.json5**：应用级配置信息，包括签名、产品配置等。
 - **hvigorfile.ts**：应用级编译构建任务脚本。

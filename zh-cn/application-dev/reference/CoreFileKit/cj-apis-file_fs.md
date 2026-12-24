@@ -303,7 +303,7 @@ public static func access(path: String, mode!: AccessModeType = AccessModeType.E
     flag!: AccessFlagType = AccessFlagType.Local): Bool
 ```
 
-**功能：**  检查文件或目录是否在本地，或校验操作权限。
+**功能：** 检查文件或目录是否在本地，或校验操作权限。
 
 校验读、写或读写权限不通过会抛出13900012（Permission denied）错误码。
 
@@ -3163,7 +3163,7 @@ public static const NOFOLLOW: Int64 = 0o400000
 public static const NONBLOCK: Int64 = 0o4000
 ```
 
-**功能：** 如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续 IO 进行非阻塞操作。
+**功能：** 如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续IO进行非阻塞操作。
 
 **类型：** Int64
 
@@ -3632,7 +3632,7 @@ public class RandomAccessFileOptions {
 }
 ```
 
-**功能：** 可选项类型，支持 createRandomAccessFile 接口使用。
+**功能：** 可选项类型，支持createRandomAccessFile接口使用。
 
 **系统能力：** SystemCapability.FileManagement.File.FileIO
 
@@ -3779,7 +3779,7 @@ public class ReaderIteratorResult {
 public var done: Bool
 ```
 
-**功能：**  迭代器是否已完成迭代。true：已完成迭代；false：未完成迭代。
+**功能：** 迭代器是否已完成迭代。true：已完成迭代；false：未完成迭代。
 
 **类型：** Bool
 
@@ -3907,7 +3907,7 @@ public class ReadTextOptions <: ReadOptions {
 public var encoding: String
 ```
 
-**功能：** 当数据是 String 类型时有效，表示数据的编码方式，仅支持 'utf-8'。
+**功能：** 当数据是String类型时有效，表示数据的编码方式，仅支持 'utf-8'。
 
 **类型：** String
 

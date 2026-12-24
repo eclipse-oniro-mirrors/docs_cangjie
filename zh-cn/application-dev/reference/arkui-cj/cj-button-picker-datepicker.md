@@ -30,7 +30,7 @@ public init(
 )
 ```
 
-**功能：**  根据指定范围的DateTime创建可以选择日期的滑动选择器。
+**功能：** 根据指定范围的DateTime创建可以选择日期的滑动选择器。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

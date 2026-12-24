@@ -14,8 +14,8 @@
 
 ## 约束与限制
 
-- 本文监听接口从26.1.0版本开始支持，设备需具备 `SystemCapability.Telephony.StateRegistry` 系统能力。
-- 网络状态订阅需要 `ohos.permission.GET_NETWORK_INFO`，通话状态订阅需要 `ohos.permission.MANAGE_CALL_FOR_DEVICES`；信号、SIM状态和SIM账户信息变化订阅无需申请这两个权限。通话权限受系统管控，需使用符合授权要求的签名和配置。
+- 本文监听接口从26.1.0版本开始支持，设备需具备`SystemCapability.Telephony.StateRegistry`系统能力。
+- 网络状态订阅需要`ohos.permission.GET_NETWORK_INFO`，通话状态订阅需要`ohos.permission.MANAGE_CALL_FOR_DEVICES`；信号、SIM状态和SIM账户信息变化订阅无需申请这两个权限。通话权限受系统管控，需使用符合授权要求的签名和配置。
 - 省略options或传入None时，通话接口监听整体通话状态，其余四类事件默认监听卡槽0。显式传入ObserverOptions()时，slotId默认为0；这与通话接口省略options的含义不同。可用卡槽取决于设备。
 - 订阅成功返回不代表回调已经到达。首次建立对应的通话或SIM状态订阅时会请求当前缓存状态，实际通知取决于系统数据；向已有的同事件、同卡槽订阅增加回调，不会再次请求首次状态。
 - 保留订阅时使用的回调对象，并在不再需要通知时，将同一个对象传给off接口。省略callback或传入None会取消当前进程该事件的全部监听。已经开始执行的回调不保证立即结束。
@@ -129,9 +129,9 @@ func stopSignalInfoChangeObserver(): Unit {
 
 ### SIM卡状态变化
 
-要接收真实设备的SIM状态，使用observer模块的[onSimStateChange](../reference/TelephonyKit/cj-apis-telephony-observer.md#func-onsimstatechangecallback1argumentarraysimstatedata-observeroptions)。它从26.1.0开始支持，需要 `SystemCapability.Telephony.StateRegistry` 系统能力，不需要额外申请权限。
+要接收真实设备的SIM状态，使用observer模块的[onSimStateChange](../reference/TelephonyKit/cj-apis-telephony-observer.md#func-onsimstatechangecallback1argumentarraysimstatedata-observeroptions)。它从26.1.0开始支持，需要`SystemCapability.Telephony.StateRegistry`系统能力，不需要额外申请权限。
 
-回调参数为 `Array<SimStateData>`。当前每条通知包含一个元素，应用仍应遍历数组：`cardType` 表示卡类型，`state` 表示状态，`reason` 表示[LockReason](../reference/TelephonyKit/cj-apis-telephony-observer.md#enum-lockreason)锁类型。当state为SimStateLocked时结合reason提示PIN、PUK等锁定原因；未锁定时，不应仅依据reason执行解锁。SIM状态通知与SIM账户变化通知是不同事件。
+回调参数为`Array<SimStateData>`。当前每条通知包含一个元素，应用仍应遍历数组：`cardType`表示卡类型，`state`表示状态，`reason`表示[LockReason](../reference/TelephonyKit/cj-apis-telephony-observer.md#enum-lockreason)锁类型。当state为SimStateLocked时结合reason提示PIN、PUK等锁定原因；未锁定时，不应仅依据reason执行解锁。SIM状态通知与SIM账户变化通知是不同事件。
 
 开始时调用startSimStateChangeObserver，示例明确订阅卡槽0。首次建立对应系统订阅时会请求当前缓存状态，但不能把on函数返回当成状态已经到达；首次通知前可按SimStateUnknown展示“正在获取”。不再需要监听时，调用stopSimStateChangeObserver，使用订阅时保留的同一个对象取消。省略offSimStateChange的callback参数会取消当前进程该事件的全部监听。
 

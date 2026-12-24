@@ -39,7 +39,7 @@ public interface BaseProfile {
 }
 ```
 
-**功能：** Profile 基础类型。
+**功能：** Profile基础类型。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -539,7 +539,7 @@ public enum ProfileCallbackType <: Equatable<ProfileCallbackType> & Hashable & T
 }
 ```
 
-**功能：** bluetooth baseprofile 回调事件。
+**功能：** bluetooth baseprofile回调事件。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 

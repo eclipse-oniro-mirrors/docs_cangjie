@@ -10,7 +10,7 @@ photoAccessHelper仅提供开发者对收藏夹、视频相册、截屏和录屏
 
 > **说明：**
 >
-> 文档中使用到 `PhotoAccessHelper` 的地方，默认为使用开发准备中获取的对象。如未添加此段代码导致 `PhotoAccessHelper` 未定义的错误，请自行添加。
+> 文档中使用到`PhotoAccessHelper`的地方，默认为使用开发准备中获取的对象。如未添加此段代码导致`PhotoAccessHelper`未定义的错误，请自行添加。
 
 如无特别说明，文档中涉及的待获取资源均视为已经预置且在数据库中存在相应数据。如按示例代码执行后仍无法获取资源，请确认文件是否已预置，数据库中是否存在该文件的数据。
 
@@ -88,7 +88,7 @@ class MainAbility <: UIAbility {
 
 ### 获取收藏夹中的图片和视频
 
-首先 [获取收藏夹对象](#获取收藏夹对象)，然后调用 [getAssets](../../reference/MediaLibraryKit/cj-apis-file-photo_access_helper.md#func-getassetsfetchoptions) 接口获取收藏夹中的资源。
+首先[获取收藏夹对象](#获取收藏夹对象)，然后调用[getAssets](../../reference/MediaLibraryKit/cj-apis-file-photo_access_helper.md#func-getassetsfetchoptions)接口获取收藏夹中的资源。
 
 **前提条件**
 

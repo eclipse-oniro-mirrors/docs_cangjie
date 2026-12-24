@@ -778,7 +778,7 @@ public mut prop composer: ?String
 public mut prop customInfo: ?HashMap<String, String>
 ```
 
-**功能：** 从moov.meta.list 获取的自定义参数键值映射。
+**功能：** 从moov.meta.list获取的自定义参数键值映射。
 
 **类型：** ?HashMap\<String, String>
 
@@ -1343,7 +1343,7 @@ public mut prop surfaceId: ?String
 public mut prop url: ?String
 ```
 
-**功能：** 媒体URL，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 支持的视频格式：mp4、mpeg-ts、mkv。 支持的音频格式：m4a、aac、mp3、ogg、wav、flac、amr、ape。 支持路径示例： 1. fd类型播放：fd://xx。 2. http网络播放：`http://xx`。 3. https网络播放：`https://xx`。 4. HLS网络播放路径：`http://xx`或者`https://xx`。 - 设置网络播放路径，需声明权限：ohos.permission.INTERNET，相关错误码：201 权限校验失败。 - 将资源句柄传递给AVPlayer实例之后，请不要通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer / [AVMetadataExtractor](#class-avmetadataextractor) / [AVImageGenerator](#class-avimagegenerator) / [AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致媒体播放器数据获取异常。
+**功能：** 媒体URL，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 支持的视频格式：mp4、mpeg-ts、mkv。 支持的音频格式：m4a、aac、mp3、ogg、wav、flac、amr、ape。 支持路径示例： 1. fd类型播放：fd://xx。 2. http网络播放：`http://xx`。 3. https网络播放：`https://xx`。 4. HLS网络播放路径：`http://xx`或者`https://xx`。 - 设置网络播放路径，需声明权限：ohos.permission.INTERNET，相关错误码：201权限校验失败。 - 将资源句柄传递给AVPlayer实例之后，请不要通过该资源句柄做其他读写操作，包括但不限于将同一个资源句柄传递给多个AVPlayer / [AVMetadataExtractor](#class-avmetadataextractor) / [AVImageGenerator](#class-avimagegenerator) / [AVTranscoder](#class-avtranscoder)。同一时间通过同一个资源句柄读写文件时存在竞争关系，将导致媒体播放器数据获取异常。
 
 **类型：** ?String
 
@@ -4896,7 +4896,7 @@ public mut prop maxDuration: ?Int32
 public mut prop metadata: ?AVMetadata
 ```
 
-**功能：** 设置元数据信息。详细内容请参考 [AVMetadata](#class-avmetadata)。
+**功能：** 设置元数据信息。详细内容请参考[AVMetadata](#class-avmetadata)。
 
 **类型：** ?[AVMetadata](#class-avmetadata)
 
@@ -9063,7 +9063,7 @@ public type PlaybackInfo = HashMap<PlaybackInfoKey, ValueType>
 extend AudioSourceType <: Equatable<AudioSourceType>
 ```
 
-**功能：** 为 AudioSourceType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为AudioSourceType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9161,7 +9161,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend AudioSourceType <: ToString
 ```
 
-**功能：** 为 AudioSourceType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AudioSourceType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9210,7 +9210,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend AVImageQueryOptions <: Equatable<AVImageQueryOptions>
 ```
 
-**功能：** 为 AVImageQueryOptions 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为AVImageQueryOptions类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9308,7 +9308,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend AVImageQueryOptions <: ToString
 ```
 
-**功能：** 为 AVImageQueryOptions 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AVImageQueryOptions类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9357,7 +9357,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend AVPlayerState <: Equatable<AVPlayerState>
 ```
 
-**功能：** 为 AVPlayerState 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为AVPlayerState类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9455,7 +9455,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend AVPlayerState <: ToString
 ```
 
-**功能：** 为 AVPlayerState 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AVPlayerState类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9504,7 +9504,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend AVRecorderState <: Equatable<AVRecorderState>
 ```
 
-**功能：** 为 AVRecorderState 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为AVRecorderState类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9602,7 +9602,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend AVRecorderState <: ToString
 ```
 
-**功能：** 为 AVRecorderState 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为AVRecorderState类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9651,7 +9651,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend BufferingInfoType <: Equatable<BufferingInfoType>
 ```
 
-**功能：** 为 BufferingInfoType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为BufferingInfoType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9749,7 +9749,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend BufferingInfoType <: ToString
 ```
 
-**功能：** 为 BufferingInfoType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为BufferingInfoType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9798,7 +9798,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend CodecMimeType <: Equatable<CodecMimeType>
 ```
 
-**功能：** 为 CodecMimeType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为CodecMimeType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -9896,7 +9896,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend CodecMimeType <: ToString
 ```
 
-**功能：** 为 CodecMimeType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为CodecMimeType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -9945,7 +9945,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend ContainerFormatType <: Equatable<ContainerFormatType>
 ```
 
-**功能：** 为 ContainerFormatType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为ContainerFormatType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10043,7 +10043,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend ContainerFormatType <: ToString
 ```
 
-**功能：** 为 ContainerFormatType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为ContainerFormatType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10092,7 +10092,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend FileGenerationMode <: Equatable<FileGenerationMode>
 ```
 
-**功能：** 为 FileGenerationMode 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为FileGenerationMode类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10190,7 +10190,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend FileGenerationMode <: ToString
 ```
 
-**功能：** 为 FileGenerationMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为FileGenerationMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10239,7 +10239,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend HdrType <: Equatable<HdrType>
 ```
 
-**功能：** 为 HdrType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为HdrType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10337,7 +10337,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend HdrType <: ToString
 ```
 
-**功能：** 为 HdrType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为HdrType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10386,7 +10386,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend MediaType <: Equatable<MediaType>
 ```
 
-**功能：** 为 MediaType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为MediaType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10484,7 +10484,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend MediaType <: ToString
 ```
 
-**功能：** 为 MediaType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为MediaType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10533,7 +10533,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend PlaybackInfoKey <: Equatable<PlaybackInfoKey>
 ```
 
-**功能：** 为 PlaybackInfoKey 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为PlaybackInfoKey类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10631,7 +10631,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend PlaybackInfoKey <: ToString
 ```
 
-**功能：** 为 PlaybackInfoKey 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为PlaybackInfoKey类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10680,7 +10680,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend SeekMode <: Equatable<SeekMode>
 ```
 
-**功能：** 为 SeekMode 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为SeekMode类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10778,7 +10778,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend SeekMode <: ToString
 ```
 
-**功能：** 为 SeekMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为SeekMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10827,7 +10827,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend StateChangeReason <: Equatable<StateChangeReason>
 ```
 
-**功能：** 为 StateChangeReason 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为StateChangeReason类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -10925,7 +10925,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend StateChangeReason <: ToString
 ```
 
-**功能：** 为 StateChangeReason 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为StateChangeReason类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -10974,7 +10974,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend SwitchMode <: Equatable<SwitchMode>
 ```
 
-**功能：** 为 SwitchMode 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为SwitchMode类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11072,7 +11072,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend SwitchMode <: ToString
 ```
 
-**功能：** 为 SwitchMode 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为SwitchMode类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11121,7 +11121,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend ValueType <: Equatable<ValueType>
 ```
 
-**功能：** 为 ValueType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为ValueType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11219,7 +11219,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend ValueType <: ToString
 ```
 
-**功能：** 为 ValueType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为ValueType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11268,7 +11268,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend VideoScaleType <: Equatable<VideoScaleType>
 ```
 
-**功能：** 为 VideoScaleType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为VideoScaleType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11366,7 +11366,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend VideoScaleType <: ToString
 ```
 
-**功能：** 为 VideoScaleType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为VideoScaleType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 
@@ -11415,7 +11415,7 @@ Hilog.info(0, "MediaDemo", value.toString())
 extend VideoSourceType <: Equatable<VideoSourceType>
 ```
 
-**功能：** 为 VideoSourceType 类型扩展 Equatable 接口，支持相等比较。
+**功能：** 为VideoSourceType类型扩展Equatable接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -11513,7 +11513,7 @@ Hilog.info(0, "MediaDemo", "${result}")
 extend VideoSourceType <: ToString
 ```
 
-**功能：** 为 VideoSourceType 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为VideoSourceType类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

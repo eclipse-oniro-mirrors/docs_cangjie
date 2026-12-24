@@ -1,12 +1,12 @@
 # 仓颉多线程中使用互操作库
 
-ArkTS 是单线程执行的虚拟机，在运行时上没有对并发做任何的容错；而仓颉在语法上支持内存共享的多线程。
+ArkTS是单线程执行的虚拟机，在运行时上没有对并发做任何的容错；而仓颉在语法上支持内存共享的多线程。
 
 如果在互操作的场景中不加限制地使用多线程，可能会导致无法预期的错误，因此需要一些规范和指引来保证程序正常执行：
 
-1. ArkTS 代码以及大部分互操作接口只能在 ArkTS 线程上执行，否则会抛出仓颉异常。
-2. 在进入其他线程前，需要把所有依赖的 ArkTS 数据转换为仓颉数据。
-3. 在其他线程如果想要使用 ArkTS 接口，需要通过 `context.postJSTask` 切换到 ArkTS 线程来执行。
+1. ArkTS代码以及大部分互操作接口只能在ArkTS线程上执行，否则会抛出仓颉异常。
+2. 在进入其他线程前，需要把所有依赖的ArkTS数据转换为仓颉数据。
+3. 在其他线程如果想要使用ArkTS接口，需要通过`context.postJSTask`切换到ArkTS线程来执行。
 
 下面通过一个示例来展示具体做法。该示例为一个互操作函数，其功能是对两个数字相加，并调用回调函数返回相加结果。
 
@@ -53,14 +53,14 @@ ArkTS 是单线程执行的虚拟机，在运行时上没有对并发做任何�
     }
     ```
 
-2. 在 Index.d.ts 文件中，提供互操作的接口声明：
+2. 在Index.d.ts文件中，提供互操作的接口声明：
 
     ```typescript
     // libohos_app_cangjie_entry.so 对应的 Index.d.ts
     export declare function addNumberAsync(a: number, b: number, callback: (result: number) => void): void;
     ```
 
-3. ArkTS 调用仓颉函数：
+3. ArkTS调用仓颉函数：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -72,7 +72,7 @@ ArkTS 是单线程执行的虚拟机，在运行时上没有对并发做任何�
     });
     ```
 
-在 ArkTS 中存在 Promise，这是对回调机制的一种封装，配合 async、await 的语法让回调机制变成同步调用的形式。对于上一个示例，可以使用 Promise 的形式来定义接口和访问：
+在ArkTS中存在Promise，这是对回调机制的一种封装，配合async、await的语法让回调机制变成同步调用的形式。对于上一个示例，可以使用Promise的形式来定义接口和访问：
 
 1. 定义仓颉函数：
 
@@ -112,14 +112,14 @@ ArkTS 是单线程执行的虚拟机，在运行时上没有对并发做任何�
     }
     ```
 
-2. 在 Index.d.ts 文件中，提供互操作的接口声明：
+2. 在Index.d.ts文件中，提供互操作的接口声明：
 
     ```typescript
     // libohos_app_cangjie_entry.so 对应的 Index.d.ts
     export declare function addNumberAsync(a: number, b: number): Promise<number>;
     ```
 
-3. ArkTS 调用仓颉函数：
+3. ArkTS调用仓颉函数：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致

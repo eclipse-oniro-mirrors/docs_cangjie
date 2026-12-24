@@ -4,15 +4,15 @@
 
 ## 使用方法
 
-DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。配置完成后，可实现互操作模块。
+DevEco Studio的配置可参考[增加仓颉模块](./add_cangjie_module.md)。配置完成后，可实现互操作模块。
 
-目前针对希望被 ArkTS 调用的函数（含异步函数）、接口、类和枚举，可以使用互操作声明宏 `@Interop` 进行修饰。以下以普通函数场景作为演示示例，介绍声明式互操作宏的具体使用方法，异步函数、接口、类、枚举等示例请参考[场景详细说明](#场景详细说明)。
+目前针对希望被ArkTS调用的函数（含异步函数）、接口、类和枚举，可以使用互操作声明宏`@Interop`进行修饰。以下以普通函数场景作为演示示例，介绍声明式互操作宏的具体使用方法，异步函数、接口、类、枚举等示例请参考[场景详细说明](#场景详细说明)。
 
 ### 实现仓颉互操作模块
 
-在 ArkTS 工程中成功插入仓颉互操作模块后，在生成的 index.cj 文件中，可以实现自定义方法。如下示例：
+在ArkTS工程中成功插入仓颉互操作模块后，在生成的index.cj文件中，可以实现自定义方法。如下示例：
 
-1. 用户实现一个名为 addF64 的仓颉函数，并使用 `@Interop[ArkTS]` 修饰，标注该函数为互操作使用的函数。假设下述文件名为 demo.cj，其内容如下所示：
+1. 用户实现一个名为addF64的仓颉函数，并使用`@Interop[ArkTS]`修饰，标注该函数为互操作使用的函数。假设下述文件名为demo.cj，其内容如下所示：
 
    <!-- compile -->
    ```cangjie
@@ -28,19 +28,19 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
    }
    ```
 
-2. 在 DevEco Studio 中选择上述所说的仓颉文件 demo.cj，在文件编辑界面中右键选择 **Generate... > Cangjie-ArkTS Interop API**，会在 **cangjie->types->libohos_app_cangjie_entry** 目录下生成 Index.d.ts 声明文件和 oh_package.json5 配置文件，以及会在 **cangjie -> ark_interop_api** 目录下生成 ark_interop_api.d.ts 声明文件和 oh_package.json5 配置文件。
+2. 在DevEco Studio中选择上述所说的仓颉文件demo.cj，在文件编辑界面中右键选择**Generate... > Cangjie-ArkTS Interop API**，会在**cangjie->types->libohos_app_cangjie_entry**目录下生成Index.d.ts声明文件和oh_package.json5配置文件，以及会在**cangjie -> ark_interop_api**目录下生成ark_interop_api.d.ts声明文件和oh_package.json5配置文件。
 
     > **说明：**
     >
-    > ark_interop_api 目录下生成的 .d.ts 为兼容需要运行在 OpenHarmony 12 Release以上应用生成，如果没有兼容性需求，则可以忽略此文件夹。
+    > ark_interop_api目录下生成的.d.ts为兼容需要运行在OpenHarmony 12 Release以上应用生成，如果没有兼容性需求，则可以忽略此文件夹。
 
-   types->libohos_app_cangjie_entry 目录下的 Index.d.ts 内容如下所示：
+   types->libohos_app_cangjie_entry目录下的Index.d.ts内容如下所示：
 
    ```typescript
    export declare function addF64(a: number, b: number): number
    ```
 
-   types->libohos_app_cangjie_entry 目录下的 oh_package.json5 如下所示：
+   types->libohos_app_cangjie_entry目录下的oh_package.json5如下所示：
 
    ```json
    {
@@ -51,7 +51,7 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
    }
    ```
 
-   ark_interop_api 目录下的 ark_interop_api.d.ts 内容如下所示：
+   ark_interop_api目录下的ark_interop_api.d.ts内容如下所示：
 
    ```typescript
    export declare interface CustomLib {
@@ -59,7 +59,7 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
    }
    ```
 
-   ark_interop_api 目录下的 oh_package.json5 如下所示：
+   ark_interop_api目录下的oh_package.json5如下所示：
 
    ```json
    {
@@ -70,7 +70,7 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
    }
    ```
 
-   并在 entry 的 oh-package.json5 文件中自动添加依赖：
+   并在entry的oh-package.json5文件中自动添加依赖：
 
    ```json
    "dependencies": {
@@ -83,7 +83,7 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
 
    在同一个仓颉模块中（同一个包及其子包中）需遵循如下规则，否则可能出现编译报错或符号覆盖：
 
-   - 使用 `@Interop` 修饰的函数、interface、class 不能同名。
+   - 使用`@Interop`修饰的函数、interface、class不能同名。
 
      错误示例：
 
@@ -96,7 +96,7 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
      public func addNumber(a: Float64) : Unit {} // 同一个包中会出现编译报错；父子包中可能会出现符号覆盖
      ```
 
-   - 使用 `@Interop` 修饰的函数、interface、class 和使用 JSModule.registerModule、JSModule.registerClass、JSModule.registerFunc 注册到 JSModule 中的函数、interface、class 不能同名。
+   - 使用`@Interop`修饰的函数、interface、class和使用JSModule.registerModule、JSModule.registerClass、JSModule.registerFunc注册到JSModule中的函数、interface、class不能同名。
 
      错误示例：
 
@@ -113,9 +113,9 @@ DevEco Studio 的配置可参考[增加仓颉模块](./add_cangjie_module.md)。
 
 ### ArkTS 代码中使用仓颉模块
 
-仓颉互操作模块实现后，在 ArkTS 代码中导入仓颉 ohos_app_cangjie_entry 模块，即可加载自定义的仓颉互操作模块，并调用相关的接口。
+仓颉互操作模块实现后，在ArkTS代码中导入仓颉ohos_app_cangjie_entry模块，即可加载自定义的仓颉互操作模块，并调用相关的接口。
 
-在 ArkTS 应用中使用仓颉互操作模块提供的 addF64 函数示例如下：
+在ArkTS应用中使用仓颉互操作模块提供的addF64函数示例如下：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -125,7 +125,7 @@ import { addF64 } from "libohos_app_cangjie_entry.so"
 console.log("result " + addF64(1, 2))
 ```
 
-若希望在页面中直观查看调用结果，可将以下完整代码直接粘贴到 `entry > src > main > ets > pages > Index.ets` 文件中运行：
+若希望在页面中直观查看调用结果，可将以下完整代码直接粘贴到`entry > src > main > ets > pages > Index.ets`文件中运行：
 
 ```typescript
 // Index.ets
@@ -175,9 +175,9 @@ struct Index {
 
 对于声明式互操作宏修饰的函数，必须满足以下条件，不满足时将会编译报错：
 
-- 必须由 public 修饰
+- 必须由public修饰
 - 不支持类型参数
-- 支持命名参数，但 ArkTS 调用方法和非命名参数一致
+- 支持命名参数，但ArkTS调用方法和非命名参数一致
 - 不支持默认值
 
 函数互操作使用示例请参见[使用方法](#使用方法)。
@@ -186,11 +186,11 @@ struct Index {
 
 对于声明式互操作宏修饰的异步函数，必须满足以下条件，不满足时将会编译报错：
 
-- 必须由 public 修饰
+- 必须由public修饰
 - 不支持类型参数
-- 支持命名参数，但 ArkTS 调用方法和非命名参数一致
+- 支持命名参数，但ArkTS调用方法和非命名参数一致
 - 不支持默认值
-- `JSStringEx`、`JSArrayEx<T>` 和 `JSHashMapEx<K, V>` 三种类型不能在异步函数中使用
+- `JSStringEx`、`JSArrayEx<T>`和`JSHashMapEx<K, V>`三种类型不能在异步函数中使用
 
 异步函数互操作使用示例：
 
@@ -208,14 +208,14 @@ public func doAsync(a: Float64, b: Float64): Float64 {
 }
 ```
 
-自动生成的 ArkTS 接口：
+自动生成的ArkTS接口：
 
 ```typescript
 // Generate... > Cangjie-ArkTS Interop API 后自动生成 .d.ts
 export declare function doAsync(a: number, b: number): Promise<number>
 ```
 
-ArkTS 侧对于仓颉模块的调用：
+ArkTS侧对于仓颉模块的调用：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -230,12 +230,12 @@ doAsync(1, 2).then(result => {
 
 对于声明式互操作宏修饰的接口，必须满足以下条件，不满足时将会编译报错：
 
-- 必须由 public 修饰
+- 必须由public修饰
 - 不支持类型参数
 - 不支持继承其他接口
 - 支持不带修饰符的成员函数，其他和函数限制一致
 - 不支持操作符重载
-- 支持成员属性，支持 mut 修饰符
+- 支持成员属性，支持mut修饰符
 
 接口互操作使用示例：
 
@@ -259,7 +259,7 @@ public func doInterface(a: InterfaceDemo): Float64 {
 }
 ```
 
-自动生成的 ArkTS 接口：
+自动生成的ArkTS接口：
 
 ```typescript
 // Generate... > Cangjie-ArkTS Interop API 后自动生成 .d.ts
@@ -271,7 +271,7 @@ export declare interface InterfaceDemo {
 export declare function doInterface(a: InterfaceDemo): number
 ```
 
-ArkTS 侧对于仓颉模块的调用：
+ArkTS侧对于仓颉模块的调用：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -288,20 +288,20 @@ console.log("result " + doInterface(inter));
 
 对于声明式互操作宏修饰的类，必须满足以下条件，不满足时将会编译报错：
 
-- 必须由 public 修饰
+- 必须由public修饰
 - 不支持类型参数
 - 支持继承其他类，但是不会展开
 - 支持继承接口，但是不会展开
 - 不支持静态初始化器
-- 支持多个普通构造函数或主构造函数，修饰符必带 public，不支持其他修饰符，不支持成员变量形参，不支持参数默认值
-- 不支持多个普通构造函数或主构造函数对应相同的 ArkTS 接口签名，此场景建议使用静态函数
-- 成员变量可选默认值，修饰符必带 public，不支持其他修饰符，不可省略变量类型标注
+- 支持多个普通构造函数或主构造函数，修饰符必带public，不支持其他修饰符，不支持成员变量形参，不支持参数默认值
+- 不支持多个普通构造函数或主构造函数对应相同的ArkTS接口签名，此场景建议使用静态函数
+- 成员变量可选默认值，修饰符必带public，不支持其他修饰符，不可省略变量类型标注
 - 不支持操作符重载
-- 成员属性修饰符必带 public
+- 成员属性修饰符必带public
 
 > **注意：**
 >
-> class 的特性约束只针对准备暴露给 ArkTS 的部分，可以通过修饰符不带 `public` 和 `@Interop[ArkTS, Invisible]` 修饰的方式标记不准备暴露的成员。
+> class的特性约束只针对准备暴露给ArkTS的部分，可以通过修饰符不带`public`和`@Interop[ArkTS, Invisible]`修饰的方式标记不准备暴露的成员。
 
 类互操作使用示例：
 
@@ -365,7 +365,7 @@ public class ClassDemo {
 }
 ```
 
-自动生成的 ArkTS 接口：
+自动生成的ArkTS接口：
 
 ```typescript
 // Generate... > Cangjie-ArkTS Interop API 后自动生成 .d.ts
@@ -381,7 +381,7 @@ export declare class ClassDemo {
 }
 ```
 
-当前版本对 class 场景执行 **Generate... > Cangjie-ArkTS Interop API** 后，Index.d.ts 中可能不会自动生成 `export declare class ClassDemo` 声明，ark_interop_api.d.ts 中的 CustomLib 接口也可能出现构造方法缺失或重复声明。若出现上述情况，请手动向 Index.d.ts 中补充 class 声明，可参考以下模板（成员与仓颉侧被 `@Interop[ArkTS]` 修饰且非 `Invisible` 的 public 成员一一对应）：
+当前版本对class场景执行**Generate... > Cangjie-ArkTS Interop API**后，Index.d.ts中可能不会自动生成`export declare class ClassDemo`声明，ark_interop_api.d.ts中的CustomLib接口也可能出现构造方法缺失或重复声明。若出现上述情况，请手动向Index.d.ts中补充class声明，可参考以下模板（成员与仓颉侧被`@Interop[ArkTS]`修饰且非`Invisible`的public成员一一对应）：
 
 ```typescript
 export declare class ClassDemo {
@@ -398,7 +398,7 @@ export declare class ClassDemo {
 
 补充完成后即可正常编译运行，不影响互操作功能。
 
-ArkTS 侧对于仓颉模块的调用：
+ArkTS侧对于仓颉模块的调用：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -417,7 +417,7 @@ console.log("result " + ClassDemo.staticMethod());
 
 对于声明式互操作宏修饰的枚举，必须满足以下条件，不满足时将会编译报错：
 
-- 必须由 public 修饰
+- 必须由public修饰
 - 不支持带参数的构造器
 
 枚举互操作使用示例：
@@ -441,7 +441,7 @@ public func getEnum(e: EnumDemo): EnumDemo {
 }
 ```
 
-自动生成的 ArkTS 接口：
+自动生成的ArkTS接口：
 
 ```typescript
 // Generate... > Cangjie-ArkTS Interop API 后自动生成 .d.ts
@@ -454,7 +454,7 @@ export declare const enum EnumDemo {
 export declare function getEnum(e: EnumDemo): EnumDemo
 ```
 
-当前版本对 enum 场景执行 **Generate... > Cangjie-ArkTS Interop API** 后，Index.d.ts 及 ark_interop_api.d.ts 中可能不会自动生成 `export declare const enum EnumDemo` 声明。若出现上述情况，请手动向 Index.d.ts 中补充枚举声明，可参考以下模板（枚举成员值从 0 开始按声明顺序递增）：
+当前版本对enum场景执行**Generate... > Cangjie-ArkTS Interop API**后，Index.d.ts及ark_interop_api.d.ts中可能不会自动生成`export declare const enum EnumDemo`声明。若出现上述情况，请手动向Index.d.ts中补充枚举声明，可参考以下模板（枚举成员值从0开始按声明顺序递增）：
 
 ```typescript
 export declare const enum EnumDemo {
@@ -466,7 +466,7 @@ export declare const enum EnumDemo {
 
 补充完成后即可正常编译运行，不影响互操作功能。
 
-ArkTS 侧对于仓颉模块的调用：
+ArkTS侧对于仓颉模块的调用：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -480,9 +480,9 @@ console.log("result " + getEnum(e));
 
 对于声明式互操作宏修饰的全局变量，必须满足以下条件，不满足时将会编译报错：
 
-- 必须由 `public` 修饰
+- 必须由`public`修饰
 - 变量类型标注不可省略
-- 支持 `const`、`let`、`var` 三种关键字
+- 支持`const`、`let`、`var`三种关键字
 
 全局变量互操作使用示例：
 
@@ -504,7 +504,7 @@ public let DEFAULT_NAME: String = "Cangjie"
 public var globalCounter: Int64 = 0
 ```
 
-自动生成的 ArkTS 接口：
+自动生成的ArkTS接口：
 
 ```typescript
 // Generate... > Cangjie-ArkTS Interop API 后自动生成 .d.ts
@@ -513,7 +513,7 @@ export declare const DEFAULT_NAME: string
 export declare let globalCounter: number
 ```
 
-ArkTS 侧对于仓颉模块的调用：
+ArkTS侧对于仓颉模块的调用：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
@@ -526,11 +526,11 @@ console.log("globalCounter " + globalCounter);
 
 > **注意：**
 >
-> - `const` 变量如果初始化为基本类型字面量（如整数、浮点数、布尔值、字符串），则在 ArkTS 声明中直接使用字面量值；否则使用类型声明。
+> - `const`变量如果初始化为基本类型字面量（如整数、浮点数、布尔值、字符串），则在ArkTS声明中直接使用字面量值；否则使用类型声明。
 >
-> - `var` 变量映射为 ArkTS 的 `let`，`let` 和 `const` 在 ArkTS 声明中保持对应关键字不变。
+> - `var`变量映射为ArkTS的`let`，`let`和`const`在ArkTS声明中保持对应关键字不变。
 >
-> - 由于 ArkTS 语法限制，通过 import 导入的变量在 ArkTS 侧不可直接赋值修改。如需修改仓颉侧的 `var` 变量，可通过调用仓颉函数间接实现。
+> - 由于ArkTS语法限制，通过import导入的变量在ArkTS侧不可直接赋值修改。如需修改仓颉侧的`var`变量，可通过调用仓颉函数间接实现。
 
 ## 类型映射
 
@@ -553,6 +553,6 @@ console.log("globalCounter " + globalCounter);
 
 > **注意：**
 >
-> - 在被 `Interop` 宏所应用的函数签名，和对成员变量和属性的类型标注中，不支持使用语法糖，比如 `Option<T>` 类型的语法糖 `?T`。
+> - 在被`Interop`宏所应用的函数签名，和对成员变量和属性的类型标注中，不支持使用语法糖，比如`Option<T>`类型的语法糖`?T`。
 >
-> - `JSStringEx`、`JSArrayEx<T>` 和 `JSHashMapEx<K, V>` 三种类型只能使用在被 `Interop` 宏所应用的函数、class 和 interface 中。
+> - `JSStringEx`、`JSArrayEx<T>`和`JSHashMapEx<K, V>`三种类型只能使用在被`Interop`宏所应用的函数、class和interface中。

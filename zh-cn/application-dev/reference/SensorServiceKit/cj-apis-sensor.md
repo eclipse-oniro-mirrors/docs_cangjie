@@ -2000,7 +2000,7 @@ UIMode
 public operator func !=(other: IntervalOption): Bool
 ```
 
-**功能：** 判断两个[IntervalOption](#enum-intervaloption) 是否不相等。
+**功能：** 判断两个[IntervalOption](#enum-intervaloption)是否不相等。
 
 **系统能力：** SystemCapability.Sensors.Sensor
 
@@ -2024,7 +2024,7 @@ public operator func !=(other: IntervalOption): Bool
 public operator func ==(other: IntervalOption): Bool
 ```
 
-**功能：** 判断两个[IntervalOption](#enum-intervaloption) 是否相等。
+**功能：** 判断两个[IntervalOption](#enum-intervaloption)是否相等。
 
 **系统能力：** SystemCapability.Sensors.Sensor
 
@@ -2137,7 +2137,7 @@ AccuracyUnreliable
 public operator func !=(other: SensorAccuracy): Bool
 ```
 
-**功能：** 判断两个[SensorAccuracy](#enum-sensoraccuracy) 是否不相等。
+**功能：** 判断两个[SensorAccuracy](#enum-sensoraccuracy)是否不相等。
 
 **系统能力：** SystemCapability.Sensors.Sensor
 
@@ -2161,7 +2161,7 @@ public operator func !=(other: SensorAccuracy): Bool
 public operator func ==(other: SensorAccuracy): Bool
 ```
 
-**功能：** 判断两个[SensorAccuracy](#enum-sensoraccuracy) 是否相等。
+**功能：** 判断两个[SensorAccuracy](#enum-sensoraccuracy)是否相等。
 
 **系统能力：** SystemCapability.Sensors.Sensor
 
@@ -3209,7 +3209,7 @@ try {
 public operator func !=(other: SensorId): Bool
 ```
 
-**功能：** 判断两个[SensorId](#enum-sensorid) 是否不相等。
+**功能：** 判断两个[SensorId](#enum-sensorid)是否不相等。
 
 **系统能力：** SystemCapability.Sensors.Sensor
 
@@ -3233,7 +3233,7 @@ public operator func !=(other: SensorId): Bool
 public operator func ==(other: SensorId): Bool
 ```
 
-**功能：** 判断两个[SensorId](#enum-sensorid) 是否相等。
+**功能：** 判断两个[SensorId](#enum-sensorid)是否相等。
 
 **系统能力：** SystemCapability.Sensors.Sensor
 

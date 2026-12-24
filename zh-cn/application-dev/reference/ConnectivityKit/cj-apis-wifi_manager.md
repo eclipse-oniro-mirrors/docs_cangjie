@@ -2104,7 +2104,7 @@ public class IpInfo {
 public mut prop ipAddress: UInt32
 ```
 
-**功能：** IP 地址。返回值为 UInt32 类型，应用可按需转换为点分十进制等常用格式。
+**功能：** IP地址。返回值为UInt32类型，应用可按需转换为点分十进制等常用格式。
 
 **类型：** UInt32
 
@@ -2692,7 +2692,7 @@ public mut prop passphrase: String
 public mut prop interfaceName: String
 ```
 
-**功能：** P2P 群组使用的网卡接口名，例如 wlan0。
+**功能：** P2P群组使用的网卡接口名，例如wlan0。
 
 **类型：** String
 
@@ -3257,7 +3257,7 @@ public enum DeviceAddressType <: Equatable<DeviceAddressType> & ToString {
 }
 ```
 
-**功能：** wifi 设备地址（mac/bssid）类型。
+**功能：** wifi设备地址（mac/bssid）类型。
 
 **系统能力：** SystemCapability.Communication.WiFi.Core
 

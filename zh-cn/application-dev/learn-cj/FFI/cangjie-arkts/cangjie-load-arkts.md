@@ -2,13 +2,13 @@
 
 ## 场景介绍
 
-ArkTS互操作库里的 `JSContext.requireArkModule` 接口可以加载ArkTS模块，当模块被加载后，可以通过互操作接口来访问导出的变量和调用导出的接口。
+ArkTS互操作库里的`JSContext.requireArkModule`接口可以加载ArkTS模块，当模块被加载后，可以通过互操作接口来访问导出的变量和调用导出的接口。
 
 ## 完整使用示例
 
-下面以仓颉侧加载系统模块 `@ohos.hilog` 并调用其 `info` 接口为例，介绍从工程创建到运行验证的完整流程。
+下面以仓颉侧加载系统模块`@ohos.hilog`并调用其`info`接口为例，介绍从工程创建到运行验证的完整流程。
 
-1. 参照[构建第一个仓颉与ArkTS混合应用](./cj-quick-start-first-cangjie-hybrid-app.md)创建一个仓颉与ArkTS混合工程，或参照[在已有ArkTS工程中增量使用仓颉](./cj-quick-start-first-cangjie-hybrid-module.md)在已有ArkTS工程中使能仓颉。以 `entry` 混合模块为例，与本示例相关的工程目录结构如下：
+1. 参照[构建第一个仓颉与ArkTS混合应用](./cj-quick-start-first-cangjie-hybrid-app.md)创建一个仓颉与ArkTS混合工程，或参照[在已有ArkTS工程中增量使用仓颉](./cj-quick-start-first-cangjie-hybrid-module.md)在已有ArkTS工程中使能仓颉。以`entry`混合模块为例，与本示例相关的工程目录结构如下：
 
    ```text
    entry
@@ -33,7 +33,7 @@ ArkTS互操作库里的 `JSContext.requireArkModule` 接口可以加载ArkTS模�
    └── oh-package.json5
    ```
 
-2. 在仓颉侧编写互操作代码。打开 `entry > src > main > cangjie > index.cj`，注册一个供ArkTS调用的函数，并在该函数中通过 `requireArkModule` 加载系统模块 `@ohos.hilog`，示例如下：
+2. 在仓颉侧编写互操作代码。打开`entry > src > main > cangjie > index.cj`，注册一个供ArkTS调用的函数，并在该函数中通过`requireArkModule`加载系统模块`@ohos.hilog`，示例如下：
 
    <!-- compile -->
    ```cangjie
@@ -68,14 +68,14 @@ ArkTS互操作库里的 `JSContext.requireArkModule` 接口可以加载ArkTS模�
    }
    ```
 
-3. 在 `entry > src > main > cangjie > types > libohos_app_cangjie_entry > Index.d.ts` 文件中，补充上述注册函数的接口声明：
+3. 在`entry > src > main > cangjie > types > libohos_app_cangjie_entry > Index.d.ts`文件中，补充上述注册函数的接口声明：
 
    ```typescript
    // Index.d.ts
    export declare function loadHilogModule(): boolean
    ```
 
-4. 在ArkTS侧调用仓颉函数。打开 `entry > src > main > ets > pages > Index.ets`，导入并调用 `loadHilogModule`，示例如下：
+4. 在ArkTS侧调用仓颉函数。打开`entry > src > main > ets > pages > Index.ets`，导入并调用`loadHilogModule`，示例如下：
 
    ```typescript
    // Index.ets
@@ -111,13 +111,13 @@ ArkTS互操作库里的 `JSContext.requireArkModule` 接口可以加载ArkTS模�
    }
    ```
 
-5. 使用真机或模拟器运行应用（具体步骤请参见[构建第一个仓颉与ArkTS混合应用](./cj-quick-start-first-cangjie-hybrid-app.md#使用真机或模拟器运行应用)）。单击页面上的**调用 loadHilogModule**按钮后，页面文本更新为"loadHilogModule: true"，并在日志窗口（HiLog，过滤关键字"test"）中可以看到"load hilog success"日志，说明仓颉侧成功加载并调用了ArkTS系统模块。
+5. 使用真机或模拟器运行应用（具体步骤请参见[构建第一个仓颉与ArkTS混合应用](./cj-quick-start-first-cangjie-hybrid-app.md#使用真机或模拟器运行应用)）。单击页面上的**调用loadHilogModule**按钮后，页面文本更新为"loadHilogModule: true"，并在日志窗口（HiLog，过滤关键字"test"）中可以看到"load hilog success"日志，说明仓颉侧成功加载并调用了ArkTS系统模块。
 
 ## 模块方法列表的查询方式
 
-在通过 `requireArkModule` 加载模块后，可以调用模块导出的接口和读取导出的变量。各模块支持的方法列表可通过以下方式查询：
+在通过`requireArkModule`加载模块后，可以调用模块导出的接口和读取导出的变量。各模块支持的方法列表可通过以下方式查询：
 
-- **系统模块**（@ohos.\*）：系统模块的接口列表可查阅仓颉API参考中对应Kit的接口文档，例如 `@ohos.hilog` 的接口说明（含 `info`、`debug`、`warn`、`error` 等方法）请参见[Hilog接口参考](../../../reference/PerformanceAnalysisKit/cj-apis-hilog.md)。
+- **系统模块**（@ohos.\*）：系统模块的接口列表可查阅仓颉API参考中对应Kit的接口文档，例如`@ohos.hilog`的接口说明（含`info`、`debug`、`warn`、`error`等方法）请参见[Hilog接口参考](../../../reference/PerformanceAnalysisKit/cj-apis-hilog.md)。
 - **工程内模块**（hap/har/hsp里的文件）：可查阅模块源码或其对应的.d.ts声明文件，其中声明了该模块导出的全部函数、变量及其参数类型。
 
 ## 通用调用流程
@@ -214,7 +214,7 @@ func loadModule(context: JSContext): Unit {
 
 > **注意：**
 >
-> 部分系统模块底层为 NAPI 实现（如：`@ohos.file.photoAccessHelper`），此类模块应使用 `requireSystemNativeModule` 按注册名导入，具体请参见[仓颉侧调用 ArkTS 模块](./cj-using_arkts_module.md)。
+> 部分系统模块底层为NAPI实现（如：`@ohos.file.photoAccessHelper`），此类模块应使用`requireSystemNativeModule`按注册名导入，具体请参见[仓颉侧调用 ArkTS 模块](./cj-using_arkts_module.md)。
 
 ### 加载hap模块里的文件
 

@@ -14,7 +14,7 @@
 import kit.CangjieKit.*
 ```
 
-本模块（ohos.ark_interop_helper）的接口能力由 CangjieKit 封装提供，通过 `import kit.CangjieKit.*` 导入后使用。关于 Kit 导入的更多说明，请参考[接口使用说明](../cj-development-intro.md#接口使用说明)。
+本模块（ohos.ark_interop_helper）的接口能力由CangjieKit封装提供，通过`import kit.CangjieKit.*`导入后使用。关于Kit导入的更多说明，请参考[接口使用说明](../cj-development-intro.md#接口使用说明)。
 
 ## func arktsValuetoNapiValue(napi_env, JSValue)
 
@@ -22,7 +22,7 @@ import kit.CangjieKit.*
 public func arktsValuetoNapiValue(env: napi_env, ark_value: JSValue): napi_value
 ```
 
-**功能：** 将 JSValue 类型转化为 napi_value 类型。
+**功能：** 将JSValue类型转化为napi_value类型。
 
 **起始版本：** 22
 
@@ -72,7 +72,7 @@ public func mapFromJSValue<T>(
 ): ?HashMap<String, T>
 ```
 
-**功能：** 把 JSValue 格式的数据转换成 HashMap 。
+**功能：** 把JSValue格式的数据转换成HashMap 。
 
 **起始版本：** 22
 
@@ -109,7 +109,7 @@ public func mapToJSValue<T>(
 ): JSValue
 ```
 
-**功能：** 把 HashMap 格式的数据转换成 JSValue 。
+**功能：** 把HashMap格式的数据转换成JSValue 。
 
 **起始版本：** 22
 

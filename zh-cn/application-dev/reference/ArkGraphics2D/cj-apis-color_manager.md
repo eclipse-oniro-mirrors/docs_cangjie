@@ -1002,7 +1002,7 @@ Unknown
 public operator func !=(other: ColorSpace): Bool
 ```
 
-**功能：** 与另一个 `ColorSpace` 枚举值进行不等比较。
+**功能：** 与另一个`ColorSpace`枚举值进行不等比较。
 
 **系统能力：** SystemCapability.Graphic.Graphic2D.ColorManager.Core
 
@@ -1026,7 +1026,7 @@ public operator func !=(other: ColorSpace): Bool
 public operator func ==(other: ColorSpace): Bool
 ```
 
-**功能：** 与另一个 `ColorSpace` 枚举值进行相等比较。
+**功能：** 与另一个`ColorSpace`枚举值进行相等比较。
 
 **系统能力：** SystemCapability.Graphic.Graphic2D.ColorManager.Core
 

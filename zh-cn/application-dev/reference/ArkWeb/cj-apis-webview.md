@@ -29,9 +29,9 @@ API示例代码使用说明：
 public func once(eventType: String, callback: Callback<Unit>): Unit
 ```
 
-**功能：** 注册指定类型网页事件的一次性回调。当前仅支持 webInited 类型，即 Web 引擎初始化完成事件。
+**功能：** 注册指定类型网页事件的一次性回调。当前仅支持webInited类型，即Web引擎初始化完成事件。
 
-应用首次加载 Web 组件时，Web 引擎会进行初始化，同一应用中后续加载其他 Web 组件时不会再次触发 once() 回调。应用销毁最后一个 Web 组件后，再次首次加载 Web 组件时，应用会重新进入 Web 引擎初始化流程。
+应用首次加载Web组件时，Web引擎会进行初始化，同一应用中后续加载其他Web组件时不会再次触发once() 回调。应用销毁最后一个Web组件后，再次首次加载Web组件时，应用会重新进入Web引擎初始化流程。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -318,7 +318,7 @@ public var hitTestType: WebHitTestType
 public class JsMessageExt {}
 ```
 
-**功能：** runJavaScriptExt 接口执行结果的数据封装类。与仅支持字符串结果的常规脚本执行接口不同，runJavaScriptExt 支持更丰富的返回值类型，JsMessageExt 提供了类型安全地获取这些返回结果的途径。
+**功能：** runJavaScriptExt接口执行结果的数据封装类。与仅支持字符串结果的常规脚本执行接口不同，runJavaScriptExt支持更丰富的返回值类型，JsMessageExt提供了类型安全地获取这些返回结果的途径。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -744,11 +744,11 @@ Hilog.info(0, "AppLogCj",  "WebCookieManager, result: ${result}")
 public static func saveCookieAsync(callback: AsyncCallback<Unit>): Unit
 ```
 
-**功能：** 异步保存所有可通过 fetchCookie 获取且需要持久化的 Cookie 到磁盘。
+**功能：** 异步保存所有可通过fetchCookie获取且需要持久化的Cookie到磁盘。
 
 > **说明：**
 >
-> saveCookieAsync 用于强制将需要持久化的 Cookie 写入磁盘。PC/2-in-1 和平板设备上会话 Cookie 不会被持久化，即使调用 saveCookieAsync，会话 Cookie 也不会写入磁盘。
+> saveCookieAsync用于强制将需要持久化的Cookie写入磁盘。PC/2-in-1和平板设备上会话Cookie不会被持久化，即使调用saveCookieAsync，会话Cookie也不会写入磁盘。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -848,7 +848,7 @@ WebCookieManager.setAcceptThirdPartyCookieEnabled(true)
 public class WebCustomScheme {}
 ```
 
-**功能：** 自定义协议的配置选项，用于 customizeSchemes 接口。
+**功能：** 自定义协议的配置选项，用于customizeSchemes接口。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -860,7 +860,7 @@ public class WebCustomScheme {}
 public mut prop isCodeCacheSupported: ?Bool
 ```
 
-**功能：** 设置该选项的自定义协议下的 JavaScript 资源是否支持生成代码缓存。true 表示支持生成代码缓存，false 表示不支持。
+**功能：** 设置该选项的自定义协议下的JavaScript资源是否支持生成代码缓存。true表示支持生成代码缓存，false表示不支持。
 
 默认值：false。
 
@@ -878,7 +878,7 @@ public mut prop isCodeCacheSupported: ?Bool
 public mut prop isSupportCORS: Bool
 ```
 
-**功能：** 是否支持跨域资源访问（CORS）。true 表示支持，false 表示不支持。
+**功能：** 是否支持跨域资源访问（CORS）。true表示支持，false表示不支持。
 
 默认值：true。
 
@@ -896,7 +896,7 @@ public mut prop isSupportCORS: Bool
 public mut prop isSupportFetch: Bool
 ```
 
-**功能：** 是否支持抓取请求。true 表示支持，false 表示不支持。
+**功能：** 是否支持抓取请求。true表示支持，false表示不支持。
 
 默认值：true。
 
@@ -914,7 +914,7 @@ public mut prop isSupportFetch: Bool
 public mut prop schemeName: String
 ```
 
-**功能：** 自定义协议名。最大长度为 32，仅支持小写字母、数字、'.'、'+' 和 '-'，且必须以字母开头。不满足上述限制时，自定义协议配置不生效。
+**功能：** 自定义协议名。最大长度为32，仅支持小写字母、数字、'.'、'+' 和 '-'，且必须以字母开头。不满足上述限制时，自定义协议配置不生效。
 
 **类型：** String
 
@@ -930,7 +930,7 @@ public mut prop schemeName: String
 public init(schemeName: String, isSupportCORS: Bool, isSupportFetch: Bool)
 ```
 
-**功能：** 创建一个 WebCustomScheme 对象，并使用指定的协议名初始化。
+**功能：** 创建一个WebCustomScheme对象，并使用指定的协议名初始化。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1032,11 +1032,11 @@ public init(headerKey: String, headerValue: String)
 public class WebStorage {}
 ```
 
-**功能：** 提供 Web SQL 数据库和 HTML5 Web Storage API 的管理能力。一个应用中的所有 Web 组件共享一个 WebStorage 对象。
+**功能：** 提供Web SQL数据库和HTML5 Web Storage API的管理能力。一个应用中的所有Web组件共享一个WebStorage对象。
 
 > **说明：**
 >
-> 调用 WebStorage 中的接口前，需要先加载 Web 组件。
+> 调用WebStorage中的接口前，需要先加载Web组件。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1048,7 +1048,7 @@ public class WebStorage {}
 public static func deleteAllData(incognito!: ?Bool = false): Unit
 ```
 
-**功能：** 删除 JavaScript 存储 API 使用的所有存储数据，包括 Web SQL 数据库和 HTML5 支持的 Web 存储 API。
+**功能：** 删除JavaScript存储API使用的所有存储数据，包括Web SQL数据库和HTML5支持的Web存储API。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1129,7 +1129,7 @@ public class WebviewController {
 public init(webTag!: ?String = None)
 ```
 
-**功能：** 用于创建 WebviewController 对象的构造函数。
+**功能：** 用于创建WebviewController对象的构造函数。
 
 > **说明：**
 >
@@ -1303,9 +1303,9 @@ public func accessBackward(): Bool
 
 > **说明：**
 >
-> - 在 Web 组件首次加载过程中调用[setCustomUserAgent](#func-setcustomuseragentstring)，可能会导致在当前存在多个历史节点的情况下，获取的 accessBackward 实际为 false，即没有后退节点。建议先调用 setCustomUserAgent 方法设置 UserAgent，再通过 loadUrl 加载具体页面。
+> - 在Web组件首次加载过程中调用[setCustomUserAgent](#func-setcustomuseragentstring)，可能会导致在当前存在多个历史节点的情况下，获取的accessBackward实际为false，即没有后退节点。建议先调用setCustomUserAgent方法设置UserAgent，再通过loadUrl加载具体页面。
 >
-> - 该现象是由于在 Web 组件首次加载时，调用 setCustomUserAgent 会导致组件重新加载并保持初始历史节点的状态。随后新增的节点将替换初始历史节点，不会生成新的历史节点，导致 accessBackward 为 false。
+> - 该现象是由于在Web组件首次加载时，调用setCustomUserAgent会导致组件重新加载并保持初始历史节点的状态。随后新增的节点将替换初始历史节点，不会生成新的历史节点，导致accessBackward为false。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1744,7 +1744,7 @@ class WebView {
 public static func customizeSchemes(schemes: Array<WebCustomScheme>): Unit
 ```
 
-**功能：** 向 Web 内核注册自定义协议的跨域请求和抓取请求权限。当 Web 发起自定义协议的跨域抓取时，抓取请求可被 [onInterceptRequest](../arkui-cj/cj-web-web.md) 事件拦截，开发者可进一步处理该请求。建议在任何 Web 组件初始化之前调用该接口。
+**功能：** 向Web内核注册自定义协议的跨域请求和抓取请求权限。当Web发起自定义协议的跨域抓取时，抓取请求可被[onInterceptRequest](../arkui-cj/cj-web-web.md)事件拦截，开发者可进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1820,7 +1820,7 @@ class WebView {
 public func deleteJavaScriptRegister(name: String): Unit
 ```
 
-**功能：** 删除通过 registerJavaScriptProxy 或 javaScriptProxy 注册的指定 JavaScript 对象。删除后，需重新加载页面才能生效。
+**功能：** 删除通过registerJavaScriptProxy或javaScriptProxy注册的指定JavaScript对象。删除后，需重新加载页面才能生效。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2612,7 +2612,7 @@ class WebView {
 public func getWebId(): Int32
 ```
 
-**功能：** 获取 Web 组件的索引值，用于管理多个 Web 组件。
+**功能：** 获取Web组件的索引值，用于管理多个Web组件。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2689,13 +2689,13 @@ class WebView {
 public static func initializeWebEngine(): Unit
 ```
 
-**功能：** 提前初始化 Web 引擎，加载 Web 引擎动态库并自动预连接历史记录中高频访问的网站，用于提升启动性能。
+**功能：** 提前初始化Web引擎，加载Web引擎动态库并自动预连接历史记录中高频访问的网站，用于提升启动性能。
 
 > **说明：**
 >
-> initializeWebEngine 不能在异步线程调用，否则会导致系统崩溃。
+> initializeWebEngine不能在异步线程调用，否则会导致系统崩溃。
 >
-> initializeWebEngine 全局生效，在一个应用生命周期内只需调用一次。
+> initializeWebEngine全局生效，在一个应用生命周期内只需调用一次。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2865,9 +2865,9 @@ class WebView {
 public func onActive(): Unit
 ```
 
-**功能：** 通知 Web 组件进入激活状态。应用处于激活前台状态时可与用户交互，并持续保持该状态直到因某些事件（例如来电或屏幕熄灭）导致焦点离开。
+**功能：** 通知Web组件进入激活状态。应用处于激活前台状态时可与用户交互，并持续保持该状态直到因某些事件（例如来电或屏幕熄灭）导致焦点离开。
 
-如果页面之前处于未激活状态，H5 页面中通过 document.addEventListener ('visibilitychange',...) 注册的事件监听器将被触发，document.visibilityState 由 "hidden" 变为 "visible"。
+如果页面之前处于未激活状态，H5页面中通过document.addEventListener ('visibilitychange',...) 注册的事件监听器将被触发，document.visibilityState由 "hidden" 变为 "visible"。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2936,9 +2936,9 @@ class WebView {
 public func onInactive(): Unit
 ```
 
-**功能：** 通知 Web 组件进入未激活状态。开发者可实现应用失去焦点后需要执行的行为。
+**功能：** 通知Web组件进入未激活状态。开发者可实现应用失去焦点后需要执行的行为。
 
-调用该接口时，动画、地理位置等可安全暂停的内容会尽可能暂停，但 JavaScript 不会暂停。如需全局暂停 JavaScript，使用 pauseAllTimers；如需重新激活 Web 组件，使用 onActive。
+调用该接口时，动画、地理位置等可安全暂停的内容会尽可能暂停，但JavaScript不会暂停。如需全局暂停JavaScript，使用pauseAllTimers；如需重新激活Web组件，使用onActive。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -3389,21 +3389,21 @@ public func loadData(data: String, mimeType: String, encoding: String, baseUrl!:
 
 **功能：** 加载指定数据。
 
-当 baseUrl 和 historyUrl 均为空时：
+当baseUrl和historyUrl均为空时：
 
-如果 encoding 不为 base64（包括空值），安全 URL 字符范围内的八位字节使用 ASCII 编码，安全 URL 字符范围外的八位字节使用 URL 的标准 %xx 十六进制编码。
+如果encoding不为base64（包括空值），安全URL字符范围内的八位字节使用ASCII编码，安全URL字符范围外的八位字节使用URL的标准%xx十六进制编码。
 
-data 必须使用 base64 或 URL 编码，否则内容中的哈希符（#）必须编码为 %23。否则，哈希符（#）会被视为内容结束符，其余文本会被用作文档片段标识符。
+data必须使用base64或URL编码，否则内容中的哈希符（#）必须编码为%23。否则，哈希符（#）会被视为内容结束符，其余文本会被用作文档片段标识符。
 
 > **说明：**
 >
-> - 加载本地图片时，可以为 baseUrl 或 historyUrl 赋空格。
+> - 加载本地图片时，可以为baseUrl或historyUrl赋空格。
 >
-> - 加载本地图片场景下，baseUrl 和 historyUrl 不能同时为空，否则图片无法加载。
+> - 加载本地图片场景下，baseUrl和historyUrl不能同时为空，否则图片无法加载。
 >
-> - 如果 HTML 富文本中包含哈希符（#）等特殊字符，建议将 baseUrl 和 historyUrl 赋值为空格。
+> - 如果HTML富文本中包含哈希符（#）等特殊字符，建议将baseUrl和historyUrl赋值为空格。
 >
-> - 加载文本时，需要设置 `<meta name="viewport" content="width=device-width, initial-scale=1.0" charset="utf-8">` 以避免字体大小不一致。
+> - 加载文本时，需要设置`<meta name="viewport" content="width=device-width, initial-scale=1.0" charset="utf-8">`以避免字体大小不一致。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -3787,9 +3787,9 @@ class WebView {
 public static func setRenderProcessMode(mode: RenderProcessMode): Unit
 ```
 
-**功能：** 设置 ArkWeb 渲染子进程模式。开发者可根据应用对内存占用和渲染进程隔离的要求选择合适的模式。
+**功能：** 设置ArkWeb渲染子进程模式。开发者可根据应用对内存占用和渲染进程隔离的要求选择合适的模式。
 
-枚举值 Single 表示单渲染子进程模式，Multiple 表示多渲染子进程模式。默认情况下，手机使用单渲染子进程模式，平板和 PC/2-in-1 设备使用多渲染子进程模式。如果传入 RenderProcessMode 枚举值之外的无效值，默认使用多渲染子进程模式。
+枚举值Single表示单渲染子进程模式，Multiple表示多渲染子进程模式。默认情况下，手机使用单渲染子进程模式，平板和PC/2-in-1设备使用多渲染子进程模式。如果传入RenderProcessMode枚举值之外的无效值，默认使用多渲染子进程模式。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4370,13 +4370,13 @@ class WebView {
 public func runJavaScriptExt(script: ScriptValueType, callback: AsyncCallback<JsMessageExt>): Unit
 ```
 
-**功能：** 执行 JavaScript 脚本，并通过异步回调返回执行结果。runJavaScriptExt 需在 loadUrl 执行完成后调用，例如在 onPageEnd 中调用。
+**功能：** 执行JavaScript脚本，并通过异步回调返回执行结果。runJavaScriptExt需在loadUrl执行完成后调用，例如在onPageEnd中调用。
 
-与 runJavaScript 不同，runJavaScriptExt 支持更丰富的返回值类型，开发者可通过返回的 JsMessageExt 对象按类型获取结果。
+与runJavaScript不同，runJavaScriptExt支持更丰富的返回值类型，开发者可通过返回的JsMessageExt对象按类型获取结果。
 
 > **说明：**
 >
-> 前端页面传递给应用侧的字符串类型数据会被视为 JSON 格式的数据，需要使用 JSON.parse 反序列化。
+> 前端页面传递给应用侧的字符串类型数据会被视为JSON格式的数据，需要使用JSON.parse反序列化。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4817,7 +4817,7 @@ public enum RenderProcessMode <: Equatable<RenderProcessMode> & ToString {
 }
 ```
 
-**功能：** ArkWeb 渲染子进程模式的类型。开发者可根据应用对内存占用和渲染进程隔离的要求选择合适的模式。
+**功能：** ArkWeb渲染子进程模式的类型。开发者可根据应用对内存占用和渲染进程隔离的要求选择合适的模式。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4834,7 +4834,7 @@ public enum RenderProcessMode <: Equatable<RenderProcessMode> & ToString {
 Single
 ```
 
-**功能：** ArkWeb 单渲染子进程模式。该模式下，多个 Web 组件共享一个渲染子进程。
+**功能：** ArkWeb单渲染子进程模式。该模式下，多个Web组件共享一个渲染子进程。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4846,7 +4846,7 @@ Single
 Multiple
 ```
 
-**功能：** ArkWeb 多渲染子进程模式。该模式下，每个 Web 组件拥有独立的渲染子进程。
+**功能：** ArkWeb多渲染子进程模式。该模式下，每个Web组件拥有独立的渲染子进程。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4928,7 +4928,7 @@ public enum ScriptValueType <: Equatable<ScriptValueType> & ToString {
 }
 ```
 
-**功能：** runJavaScriptExt 接口的脚本类型，待执行的 JavaScript 脚本支持以字符串或字节数组传入。
+**功能：** runJavaScriptExt接口的脚本类型，待执行的JavaScript脚本支持以字符串或字节数组传入。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4945,7 +4945,7 @@ public enum ScriptValueType <: Equatable<ScriptValueType> & ToString {
 StringValue(String)
 ```
 
-**功能：** 以字符串形式传入 JavaScript 脚本。
+**功能：** 以字符串形式传入JavaScript脚本。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4957,7 +4957,7 @@ StringValue(String)
 ArrayBufferValue(ArrayBuffer)
 ```
 
-**功能：** 以[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)字节数组形式传入 JavaScript 脚本。
+**功能：** 以[ArrayBuffer](../arkinterop/cj-api-array_buffer.md#class-arraybuffer)字节数组形式传入JavaScript脚本。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -5038,7 +5038,7 @@ public enum ScrollType <: Equatable<ScrollType> & ToString {
 }
 ```
 
-**功能：** setScrollable 接口的滚动类型。
+**功能：** setScrollable接口的滚动类型。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

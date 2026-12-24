@@ -364,7 +364,7 @@ public var switching: ?ResourceStr
 public init(shown!: ?ResourceStr, hidden!: ?ResourceStr, switching!: ?ResourceStr = None)
 ```
 
-**功能：** 构造 ButtonIconOptions对象。
+**功能：** 构造ButtonIconOptions对象。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

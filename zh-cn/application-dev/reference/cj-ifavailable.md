@@ -8,9 +8,9 @@
 
 ## 概述
 
-通常，开发者需要对一些 API 进行标签化，使得这些 API 能够根据标签被限定在源码的不同位置使用。全局标签会从 DevEco Studio 创建的仓颉工程中获取，例如：创建的工程为 6.0.2，那么它的全局 API level 为 22。 标签化的 API 需要满足全局的标签配置才能够被合法使用。
+通常，开发者需要对一些API进行标签化，使得这些API能够根据标签被限定在源码的不同位置使用。全局标签会从DevEco Studio创建的仓颉工程中获取，例如：创建的工程为6.0.2，那么它的全局API level为22。 标签化的API需要满足全局的标签配置才能够被合法使用。
 
-为了做到 API 标签化管控，仓颉语言引入了 `@IfAvailable` 宏表达式。它可以基于全局的标签设置，提供更精细的标签化 API 的使用管控。`@IfAvailable` 需要与自定义注解 `APILevel` 配合使用，本章将介绍 `@IfAvailable` 的功能及使用方法。
+为了做到API标签化管控，仓颉语言引入了`@IfAvailable`宏表达式。它可以基于全局的标签设置，提供更精细的标签化API的使用管控。`@IfAvailable`需要与自定义注解`APILevel`配合使用，本章将介绍`@IfAvailable`的功能及使用方法。
 
 ## `@IfAvailable` 的语法
 
@@ -22,26 +22,26 @@
 
 其中：
 
-- `<label>` 为自定义注解 `APILevel` 的参数名称；
-- `<value>` 为该注解类型的参数，仅支持字面量表达式；
-- `<label>: <value>` 构成了 `@IfAvailable` 的条件；
-- `<lambda1>` 和 `<lambda2>` 需满足 Lambda 表达式的语法，且被限定为无形参的形式，`<lambda1>` 和 `<lambda2>` 的返回类型由编译器推断为 `Unit`。
+- `<label>`为自定义注解`APILevel`的参数名称；
+- `<value>`为该注解类型的参数，仅支持字面量表达式；
+- `<label>: <value>`构成了`@IfAvailable`的条件；
+- `<lambda1>`和`<lambda2>`需满足Lambda表达式的语法，且被限定为无形参的形式，`<lambda1>`和`<lambda2>`的返回类型由编译器推断为`Unit`。
 
 ## `@IfAvailable` 的语义
 
-若 `@IfAvailable` 的条件在运行态是成立的，则 `<lambda1>` 的函数体会被执行，否则 `<lambda2>` 的函数体会被执行。`<lambda1>` 中所有调用的符号将被标记为弱符号，不要求编译链接时一定能够找到。
+若`@IfAvailable`的条件在运行态是成立的，则`<lambda1>`的函数体会被执行，否则`<lambda2>`的函数体会被执行。`<lambda1>`中所有调用的符号将被标记为弱符号，不要求编译链接时一定能够找到。
 
-在一个仓颉工程中，使用 `@IfAvailable` 表达式时需要根据检查类型手动导入依赖包：`level` 检查依赖 `kit.BasicServicesKit`，`syscap` 检查依赖 `kit.ArkUI`。
+在一个仓颉工程中，使用`@IfAvailable`表达式时需要根据检查类型手动导入依赖包：`level`检查依赖`kit.BasicServicesKit`，`syscap`检查依赖`kit.ArkUI`。
 
 ### `level` 检查
 
-`@IfAvailable` 宏表达式中，指定 `<label>` 为 `level` 时，该项检查生效。
+`@IfAvailable`宏表达式中，指定`<label>`为`level`时，该项检查生效。
 
-在任何作用域中，不允许调用比当前作用域更高 Level 的 API。即 `<lambda1>` 中不得调用高于 `level: <value>` 中 `<value>` 指定的值，在 `<lambda2>` 中不得调用高于当前工程的 Level 等级。
+在任何作用域中，不允许调用比当前作用域更高Level的API。即`<lambda1>`中不得调用高于`level: <value>`中`<value>`指定的值，在`<lambda2>`中不得调用高于当前工程的Level等级。
 
 ### `syscap` 检查
 
-`@IfAvailable` 宏表达式中，指定 `<label>` 为 `syscap` 时，该项检查生效。
+`@IfAvailable`宏表达式中，指定`<label>`为`syscap`时，该项检查生效。
 
 > **说明：**
 >
@@ -50,17 +50,17 @@
 
 **检查规则：**
 
-- 当调用的 API 满足**交集**时，不报错；
-- 当调用 API 不满足**交集**，但满足**并集**时，编译告警；
-- 当调用 API 既不满足**交集**，也不满足**并集**时，编译报错。
+- 当调用的API满足**交集**时，不报错；
+- 当调用API不满足**交集**，但满足**并集**时，编译告警；
+- 当调用API既不满足**交集**，也不满足**并集**时，编译报错。
 
-在任何作用域中，不允许调用任何设备中都不支持的 API，允许调用 SysCap 在**交集**与**并集**中的 API。`@IfAvailable` 可以为**交集**与**并集**增加能力，即 `<lambda1>` 中可以调用 `syscap: <value>` 中 `<value>` 指定的 SysCap API，在 `<lambda2>` 中则不允许。
+在任何作用域中，不允许调用任何设备中都不支持的API，允许调用SysCap在**交集**与**并集**中的API。`@IfAvailable`可以为**交集**与**并集**增加能力，即`<lambda1>`中可以调用`syscap: <value>`中`<value>`指定的SysCap API，在`<lambda2>`中则不允许。
 
 ## `@IfAvailable` 使用示例
 
 ### 使用 `IfAvailable` 控制 `APILevel`
 
-前置依赖，提供不同标签的 API：
+前置依赖，提供不同标签的API：
 
 <!-- compile -pkg0 -->
 
@@ -86,11 +86,11 @@ public func f26() {
 }
 ```
 
-假设 `ohos.sample` 为 sdk 提供的包，用户使用 DevEco Studio 仓颉项目工程时可以选择所需的 APILevel 等级，以 compatibleSDKVersion 为 23 的工程为例：
+假设`ohos.sample`为sdk提供的包，用户使用DevEco Studio仓颉项目工程时可以选择所需的APILevel等级，以compatibleSDKVersion为23的工程为例：
 
 ![image-Create-Project-With-Level](./figures/image-Create-Project-With-Level.png)
 
-使用 `@IfAvailable` 时，`<label>: <value>` 为 `level: xx`，`xx` 可以是整数字面量（如 `24`）或三段字符串字面量（如 `"26.0.0"`）。
+使用`@IfAvailable`时，`<label>: <value>`为`level: xx`，`xx`可以是整数字面量（如`24`）或三段字符串字面量（如`"26.0.0"`）。
 
 <!-- compile -pkg0 -->
 
@@ -141,7 +141,7 @@ func demo() {
 
 ### 使用 `IfAvailable` 控制 `syscap`
 
-前置依赖，提供不同标签 `syscap` 的 API：
+前置依赖，提供不同标签`syscap`的API：
 
 <!-- compile -pkg1 -->
 
@@ -172,11 +172,11 @@ public func f4() {
 }
 ```
 
-DevEco Studio 默认读取所有设备支持的 SystemCapability，用于检查作用域中是否允许使用带有标签的 API。
+DevEco Studio默认读取所有设备支持的SystemCapability，用于检查作用域中是否允许使用带有标签的API。
 
-假设 `ohos.sample` 为 sdk，此时设备1的 syscap 为 `["SystemCapability.A", "SystemCapability.B"]`，设备2的 syscap 为 `["SystemCapability.B", "SystemCapability.C"]`
+假设`ohos.sample`为sdk，此时设备1的syscap为`["SystemCapability.A", "SystemCapability.B"]`，设备2的syscap为`["SystemCapability.B", "SystemCapability.C"]`
 
-使用 `@IfAvailable` 时，`<label>: <value>` 为 `syscap: "SystemCapability.xx"`，`"SystemCapability.xx"` 为字符串字面量。
+使用`@IfAvailable`时，`<label>: <value>`为`syscap: "SystemCapability.xx"`，`"SystemCapability.xx"`为字符串字面量。
 
 <!-- compile -pkg1 -->
 

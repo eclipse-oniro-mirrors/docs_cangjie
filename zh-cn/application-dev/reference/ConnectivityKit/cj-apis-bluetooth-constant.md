@@ -26,7 +26,7 @@ public enum ProfileConnectionState <: Equatable<ProfileConnectionState> & ToStri
 }
 ```
 
-**功能：** 蓝牙设备的 profile 连接状态。
+**功能：** 蓝牙设备的profile连接状态。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -91,7 +91,7 @@ StateDisconnecting
 public operator func !=(other: ProfileConnectionState): Bool
 ```
 
-**功能：** 对蓝牙设备的 profile 连接状态判不等。
+**功能：** 对蓝牙设备的profile连接状态判不等。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -115,7 +115,7 @@ public operator func !=(other: ProfileConnectionState): Bool
 public operator func ==(other: ProfileConnectionState): Bool
 ```
 
-**功能：** 对蓝牙设备的 profile 连接状态进行判等。
+**功能：** 对蓝牙设备的profile连接状态进行判等。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -139,7 +139,7 @@ public operator func ==(other: ProfileConnectionState): Bool
 public func toString(): String
 ```
 
-**功能：** 返回蓝牙设备的 profile 连接状态的字符串表示。
+**功能：** 返回蓝牙设备的profile连接状态的字符串表示。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -163,7 +163,7 @@ public enum ProfileId <: Equatable<ProfileId> & ToString {
 }
 ```
 
-**功能：** 蓝牙 Profile 协议类型。
+**功能：** 蓝牙Profile协议类型。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 

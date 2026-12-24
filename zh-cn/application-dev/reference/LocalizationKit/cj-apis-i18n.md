@@ -868,7 +868,7 @@ Buddhist
 
 **功能：** 佛历。
 
-**系统能力：**  SystemCapability.Global.I18n
+**系统能力：** SystemCapability.Global.I18n
 
 **起始版本：** 22
 

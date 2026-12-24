@@ -6,7 +6,7 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-ArkTS 应用的开发语言包括 ArkTS、typescript、javascript，ArkTS 互操作库为仓颉语言提供与 ArkTS 语言进行互操作的能力。
+ArkTS应用的开发语言包括ArkTS、typescript、javascript，ArkTS互操作库为仓颉语言提供与ArkTS语言进行互操作的能力。
 
 ## 导入模块
 
@@ -14,7 +14,7 @@ ArkTS 应用的开发语言包括 ArkTS、typescript、javascript，ArkTS 互操
 import kit.CangjieKit.*
 ```
 
-本模块（ohos.ark_interop）的接口能力由 CangjieKit 封装提供，通过 `import kit.CangjieKit.*` 导入后使用。关于 Kit 导入的更多说明，请参考[接口使用说明](../cj-development-intro.md#接口使用说明)。
+本模块（ohos.ark_interop）的接口能力由CangjieKit封装提供，通过`import kit.CangjieKit.*`导入后使用。关于Kit导入的更多说明，请参考[接口使用说明](../cj-development-intro.md#接口使用说明)。
 
 ## interface JSInteropByte
 
@@ -75,7 +75,7 @@ public class MyCustomClass {
 static func fromJSValue(context: JSContext, input: JSValue): T
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的仓颉类型。
+**功能：** 将JSValue类型数据转换为相应的仓颉类型。
 
 **起始版本：** 22
 
@@ -137,7 +137,7 @@ sealed interface JSKeyable <: ToString & ToJSValue {
 }
 ```
 
-**功能：** 可用于作为 JSObject 键的接口。该接口为 String 类型实现了扩展方法。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 可用于作为JSObject键的接口。该接口为String类型实现了扩展方法。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -206,7 +206,7 @@ func toJSValue(context: JSContext): JSValue
 
 ## extend Int8 <: JSInteropType\<Int8>
 
-**功能：** 该接口可用为内置类型 Int8 实现扩展方法。
+**功能：** 该接口可用为内置类型Int8实现扩展方法。
 
 **起始版本：** 22
 
@@ -231,7 +231,7 @@ func int8Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Int8
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Int8 类型。
+**功能：** 将JSValue类型数据转换为相应的Int8类型。
 
 **起始版本：** 22
 
@@ -265,7 +265,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int8
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Int8 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Int8类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -281,7 +281,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Int8 类型数据转换为JSValue。
+**功能：** 将仓颉Int8类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -308,7 +308,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Int16 <: JSInteropType\<Int16>
 
-**功能：** 该接口可用为内置类型 Int16 实现扩展方法。
+**功能：** 该接口可用为内置类型Int16实现扩展方法。
 
 **起始版本：** 22
 
@@ -333,7 +333,7 @@ func int16Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Int16
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Int16 类型。
+**功能：** 将JSValue类型数据转换为相应的Int16类型。
 
 **起始版本：** 22
 
@@ -367,7 +367,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int16
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Int16 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Int16类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -383,7 +383,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Int16 类型数据转换为JSValue。
+**功能：** 将仓颉Int16类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -410,7 +410,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Int32 <: JSInteropType\<Int32>
 
-**功能：** 该接口可用为内置类型 Int32 实现扩展方法。
+**功能：** 该接口可用为内置类型Int32实现扩展方法。
 
 **起始版本：** 22
 
@@ -435,7 +435,7 @@ func int32Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Int32
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Int32 类型。
+**功能：** 将JSValue类型数据转换为相应的Int32类型。
 
 **起始版本：** 22
 
@@ -469,7 +469,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int32
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Int32 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Int32类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -485,7 +485,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Int32 类型数据转换为JSValue。
+**功能：** 将仓颉Int32类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -512,7 +512,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Int64 <: JSInteropType\<Int64>
 
-**功能：** 该接口可用为内置类型 Int64 实现扩展方法。
+**功能：** 该接口可用为内置类型Int64实现扩展方法。
 
 **起始版本：** 22
 
@@ -537,7 +537,7 @@ func int64Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Int64
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Int64 类型。
+**功能：** 将JSValue类型数据转换为相应的Int64类型。
 
 **起始版本：** 22
 
@@ -571,7 +571,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int64
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Int64 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Int64类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -587,7 +587,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Int64 类型数据转换为JSValue。
+**功能：** 将仓颉Int64类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -615,7 +615,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend UInt8 <: JSInteropType\<UInt8>
 
-**功能：** 该接口可用为内置类型 UInt8 实现扩展方法。
+**功能：** 该接口可用为内置类型UInt8实现扩展方法。
 
 **起始版本：** 22
 
@@ -640,7 +640,7 @@ func uint8Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): UInt8
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 UInt8 类型。
+**功能：** 将JSValue类型数据转换为相应的UInt8类型。
 
 **起始版本：** 22
 
@@ -674,7 +674,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt8
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 UInt8 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉UInt8类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -690,7 +690,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 UInt8 类型数据转换为JSValue。
+**功能：** 将仓颉UInt8类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -717,7 +717,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend UInt16 <: JSInteropType\<UInt16>
 
-**功能：** 该接口可用为内置类型 UInt16 实现扩展方法。
+**功能：** 该接口可用为内置类型UInt16实现扩展方法。
 
 **起始版本：** 22
 
@@ -742,7 +742,7 @@ func uint16Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): UInt16
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 UInt16 类型。
+**功能：** 将JSValue类型数据转换为相应的UInt16类型。
 
 **起始版本：** 22
 
@@ -776,7 +776,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt16
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 UInt16 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉UInt16类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -792,7 +792,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 UInt16 类型数据转换为JSValue。
+**功能：** 将仓颉UInt16类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -819,7 +819,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend UInt32 <: JSInteropType\<UInt32>
 
-**功能：** 该接口可用为内置类型 UInt32 实现扩展方法。
+**功能：** 该接口可用为内置类型UInt32实现扩展方法。
 
 **起始版本：** 22
 
@@ -844,7 +844,7 @@ func uint32Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): UInt32
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 UInt32 类型。
+**功能：** 将JSValue类型数据转换为相应的UInt32类型。
 
 **起始版本：** 22
 
@@ -878,7 +878,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt32
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 UInt32 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉UInt32类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -894,7 +894,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 UInt32 类型数据转换为JSValue。
+**功能：** 将仓颉UInt32类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -921,7 +921,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend UInt64 <: JSInteropType\<UInt64>
 
-**功能：** 该接口可用为内置类型 UInt64 实现扩展方法。
+**功能：** 该接口可用为内置类型UInt64实现扩展方法。
 
 **起始版本：** 22
 
@@ -946,7 +946,7 @@ func uint64Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): UInt64
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 UInt64 类型。
+**功能：** 将JSValue类型数据转换为相应的UInt64类型。
 
 **起始版本：** 22
 
@@ -980,7 +980,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt64
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 UInt64 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉UInt64类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -996,7 +996,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 UInt64 类型数据转换为JSValue。
+**功能：** 将仓颉UInt64类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1024,7 +1024,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Float16 <: JSInteropType\<Float16>
 
-**功能：** 该接口可用为内置类型 Float16 实现扩展方法。
+**功能：** 该接口可用为内置类型Float16实现扩展方法。
 
 **起始版本：** 22
 
@@ -1049,7 +1049,7 @@ func float16Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Float16
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Float16 类型。
+**功能：** 将JSValue类型数据转换为相应的Float16类型。
 
 **起始版本：** 22
 
@@ -1082,7 +1082,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Float16
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Float16 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Float16类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1098,7 +1098,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Float16 类型数据转换为JSValue。
+**功能：** 将仓颉Float16类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1125,7 +1125,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Float32 <: JSInteropType\<Float32>
 
-**功能：** 该接口可为内置类型 Float32 实现扩展方法。
+**功能：** 该接口可为内置类型Float32实现扩展方法。
 
 **起始版本：** 22
 
@@ -1150,7 +1150,7 @@ func float32Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Float32
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Float32 类型。
+**功能：** 将JSValue类型数据转换为相应的Float32类型。
 
 **起始版本：** 22
 
@@ -1183,7 +1183,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Float32
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Float32 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Float32类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1199,7 +1199,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Float32 类型数据转换为JSValue。
+**功能：** 将仓颉Float32类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1226,7 +1226,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Float64 <: JSInteropType\<Float64>
 
-**功能：** 该接口可为内置类型 Float64 实现扩展方法。
+**功能：** 该接口可为内置类型Float64实现扩展方法。
 
 **起始版本：** 22
 
@@ -1251,7 +1251,7 @@ func float64Translate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Float64
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Float64 类型。
+**功能：** 将JSValue类型数据转换为相应的Float64类型。
 
 **起始版本：** 22
 
@@ -1284,7 +1284,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Float64
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Float64 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Float64类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1300,7 +1300,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Float64 类型数据转换为JSValue。
+**功能：** 将仓颉Float64类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1327,7 +1327,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Bool <: JSInteropType\<Bool>
 
-**功能：** 该接口可用为内置类型 Bool 实现扩展方法。
+**功能：** 该接口可用为内置类型Bool实现扩展方法。
 
 **起始版本：** 22
 
@@ -1352,7 +1352,7 @@ func boolTranslate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Bool
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Bool 类型。
+**功能：** 将JSValue类型数据转换为相应的Bool类型。
 
 **起始版本：** 22
 
@@ -1385,7 +1385,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Bool
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Bool 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Bool类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1401,7 +1401,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Bool 类型数据转换为JSValue。
+**功能：** 将仓颉Bool类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1428,7 +1428,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend String <: JSInteropType\<String>
 
-**功能：** 该接口可用为内置类型 String 实现扩展方法。
+**功能：** 该接口可用为内置类型String实现扩展方法。
 
 **起始版本：** 22
 
@@ -1453,7 +1453,7 @@ func stringTranslate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): String
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 String 类型。
+**功能：** 将JSValue类型数据转换为相应的String类型。
 
 **起始版本：** 22
 
@@ -1486,7 +1486,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): String
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 String 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉String类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1498,7 +1498,7 @@ public static func toArktsType(): String
 
 ## extend String <: JSKeyable
 
-**功能：** 该接口可用为内置类型 String 实现扩展方法。
+**功能：** 该接口可用为内置类型String实现扩展方法。
 
 **起始版本：** 22
 
@@ -1523,7 +1523,7 @@ func stringTranslate(context: JSContext): Unit {
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 String 类型数据转换为JSValue。
+**功能：** 将仓颉String类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1551,7 +1551,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend Unit <: JSInteropType\<Unit>
 
-**功能：** 该接口可用为内置类型 Unit 实现扩展方法。
+**功能：** 该接口可用为内置类型Unit实现扩展方法。
 
 **起始版本：** 22
 
@@ -1574,7 +1574,7 @@ func unitTranslate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, _: JSValue): Unit
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Bool 类型。
+**功能：** 将JSValue类型数据转换为相应的Bool类型。
 
 **起始版本：** 22
 
@@ -1591,7 +1591,7 @@ public static func fromJSValue(_: JSContext, _: JSValue): Unit
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Unit 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Unit类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1607,7 +1607,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Unit 类型数据转换为JSValue。
+**功能：** 将仓颉Unit类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1634,7 +1634,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend\<T> Option\<T> <: JSInteropType<Option\<T>> where T <: JSInteropType\<T>
 
-**功能：** 该接口可用为类型 Option\<T> 实现扩展方法。
+**功能：** 该接口可用为类型Option\<T> 实现扩展方法。
 
 **起始版本：** 22
 
@@ -1661,7 +1661,7 @@ func optionTranslate(context: JSContext): Unit {
 public static func fromJSValue(context: JSContext, input: JSValue): Option<T>
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Option\<T> 类型。
+**功能：** 将JSValue类型数据转换为相应的Option\<T> 类型。
 
 **起始版本：** 22
 
@@ -1693,7 +1693,7 @@ public static func fromJSValue(context: JSContext, input: JSValue): Option<T>
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Option\<T> 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Option\<T> 类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1709,7 +1709,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Option\<T> 类型数据转换为JSValue。
+**功能：** 将仓颉Option\<T> 类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1736,7 +1736,7 @@ public func toJSValue(context: JSContext): JSValue
 
 ## extend\<T> Array\<T> <: JSInteropType<Array\<T>> where T <: JSInteropByte
 
-**功能：** 该接口可用为类型 Array\<T> 实现扩展方法。
+**功能：** 该接口可用为类型Array\<T> 实现扩展方法。
 
 **起始版本：** 22
 
@@ -1761,7 +1761,7 @@ func arrayTranslate(context: JSContext): Unit {
 public static func fromJSValue(_: JSContext, input: JSValue): Array<T>
 ```
 
-**功能：** 将 JSValue 类型数据转换为相应的 Array\<T> 类型。
+**功能：** 将JSValue类型数据转换为相应的Array\<T> 类型。
 
 **起始版本：** 22
 
@@ -1795,7 +1795,7 @@ public static func fromJSValue(_: JSContext, input: JSValue): Array<T>
 public static func toArktsType(): String
 ```
 
-**功能：** 获取仓颉 Array\<T> 类型对应的ArkTS类型名称。
+**功能：** 获取仓颉Array\<T> 类型对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -1811,7 +1811,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将仓颉 Array\<T> 类型数据转换为JSValue。
+**功能：** 将仓颉Array\<T> 类型数据转换为JSValue。
 
 **起始版本：** 22
 
@@ -1880,7 +1880,7 @@ public prop size: Int64
 public operator func [](index: Int64): JSValue
 ```
 
-**功能：** 从 ArkTS 数组读取一个元素。
+**功能：** 从ArkTS数组读取一个元素。
 
 **起始版本：** 22
 
@@ -1925,7 +1925,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public operator func [](index: Int64, value!: JSValue): Unit
 ```
 
-**功能：** 往 ArkTS 数组写入一个元素。
+**功能：** 往ArkTS数组写入一个元素。
 
 **起始版本：** 22
 
@@ -1966,7 +1966,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public operator func [](index: Int64, value!: JSHeapObject): Unit
 ```
 
-**功能：** 往 ArkTS 数组写入一个元素。
+**功能：** 往ArkTS数组写入一个元素。
 
 **起始版本：** 22
 
@@ -2007,7 +2007,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public class JSArrayBuffer <: JSHeapObject {}
 ```
 
-**功能：** JSArrayBuffer 对象用来表示通用的原始二进制数据缓冲区。通过创建 JS ArrayBuffer 对象，可以获取对象字节长度，转换为仓颉数组。
+**功能：** JSArrayBuffer对象用来表示通用的原始二进制数据缓冲区。通过创建JS ArrayBuffer对象，可以获取对象字节长度，转换为仓颉数组。
 
 **起始版本：** 22
 
@@ -2021,7 +2021,7 @@ public class JSArrayBuffer <: JSHeapObject {}
 public prop byteLength: Int32
 ```
 
-**功能：** ArrayBuffer 的字节数。
+**功能：** ArrayBuffer的字节数。
 
 **起始版本：** 22
 
@@ -2099,7 +2099,7 @@ func readBufferBytes(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toArrayBufferJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 ArrayBuffer 的 JSValue。
+**功能：** 返回ArkTS的ArrayBuffer的JSValue。
 
 **起始版本：** 22
 
@@ -2139,7 +2139,7 @@ func getArrayBufferJSValue(context: JSContext): JSValue {
 public func toFloat32Array(): Array<Float32>
 ```
 
-**功能：** 转换为仓颉数组 Array\<Float32>。
+**功能：** 转换为仓颉数组Array\<Float32>。
 
 **起始版本：** 22
 
@@ -2180,7 +2180,7 @@ func createFloat32Array(context: JSContext): Unit {
 public func toFloat32ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Float32Array 的 JSValue。
+**功能：** 返回ArkTS的Float32Array的JSValue。
 
 **起始版本：** 22
 
@@ -2221,7 +2221,7 @@ func convertToFloat32Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toFloat64Array(): Array<Float64>
 ```
 
-**功能：** 转换为仓颉数组 Array\<Float64>。
+**功能：** 转换为仓颉数组Array\<Float64>。
 
 **起始版本：** 22
 
@@ -2262,7 +2262,7 @@ func convertToFloat64Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toFloat64ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Float64Array 的 JSValue。
+**功能：** 返回ArkTS的Float64Array的JSValue。
 
 **起始版本：** 22
 
@@ -2301,7 +2301,7 @@ func getFloat64ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt16Array(): Array<Int16>
 ```
 
-**功能：** 转换为仓颉数组 Array\<Int16>。
+**功能：** 转换为仓颉数组Array\<Int16>。
 
 **起始版本：** 22
 
@@ -2342,7 +2342,7 @@ func convertToInt16Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt16ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Int16Array 的 JSValue。
+**功能：** 返回ArkTS的Int16Array的JSValue。
 
 **起始版本：** 22
 
@@ -2381,7 +2381,7 @@ func getInt16ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt32Array(): Array<Int32>
 ```
 
-**功能：** 转换为仓颉数组 Array\<Int32>。
+**功能：** 转换为仓颉数组Array\<Int32>。
 
 **起始版本：** 22
 
@@ -2422,7 +2422,7 @@ func convertToInt32Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt32ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Int32Array 的 JSValue。
+**功能：** 返回ArkTS的Int32Array的JSValue。
 
 **起始版本：** 22
 
@@ -2461,7 +2461,7 @@ func getInt32ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt64Array(): Array<Int64>
 ```
 
-**功能：** 转换为仓颉数组 Array\<Int64>。
+**功能：** 转换为仓颉数组Array\<Int64>。
 
 **起始版本：** 22
 
@@ -2502,7 +2502,7 @@ func convertToInt64Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt64ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 BigInt64Array 的 JSValue。
+**功能：** 返回ArkTS的BigInt64Array的JSValue。
 
 **起始版本：** 22
 
@@ -2541,7 +2541,7 @@ func getInt64ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt8Array(): Array<Int8>
 ```
 
-**功能：** 转换为仓颉数组 Array\<Int8>。
+**功能：** 转换为仓颉数组Array\<Int8>。
 
 **起始版本：** 22
 
@@ -2581,7 +2581,7 @@ func convertToInt8Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toInt8ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Int8Array 的 JSValue。
+**功能：** 返回ArkTS的Int8Array的JSValue。
 
 **起始版本：** 22
 
@@ -2620,7 +2620,7 @@ func getInt8ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt16Array(): Array<UInt16>
 ```
 
-**功能：** 转换为仓颉数组 Array\<UInt16>。
+**功能：** 转换为仓颉数组Array\<UInt16>。
 
 **起始版本：** 22
 
@@ -2661,7 +2661,7 @@ func convertToUInt16Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt16ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Uint16Array 的 JSValue。
+**功能：** 返回ArkTS的Uint16Array的JSValue。
 
 **起始版本：** 22
 
@@ -2700,7 +2700,7 @@ func getUInt16ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt32Array(): Array<UInt32>
 ```
 
-**功能：** 转换为仓颉数组 Array\<UInt32>。
+**功能：** 转换为仓颉数组Array\<UInt32>。
 
 **起始版本：** 22
 
@@ -2741,7 +2741,7 @@ func convertToUInt32Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt32ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Uint32Array 的 JSValue。
+**功能：** 返回ArkTS的Uint32Array的JSValue。
 
 **起始版本：** 22
 
@@ -2780,7 +2780,7 @@ func getUInt32ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt64Array(): Array<UInt64>
 ```
 
-**功能：** 转换为仓颉数组 Array\<UInt64>。
+**功能：** 转换为仓颉数组Array\<UInt64>。
 
 **起始版本：** 22
 
@@ -2821,7 +2821,7 @@ func convertToUInt64Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt64ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 BigUint64Array 的 JSValue。
+**功能：** 返回ArkTS的BigUint64Array的JSValue。
 
 **起始版本：** 22
 
@@ -2860,7 +2860,7 @@ func getUInt64ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt8Array(): Array<UInt8>
 ```
 
-**功能：** 转换为仓颉数组 Array\<UInt8>。
+**功能：** 转换为仓颉数组Array\<UInt8>。
 
 **起始版本：** 22
 
@@ -2900,7 +2900,7 @@ func convertToUInt8Array(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt8ArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Uint8Array 的 JSValue。
+**功能：** 返回ArkTS的Uint8Array的JSValue。
 
 **起始版本：** 22
 
@@ -2939,7 +2939,7 @@ func getUInt8ArrayJSValue(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUInt8ClampedArrayJSValue(): JSValue
 ```
 
-**功能：** 返回 ArkTS 的 Uint8ClampedArray 的 JSValue。
+**功能：** 返回ArkTS的Uint8ClampedArray的JSValue。
 
 **起始版本：** 22
 
@@ -2980,7 +2980,7 @@ public class JSArrayEx<T> <: JSInteropType<JSArrayEx<T>> where T <: JSInteropTyp
 }
 ```
 
-**功能：** 在声明式互操作宏中使用，对应ArkTS的 Array\<T> 类型。
+**功能：** 在声明式互操作宏中使用，对应ArkTS的Array\<T> 类型。
 
 **起始版本：** 22
 
@@ -3017,7 +3017,7 @@ public prop size: Int64
 public init(arr: Array<T>)
 ```
 
-**功能：** 给定 Array\<T>，构造对应的 JSArrayEx\<T> 实例。
+**功能：** 给定Array\<T>，构造对应的JSArrayEx\<T> 实例。
 
 **起始版本：** 22
 
@@ -3033,7 +3033,7 @@ public init(arr: Array<T>)
 public static func fromJSValue(context: JSContext, input: JSValue): JSArrayEx<T>
 ```
 
-**功能：** 从 JSValue 转换为 JSArrayEx。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 从JSValue转换为JSArrayEx。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -3082,7 +3082,7 @@ public static func toArktsType(): String
 public func clone(): JSArrayEx<T>
 ```
 
-**功能：** 克隆 JSArrayEx，将对 JSArrayEx 数据进行深拷贝。
+**功能：** 克隆JSArrayEx，将对JSArrayEx数据进行深拷贝。
 
 **起始版本：** 22
 
@@ -3126,7 +3126,7 @@ func cloneArrayEx(context: JSContext): JSValue {
 public func concat(other: JSArrayEx<T>): JSArrayEx<T>
 ```
 
-**功能：** 该函数将创建一个新的 JSArrayEx，内容是当前 JSArrayEx 后面串联 other 指向的 JSArrayEx。
+**功能：** 该函数将创建一个新的JSArrayEx，内容是当前JSArrayEx后面串联other指向的JSArrayEx。
 
 **起始版本：** 22
 
@@ -3178,7 +3178,7 @@ func concatArrayEx(context: JSContext): JSValue {
 public func get(index: Int64): Option<T>
 ```
 
-**功能：** 获取数组中下标 index 对应的元素。
+**功能：** 获取数组中下标index对应的元素。
 
 **起始版本：** 22
 
@@ -3275,7 +3275,7 @@ func checkArrayExEmpty(context: JSContext): JSValue {
 public func set(index: Int64, element: T): Unit
 ```
 
-**功能：** 修改数组中下标 index 对应的值。
+**功能：** 修改数组中下标index对应的值。
 
 **起始版本：** 22
 
@@ -3321,7 +3321,7 @@ func setElementInArrayEx(context: JSContext): JSValue {
 public func toArray(): Array<T>
 ```
 
-**功能：** 转换为 Array。
+**功能：** 转换为Array。
 
 **起始版本：** 22
 
@@ -3364,7 +3364,7 @@ func convertArrayExToArray(context: JSContext): JSValue {
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 转换为 JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 转换为JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -3396,7 +3396,7 @@ public func toJSValue(context: JSContext): JSValue
 public operator func [](index: Int64): T
 ```
 
-**功能：** 获取数组下标 index 对应的值。
+**功能：** 获取数组下标index对应的值。
 
 **起始版本：** 22
 
@@ -3446,7 +3446,7 @@ func getIndexOperator(context: JSContext): JSValue {
 public operator func [](index: Int64, value!: T): Unit
 ```
 
-**功能：** 修改数组中下标 index 对应的值。
+**功能：** 修改数组中下标index对应的值。
 
 **起始版本：** 22
 
@@ -3494,7 +3494,7 @@ public class JSBigInt <: JSHeapObject {}
 
 **起始版本：** 22
 
-**功能：** JSBigInt 对象用来表示 JS bigint 类型的安全引用。通过创建 JS bigint 对象，可以转换为仓颉 Int64，转换为仓颉 BigInt。
+**功能：** JSBigInt对象用来表示JS bigint类型的安全引用。通过创建JS bigint对象，可以转换为仓颉Int64，转换为仓颉BigInt。
 
 **父类型：**
 
@@ -3506,7 +3506,7 @@ public class JSBigInt <: JSHeapObject {}
 public func toBigInt(): BigInt
 ```
 
-**功能：** 转换为仓颉 BigInt。
+**功能：** 转换为仓颉BigInt。
 
 **起始版本：** 22
 
@@ -3558,7 +3558,7 @@ public class JSBoolean {}
 public func toBool(): Bool
 ```
 
-**功能：** 转换为仓颉 Bool。
+**功能：** 转换为仓颉Bool。
 
 **起始版本：** 22
 
@@ -3598,7 +3598,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toJSValue(): JSValue
 ```
 
-**功能：** 转换为 JSValue。
+**功能：** 转换为JSValue。
 
 **起始版本：** 22
 
@@ -3660,7 +3660,7 @@ public prop count: Int64
 public prop thisArg: JSValue
 ```
 
-**功能：** this 指针。
+**功能：** this指针。
 
 **起始版本：** 22
 
@@ -3786,7 +3786,7 @@ func accessClassPrototype(context: JSContext): JSValue {
 public func addAccessor(key: JSKeyable, getter!: ?JSFunction = None, setter!: ?JSFunction = None): Unit
 ```
 
-**功能：** 为当前 ArkTS 类定义一对 getter 和 setter。
+**功能：** 为当前ArkTS类定义一对getter和setter。
 
 **起始版本：** 22
 
@@ -3837,7 +3837,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func addAccessor(key: JSKeyable, getter!: ?JSLambda = None, setter!: ?JSLambda = None): Unit
 ```
 
-**功能：** 为当前 ArkTS 类定义一对 getter 和 setter。
+**功能：** 为当前ArkTS类定义一对getter和setter。
 
 **起始版本：** 22
 
@@ -3888,7 +3888,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func addMethod(key: JSKeyable, method: JSFunction): Unit
 ```
 
-**功能：** 为当前 ArkTS 类定义一个方法。
+**功能：** 为当前ArkTS类定义一个方法。
 
 **起始版本：** 22
 
@@ -3938,7 +3938,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func addMethod(key: JSKeyable, method: JSLambda): Unit
 ```
 
-**功能：** 为当前 ArkTS 类定义一个方法。
+**功能：** 为当前ArkTS类定义一个方法。
 
 **起始版本：** 22
 
@@ -3988,7 +3988,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func addProperty(key: JSKeyable, value: JSValue): Unit
 ```
 
-**功能：** 为目标 ArkTS 类新增一个数据成员，一般用于定义不可变属性。
+**功能：** 为目标ArkTS类新增一个数据成员，一般用于定义不可变属性。
 
 **起始版本：** 22
 
@@ -4035,7 +4035,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func new(): JSValue
 ```
 
-**功能：** 通过 ArkTS 类实例化一个新对象。
+**功能：** 通过ArkTS类实例化一个新对象。
 
 **起始版本：** 22
 
@@ -4077,7 +4077,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func new(arg: JSValue): JSValue
 ```
 
-**功能：** 通过 ArkTS 类实例化一个新对象。
+**功能：** 通过ArkTS类实例化一个新对象。
 
 **起始版本：** 22
 
@@ -4129,7 +4129,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func new(args: Array<JSValue>): JSValue
 ```
 
-**功能：** 通过 ArkTS 类实例化一个新对象。
+**功能：** 通过ArkTS类实例化一个新对象。
 
 **起始版本：** 22
 
@@ -4184,7 +4184,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public class JSContext {}
 ```
 
-**功能：** 一个单线程执行的 ArkTS 互操作上下文。
+**功能：** 一个单线程执行的ArkTS互操作上下文。
 
 JSContext和ArkTS运行时是一一对应的关系，其主要目标是创建JSValue和安全引用、管理ArkTS侧引用的仓颉对象的生命周期。
 
@@ -4198,7 +4198,7 @@ JSContext和ArkTS运行时是一一对应的关系，其主要目标是创建JSV
 public prop env: JSEnv
 ```
 
-**功能：** ArkTS 互操作上下文。
+**功能：** ArkTS互操作上下文。
 
 **起始版本：** 22
 
@@ -4236,7 +4236,7 @@ func accessContextEnv(context: JSContext): JSValue {
 public prop global: JSObject
 ```
 
-**功能：** js全局环境变量 globalThis。
+**功能：** js全局环境变量globalThis。
 
 **起始版本：** 22
 
@@ -4276,7 +4276,7 @@ func accessGlobalObject(context: JSContext): JSValue {
 public func newScope<T>(callback: () -> T): T
 ```
 
-**功能：** 创建一个 ArkTS handle scope。
+**功能：** 创建一个ArkTS handle scope。
 
 **起始版本：** 24
 
@@ -4328,7 +4328,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func array(arr: Array<JSValue>): JSArray
 ```
 
-**功能：** 创建一个 ArkTS 数组。
+**功能：** 创建一个ArkTS数组。
 
 **起始版本：** 22
 
@@ -4372,7 +4372,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func arrayBuffer(length: Int32): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4417,7 +4417,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func arrayBuffer(data: Array<Byte>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4462,7 +4462,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func arrayBuffer(data: Array<Int8>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4511,7 +4511,7 @@ func createArrayBufferFromInt8(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<Int16>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4560,7 +4560,7 @@ func createArrayBufferFromInt16(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<UInt16>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4609,7 +4609,7 @@ func createArrayBufferFromUInt16(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<UInt32>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4658,7 +4658,7 @@ func createArrayBufferFromUInt32(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<Int32>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4707,7 +4707,7 @@ func createArrayBufferFromInt32(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<Float32>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4756,7 +4756,7 @@ func createArrayBufferFromFloat32(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<Int64>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4805,7 +4805,7 @@ func createArrayBufferFromInt64(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<UInt64>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4854,7 +4854,7 @@ func createArrayBufferFromUInt64(context: JSContext): JSValue {
 public func arrayBuffer(data: Array<Float64>): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4903,7 +4903,7 @@ func createArrayBufferFromFloat64(context: JSContext): JSValue {
 public unsafe func arrayBuffer(rawData: CPointer<Byte>, length: Int32, finalizer: JSBufferFinalizer): JSArrayBuffer
 ```
 
-**功能：** 通过内存块创建一个 ArkTS ArrayBuffer。
+**功能：** 通过内存块创建一个ArkTS ArrayBuffer。
 
 **起始版本：** 22
 
@@ -4955,7 +4955,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func bigint(value: Int64): JSBigInt
 ```
 
-**功能：** 通过仓颉 BigInt 创建一个等值的 ArkTS bigint。
+**功能：** 通过仓颉BigInt创建一个等值的ArkTS bigint。
 
 **起始版本：** 22
 
@@ -4999,7 +4999,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func bigint(value: BigInt): JSBigInt
 ```
 
-**功能：** 通过仓颉 BigInt 创建一个等值的 ArkTS bigint。
+**功能：** 通过仓颉BigInt创建一个等值的ArkTS bigint。
 
 **起始版本：** 22
 
@@ -5044,7 +5044,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func boolean(value: Bool): JSBoolean
 ```
 
-**功能：** 创建一个 ArkTS boolean。
+**功能：** 创建一个ArkTS boolean。
 
 **起始版本：** 22
 
@@ -5087,7 +5087,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func clazz(ctor: JSLambda, superClass!: ?JSClass = None): JSClass
 ```
 
-**功能：** 创建一个 ArkTS 类。
+**功能：** 创建一个ArkTS类。
 
 **起始版本：** 22
 
@@ -5136,7 +5136,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func external(data: SharedObject): JSExternal
 ```
 
-**功能：** 创建一个 ArkTS 对仓颉对象的引用。
+**功能：** 创建一个ArkTS对仓颉对象的引用。
 
 **起始版本：** 22
 
@@ -5183,7 +5183,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func function(lambda: JSLambda): JSFunction
 ```
 
-**功能：** 创建一个 ArkTS 函数。
+**功能：** 创建一个ArkTS函数。
 
 **起始版本：** 22
 
@@ -5301,7 +5301,7 @@ func createObject(context: JSContext): JSObject {
 public func null(): JSNull
 ```
 
-**功能：** 创建一个 ArkTS null。
+**功能：** 创建一个ArkTS null。
 
 **起始版本：** 22
 
@@ -5338,7 +5338,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func number(value: Float64): JSNumber
 ```
 
-**功能：** 创建一个 ArkTS number。
+**功能：** 创建一个ArkTS number。
 
 **起始版本：** 22
 
@@ -5381,7 +5381,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func number(value: Int32): JSNumber
 ```
 
-**功能：** 创建一个 ArkTS number。
+**功能：** 创建一个ArkTS number。
 
 **起始版本：** 22
 
@@ -5424,7 +5424,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func object(): JSObject
 ```
 
-**功能：** 创建一个空的 ArkTS object 引用。
+**功能：** 创建一个空的ArkTS object引用。
 
 **起始版本：** 22
 
@@ -5462,7 +5462,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func postJSTask(callback: () -> Unit): Unit
 ```
 
-**功能：** 多线程工具：创建在 ArkTS 线程执行的任务。
+**功能：** 多线程工具：创建在ArkTS线程执行的任务。
 
 **起始版本：** 22
 
@@ -5495,7 +5495,7 @@ func createObject(context: JSContext, callback: (JSObject)->Unit): Unit {
 public func promiseCapability(): JSPromiseCapability
 ```
 
-**功能：** 创建一个 ArkTS Promise。
+**功能：** 创建一个ArkTS Promise。
 
 **起始版本：** 22
 
@@ -5590,7 +5590,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func requireSystemNativeModule(moduleName: String, prefix!: ?String = None): JSValue
 ```
 
-**功能：** 加载系统内置的 ArkTS napi 模块。
+**功能：** 加载系统内置的ArkTS napi模块。
 
 **起始版本：** 22
 
@@ -5635,7 +5635,7 @@ func doSth(context: JSContext): Unit {
 public func string(value: String): JSString
 ```
 
-**功能：** 创建一个 ArkTS string。
+**功能：** 创建一个ArkTS string。
 
 **起始版本：** 22
 
@@ -5679,7 +5679,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func string(value: Utf16String): JSString
 ```
 
-**功能：** 从 Utf16String 创建 JSString。
+**功能：** 从Utf16String创建JSString。
 
 **起始版本：** 22
 
@@ -5724,7 +5724,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func symbol(description!: String = ""): JSSymbol
 ```
 
-**功能：** 创建一个 ArkTS symbol 对象。
+**功能：** 创建一个ArkTS symbol对象。
 
 **起始版本：** 22
 
@@ -5769,7 +5769,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func undefined(): JSUndefined
 ```
 
-**功能：** 创建一个 ArkTS undefined。
+**功能：** 创建一个ArkTS undefined。
 
 **起始版本：** 22
 
@@ -5822,7 +5822,7 @@ JSExternal的目标是传递一个仓颉对象的强引用到ArkTS运行时，�
 public func cast<T>(): Option<T> where T <: SharedObject
 ```
 
-**功能：** 获取绑定的 SharedObject 对象并转换为 T 类型。
+**功能：** 获取绑定的SharedObject对象并转换为T类型。
 
 **起始版本：** 22
 
@@ -5869,7 +5869,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func getData(): SharedObject
 ```
 
-**功能：** 获取绑定的 SharedObject 对象。
+**功能：** 获取绑定的SharedObject对象。
 
 **起始版本：** 22
 
@@ -5917,7 +5917,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public class JSFunction <: JSHeapObject {}
 ```
 
-**功能：** 一个 ArkTS 函数的安全引用。
+**功能：** 一个ArkTS函数的安全引用。
 
 **起始版本：** 22
 
@@ -5931,7 +5931,7 @@ public class JSFunction <: JSHeapObject {}
 public func call(thisArg!: JSValue = context.undefined().toJSValue()): JSValue
 ```
 
-**功能：** 进行一次 ArkTS 函数调用（多个参数）。
+**功能：** 进行一次ArkTS函数调用（多个参数）。
 
 **起始版本：** 22
 
@@ -5975,7 +5975,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func call(arg: JSValue, thisArg!: JSValue = context.undefined().toJSValue()): JSValue
 ```
 
-**功能：** 进行一次 ArkTS 函数调用（多个参数）。
+**功能：** 进行一次ArkTS函数调用（多个参数）。
 
 **起始版本：** 22
 
@@ -6021,7 +6021,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func call(args: Array<JSValue>, thisArg!: JSValue = context.undefined().toJSValue()): JSValue
 ```
 
-**功能：** 进行一次 ArkTS 函数调用（多个参数）。
+**功能：** 进行一次ArkTS函数调用（多个参数）。
 
 **起始版本：** 22
 
@@ -6071,7 +6071,7 @@ public class JSHashMapEx<K, V> <: JSInteropType<JSHashMapEx<K, V>> where K <: JS
 }
 ```
 
-**功能：** 在声明式互操作宏中使用，对应ArkTS的 Map 类型。
+**功能：** 在声明式互操作宏中使用，对应ArkTS的Map类型。
 
 **起始版本：** 22
 
@@ -6108,7 +6108,7 @@ public prop size: Int64
 public init(map: HashMap<K, V>)
 ```
 
-**功能：** 构造空的 JSHashMapEx\<K, V> 实例。
+**功能：** 构造空的JSHashMapEx\<K, V> 实例。
 
 **起始版本：** 22
 
@@ -6144,7 +6144,7 @@ func createHashMapExFromHashMap(context: JSContext): JSValue {
 public init()
 ```
 
-**功能：** 构造空的 JSHashMapEx\<K, V> 实例。
+**功能：** 构造空的JSHashMapEx\<K, V> 实例。
 
 **起始版本：** 22
 
@@ -6169,7 +6169,7 @@ func createEmptyHashMapEx(context: JSContext): JSValue {
 public static func fromJSValue(context: JSContext, input: JSValue): JSHashMapEx<K, V>
 ```
 
-**功能：** 从 JSValue 转换为 JSHashMapEx。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 从JSValue转换为JSHashMapEx。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -6248,7 +6248,7 @@ public static func toArktsType(): String
 public func clear(): Unit
 ```
 
-**功能：** 从此 HashMapEx 中移除所有元素。
+**功能：** 从此HashMapEx中移除所有元素。
 
 **起始版本：** 22
 
@@ -6267,7 +6267,7 @@ public func clear(): Unit
 public func clone(): JSHashMapEx<K, V>
 ```
 
-**功能：** 克隆 JSHashMapEx，将对 JSHashMapEx 数据进行深拷贝。
+**功能：** 克隆JSHashMapEx，将对JSHashMapEx数据进行深拷贝。
 
 **起始版本：** 22
 
@@ -6323,7 +6323,7 @@ public func containsAll(keys: Collection<K>): Bool
 public func delete(key: K): Bool
 ```
 
-**功能：** 从此 JSHashMapEx 中删除指定键的映射（如果存在）。
+**功能：** 从此JSHashMapEx中删除指定键的映射（如果存在）。
 
 **起始版本：** 22
 
@@ -6354,7 +6354,7 @@ public func delete(key: K): Bool
 public func deleteAll(keys: Collection<K>): Unit
 ```
 
-**功能：** 从此 JSHashMapEx 中删除指定集合中键的映射（如果存在）。
+**功能：** 从此JSHashMapEx中删除指定集合中键的映射（如果存在）。
 
 **起始版本：** 22
 
@@ -6379,9 +6379,9 @@ public func deleteAll(keys: Collection<K>): Unit
 public func deleteIf(predicate: (K, V) -> Bool): Unit
 ```
 
-**功能：** 传入 lambda 表达式，如果满足条件，则删除对应的键值对。
+**功能：** 传入lambda表达式，如果满足条件，则删除对应的键值对。
 
-该函数会遍历整个 JSHashMapEx，所有满足 predicate(K, V) == true 的键值对都会被删除。
+该函数会遍历整个JSHashMapEx，所有满足predicate(K, V) == true的键值对都会被删除。
 
 **起始版本：** 22
 
@@ -6406,7 +6406,7 @@ public func deleteIf(predicate: (K, V) -> Bool): Unit
 public func get(key: K): Option<V>
 ```
 
-**功能：** 返回指定键映射到的值，如果不包含指定键的映射，则返回 Option\<V>.None。
+**功能：** 返回指定键映射到的值，如果不包含指定键的映射，则返回Option\<V>.None。
 
 **起始版本：** 22
 
@@ -6468,7 +6468,7 @@ public func has(key: K) : Bool
 public func isEmpty(): Bool
 ```
 
-**功能：** 判断 JSHashMapEx 是否为空，如果是，则返回 true；否则，返回 false。
+**功能：** 判断JSHashMapEx是否为空，如果是，则返回true；否则，返回false。
 
 **起始版本：** 22
 
@@ -6512,7 +6512,7 @@ func checkHashMapExEmpty(context: JSContext): JSValue {
 public func keys(): EquatableCollection<K>
 ```
 
-**功能：** 返回 JSHashMapEx 中所有的 key，并将所有 key 存储在一个 Keys 容器中。
+**功能：** 返回JSHashMapEx中所有的key，并将所有key存储在一个Keys容器中。
 
 **起始版本：** 22
 
@@ -6557,7 +6557,7 @@ func getHashMapExKeys(context: JSContext): JSValue {
 public func set(key: K, value: V): Unit
 ```
 
-**功能：** 将键值对放入 JSHashMapEx 中。
+**功能：** 将键值对放入JSHashMapEx中。
 
 **起始版本：** 22
 
@@ -6600,7 +6600,7 @@ func setHashMapExValue(context: JSContext): JSValue {
 public func setAll(elements: Collection<(K, V)>): Unit
 ```
 
-**功能：** 按照 elements 的迭代器顺序将新的键值对集合放入 JSHashMapEx 中。
+**功能：** 按照elements的迭代器顺序将新的键值对集合放入JSHashMapEx中。
 
 **起始版本：** 22
 
@@ -6643,7 +6643,7 @@ func setAllHashMapExValues(context: JSContext): JSValue {
 public func setIfAbsent(key: K, value: V): Bool
 ```
 
-**功能：** 当此 JSHashMapEx 中不存在键 key 时，向 JSHashMapEx 中插入键值对(key, value)。
+**功能：** 当此JSHashMapEx中不存在键key时，向JSHashMapEx中插入键值对(key, value)。
 
 **起始版本：** 22
 
@@ -6675,7 +6675,7 @@ public func setIfAbsent(key: K, value: V): Bool
 public func toHashMap(): HashMap<K, V>
 ```
 
-**功能：** 转换为 HashMap。
+**功能：** 转换为HashMap。
 
 **起始版本：** 22
 
@@ -6700,7 +6700,7 @@ public func toHashMap(): HashMap<K, V>
 public func toJSValue(c: JSContext): JSValue
 ```
 
-**功能：** 转换为 JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 转换为JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -6731,7 +6731,7 @@ public func toJSValue(c: JSContext): JSValue
 public func values(): Collection<V>
 ```
 
-**功能：** 返回 JSHashMapEx 中包含的值，并将所有的 value 存储在一个 Values 容器中。
+**功能：** 返回JSHashMapEx中包含的值，并将所有的value存储在一个Values容器中。
 
 **起始版本：** 22
 
@@ -6756,7 +6756,7 @@ public func values(): Collection<V>
 public operator func [](key: K): V
 ```
 
-**功能：** 运算符重载 set 方法，如果键存在，新 value 覆盖旧 value，如果键不存在，添加此键值对。
+**功能：** 运算符重载set方法，如果键存在，新value覆盖旧value，如果键不存在，添加此键值对。
 
 **起始版本：** 22
 
@@ -6806,7 +6806,7 @@ func getIndexOperatorHashMapEx(context: JSContext): JSValue {
 public operator func [](key: K, value!: V): Unit
 ```
 
-**功能：** 运算符重载 set 方法，如果键存在，新 value 覆盖旧 value，如果键不存在，添加此键值对。
+**功能：** 运算符重载set方法，如果键存在，新value覆盖旧value，如果键不存在，添加此键值对。
 
 **起始版本：** 22
 
@@ -6849,9 +6849,9 @@ func setIndexOperatorHashMapEx(context: JSContext): JSValue {
 abstract sealed class JSHeapObject {}
 ```
 
-**功能：** 一个 ArkTS 运行时对象的强引用（但不会超过 ArkTS 运行时的生命周期，也不会阻止 ArkTS 运行时的销毁）。可以转换为JSValue。
+**功能：** 一个ArkTS运行时对象的强引用（但不会超过ArkTS运行时的生命周期，也不会阻止ArkTS运行时的销毁）。可以转换为JSValue。
 
-它是所有安全引用的基类，用户不能创建它只能创建它的子类（隐藏构造函数），它的目标是让引用的 ArkTS 运行时对象持续时间超过这个仓颉对象本身。
+它是所有安全引用的基类，用户不能创建它只能创建它的子类（隐藏构造函数），它的目标是让引用的ArkTS运行时对象持续时间超过这个仓颉对象本身。
 
 **起始版本：** 22
 
@@ -6861,7 +6861,7 @@ abstract sealed class JSHeapObject {}
 public func toJSValue(): JSValue
 ```
 
-**功能：** 转换为 JSValue。
+**功能：** 转换为JSValue。
 
 **起始版本：** 22
 
@@ -6911,7 +6911,7 @@ JSModule的目标是提供符号导出能力（导出到ArkTS）。配合自定�
 public static func registerClass(name: String, register: ClassRegister): Unit
 ```
 
-**功能：** 注册一个要导出到 ArkTS 的 ArkTS 类（构造函数）。
+**功能：** 注册一个要导出到ArkTS的ArkTS类（构造函数）。
 
 **起始版本：** 22
 
@@ -6946,7 +6946,7 @@ class Main {
 public static func registerFunc(name: String, register: FuncRegister): Unit
 ```
 
-**功能：** 注册一个要导出到 ArkTS 的函数。
+**功能：** 注册一个要导出到ArkTS的函数。
 
 **起始版本：** 22
 
@@ -6978,7 +6978,7 @@ class Main {
 public static func registerFunc(name: String, lambda: JSLambda): Unit
 ```
 
-**功能：** 注册一个要导出到 ArkTS 的函数。
+**功能：** 注册一个要导出到ArkTS的函数。
 
 **起始版本：** 22
 
@@ -7010,7 +7010,7 @@ class Main {
 public static func registerModule(register: ModuleRegister): Unit
 ```
 
-**功能：** 注册要导出到 ArkTS 接口。
+**功能：** 注册要导出到ArkTS接口。
 
 **起始版本：** 22
 
@@ -7052,7 +7052,7 @@ class Main {
 public static func registerModule(name: String, register: ModuleRegister): Unit
 ```
 
-**功能：** 将仓颉模块的导出内容注册到指定名称的 ArkTS 模块。
+**功能：** 将仓颉模块的导出内容注册到指定名称的ArkTS模块。
 
 **起始版本：** 26.0.0
 
@@ -7105,7 +7105,7 @@ public class JSNull {}
 public func toJSValue(): JSValue
 ```
 
-**功能：** 转换为 ArkTS 统一类型。
+**功能：** 转换为ArkTS统一类型。
 
 **起始版本：** 22
 
@@ -7140,7 +7140,7 @@ public class JSNumber {}
 public func toFloat64(): Float64
 ```
 
-**功能：** 转换为 Float64。
+**功能：** 转换为Float64。
 
 **起始版本：** 22
 
@@ -7180,7 +7180,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toJSValue(): JSValue
 ```
 
-**功能：** 转换为 JSValue。
+**功能：** 转换为JSValue。
 
 **起始版本：** 22
 
@@ -7246,7 +7246,7 @@ func setObjectProperties(context: JSContext): JSValue {
 abstract sealed class JSObjectBase <: JSHeapObject {}
 ```
 
-**功能：** 一个 ArkTS 对象的安全引用的基类。可以操作 ArkTS 对象。
+**功能：** 一个ArkTS对象的安全引用的基类。可以操作ArkTS对象。
 
 **起始版本：** 22
 
@@ -7260,7 +7260,7 @@ abstract sealed class JSObjectBase <: JSHeapObject {}
 public func attachCJObject(target: JSExternal): Unit
 ```
 
-**功能：** 为当前对象绑定一个仓颉对象在 ArkTS 的引用。
+**功能：** 为当前对象绑定一个仓颉对象在ArkTS的引用。
 
 **起始版本：** 22
 
@@ -7348,7 +7348,7 @@ public func defineOwnAccessor(key: JSKeyable, getter!: ?JSFunction = None, sette
     isEnumerable!: Bool = false, isConfigurable!: Bool = false): Bool
 ```
 
-**功能：** 为当前对象定义 accessors。
+**功能：** 为当前对象定义accessors。
 
 **起始版本：** 22
 
@@ -7401,7 +7401,7 @@ public func defineOwnAccessor(key: JSKeyable, getter!: ?JSLambda = None, setter!
     isEnumerable!: Bool = false, isConfigurable!: Bool = false): Bool
 ```
 
-**功能：** 为当前对象定义 accessors。
+**功能：** 为当前对象定义accessors。
 
 **起始版本：** 22
 
@@ -7641,7 +7641,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func instanceOf(clazz: JSClass): Bool
 ```
 
-**功能：** 判断当前的对象是否是目标 ArkTS 类的实例。
+**功能：** 判断当前的对象是否是目标ArkTS类的实例。
 
 **起始版本：** 22
 
@@ -7857,9 +7857,9 @@ public class JSPromise <: JSHeapObject {}
 
 **功能：** 一个回调机制的封装对象。
 
-JSPromise的目标是为回调形式的一致性封装，配合 async、await 的语法糖大大增强其易用性。
+JSPromise的目标是为回调形式的一致性封装，配合async、await的语法糖大大增强其易用性。
 
-JSPromise的生命周期超过引用的 ArkTS 对象。
+JSPromise的生命周期超过引用的ArkTS对象。
 
 **起始版本：** 22
 
@@ -7957,9 +7957,9 @@ public class JSPromiseCapability {
 }
 ```
 
-**功能：** JSPromiseCapability 对应一个 Promise 对象，可以通过它来 resolve 和 reject 该 Promise。
+**功能：** JSPromiseCapability对应一个Promise对象，可以通过它来resolve和reject该Promise。
 
-生命周期：JSPromiseCapability是一个弱引用，对应ArkTS对象的生命周期在首次 resolve 或 reject 时结束，结束后继续使用会抛出仓颉异常。
+生命周期：JSPromiseCapability是一个弱引用，对应ArkTS对象的生命周期在首次resolve或reject时结束，结束后继续使用会抛出仓颉异常。
 
 **起始版本：** 22
 
@@ -7969,7 +7969,7 @@ public class JSPromiseCapability {
 public func reject(value: JSValue): Unit
 ```
 
-**功能：** 向 Promise 提交异常。
+**功能：** 向Promise提交异常。
 
 **起始版本：** 22
 
@@ -8009,7 +8009,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func resolve(value: JSValue): Unit
 ```
 
-**功能：** 通知 Promise 正常结束并提交返回值。
+**功能：** 通知Promise正常结束并提交返回值。
 
 **起始版本：** 22
 
@@ -8051,7 +8051,7 @@ func addNumberAsync(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toJSValue(): JSValue
 ```
 
-**功能：** 转换为 ArkTS 统一类型。
+**功能：** 转换为ArkTS统一类型。
 
 **起始版本：** 22
 
@@ -8104,13 +8104,13 @@ public class JSRuntime {
 }
 ```
 
-**功能：** 仓颉创建的 ArkTS 运行时。
+**功能：** 仓颉创建的ArkTS运行时。
 
 **起始版本：** 22
 
 > **注意：**
 >
-> 仓颉应用中只能在主线程上使用 JSRuntime() 创建 ArkTS 运行时。
+> 仓颉应用中只能在主线程上使用JSRuntime() 创建ArkTS运行时。
 
 **示例：**
 
@@ -8201,7 +8201,7 @@ public class JSString <: JSHeapObject & ToString & JSKeyable {}
 public func toJSValue(_: JSContext): JSValue
 ```
 
-**功能：** 转换为 JSValue。
+**功能：** 转换为JSValue。
 
 **起始版本：** 22
 
@@ -8272,7 +8272,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUtf16String(): Utf16String
 ```
 
-**功能：** 从 JSString 转换为 Utf16String。
+**功能：** 从JSString转换为Utf16String。
 
 **起始版本：** 22
 
@@ -8358,7 +8358,7 @@ public class JSStringEx <: JSInteropType<JSStringEx> & Equatable<JSStringEx> & T
 }
 ```
 
-**功能：** 对 [JSString](#class-jsstring) 的功能及性能扩展，可在声明式互操作宏中使用。
+**功能：** 对[JSString](#class-jsstring)的功能及性能扩展，可在声明式互操作宏中使用。
 
 **起始版本：** 22
 
@@ -8392,7 +8392,7 @@ func createJSStringEx(context: JSContext): JSValue {
 public init(str: String)
 ```
 
-**功能：** 给定 String，构造对应的 JSStringEx 实例。
+**功能：** 给定String，构造对应的JSStringEx实例。
 
 **起始版本：** 22
 
@@ -8408,7 +8408,7 @@ public init(str: String)
 public static func fromJSValue(context: JSContext, input: JSValue): JSStringEx
 ```
 
-**功能：** 从 JSValue 转换为 JSStringEx。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 从JSValue转换为JSStringEx。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -8457,7 +8457,7 @@ public static func toArktsType(): String
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 转换为 JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 转换为JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -8488,7 +8488,7 @@ public func toJSValue(context: JSContext): JSValue
 public func toString(): String
 ```
 
-**功能：** 转换为 String。
+**功能：** 转换为String。
 
 **起始版本：** 22
 
@@ -8513,7 +8513,7 @@ public func toString(): String
 public operator func !=(str: JSStringEx): Bool
 ```
 
-**功能：** 判断两个 JSStringEx 是否不相等。
+**功能：** 判断两个JSStringEx是否不相等。
 
 **起始版本：** 22
 
@@ -8544,7 +8544,7 @@ public operator func !=(str: JSStringEx): Bool
 public operator func ==(str: JSStringEx): Bool
 ```
 
-**功能：** 判断两个 JSStringEx 是否相等。
+**功能：** 判断两个JSStringEx是否相等。
 
 **起始版本：** 22
 
@@ -8634,7 +8634,7 @@ public prop description: String
 public func toJSValue(_: JSContext): JSValue
 ```
 
-**功能：** 转换为 JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
+**功能：** 转换为JSValue。声明式互操作宏框架场景使用，开发者不需要使用此API。
 
 **起始版本：** 22
 
@@ -8665,7 +8665,7 @@ public func toJSValue(_: JSContext): JSValue
 public func toString(): String
 ```
 
-**功能：** 转换为 String。
+**功能：** 转换为String。
 
 **起始版本：** 22
 
@@ -8700,7 +8700,7 @@ public class JSUndefined {}
 public func toJSValue(): JSValue
 ```
 
-**功能：** 转换为 JSValue。
+**功能：** 转换为JSValue。
 
 **起始版本：** 22
 
@@ -8752,7 +8752,7 @@ JSValue是ArkTS运行时统一类型，也是直接与ArkTS运行时交互的数
 public func asArray(): JSArray
 ```
 
-**功能：** 把一个 JSValue 转换为 JSArray。
+**功能：** 把一个JSValue转换为JSArray。
 
 **起始版本：** 22
 
@@ -8778,7 +8778,7 @@ public func asArray(): JSArray
 public func asArrayBuffer(): JSArrayBuffer
 ```
 
-**功能：** 把一个 JSValue 转换为 JSArrayBuffer。
+**功能：** 把一个JSValue转换为JSArrayBuffer。
 
 **起始版本：** 22
 
@@ -8804,7 +8804,7 @@ public func asArrayBuffer(): JSArrayBuffer
 public func asBigInt(): JSBigInt
 ```
 
-**功能：** 把一个 JSValue 转换为 JSBigInt。
+**功能：** 把一个JSValue转换为JSBigInt。
 
 **起始版本：** 22
 
@@ -8830,7 +8830,7 @@ public func asBigInt(): JSBigInt
 public func asBoolean(): JSBoolean
 ```
 
-**功能：** 把一个 JSValue 转换为 JSBoolean。
+**功能：** 把一个JSValue转换为JSBoolean。
 
 **起始版本：** 22
 
@@ -8856,7 +8856,7 @@ public func asBoolean(): JSBoolean
 public func asClass(): JSClass
 ```
 
-**功能：** 把一个 JSValue 转换为 JSClass。
+**功能：** 把一个JSValue转换为JSClass。
 
 **起始版本：** 22
 
@@ -8882,7 +8882,7 @@ public func asClass(): JSClass
 public func asExternal(): JSExternal
 ```
 
-**功能：** 把一个 JSValue 转换为 JSExternal。
+**功能：** 把一个JSValue转换为JSExternal。
 
 **起始版本：** 22
 
@@ -8908,7 +8908,7 @@ public func asExternal(): JSExternal
 public func asFunction(): JSFunction
 ```
 
-**功能：** 把一个 JSValue 转换为 JSFunction。
+**功能：** 把一个JSValue转换为JSFunction。
 
 **起始版本：** 22
 
@@ -8934,7 +8934,7 @@ public func asFunction(): JSFunction
 public func asNull(): JSNull
 ```
 
-**功能：** 把一个 JSValue 转换为 JSNull。
+**功能：** 把一个JSValue转换为JSNull。
 
 **起始版本：** 22
 
@@ -8960,7 +8960,7 @@ public func asNull(): JSNull
 public func asNumber(): JSNumber
 ```
 
-**功能：** 把一个 JSValue 转换为 JSNumber。
+**功能：** 把一个JSValue转换为JSNumber。
 
 **起始版本：** 22
 
@@ -8986,7 +8986,7 @@ public func asNumber(): JSNumber
 public func asObject(): JSObject
 ```
 
-**功能：** 把一个 JSValue 转换为 JSObject。
+**功能：** 把一个JSValue转换为JSObject。
 
 **起始版本：** 22
 
@@ -9012,7 +9012,7 @@ public func asObject(): JSObject
 public func asPromise(): JSPromise
 ```
 
-**功能：** 把一个 JSValue 转换为 JSPromise。
+**功能：** 把一个JSValue转换为JSPromise。
 
 **起始版本：** 22
 
@@ -9038,7 +9038,7 @@ public func asPromise(): JSPromise
 public func asString(): JSString
 ```
 
-**功能：** 把一个 JSValue 转换为 JSString。
+**功能：** 把一个JSValue转换为JSString。
 
 **起始版本：** 22
 
@@ -9064,7 +9064,7 @@ public func asString(): JSString
 public func asSymbol(): JSSymbol
 ```
 
-**功能：** 把一个 JSValue 转换为 JSSymbol。
+**功能：** 把一个JSValue转换为JSSymbol。
 
 **起始版本：** 22
 
@@ -9090,7 +9090,7 @@ public func asSymbol(): JSSymbol
 public func asUndefined(): JSUndefined
 ```
 
-**功能：** 把一个 JSValue 转换为 JSUndefined。
+**功能：** 把一个JSValue转换为JSUndefined。
 
 **起始版本：** 22
 
@@ -9116,7 +9116,7 @@ public func asUndefined(): JSUndefined
 public func bindObject(external: JSValue): Unit
 ```
 
-**功能：** 往 ArkTS 对象绑定一个仓颉对象。
+**功能：** 往ArkTS对象绑定一个仓颉对象。
 
 **起始版本：** 22
 
@@ -9162,7 +9162,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func bindObject(data: SharedObject): Unit
 ```
 
-**功能：** 往 ArkTS 对象绑定一个仓颉对象。
+**功能：** 往ArkTS对象绑定一个仓颉对象。
 
 **起始版本：** 22
 
@@ -9207,7 +9207,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func getBindingObject(): ?SharedObject
 ```
 
-**功能：** 获取 ArkTS 对象绑定的仓颉对象。
+**功能：** 获取ArkTS对象绑定的仓颉对象。
 
 **起始版本：** 22
 
@@ -9255,7 +9255,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func getElement(index: Int64): JSValue
 ```
 
-**功能：** 从 ArkTS 数组读取元素。
+**功能：** 从ArkTS数组读取元素。
 
 **起始版本：** 22
 
@@ -9301,7 +9301,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func getProperty(key: JSKeyable): JSValue
 ```
 
-**功能：** 从 ArkTS 对象读取属性。
+**功能：** 从ArkTS对象读取属性。
 
 **起始版本：** 22
 
@@ -9350,7 +9350,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isArray(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 Array 类型。
+**功能：** 判断一个JSValue是否是Array类型。
 
 **起始版本：** 22
 
@@ -9391,7 +9391,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isArrayBuffer(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 ArrayBuffer 类型。
+**功能：** 判断一个JSValue是否是ArrayBuffer类型。
 
 **起始版本：** 22
 
@@ -9432,7 +9432,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isBigInt(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 bigint 类型。
+**功能：** 判断一个JSValue是否是bigint类型。
 
 **起始版本：** 22
 
@@ -9473,7 +9473,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isBoolean(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 boolean 类型。
+**功能：** 判断一个JSValue是否是boolean类型。
 
 **起始版本：** 22
 
@@ -9514,7 +9514,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isClass(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是一个 ArkTS 类（构造函数）。
+**功能：** 判断一个JSValue是否是一个ArkTS类（构造函数）。
 
 **起始版本：** 22
 
@@ -9555,7 +9555,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isExternal(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是一个外部对象（仓颉对象的 ArkTS 引用）。
+**功能：** 判断一个JSValue是否是一个外部对象（仓颉对象的ArkTS引用）。
 
 **起始版本：** 22
 
@@ -9596,7 +9596,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isFunction(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 function 类型。
+**功能：** 判断一个JSValue是否是function类型。
 
 **起始版本：** 22
 
@@ -9637,7 +9637,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isNull(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 null。
+**功能：** 判断一个JSValue是否是null。
 
 **起始版本：** 22
 
@@ -9678,7 +9678,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isNumber(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 number 类型。
+**功能：** 判断一个JSValue是否是number类型。
 
 **起始版本：** 22
 
@@ -9719,7 +9719,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isObject(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 object 类型。
+**功能：** 判断一个JSValue是否是object类型。
 
 **起始版本：** 22
 
@@ -9760,7 +9760,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isPromise(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 Promise 类型。
+**功能：** 判断一个JSValue是否是Promise类型。
 
 **起始版本：** 22
 
@@ -9801,7 +9801,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isString(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 string 类型。
+**功能：** 判断一个JSValue是否是string类型。
 
 **起始版本：** 22
 
@@ -9842,7 +9842,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isSymbol(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 Symbol 类型。
+**功能：** 判断一个JSValue是否是Symbol类型。
 
 **起始版本：** 22
 
@@ -9883,7 +9883,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func isUndefined(): Bool
 ```
 
-**功能：** 判断一个 JSValue 是否是 undefined。
+**功能：** 判断一个JSValue是否是undefined。
 
 **起始版本：** 22
 
@@ -9924,7 +9924,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func setElement(index: Int64, value: JSValue): Unit
 ```
 
-**功能：** 从 ArkTS 数组写入元素。
+**功能：** 从ArkTS数组写入元素。
 
 **起始版本：** 22
 
@@ -9967,7 +9967,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func setProperty(key: JSKeyable, setValue: JSValue): Unit
 ```
 
-**功能：** 往 ArkTS 对象写入属性。
+**功能：** 往ArkTS对象写入属性。
 
 **起始版本：** 22
 
@@ -10009,7 +10009,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func strictEqual(target: JSValue): Bool
 ```
 
-**功能：** 对两个 JSValue 做严格判等（类型一致 + 值相等）。
+**功能：** 对两个JSValue做严格判等（类型一致 + 值相等）。
 
 **起始版本：** 22
 
@@ -10057,7 +10057,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toBigInt(): BigInt
 ```
 
-**功能：** 把一个 JSValue 转换为 BigInt。
+**功能：** 把一个JSValue转换为BigInt。
 
 **起始版本：** 22
 
@@ -10097,7 +10097,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toBoolean(): Bool
 ```
 
-**功能：** 把一个 JSValue 转换为 Bool。
+**功能：** 把一个JSValue转换为Bool。
 
 **起始版本：** 22
 
@@ -10137,7 +10137,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toNumber(): Float64
 ```
 
-**功能：** 把一个 JSValue 转换为 Float64。
+**功能：** 把一个JSValue转换为Float64。
 
 **起始版本：** 22
 
@@ -10177,7 +10177,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toString(): String
 ```
 
-**功能：** 把一个 JSValue 转换为 String。
+**功能：** 把一个JSValue转换为String。
 
 **起始版本：** 22
 
@@ -10226,7 +10226,7 @@ func checkIsNumber(context: JSContext, callInfo: JSCallInfo): JSValue {
 public func toUtf16String(): Utf16String
 ```
 
-**功能：** 从 JSValue 转换为 Utf16String。
+**功能：** 从JSValue转换为Utf16String。
 
 **起始版本：** 22
 
@@ -10252,7 +10252,7 @@ public func toUtf16String(): Utf16String
 public func typeof(): JSType
 ```
 
-**功能：** 获取一个 JSValue 的类型，和 ArkTS 的 typeof 语法枚举出的类型基本一致。
+**功能：** 获取一个JSValue的类型，和ArkTS的typeof语法枚举出的类型基本一致。
 
 **起始版本：** 22
 
@@ -10297,7 +10297,7 @@ public open class SharedObject {
 }
 ```
 
-**功能：** 可以被 ArkTS 引用的仓颉对象的基类。
+**功能：** 可以被ArkTS引用的仓颉对象的基类。
 
 **起始版本：** 22
 
@@ -10355,7 +10355,7 @@ public prop nativeId: Int64
 public init()
 ```
 
-**功能：** 创建一个 SharedObject 对象。
+**功能：** 创建一个SharedObject对象。
 
 **起始版本：** 22
 
@@ -10368,7 +10368,7 @@ public class Utf16String <: ToString & Equatable<Utf16String> & Hashable & JSKey
 }
 ```
 
-**功能：** 以 UTF-16 编码格式存储的字符串，在与 ArkTS 字符串相互转换时，相比 String 有更好的性能。
+**功能：** 以UTF-16编码格式存储的字符串，在与ArkTS字符串相互转换时，相比String有更好的性能。
 
 **起始版本：** 22
 
@@ -10386,7 +10386,7 @@ public class Utf16String <: ToString & Equatable<Utf16String> & Hashable & JSKey
 public prop accessible: Bool
 ```
 
-**功能：** 判断字符串内容是否可访问。该对象的字符串内容可以使用 dispose 手动释放，释放后继续访问会抛出异常。
+**功能：** 判断字符串内容是否可访问。该对象的字符串内容可以使用dispose手动释放，释放后继续访问会抛出异常。
 
 **起始版本：** 22
 
@@ -10423,7 +10423,7 @@ func checkStringAccessibility(context: JSContext): JSValue {
 public prop size: Int64
 ```
 
-**功能：** 表示该字符串（UTF-16 编码格式）中编码单元的总长度。其中，UTF-16 编码格式的编码单元占 2 个字节，每个字符有 1-2 个编码单元。
+**功能：** 表示该字符串（UTF-16编码格式）中编码单元的总长度。其中，UTF-16编码格式的编码单元占2个字节，每个字符有1-2个编码单元。
 
 **起始版本：** 22
 
@@ -10515,7 +10515,7 @@ public static let EMPTY: Utf16String
 public init(src: String)
 ```
 
-**功能：** 从标准库 String 创建一个 Utf16String。
+**功能：** 从标准库String创建一个Utf16String。
 
 **起始版本：** 22
 
@@ -10560,7 +10560,7 @@ func createUtf16String(context: JSContext): JSValue {
 public static func fromJSValue(_: JSContext, value: JSValue): Utf16String
 ```
 
-**功能：** 将 JSValue 转换为 Utf16String 对象。
+**功能：** 将JSValue转换为Utf16String对象。
 
 **起始版本：** 22
 
@@ -10613,7 +10613,7 @@ func createFromJSValue(context: JSContext): JSValue {
 public static func toArktsType(): String
 ```
 
-**功能：** 对应的 ArkTS 类型名称。
+**功能：** 对应的ArkTS类型名称。
 
 **起始版本：** 22
 
@@ -10629,7 +10629,7 @@ public static func toArktsType(): String
 public func compare(target: Utf16String): Ordering
 ```
 
-**功能：** 按照字符 Unicode 的字典序比较大小。
+**功能：** 按照字符Unicode的字典序比较大小。
 
 **起始版本：** 22
 
@@ -10738,7 +10738,7 @@ func countSubstring(context: JSContext): JSValue {
 public func dispose(): Unit
 ```
 
-**功能：** 释放保存字符串内容的内存。在首次 dispose 之后继续访问该字符串的内容将导致异常。
+**功能：** 释放保存字符串内容的内存。在首次dispose之后继续访问该字符串的内容将导致异常。
 
 **起始版本：** 22
 
@@ -10821,7 +10821,7 @@ func checkEndsWith(context: JSContext): JSValue {
 public func hashCode(): Int64
 ```
 
-**功能：** 字符串 hash 值。
+**功能：** 字符串hash值。
 
 **起始版本：** 22
 
@@ -11482,7 +11482,7 @@ func checkStartsWith(context: JSContext): JSValue {
 public func toJSValue(context: JSContext): JSValue
 ```
 
-**功能：** 将 Utf16String 对象转换成 JSValue。
+**功能：** 将Utf16String对象转换成JSValue。
 
 **起始版本：** 22
 
@@ -11532,7 +11532,7 @@ func convertToJSValue(context: JSContext): JSValue {
 public func toString(): String
 ```
 
-**功能：** 转换为 String。
+**功能：** 转换为String。
 
 **起始版本：** 22
 
@@ -11633,7 +11633,7 @@ public operator func +(right: Utf16String): Utf16String
 public operator func <(target: Utf16String): Bool
 ```
 
-**功能：** 判断是否小于目标字符串（按字符 Unicode 的字典序）。
+**功能：** 判断是否小于目标字符串（按字符Unicode的字典序）。
 
 **起始版本：** 22
 
@@ -11663,7 +11663,7 @@ public operator func <(target: Utf16String): Bool
 public operator func <=(target: Utf16String): Bool
 ```
 
-**功能：** 判断是否小于或等于目标字符串（按字符 Unicode 的字典序）。
+**功能：** 判断是否小于或等于目标字符串（按字符Unicode的字典序）。
 
 **起始版本：** 22
 
@@ -11723,7 +11723,7 @@ public operator func ==(target: Utf16String): Bool
 public operator func >(target: Utf16String): Bool
 ```
 
-**功能：** 判断是否大于目标字符串（按字符 Unicode 的字典序）。
+**功能：** 判断是否大于目标字符串（按字符Unicode的字典序）。
 
 **起始版本：** 22
 
@@ -11753,7 +11753,7 @@ public operator func >(target: Utf16String): Bool
 public operator func >=(target: Utf16String): Bool
 ```
 
-**功能：** 判断是否大于或等于目标字符串（按字符 Unicode 的字典序）。
+**功能：** 判断是否大于或等于目标字符串（按字符Unicode的字典序）。
 
 **起始版本：** 22
 
@@ -11856,9 +11856,9 @@ public struct JSType {
 }
 ```
 
-**功能：** ArkTS 数据类型枚举。
+**功能：** ArkTS数据类型枚举。
 
-在 ArkTS 里，通过 typeof 操作符可枚举出某个数据的大致类型，JSType 罗列出这些类型并且加入 EXTERNAL 类型。
+在ArkTS里，通过typeof操作符可枚举出某个数据的大致类型，JSType罗列出这些类型并且加入EXTERNAL类型。
 
 **起始版本：** 22
 
@@ -11892,7 +11892,7 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 public static let BIGINT: JSType = JSType(4)
 ```
 
-**功能：** bigint 类型。
+**功能：** bigint类型。
 
 **起始版本：** 22
 
@@ -11904,7 +11904,7 @@ public static let BIGINT: JSType = JSType(4)
 public static let BOOLEAN: JSType = JSType(3)
 ```
 
-**功能：** bool 类型。
+**功能：** bool类型。
 
 **起始版本：** 22
 
@@ -11916,7 +11916,7 @@ public static let BOOLEAN: JSType = JSType(3)
 public static let EXTERNAL: JSType = JSType(9)
 ```
 
-**功能：** external 类型。
+**功能：** external类型。
 
 **起始版本：** 22
 
@@ -11928,7 +11928,7 @@ public static let EXTERNAL: JSType = JSType(9)
 public static let FUNCTION: JSType = JSType(8)
 ```
 
-**功能：** function 类型。
+**功能：** function类型。
 
 **起始版本：** 22
 
@@ -11940,7 +11940,7 @@ public static let FUNCTION: JSType = JSType(8)
 public static let NULL: JSType = JSType(1)
 ```
 
-**功能：** null 类型。
+**功能：** null类型。
 
 **起始版本：** 22
 
@@ -11952,7 +11952,7 @@ public static let NULL: JSType = JSType(1)
 public static let NUMBER: JSType = JSType(2)
 ```
 
-**功能：** number 类型。
+**功能：** number类型。
 
 **起始版本：** 22
 
@@ -11964,7 +11964,7 @@ public static let NUMBER: JSType = JSType(2)
 public static let OBJECT: JSType = JSType(7)
 ```
 
-**功能：** object 类型。
+**功能：** object类型。
 
 **起始版本：** 22
 
@@ -11976,7 +11976,7 @@ public static let OBJECT: JSType = JSType(7)
 public static let STRING: JSType = JSType(5)
 ```
 
-**功能：** string 类型。
+**功能：** string类型。
 
 **起始版本：** 22
 
@@ -11988,7 +11988,7 @@ public static let STRING: JSType = JSType(5)
 public static let SYMBOL: JSType = JSType(6)
 ```
 
-**功能：** symbol 类型。
+**功能：** symbol类型。
 
 **起始版本：** 22
 
@@ -12000,7 +12000,7 @@ public static let SYMBOL: JSType = JSType(6)
 public static let UNDEFINED: JSType = JSType(0)
 ```
 
-**功能：** undefined 类型。
+**功能：** undefined类型。
 
 **起始版本：** 22
 
@@ -12012,7 +12012,7 @@ public static let UNDEFINED: JSType = JSType(0)
 public func toString(): String
 ```
 
-**功能：** 获取 JSType 的字符串描述。
+**功能：** 获取JSType的字符串描述。
 
 **起始版本：** 22
 
@@ -12028,7 +12028,7 @@ public func toString(): String
 public operator func !=(target: JSType): Bool
 ```
 
-**功能：** 对两个 JSType 进行不等判断。
+**功能：** 对两个JSType进行不等判断。
 
 **起始版本：** 22
 
@@ -12050,7 +12050,7 @@ public operator func !=(target: JSType): Bool
 public operator func ==(target: JSType): Bool
 ```
 
-**功能：** 对两个 JSType 进行判等。
+**功能：** 对两个JSType进行判等。
 
 **起始版本：** 22
 
@@ -12072,7 +12072,7 @@ public operator func ==(target: JSType): Bool
 public type ClassRegister =(JSContext) -> JSClass
 ```
 
-**功能：** ClassRegister 是 ([JSContext](#class-jscontext)) -> [JSClass](#class-jsclass) 类型的别名。
+**功能：** ClassRegister是 ([JSContext](#class-jscontext)) -> [JSClass](#class-jsclass)类型的别名。
 
 ## type FuncRegister
 
@@ -12080,7 +12080,7 @@ public type ClassRegister =(JSContext) -> JSClass
 public type FuncRegister =(JSContext) -> JSFunction
 ```
 
-**功能：** FuncRegister 是 ([JSContext](#class-jscontext)) -> [JSFunction](#class-jsfunction) 类型的别名。
+**功能：** FuncRegister是 ([JSContext](#class-jscontext)) -> [JSFunction](#class-jsfunction)类型的别名。
 
 ## type JSBufferFinalizer
 
@@ -12088,7 +12088,7 @@ public type FuncRegister =(JSContext) -> JSFunction
 public type JSBufferFinalizer =(CPointer<Byte>) -> Unit
 ```
 
-**功能：** JSBufferFinalizer 是 (CPointer\<Byte>) -> Unit 类型的别名。
+**功能：** JSBufferFinalizer是 (CPointer\<Byte>) -> Unit类型的别名。
 
 ## type JSLambda
 
@@ -12096,7 +12096,7 @@ public type JSBufferFinalizer =(CPointer<Byte>) -> Unit
 public type JSLambda =(JSContext, JSCallInfo) -> JSValue
 ```
 
-**功能：** JSLambda 是 ([JSContext](#class-jscontext), [JSCallInfo](#class-jscallinfo)) -> [JSValue](#class-jsvalue) 类型的别名。
+**功能：** JSLambda是 ([JSContext](#class-jscontext), [JSCallInfo](#class-jscallinfo)) -> [JSValue](#class-jsvalue)类型的别名。
 
 ## type ModuleRegister
 
@@ -12104,7 +12104,7 @@ public type JSLambda =(JSContext, JSCallInfo) -> JSValue
 public type ModuleRegister =(JSContext, JSObject) -> Unit
 ```
 
-**功能：** ModuleRegister 是 ([JSContext](#class-jscontext), [JSObject](#class-jsobject)) -> Unit 类型的别名。
+**功能：** ModuleRegister是 ([JSContext](#class-jscontext), [JSObject](#class-jsobject)) -> Unit类型的别名。
 
 ## type napi_env
 
@@ -12112,7 +12112,7 @@ public type ModuleRegister =(JSContext, JSObject) -> Unit
 public type napi_env = CPointer<Unit>
 ```
 
-**功能：** napi_env 是 CPointer\<Unit> 类型的别名。
+**功能：** napi_env是CPointer\<Unit> 类型的别名。
 
 ## type napi_value
 
@@ -12120,4 +12120,4 @@ public type napi_env = CPointer<Unit>
 public type napi_value = CPointer<Unit>
 ```
 
-**功能：** napi_value 是 CPointer\<Unit> 类型的别名。
+**功能：** napi_value是CPointer\<Unit> 类型的别名。

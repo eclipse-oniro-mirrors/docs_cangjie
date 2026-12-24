@@ -8,7 +8,7 @@
 
 Want是对象间信息传递的载体，可以用于应用组件间的信息传递。
 
-其典型应用场景之一是，当[UIAbility](./cj-apis-app-ability-ui_ability.md#class-uiability) A启动 UIAbility B、并需要传入一些数据时，可使用[Want](#class-want)作为载体。例如在[startAbility](./cj-apis-app-ability-ui_ability.md#func-startabilitywant-startoptions)接口的入参want中，可以通过abilityName指定启动的目标Ability，也可以通过parameters等字段携带其他数据。
+其典型应用场景之一是，当[UIAbility](./cj-apis-app-ability-ui_ability.md#class-uiability) A启动UIAbility B、并需要传入一些数据时，可使用[Want](#class-want)作为载体。例如在[startAbility](./cj-apis-app-ability-ui_ability.md#func-startabilitywant-startoptions)接口的入参want中，可以通过abilityName指定启动的目标Ability，也可以通过parameters等字段携带其他数据。
 
 ## 导入模块
 

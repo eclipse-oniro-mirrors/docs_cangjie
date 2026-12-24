@@ -20,7 +20,7 @@ API示例代码使用说明：
 
 - 若示例代码首行有“// index.cj”注释，表示该示例可在仓颉模板工程的“index.cj”文件中编译运行。
 - 若示例需获取[Context](../AbilityKit/cj-apis-app-ability-ui_ability.md#class-context)应用上下文，需在仓颉模板工程中的“main_ability.cj”文件中进行配置。
-- 运行示例代码时，请先通过 [createImageSource](#func-createimagesourcestring-sourceoptions) 构建正确的图片源，支持从raw数组、Uri、文件描述符等构建图片源。
+- 运行示例代码时，请先通过[createImageSource](#func-createimagesourcestring-sourceoptions)构建正确的图片源，支持从raw数组、Uri、文件描述符等构建图片源。
 
 上述示例工程及配置模板详见[仓颉示例代码说明](../cj-development-intro.md#仓颉示例代码说明)。
 
@@ -1686,7 +1686,7 @@ public prop capacity: Int32
 public prop format: ImageFormat
 ```
 
-**功能：** 图像格式，取值为[ImageFormat](#enum-imageformat)常量（目前仅支持 ImageFormat:Jpeg，实际返回格式由生产者决定，如相机）。
+**功能：** 图像格式，取值为[ImageFormat](#enum-imageformat)常量（目前仅支持ImageFormat:Jpeg，实际返回格式由生产者决定，如相机）。
 
 **类型：** [ImageFormat](#enum-imageformat)
 
@@ -2898,7 +2898,7 @@ public class PixelMap {}
 public prop isEditable: Bool
 ```
 
-**功能：**  图像像素是否可被编辑。true表示可被编辑，false表示不可被编辑。为false时，图像的渲染和传输性能更好。
+**功能：** 图像像素是否可被编辑。true表示可被编辑，false表示不可被编辑。为false时，图像的渲染和传输性能更好。
 
 **类型：** Bool
 
@@ -4677,7 +4677,7 @@ public enum ComponentType <: Equatable<ComponentType> & ToString {
 Jpeg
 ```
 
-**功能：** JPEG 类型。
+**功能：** JPEG类型。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 

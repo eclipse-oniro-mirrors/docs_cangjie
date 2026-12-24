@@ -1,14 +1,14 @@
 # ArkTS 访问仓颉数据
 
-此章节介绍如何在 ArkTS 里操作仓颉的对象，有以下三种方式：
+此章节介绍如何在ArkTS里操作仓颉的对象，有以下三种方式：
 
-1. 自定义函数：使用 ArkTS 运行时的内存管理机制来控制仓颉对象的生命周期，并通过相关的互操作接口来访问该对象。
-2. JSExternal：将仓颉对象存入 JSExternal 中，并绑定在 JSObject 上，把 JSExternal 的数据隐藏起来，以此来提高接口的安全性。
-3. JSClass：对于追求性能的场景，可以定义一个 JSClass 来加速对象创建和减小内存占用。
+1. 自定义函数：使用ArkTS运行时的内存管理机制来控制仓颉对象的生命周期，并通过相关的互操作接口来访问该对象。
+2. JSExternal：将仓颉对象存入JSExternal中，并绑定在JSObject上，把JSExternal的数据隐藏起来，以此来提高接口的安全性。
+3. JSClass：对于追求性能的场景，可以定义一个JSClass来加速对象创建和减小内存占用。
 
 ## 自定义函数
 
-这里用例展示的是把仓颉对象分享到 ArkTS 运行时，使用 ArkTS 运行时的内存管理机制来控制仓颉对象的生命周期，并通过相关的互操作接口来访问该对象。示例如下：
+这里用例展示的是把仓颉对象分享到ArkTS运行时，使用ArkTS运行时的内存管理机制来控制仓颉对象的生命周期，并通过相关的互操作接口来访问该对象。示例如下：
 
 1. 定义仓颉函数：
 
@@ -76,7 +76,7 @@
     }
     ```
 
-2. 在 Index.d.ts 文件中，提供互操作的接口声明：
+2. 在Index.d.ts文件中，提供互操作的接口声明：
 
     ```typescript
     // libohos_app_cangjie_entry.so 对应的 Index.d.ts
@@ -87,11 +87,11 @@
 
     > **说明：**
     >
-    > 通过 `JSModule.registerFunc`、`JSModule.registerClass` 注册的接口，**不会**自动生成 Index.d.ts 声明，需要参照上例手动编写声明文件。
+    > 通过`JSModule.registerFunc`、`JSModule.registerClass`注册的接口，**不会**自动生成Index.d.ts声明，需要参照上例手动编写声明文件。
     >
-    > ArkTS 侧导入时，必须使用与声明一致的**具名导入**方式逐项导入接口（如下例所示）。不支持 `import cjLib from "libohos_app_cangjie_entry.so"` 形式的整体（默认）导入，该写法会报 `Module '"libohos_app_cangjie_entry.so"' has no exported member 'cjLib'` 错误。
+    > ArkTS侧导入时，必须使用与声明一致的**具名导入**方式逐项导入接口（如下例所示）。不支持`import cjLib from "libohos_app_cangjie_entry.so"`形式的整体（默认）导入，该写法会报`Module '"libohos_app_cangjie_entry.so"' has no exported member 'cjLib'`错误。
 
-3. ArkTS 调用仓颉函数：
+3. ArkTS调用仓颉函数：
 
     ```typescript
     // 导入仓颉动态库，该动态库名称需与仓颉包名保持一致，且需和互操作接口所属包名一致
@@ -118,7 +118,7 @@ let id = getDataId(data);
 // ...
 ```
 
-上文示例中的 `JSModule.registerFunc` 是在 class 的 `static init()` 中调用的。对于**不依赖任何类、直接定义在 class 外部的普通函数**，同样可以通过 `JSModule.registerFunc` 注册导出，直接在模块顶层调用即可，无需包装进 class，示例如下：
+上文示例中的`JSModule.registerFunc`是在class的`static init()`中调用的。对于**不依赖任何类、直接定义在class外部的普通函数**，同样可以通过`JSModule.registerFunc`注册导出，直接在模块顶层调用即可，无需包装进class，示例如下：
 
 <!-- compile -->
 ```cangjie
@@ -138,14 +138,14 @@ func add(context: JSContext, callInfo: JSCallInfo): JSValue {
 let _ = JSModule.registerFunc("add", add)
 ```
 
-在 Index.d.ts 文件中，提供互操作的接口声明：
+在Index.d.ts文件中，提供互操作的接口声明：
 
 ```typescript
 // libohos_app_cangjie_entry.so 对应的 Index.d.ts
 export declare function add(a: number, b: number): number;
 ```
 
-ArkTS 侧调用：
+ArkTS侧调用：
 
 ```typescript
 // 导入仓颉动态库，该动态库名称需与仓颉包名保持一致，且需和互操作接口所属包名一致
@@ -234,7 +234,7 @@ class Data <: SharedObject {
 
 ### 提供互操作的接口声明
 
-在 Index.d.ts 文件中，提供互操作的接口声明：
+在Index.d.ts文件中，提供互操作的接口声明：
 
 ```typescript
 // libohos_app_cangjie_entry.so对应的Index.d.ts
@@ -343,7 +343,7 @@ console.log("id is " + id);
     }
     ```
 
-2. 在 Index.d.ts 文件中，提供互操作的接口声明：
+2. 在Index.d.ts文件中，提供互操作的接口声明：
 
     ```typescript
     // libohos_app_cangjie_entry.so对应的Index.d.ts
@@ -354,7 +354,7 @@ console.log("id is " + id);
     }
     ```
 
-3. ArkTS 调用仓颉函数：
+3. ArkTS调用仓颉函数：
 
     ```typescript
 // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致

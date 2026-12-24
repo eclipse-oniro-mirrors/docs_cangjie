@@ -22,7 +22,7 @@
    - onError：必要事件，监听转码错误。
    - onProgressUpdate：可选事件，监听转码进度，进度值为0到100的整数。
 
-3. 设置源资源和目标资源：fdSrc 使用 AVFileDescriptor 指定源媒体文件描述符，并保证 offset 和 length 与源文件一致；fdDst 为目标媒体文件描述符，类型为 Int32。
+3. 设置源资源和目标资源：fdSrc使用AVFileDescriptor指定源媒体文件描述符，并保证offset和length与源文件一致；fdDst为目标媒体文件描述符，类型为Int32。
 
 4. 配置转码参数：创建AVTranscoderConfig对象，设置输出文件的容器格式。视频和音频编码格式、码率、输出分辨率均为可选参数，未设置时使用默认值。
 

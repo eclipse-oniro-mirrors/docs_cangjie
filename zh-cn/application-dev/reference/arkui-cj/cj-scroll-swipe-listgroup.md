@@ -41,7 +41,7 @@ public init(
 )
 ```
 
-**功能：**  创建ListItemGroup组件。
+**功能：** 创建ListItemGroup组件。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

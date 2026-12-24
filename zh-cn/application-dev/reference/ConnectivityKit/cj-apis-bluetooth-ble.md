@@ -34,7 +34,7 @@ API示例代码使用说明：
 public func getConnectedBLEDevices(): Array<String>
 ```
 
-**功能：** 获取与本机已建立 GATT 连接的 BLE 设备地址集合。建议在 GATT server 端使用；在 client 端使用时返回的设备地址集合为空。
+**功能：** 获取与本机已建立GATT连接的BLE设备地址集合。建议在GATT server端使用；在client端使用时返回的设备地址集合为空。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -838,7 +838,7 @@ public init(
 )
 ```
 
-**功能：** AdvertiseData 构造器。
+**功能：** AdvertiseData构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -1043,7 +1043,7 @@ public init(
 )
 ```
 
-**功能：** AdvertisingParams 构造器。
+**功能：** AdvertisingParams构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -1226,7 +1226,7 @@ public init(
 )
 ```
 
-**功能：** BleCharacteristic 构造器。
+**功能：** BleCharacteristic构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -1393,7 +1393,7 @@ public init(
 )
 ```
 
-**功能：** BleDescriptor 构造器。
+**功能：** BleDescriptor构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -2286,7 +2286,7 @@ try {
 public func off(eventType: BluetoothBleGattClientDeviceCallbackType, callback!: ?CallbackObject = None): Unit
 ```
 
-**功能：** 取消订阅 client 端蓝牙低功耗设备事件。
+**功能：** 取消订阅client端蓝牙低功耗设备事件。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -3024,7 +3024,7 @@ public func writeDescriptorValue(descriptor: BleDescriptor, callback: AsyncCallb
 
 - 应用单次可写入的描述符数据长度默认限制为（MTU-3）字节，MTU大小可由[setBleMtuSize](#func-setblemtusizeint32)接口指定。
 
-- Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）和 Server Characteristic Configuration描述符（UUID：00002903-0000-1000-8000-00805f9b34fb）较为特殊，蓝牙标准协议规定内容长度为2字节，写入内容长度应设置为2字节。
+- Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）和Server Characteristic Configuration描述符（UUID：00002903-0000-1000-8000-00805f9b34fb）较为特殊，蓝牙标准协议规定内容长度为2字节，写入内容长度应设置为2字节。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -3282,7 +3282,7 @@ public init (
 )
 ```
 
-**功能：** GattPermissions 构造器
+**功能：** GattPermissions构造器
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -3307,7 +3307,7 @@ public init (
 public operator func !=(other: GattPermissions): Bool
 ```
 
-**功能：** 对 GattPermissions 进行判不等。
+**功能：** 对GattPermissions进行判不等。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -3331,7 +3331,7 @@ public operator func !=(other: GattPermissions): Bool
 public operator func ==(other: GattPermissions): Bool
 ```
 
-**功能：** 对 GattPermissions 进行判等。
+**功能：** 对GattPermissions进行判等。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -4395,7 +4395,7 @@ public init(
 )
 ```
 
-**功能：** GattService 构造器。
+**功能：** GattService构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -4470,7 +4470,7 @@ public init(
 )
 ```
 
-**功能：** ManufactureData 构造器。
+**功能：** ManufactureData构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -4581,7 +4581,7 @@ public init(
 )
 ```
 
-**功能：** NotifyCharacteristic 构造器。
+**功能：** NotifyCharacteristic构造器。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -5560,7 +5560,7 @@ public enum BluetoothBleGattClientDeviceCallbackType <: Equatable<BluetoothBleGa
 }
 ```
 
-**功能：** 客户端 on/off 事件的类型。
+**功能：** 客户端on/off事件的类型。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -5706,7 +5706,7 @@ public enum BluetoothBleGattServerCallbackType <: Equatable<BluetoothBleGattServ
 }
 ```
 
-**功能：** 服务端 on/off 事件的类型。
+**功能：** 服务端on/off事件的类型。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 

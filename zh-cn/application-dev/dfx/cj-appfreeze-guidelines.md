@@ -416,7 +416,7 @@ MSG:ability:EntryAbility background timeout
 
 - 方式二：通过hiAppEvent接口订阅。
 
-    hiAppEvent 提供了故障订阅接口，可以订阅各类故障打点，详情请参见[HiAppEvent介绍](./cj-hiappevent-intro.md)。
+    hiAppEvent提供了故障订阅接口，可以订阅各类故障打点，详情请参见[HiAppEvent介绍](./cj-hiappevent-intro.md)。
 
 <!--Del-->
 
@@ -475,15 +475,15 @@ PROCESS NAME:com.xxx.xxx
 
 > **说明：**
 >
-> - THREAD_BLOCK_3S / LIFECYCLE_HALF_TIMEOUT 的检测时长是相应THREAD_BLOCK_6S / LIFECYCLE_TIMEOUT的一半，warning 级别，不会单独上报日志；THREAD_BLOCK_6S / LIFECYCLE_TIMEOUT 是 error 级别，整合了本身和其一半检测时长故障的日志一同上报；
+> - THREAD_BLOCK_3S / LIFECYCLE_HALF_TIMEOUT的检测时长是相应THREAD_BLOCK_6S / LIFECYCLE_TIMEOUT的一半，warning级别，不会单独上报日志；THREAD_BLOCK_6S / LIFECYCLE_TIMEOUT是error级别，整合了本身和其一半检测时长故障的日志一同上报；
 > - 前台应用发生THREAD_BLOCK_3S后即可触发后续THREAD_BLOCK_6S事件；
-> - 后台应用存在计数器 backgroundReportCount_= 0，发生THREAD_BLOCK_3S后 +1 累计到 5 次后才会上报 （即连续发生5次 THREAD_BLOCK_3S 事件，计数不清零，才会上报THREAD_BLOCK_6S 事件，可知后台应用THREAD_BLOCK_3S 与THREAD_BLOCK_6S 检测时长依次为 18s 与 21s。
+> - 后台应用存在计数器backgroundReportCount_= 0，发生THREAD_BLOCK_3S后 +1累计到5次后才会上报 （即连续发生5次THREAD_BLOCK_3S事件，计数不清零，才会上报THREAD_BLOCK_6S事件，可知后台应用THREAD_BLOCK_3S与THREAD_BLOCK_6S检测时长依次为18s与21s。
 
 通过故障上报时间点往前推检测时长可得到故障发生的具体时间。
 
 ### 查看 eventHandler 信息
 
-开发者可以通过 “mainHandler dump is” 关键字搜索日志中的 eventHandler dump 信息。
+开发者可以通过 “mainHandler dump is” 关键字搜索日志中的eventHandler dump信息。
 
 1. dump begin curTime & Current Running。
 
@@ -514,7 +514,7 @@ PROCESS NAME:com.xxx.xxx
     No. 5 : Event { send thread = 35852, send time = 2024-08-08 12:17:16.629, handle time = 2024-08-08 12:17:16.629, trigger time = 2024-08-08 12:17:16.629, completeTime time = , priority = Low, task name =  }
     ```
 
-    可以从历史任务队列中寻找故障发生时间区间内较为耗时的任务。其中CompleteTime time 为空的任务是当前任务。
+    可以从历史任务队列中寻找故障发生时间区间内较为耗时的任务。其中CompleteTime time为空的任务是当前任务。
 
     任务运行耗时 = CompleteTime time - trigger time。
 
@@ -552,9 +552,9 @@ PROCESS NAME:com.xxx.xxx
     Total size of High events : 7
     ```
 
-    watchdog 任务位于此优先级队列中，观察 watchdog 任务队列发现其是每隔 3s 发送一次。
+    watchdog任务位于此优先级队列中，观察watchdog任务队列发现其是每隔3s发送一次。
 
-    对比 warning/block 事件，观察 watchdog 任务在队列中的移动情况。
+    对比warning/block事件，观察watchdog任务在队列中的移动情况。
 
     warning:
 
@@ -579,14 +579,14 @@ PROCESS NAME:com.xxx.xxx
       Total size of High events : 5
     ```
 
-    以上示例中可发现 block 队列相比于 warning 队列更长了，而对应的第一个任务没有发生变化，可能存在两种情况：
+    以上示例中可发现block队列相比于warning队列更长了，而对应的第一个任务没有发生变化，可能存在两种情况：
 
     - 当前正在运行的任务appfreeze，导致其他任务一直未被调度执行；
-    - 更高优先级队列中任务堆积，导致位于较低优先级队列中的 watchdog 任务未被调度执行。
+    - 更高优先级队列中任务堆积，导致位于较低优先级队列中的watchdog任务未被调度执行。
 
 ### 查看 stack 信息
 
-通过得到的 Pid、Tid 查看对应的 stack，存在以下几种情况：
+通过得到的Pid、Tid查看对应的stack，存在以下几种情况：
 
 1. 有明确appfreeze堆栈信息。
 
@@ -608,7 +608,7 @@ PROCESS NAME:com.xxx.xxx
 
     所以明确等锁appfreeze，通过反编译获取对应代码行，排查代码上下文解决问题。
 
-2. 卡在 ipc 请求。
+2. 卡在ipc请求。
 
     ```text
     Tid:53616, Name:xxx
@@ -627,9 +627,9 @@ PROCESS NAME:com.xxx.xxx
     # 12 pc 0000000000034408 /system/lib64/platformsdk/libace_napi.z.so(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+220)(f271f536a588ef9d0dc5328c70fce511)
     ```
 
-3. warning/error 栈一致，栈顶为业务同步执行代码。
+3. warning/error栈一致，栈顶为业务同步执行代码。
 
-    warning/error 栈均为：
+    warning/error栈均为：
 
     ```text
     Tid:14727, Name:xxx
@@ -646,11 +646,11 @@ PROCESS NAME:com.xxx.xxx
     # 10 pc 00000000000b4214 /system/lib64/platformsdk/libnative_rdb.z.so(OHOS::NativeRdb::SqliteSharedResultSet::ExecuteForSharedBlock(OHOS::AppDataFwk::SharedBlock*, int, int, bool)+236)(5e8443def4695e8c791e5f847035ad9f)
     ```
 
-    结合 [trace](#结合-trace)进一步确认，排查调用的单一栈顶函数逻辑是否执行超时。
+    结合[trace](#结合-trace)进一步确认，排查调用的单一栈顶函数逻辑是否执行超时。
 
-4. 瞬时栈，warning/error 栈不一致。
+4. 瞬时栈，warning/error栈不一致。
 
-    warning 栈：
+    warning栈：
 
     ```text
     Tid:3108, Name:xxx
@@ -667,7 +667,7 @@ PROCESS NAME:com.xxx.xxx
     # 10 pc 000000000002efdc /system/lib64/platformsdk/libglobal_resmgr.z.so(OHOS::Global::Resource::HapManager::AddResource(char const*, unsigned int const&)+52)(5c4263e737507b4a8f2ee7196a152dbd)
     ```
 
-    error 栈：
+    error栈：
 
     ```text
     Tid:3108, xxx
@@ -684,7 +684,7 @@ PROCESS NAME:com.xxx.xxx
     # 10 pc 00000000002d6e14 /system/lib64/module/arkcompiler/stub.an(RTStub_AsmInterpreterEntry+208)
     ```
 
-    此时栈是在线程的运行过程中抓的，没有规律，说明线程未appfreeze；线程繁忙场景，需结合 [trace](#结合-trace) 和 hilog 判断应用具体运行场景，针对场景进行优化。
+    此时栈是在线程的运行过程中抓的，没有规律，说明线程未appfreeze；线程繁忙场景，需结合[trace](#结合-trace)和hilog判断应用具体运行场景，针对场景进行优化。
 
 ### 查看 binder 信息
 
@@ -700,7 +700,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
         52462:52462 to 1386:0 code 13 wait:24.733640622 s frz_state:3              -> 52462:52462 to 1386:0 code 13 wait:24.733640622 s
     ```
 
-    以上示例为参考：从故障进程的主线程出发，存在 35854:35854 -> 52462:52462 -> 1386:0 的调用链关系，结合对端进程堆栈信息排查对端阻塞原因。
+    以上示例为参考：从故障进程的主线程出发，存在35854:35854 -> 52462:52462 -> 1386:0的调用链关系，结合对端进程堆栈信息排查对端阻塞原因。
 
 2. 线程号为0。
 
@@ -726,11 +726,11 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
     可以看到此时1386进程处于ready态的线程为0，验证了上述说法。此情况说明该进程的其他ipc线程可能全部被阻塞了，需要分析排查为什么其他ipc线程不释放。常见场景为：某一ipc线程持锁阻塞，导致其他线程等锁appfreeze。
 
-    另一种情况为 free_async_space 消耗殆尽，导致新的ipc线程没有足够的 buffer 空间完成请求。值得说明的是，同步和异步请求都会消耗该值，常见场景为：某短时间段内大批量异步请求。
+    另一种情况为free_async_space消耗殆尽，导致新的ipc线程没有足够的buffer空间完成请求。值得说明的是，同步和异步请求都会消耗该值，常见场景为：某短时间段内大批量异步请求。
 
 3. waitTime过小。
 
-    waitTime 表示的是本次ipc通信时长，如果该值远小于故障检测时长，有理由确认本次ipc请求并不是appfreeze的根本原因。
+    waitTime表示的是本次ipc通信时长，如果该值远小于故障检测时长，有理由确认本次ipc请求并不是appfreeze的根本原因。
     一种典型的场景是：应用侧主线程在短时间内多次ipc请求，总请求时长过长导致故障。
 
     排查方向：
@@ -744,7 +744,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
     需要提到的是：binder信息并不是在发生故障时刻实时获取的，有一定的延迟性；对于存在半周期检测的故障类型来说，binder抓取比较准确，绝大多数都可以在故障时间段内完成采集；而其他故障类型在上报存在延迟的情况下可能抓取到非现场binder。
 
-    当然，结合 [trace](#结合-trace) 分析更能直观查看binder的耗时情况。
+    当然，结合[trace](#结合-trace)分析更能直观查看binder的耗时情况。
 
 ### 结合 hilog
 
@@ -758,7 +758,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
     ![appfreeze_02](figures/appfreeze_02.png)
 
-3. 后台应用检测（5次后上报），21s 左右。
+3. 后台应用检测（5次后上报），21s左右。
 
     ![appfreeze_03](figures/appfreeze_03.png)
 
@@ -766,7 +766,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
     ![appfreeze_04](figures/appfreeze_04.png)
 
-5. APPFREEZE kill 应用appfreeze。
+5. APPFREEZE kill应用appfreeze。
 
     ![appfreeze_05](figures/appfreeze_05.png)
 
@@ -780,7 +780,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
    ![appfreeze_07](figures/appfreeze_07.png)
 
-   例如上图案例：APP_INPUT_BLOCK 类型在 07:24:08.167 上报，应用主线程在 07:24:01.581 后就没有打印了，可排查是否为 FormManagerService：
+   例如上图案例：APP_INPUT_BLOCK类型在07:24:08.167 上报，应用主线程在07:24:01.581 后就没有打印了，可排查是否为FormManagerService：
 
    [form_mgr_proxy.cpp(GetFormsInfoByApp:1128)] 中的逻辑超时。
 
@@ -788,7 +788,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
    ![appfreeze_08](figures/appfreeze_08.png)
 
-   例如上图案例：进程在被 APP_FREEZE 杀死前在大量输出，对应的 ImageEffect 领域需排查此日志是否正常。
+   例如上图案例：进程在被APP_FREEZE杀死前在大量输出，对应的ImageEffect领域需排查此日志是否正常。
 
 ### 结合 trace
 
@@ -800,7 +800,7 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
     ![appfreeze_10](figures/appfreeze_10.png)
 
-    上图案例为：PriviewArea::updateShotComponent（更新组件） -> animator （执行动画）-> 密集的动画执行过程达 9.2s；
+    上图案例为：PriviewArea::updateShotComponent（更新组件） -> animator （执行动画）-> 密集的动画执行过程达9.2s；
 
     线程繁忙地循环执行某业务，分析每一小段业务：
 
@@ -811,4 +811,4 @@ binder信息抓取时机：存在半周期检测的故障类型是在warning事�
 
     ![appfreeze_11](figures/appfreeze_11.png)
 
-    上图案例为：OHOS::AppExecFwk::FormMgrAdapter::GetFormsInfoByApp 接口执行时长达到 8s。
+    上图案例为：OHOS::AppExecFwk::FormMgrAdapter::GetFormsInfoByApp接口执行时长达到8s。

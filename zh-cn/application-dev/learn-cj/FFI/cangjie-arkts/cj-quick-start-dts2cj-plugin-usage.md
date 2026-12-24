@@ -2,7 +2,7 @@
 
 > **说明：**
 >
-> 为确保运行效果，本文以**DevEco Studio 5.0.2 Release** 和 **DevEco Studio-Cangjie Plugin 5.0.9.100 Beta1** 版本为例，单击[此处](https://developer.huawei.com/consumer/cn/download/)获取最新版本的下载链接。
+> 为确保运行效果，本文以**DevEco Studio 5.0.2 Release**和**DevEco Studio-Cangjie Plugin 5.0.9.100 Beta1**版本为例，单击[此处](https://developer.huawei.com/consumer/cn/download/)获取最新版本的下载链接。
 
 本文档介绍如何使用DevEco Studio仓颉插件，实现在仓颉代码中调用ArkTS三方库的功能。
 
@@ -31,7 +31,7 @@
 
 3. 调用代码生成工具生成仓颉封装层
 
-   a. lz4js 的类型声明文件位于工程的 `oh_modules/@types/lz4js/` 目录下（注意：不是 `oh_modules/lz4js` 目录，后者存放的是三方库的实现代码），打开该目录下的 .d.ts 文件，在文件编辑界面中右键选择**Generate... > Cangjie Bindings**，生成仓颉封装层代码。
+   a. lz4js的类型声明文件位于工程的`oh_modules/@types/lz4js/`目录下（注意：不是`oh_modules/lz4js`目录，后者存放的是三方库的实现代码），打开该目录下的.d.ts文件，在文件编辑界面中右键选择**Generate... > Cangjie Bindings**，生成仓颉封装层代码。
 
    ![hleMenu](../../figures/hleMenu.png)
 
@@ -88,10 +88,10 @@
 
     > **说明：**
     >
-    > - 上例中，lz4js 类型声明里类型为 `Uint8Array`/`number[]` 的参数和返回值（如 compress/decompress 的入参出参），在生成的仓颉封装层中对应仓颉的 `Array<Byte>`；其余 ArkTS 类型与仓颉类型的转换关系，请参见[仓颉访问 ArkTS 数据](./cj-operating_ArkTS_data.md#使用方法)。
-    > - 生成的仓颉封装层内部基于仓颉-ArkTS 互操作机制实现。若需了解或手动编写互操作模块的注册规则（如 JSModule.registerModule / registerFunc），请参见[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)和[仓颉-ArkTS 互操作库](./cj-arkts_interoperability_lib.md)。
+    > - 上例中，lz4js类型声明里类型为`Uint8Array`/`number[]`的参数和返回值（如compress/decompress的入参出参），在生成的仓颉封装层中对应仓颉的`Array<Byte>`；其余ArkTS类型与仓颉类型的转换关系，请参见[仓颉访问 ArkTS 数据](./cj-operating_ArkTS_data.md#使用方法)。
+    > - 生成的仓颉封装层内部基于仓颉-ArkTS互操作机制实现。若需了解或手动编写互操作模块的注册规则（如JSModule.registerModule / registerFunc），请参见[ArkTS 访问仓颉数据](./operating_cangjie_objects.md)和[仓颉-ArkTS 互操作库](./cj-arkts_interoperability_lib.md)。
 
-    c. 由于互操作实现的一些限制原因，还需要开发者在ArkTS代码入口（如 Index.ets文件) 中手动传入ArkTS模块对象。
+    c. 由于互操作实现的一些限制原因，还需要开发者在ArkTS代码入口（如Index.ets文件) 中手动传入ArkTS模块对象。
 
     ```js
     import * as lz4js from "lz4js";
@@ -112,10 +112,10 @@
     globalThis.lz4cj_xxh32 = lz4js_xxh32
     ```
 
-5. 仓颉侧与 ArkTS 侧调用 lz4js 的方式对比：
+5. 仓颉侧与ArkTS侧调用lz4js的方式对比：
 
-   - 仓颉侧：通过生成的仓颉封装层 lz4cj 调用（见上文步骤 4），入参出参使用仓颉类型（如 `Array<Byte>`）。
-   - ArkTS 侧：可不经过仓颉封装层，直接 import 三方库调用，示例如下：
+   - 仓颉侧：通过生成的仓颉封装层lz4cj调用（见上文步骤4），入参出参使用仓颉类型（如`Array<Byte>`）。
+   - ArkTS侧：可不经过仓颉封装层，直接import三方库调用，示例如下：
 
    ```typescript
    // Index.ets

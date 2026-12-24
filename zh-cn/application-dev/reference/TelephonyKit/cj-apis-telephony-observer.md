@@ -25,12 +25,12 @@ API示例代码使用说明：
 
 ## 订阅与取消订阅
 
-- 本模块从26.1.0版本开始支持，设备需具备 `SystemCapability.Telephony.StateRegistry` 系统能力。通话订阅需要 `ohos.permission.MANAGE_CALL_FOR_DEVICES`，网络状态订阅需要 `ohos.permission.GET_NETWORK_INFO`；信号、SIM状态和SIM账户变化订阅不需要额外申请这两项权限。通话权限受系统管控，应用需使用符合授权要求的签名和配置。
-- 省略 `options` 或传入 `None` 时，通话接口监听整体通话状态，其他四类接口监听卡槽0。`ObserverOptions()` 的 `slotId` 默认为0，因此通话接口显式传入 `ObserverOptions()` 与省略 `options` 的监听范围不同。可用卡槽取决于设备能力。
-- 状态通过回调通知。应保留订阅时使用的回调对象，在不再需要监听时将同一对象传给 `offXxx(callback: callbackObject)`；省略参数或传入 `None` 时取消当前进程内该事件的全部监听。不同事件分别管理。
+- 本模块从26.1.0版本开始支持，设备需具备`SystemCapability.Telephony.StateRegistry`系统能力。通话订阅需要`ohos.permission.MANAGE_CALL_FOR_DEVICES`，网络状态订阅需要`ohos.permission.GET_NETWORK_INFO`；信号、SIM状态和SIM账户变化订阅不需要额外申请这两项权限。通话权限受系统管控，应用需使用符合授权要求的签名和配置。
+- 省略`options`或传入`None`时，通话接口监听整体通话状态，其他四类接口监听卡槽0。`ObserverOptions()`的`slotId`默认为0，因此通话接口显式传入`ObserverOptions()`与省略`options`的监听范围不同。可用卡槽取决于设备能力。
+- 状态通过回调通知。应保留订阅时使用的回调对象，在不再需要监听时将同一对象传给`offXxx(callback: callbackObject)`；省略参数或传入`None`时取消当前进程内该事件的全部监听。不同事件分别管理。
 - 订阅成功返回不表示本次已收到回调。通话和SIM状态首次建立对应系统订阅时会请求当前缓存状态，实际通知依赖系统数据；网络、信号和账户也可能因正常系统变化主动通知，不要求先有人工操作。相同事件和卡槽已有订阅时，追加回调不会重新请求初始状态。
-- 修改 `ObserverOptions.slotId` 不会迁移已经注册的监听，只影响后续使用该对象发起的订阅。修改回调结果对象的属性只改变当前对象，不会修改设备通话或SIM状态。
-- `offXxx` 不承诺等待所有已经开始的回调执行结束。示例将开始监听和停止监听分为独立函数：在业务需要时调用 `startXxxObserver`，页面销毁或不再需要监听时调用 `stopXxxObserver`，不要在订阅后立即取消并期待收到状态变化。
+- 修改`ObserverOptions.slotId`不会迁移已经注册的监听，只影响后续使用该对象发起的订阅。修改回调结果对象的属性只改变当前对象，不会修改设备通话或SIM状态。
+- `offXxx`不承诺等待所有已经开始的回调执行结束。示例将开始监听和停止监听分为独立函数：在业务需要时调用`startXxxObserver`，页面销毁或不再需要监听时调用`stopXxxObserver`，不要在订阅后立即取消并期待收到状态变化。
 
 ## func offCallStateChange(?Callback1Argument\<CallStateInfo>)
 
@@ -1003,7 +1003,7 @@ SimSimPuk
 extend LockReason <: Equatable<LockReason>
 ```
 
-**功能：** 为 LockReason 类型扩展 Equatable\<LockReason> 接口，支持相等比较。
+**功能：** 为LockReason类型扩展Equatable\<LockReason> 接口，支持相等比较。
 
 **被扩展类型：**
 
@@ -1019,7 +1019,7 @@ extend LockReason <: Equatable<LockReason>
 public operator func ==(other: LockReason): Bool
 ```
 
-**功能：** 判断两个 LockReason 是否相等。
+**功能：** 判断两个LockReason是否相等。
 
 **系统能力：** SystemCapability.Telephony.StateRegistry
 
@@ -1043,7 +1043,7 @@ public operator func ==(other: LockReason): Bool
 public operator func !=(other: LockReason): Bool
 ```
 
-**功能：** 判断两个 LockReason 是否不相等。
+**功能：** 判断两个LockReason是否不相等。
 
 **系统能力：** SystemCapability.Telephony.StateRegistry
 
@@ -1067,7 +1067,7 @@ public operator func !=(other: LockReason): Bool
 extend LockReason <: ToString
 ```
 
-**功能：** 为 LockReason 类型扩展 ToString 接口，支持字符串转换。
+**功能：** 为LockReason类型扩展ToString接口，支持字符串转换。
 
 **被扩展类型：**
 

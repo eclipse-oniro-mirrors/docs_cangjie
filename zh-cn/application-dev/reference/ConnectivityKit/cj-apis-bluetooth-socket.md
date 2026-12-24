@@ -6,7 +6,7 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-本模块提供蓝牙套接字（socket）能力，用于在两个蓝牙设备之间建立点对点连接并传输数据。通信双方按角色分为服务端与客户端：服务端创建监听套接字并向蓝牙子系统注册服务，客户端按设备地址发起连接。支持的套接字链路类型包括 RFCOMM（串口通信协议 SPP）与 L2CAP。
+本模块提供蓝牙套接字（socket）能力，用于在两个蓝牙设备之间建立点对点连接并传输数据。通信双方按角色分为服务端与客户端：服务端创建监听套接字并向蓝牙子系统注册服务，客户端按设备地址发起连接。支持的套接字链路类型包括RFCOMM（串口通信协议SPP）与L2CAP。
 
 ## 导入模块
 
@@ -33,7 +33,7 @@ API示例代码使用说明：
 public func sppListen(name: String, options: SppOptions, callback: AsyncCallback<Int32>): Unit
 ```
 
-**功能：** 创建蓝牙服务端监听套接字。该操作会在蓝牙子系统中注册对应的服务，表示服务端支持的能力。应用不再需要该服务端套接字时，需通过 [sppCloseServerSocket](#func-sppcloseserversocketint32) 主动关闭。
+**功能：** 创建蓝牙服务端监听套接字。该操作会在蓝牙子系统中注册对应的服务，表示服务端支持的能力。应用不再需要该服务端套接字时，需通过[sppCloseServerSocket](#func-sppcloseserversocketint32)主动关闭。
 
 **需要权限：** ohos.permission.ACCESS_BLUETOOTH
 
@@ -93,7 +93,7 @@ try {
 public func sppAccept(serverSocket: Int32, callback: AsyncCallback<Int32>): Unit
 ```
 
-**功能：** 等待远端设备连接。服务端使用，须在 [sppListen](#func-spplistenstring-sppoptions-asynccallbackint32) 创建服务端套接字成功后调用。该接口在后台阻塞等待，最多等待 20 秒；超时未收到连接请求时回调返回错误，需重新调用。
+**功能：** 等待远端设备连接。服务端使用，须在[sppListen](#func-spplistenstring-sppoptions-asynccallbackint32)创建服务端套接字成功后调用。该接口在后台阻塞等待，最多等待20秒；超时未收到连接请求时回调返回错误，需重新调用。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -248,7 +248,7 @@ Hilog.info(0, "Bluetooth", "device id: " + deviceId)
 public func sppCloseServerSocket(socket: Int32): Unit
 ```
 
-**功能：** 关闭 SPP 服务端套接字并释放相关资源。关闭后，蓝牙子系统会删除此前注册的服务。
+**功能：** 关闭SPP服务端套接字并释放相关资源。关闭后，蓝牙子系统会删除此前注册的服务。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -295,7 +295,7 @@ try {
 public func sppCloseClientSocket(socket: Int32): Unit
 ```
 
-**功能：** 关闭 SPP 客户端套接字并释放相关资源。
+**功能：** 关闭SPP客户端套接字并释放相关资源。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -395,7 +395,7 @@ try {
 public func sppReadAsync(clientSocket: Int32, callback: AsyncCallback<ArrayBuffer>): Unit
 ```
 
-**功能：** 从套接字异步读取一次数据。需要持续读取时，应在回调处理完成后再次调用；同一 `clientSocket` 同时只允许一个未完成的读取。
+**功能：** 从套接字异步读取一次数据。需要持续读取时，应在回调处理完成后再次调用；同一`clientSocket`同时只允许一个未完成的读取。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -455,7 +455,7 @@ public class SppOptions {
 }
 ```
 
-**功能：** 描述 SPP 套接字参数。
+**功能：** 描述SPP套接字参数。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -467,7 +467,7 @@ public class SppOptions {
 public init(uuid: String, secure: Bool, sppType: SppType)
 ```
 
-**功能：** 创建 SPP 套接字选项。
+**功能：** 创建SPP套接字选项。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -499,7 +499,7 @@ let options = SppOptions("00001810-0000-1000-8000-00805F9B34FB", false, SppType.
 public mut prop uuid: String
 ```
 
-**功能：** SDP 记录中的 UUID。
+**功能：** SDP记录中的UUID。
 
 **类型：** String
 
@@ -531,7 +531,7 @@ public mut prop secure: Bool
 public mut prop sppType: SppType
 ```
 
-**功能：** SPP 链路类型。
+**功能：** SPP链路类型。
 
 **类型：** [SppType](#enum-spptype)
 
@@ -549,7 +549,7 @@ public enum SppType {
 }
 ```
 
-**功能：** SPP 链路类型枚举。
+**功能：** SPP链路类型枚举。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -557,7 +557,7 @@ public enum SppType {
 
 ### SppRfcomm
 
-**功能：** RFCOMM 链路类型，对应串口通信协议（SPP），适用于传统蓝牙。
+**功能：** RFCOMM链路类型，对应串口通信协议（SPP），适用于传统蓝牙。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -565,7 +565,7 @@ public enum SppType {
 
 ### SppL2cap
 
-**功能：** L2CAP 链路类型，适用于传统蓝牙。
+**功能：** L2CAP链路类型，适用于传统蓝牙。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -573,7 +573,7 @@ public enum SppType {
 
 ### SppL2capBle
 
-**功能：** L2CAP 链路类型，适用于低功耗蓝牙。
+**功能：** L2CAP链路类型，适用于低功耗蓝牙。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -585,7 +585,7 @@ public enum SppType {
 public func toString(): String
 ```
 
-**功能：** 将 SppType 转换为字符串表示。
+**功能：** 将SppType转换为字符串表示。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -617,7 +617,7 @@ Hilog.info(0, "Bluetooth", "spp type: " + text)
 public operator func ==(other: SppType): Bool
 ```
 
-**功能：** 比较两个 SppType 是否相等。
+**功能：** 比较两个SppType是否相等。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 
@@ -641,7 +641,7 @@ public operator func ==(other: SppType): Bool
 public operator func !=(other: SppType): Bool
 ```
 
-**功能：** 比较两个 SppType 是否不相等。
+**功能：** 比较两个SppType是否不相等。
 
 **系统能力：** SystemCapability.Communication.Bluetooth.Core
 

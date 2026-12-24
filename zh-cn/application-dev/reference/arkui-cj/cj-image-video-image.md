@@ -22,7 +22,7 @@ import kit.ArkUI.*
 
 ## 权限列表
 
-使用网络图片时，需要在 module.json5 对应的"requestPermissions"中添加网络使用权限ohos.permission.INTERNET。
+使用网络图片时，需要在module.json5对应的"requestPermissions"中添加网络使用权限ohos.permission.INTERNET。
 
 ```json
 "requestPermissions": [
@@ -269,7 +269,7 @@ public func renderMode(value: ?ImageRenderMode): This
 > **说明：**
 >
 > - svg类型图源不支持该属性。
-> - 设置 [ColorFilter](#class-colorfilter) 时，该属性设置不生效。
+> - 设置[ColorFilter](#class-colorfilter)时，该属性设置不生效。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -287,7 +287,7 @@ public func renderMode(value: ?ImageRenderMode): This
 public func sourceSize(width: ?Length, height: ?Length): This
 ```
 
-**功能：** 将原始图片解码成 PixelMap 指定尺寸的图片。PixelMap资源不支持该函数。
+**功能：** 将原始图片解码成PixelMap指定尺寸的图片。PixelMap资源不支持该函数。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

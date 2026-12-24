@@ -67,7 +67,7 @@ func getAllDisplaysExample() {
 public func getCurrentFoldCreaseRegion(): FoldCreaseRegion
 ```
 
-**功能：** 获取当前显示模式下的折叠 crease 区域。
+**功能：** 获取当前显示模式下的折叠crease区域。
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -868,7 +868,7 @@ public let displayId: UInt32
 public let creaseRects: Array<Rect>
 ```
 
-**功能：** crease 区域。
+**功能：** crease区域。
 
 **类型：** Array\<[Rect](#class-rect)>
 

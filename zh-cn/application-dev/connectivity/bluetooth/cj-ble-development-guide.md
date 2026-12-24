@@ -25,7 +25,7 @@
 
 ## 接口说明
 
-完整的仓颉 API 说明以及实例代码请参见：[BLE 接口](../../reference/ConnectivityKit/cj-apis-bluetooth-ble.md)。
+完整的仓颉API说明以及实例代码请参见：[BLE 接口](../../reference/ConnectivityKit/cj-apis-bluetooth-ble.md)。
 
 具体接口说明如下表。
 
