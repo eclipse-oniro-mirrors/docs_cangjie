@@ -4245,6 +4245,15 @@ public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChang
 |:---|:---|:---|:---|:---|
 | callback | [Callback1Argument](../arkinterop/cj-api-callback_invoke.md#class-callback1argumenta)\<AudioCapturerChangeInfo> | Yes | - | Callback function, used to receive the complete information of the changed recording configuration. The callback parameter is audioCapturerChangeInfo (the changed recording configuration information, of the type audio.AudioCapturerChangeInfo). |
 
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details about the following error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [Media Error Codes](./cj-errorcode-multimedia-media.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 5400102 | Operation not allowed. |
+  | 5400105 | Service died. |
+
 **Example:**
 
 <!-- compile -->
@@ -4303,11 +4312,22 @@ public func onError(callback: Callback0Argument): Unit
   | 801 | Capability not supported. |
   | 5400101 | No memory. |
   | 5400102 | Operation not allowed. |
-  | 5400103 | I/O error. |
   | 5400104 | Time out. |
   | 5400105 | Service died. |
   | 5400106 | Unsupported format. |
-  | 5400107 | Audio interrupted. |
+  | 5410002 | Seek continuous unsupported. |
+  | 5411001 | IO can not find host. |
+  | 5411002 | IO connection timeout. |
+  | 5411003 | IO network abnormal. |
+  | 5411004 | IO network unavailable. |
+  | 5411005 | IO no permission. |
+  | 5411006 | IO request denied. |
+  | 5411007 | IO resource not found. |
+  | 5411008 | IO SSL client cert needed. |
+  | 5411009 | IO SSL connect fail. |
+  | 5411010 | IO SSL server cert untrusted. |
+  | 5411011 | IO unsupported request. |
+  | 5411012 | Http cleartext traffic is not permitted. |
 
 **Example:**
 
@@ -4355,6 +4375,14 @@ public func onStateChange(callback: OnAVRecorderStateChangeHandler): Unit
 | Parameter | Type | Mandatory | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | callback | [OnAVRecorderStateChangeHandler](#type-onavrecorderstatechangehandler) | Yes | - | Callback method of the recording state change event. It returns the new recording state and the reason for the state change. |
+
+**Exceptions:**
+
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception): Corresponding error codes are listed in the table below. For details about the following error codes, see [Universal Error Codes](../cj-errorcode-universal.md) and [Media Error Codes](./cj-errorcode-multimedia-media.md).
+
+  | Error Code ID | Error Message |
+  | :---- | :--- |
+  | 5400102 | Operation not allowed. |
 
 **Example:**
 
@@ -4469,7 +4497,7 @@ public func prepare(config: AVRecorderConfig, callback: AsyncCallback<Unit>): Un
   | :---- | :--- |
   | 201 | Permission denied. Return by callback. |
   | 5400102 | Operate not permit. Return by callback. |
-  | 5400105 | Service died. Return by callback. |
+  | 5400106 | Unsupported format. Return by callback. |
 
 **Example:**
 
@@ -4577,6 +4605,7 @@ public func reset(callback: AsyncCallback<Unit>): Unit
 
   | Error Code ID | Error Message |
   | :---- | :--- |
+  | 5400102 | Operation not allowed. |
   | 5400103 | IO error. Return by callback. |
   | 5400105 | Service died. Return by callback. |
 
