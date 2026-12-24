@@ -14,6 +14,15 @@
 import kit.ArkUI.*
 ```
 
+> **说明：**
+>
+> `kit.ArkUI` 不导出 `ohos.display` 中的 [Rect](#class-rect) 和 [Orientation](#enum-orientation)。如需使用这两个类型，请按需从 `ohos.display` 直接导入。可使用 `as` 自定义别名，示例如下：
+
+```cangjie
+import ohos.display.Rect as DisplayRect
+import ohos.display.Orientation as DisplayOrientation
+```
+
 ## func getAllDisplays()
 
 ```cangjie
@@ -894,6 +903,10 @@ public class Rect
 
 **功能：** 矩形。
 
+> **说明：**
+>
+> 请从 ohos.display 直接导入该类型，示例见[导入模块](#导入模块)。
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
@@ -1449,6 +1462,10 @@ public enum Orientation
 ```
 
 **功能：** 枚举屏幕方向。
+
+> **说明：**
+>
+> 请从 ohos.display 直接导入该类型，示例见[导入模块](#导入模块)。
 
 **扩展：**
 

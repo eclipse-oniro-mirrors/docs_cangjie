@@ -14,6 +14,16 @@
 import kit.ArkUI.*
 ```
 
+> **说明：**
+>
+> `kit.ArkUI` 不导出 `ohos.window` 中的 [Rect](#class-rect)、[Size](#class-size) 和 [Orientation](#enum-orientation)。如需使用这些类型，请按需从 `ohos.window` 直接导入。可使用 `as` 自定义别名，示例如下：
+
+```cangjie
+import ohos.window.Rect as WindowRect
+import ohos.window.Size as WindowDimensions
+import ohos.window.Orientation as WindowOrientation
+```
+
 ## func findWindow(String)
 
 ```cangjie
@@ -402,6 +412,10 @@ public class Rect
 
 **功能：** 窗口矩形区域。
 
+> **说明：**
+>
+> 请从 ohos.window 直接导入该类型，示例见[导入模块](#导入模块)。
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
@@ -503,6 +517,10 @@ public class Size
 ```
 
 **功能：** 窗口大小。
+
+> **说明：**
+>
+> 请从 ohos.window 直接导入该类型，示例见[导入模块](#导入模块)。
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2056,6 +2074,10 @@ public enum Orientation
 ```
 
 **功能：** 显示方向。
+
+> **说明：**
+>
+> 请从 ohos.window 直接导入该类型，示例见[导入模块](#导入模块)。
 
 **扩展：**
 

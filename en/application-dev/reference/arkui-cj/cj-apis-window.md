@@ -14,6 +14,16 @@ Provides window-related functionalities.
 import kit.ArkUI.*
 ```
 
+> **Note:**
+>
+> To avoid name conflicts with other modules, `kit.ArkUI` does not export [Rect](#class-rect), [Size](#class-size), or [Orientation](#enum-orientation) from `ohos.window`. Import the types you need directly from `ohos.window`. You can use `as` to assign aliases, as shown below:
+
+```cangjie
+import ohos.window.Rect as WindowRect
+import ohos.window.Size as WindowDimensions
+import ohos.window.Orientation as WindowOrientation
+```
+
 ## func findWindow(String)
 
 ```cangjie
@@ -402,6 +412,10 @@ public class Rect
 
 **Function:** Window rectangular area.
 
+> **Note:**
+>
+> Import this type directly from ohos.window. For an example, see [Import Module](#import-module).
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
@@ -503,6 +517,10 @@ public class Size
 ```
 
 **Function:** Window size.
+
+> **Note:**
+>
+> Import this type directly from ohos.window. For an example, see [Import Module](#import-module).
 
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2057,6 +2075,10 @@ public enum Orientation
 ```
 
 **Description:** Display orientation.
+
+> **Note:**
+>
+> Import this type directly from ohos.window. For an example, see [Import Module](#import-module).
 
 **Extensions:**
 
