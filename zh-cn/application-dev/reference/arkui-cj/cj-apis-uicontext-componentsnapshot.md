@@ -680,6 +680,7 @@ public var dynamicRangeMode: ?DynamicRangeMode
 虽然动态范围模式有三种，但是[High](./cj-common-types.md#high)和[Constraint](./cj-common-types.md#constraint)的表现均为HDR（高动态范围）。[Standard](./cj-common-types.md#standard)模式对应表现为SDR（标准动态范围）。
 
 在指定了合法的动态范围模式之后，截图实际采用的动态范围会受到被截图组件和设置值的双重影响，具体如下：
+
 1. 当被截图组件的动态范围为SDR时，即使指定动态范围模式为[High](./cj-common-types.md#high)，截图实际采用的动态范围为SDR。
 2. 当被截图组件的动态范围为HDR时，截图实际采用的动态范围为指定的动态范围模式。
 3. 当配置色彩空间为Srgb或DisplayP3时，截图实际采用的动态范围为SDR。

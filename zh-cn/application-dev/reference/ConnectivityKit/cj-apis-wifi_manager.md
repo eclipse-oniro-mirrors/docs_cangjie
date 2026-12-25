@@ -3167,6 +3167,7 @@ public class WifiWapiConfig {
 **功能：** WAPI(Wireless LAN Authentication and Privacy Infrastructure) 身份验证协议配置。
 
 当用户通过WAPI身份验证协议连接无线网时，可通过以下方式配置参数或者证书进行连接。
+
 - 方式一：通过配置证书进行连接。WifiDeviceConfig中关键字段的配置如下：
 - preSharedKey无需传参；
 - securityType设置为WifiSecTypeWapiCert；

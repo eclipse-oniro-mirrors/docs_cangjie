@@ -59,4 +59,3 @@ func doSth(context: JSContext, callInfo: JSCallInfo): JSValue {
 
 - 在C语言侧使用libuv、eventhandle或ffrt等接口实现异步任务，然后在回调函数中进行互操作接口调用。
 - 在使用spawn(UIThread)提交的仓颉任务中进行互操作接口调用。
-

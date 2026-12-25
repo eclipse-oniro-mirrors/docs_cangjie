@@ -6,7 +6,6 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-
 使用[getAudioManager()](../../reference/AudioKit/cj-apis-multimedia-audio.md#func-getaudiomanager)获取音频管理器，可进一步使用会话、路由、音量和音频流管理能力。
 
 ## 开发步骤

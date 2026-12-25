@@ -1685,4 +1685,3 @@ import kit.CangjieKit.*
 let array = UInt8Array(4)
 array[0] = 10u8
 ```
-

@@ -24,7 +24,7 @@
 
    生成RSA非对称密钥时，默认素数为2，此处省略了参数PRIMES_2。
 
-2. 调用[convertPemKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertpemkeyasynccallbackkeypairoptionstringoptionstring)，传入PEM格式字符串密钥数据，生成非对称密钥对象（KeyPair）。
+2. 调用[convertPemKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertpemkeyasynccallbackkeypair-optionstring-optionstring)，传入PEM格式字符串密钥数据，生成非对称密钥对象（KeyPair）。
 
 3. 调用[getEncodedPem](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-getencodedpemstring)，将非对称密钥对象中的公钥转换成PKCS #1或X.509格式，私钥转换成PKCS #1或PKCS #8格式。
 

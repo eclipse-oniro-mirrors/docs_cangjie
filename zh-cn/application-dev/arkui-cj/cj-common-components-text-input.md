@@ -180,4 +180,5 @@ class EntryView {
     }
 }
 ```
+
 ![textAreaAuto](figures/TextArea-auto.gif)

@@ -314,7 +314,7 @@
                         - [使用画布绘制自定义图形（Canvas）](arkui-cj/cj-drawing-customization-on-canvas.md)
                 - [混合开发](arkui-cj/cj-appendix-hybrid.md)
                 - [使用镜像能力](arkui-cj/cj-mirroring-display.md)
-                - [使用组件截图](arkui-cj/cj-uicontext-component-snapshot.md)
+                - [使用组件截图（ComponentSnapshot）](arkui-cj/cj-uicontext-component-snapshot.md)
                 <!--RP1--><!--RP1End-->
                 - 主题设置
                     - [应用深浅色适配](arkui-cj/cj-ui-dark-light-color-adaptation.md)
@@ -412,7 +412,7 @@
                         - [声明权限](security/AccessToken/cj-declare-permissions.md)
                         - [向用户申请授权](security/AccessToken/cj-request-user-authorization.md)
                         - [向用户申请单次授权](security/AccessToken/cj-one-time-authorization.md)
-                        - [申请使用受限权限](security/AccessToken/cj-declare-permissions-in-acl.md)
+                        - [申请受限权限](security/AccessToken/cj-declare-permissions-in-acl.md)
                     - [应用权限列表](security/AccessToken/cj-app-permissions.md)
                         - [开放权限（系统授权）](security/AccessToken/cj-permissions-for-all.md)
                         - [开放权限（用户授权）](security/AccessToken/cj-permissions-for-all-user.md)
@@ -549,7 +549,7 @@
                         - [取消动态订阅公共事件](basic-services/common-event/cj-common-event-unsubscription.md)
                         - [发布公共事件](basic-services/common-event/cj-common-event-publish.md)
                 - 剪贴板
-                    - [复制粘贴](basic-services/pasteboard/cj-pasteboard-guidelines.md)
+                    - [使用剪贴板进行复制粘贴](basic-services/pasteboard/cj-pasteboard-guidelines.md)
                 - 上传下载
                     - [应用文件上传下载](basic-services/request/cj-app-file-upload-download.md)
             - Notification Kit（用户通知服务）
@@ -640,7 +640,7 @@
             - 开发相机应用基础能力
                 - [手电筒使用](media/camera/cj-camera-torch-use.md)
                 - [元数据](media/camera/cj-camera-metadata.md)
-                - [通过系统相机拍照和录像](media/camera/cj-camera-picker.md)
+                - [通过系统相机拍照和录像（CameraPicker）](media/camera/cj-camera-picker.md)
         - Image Kit（图片处理服务）
             - [Image Kit简介](media/image/cj-image-overview.md)
             - 图片开发指导
@@ -670,7 +670,7 @@
             <!--RP6--><!--RP6End-->
             - 受限开放能力
                 - [系统相册资源使用指导](media/medialibrary/cj-photoAccessHelper-systemAlbum-guidelines.md)
-                - [图片选择器使用指导](media/medialibrary/cj-photoViewPicker-guidelines.md)
+                - [图片选择器使用指导（PhotoViewPicker）](media/medialibrary/cj-photoViewPicker-guidelines.md)
     - 图形
         - ArkGraphics 2D（方舟2D图形服务）
             - [ArkGraphics 2D简介](graphics/cj-arkgraphics2D-introduction.md)
@@ -970,8 +970,8 @@
         - 网络
             - Connectivity Kit（短距通信服务）
                 - 仓颉API
-                    - [ohos.bluetooth.access（蓝牙开关控制与状态订阅）](reference/ConnectivityKit/cj-apis-bluetooth-access.md)
-                    - [ohos.bluetooth.connection（设备发现、配对和信息查询）](reference/ConnectivityKit/cj-apis-bluetooth-connection.md)
+                    - [ohos.bluetooth.access（蓝牙access模块）](reference/ConnectivityKit/cj-apis-bluetooth-access.md)
+                    - [ohos.bluetooth.connection（蓝牙connection模块）](reference/ConnectivityKit/cj-apis-bluetooth-connection.md)
                     - [ohos.bluetooth.a2dp（蓝牙a2dp模块）](reference/ConnectivityKit/cj-apis-bluetooth-a2dp.md)
                     - [ohos.bluetooth.ble（蓝牙ble模块）](reference/ConnectivityKit/cj-apis-bluetooth-ble.md)
                     - [ohos.bluetooth.base_profile（蓝牙baseProfile模块）](reference/ConnectivityKit/cj-apis-bluetooth-base_profile.md)

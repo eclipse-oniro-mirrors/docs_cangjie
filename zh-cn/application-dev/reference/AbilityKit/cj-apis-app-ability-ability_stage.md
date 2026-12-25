@@ -63,6 +63,7 @@ class MyAbilityStage <: AbilityStage {
     }
 }
 ```
+
 ### func onCreate()
 
 ```cangjie

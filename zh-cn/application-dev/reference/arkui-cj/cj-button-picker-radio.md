@@ -238,7 +238,6 @@ public operator func !=(other: RadioIndicatorType): Bool
 |:----|:----|
 |Bool|如果两个枚举不相等则返回true，否则返回false。|
 
-
 ## 示例代码
 
 ### 示例1（创建单选框）

@@ -378,4 +378,3 @@ func loadModule(context: JSContext): Unit {
     test.callMethod("test")
 }
 ```
-

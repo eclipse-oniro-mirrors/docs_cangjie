@@ -1818,8 +1818,8 @@ public func readLatestImage(): Image
 
 **功能：** 从ImageReceiver读取最新的图片。
 
-> **注意：** 
-> 
+> **注意：**
+>
 > - 此接口需要在[on](#func-onreceivetype-callback0argument)回调触发后调用，才能正常的接收到数据。且此接口返回的[Image](#class-image)对象使用完毕后需要调用[release](#func-release-1)方法释放，释放后才可以继续接收新的数据。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
@@ -1868,8 +1868,8 @@ public func readNextImage(): Image
 
 **功能：** 从ImageReceiver读取下一张图片。
 
-> **注意：** 
-> 
+> **注意：**
+>
 > - 此接口需要在[on](#func-onreceivetype-callback0argument)回调触发后调用，才能正常的接收到数据。且此接口返回的[Image](#class-image)对象使用完毕后需要调用[release](#func-release-1)方法释放，释放后才可以继续接收新的数据。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
@@ -2446,7 +2446,7 @@ public func modifyImageProperty(key: PropertyKey, value: String): Unit
 > **说明：**
 >
 > - 调用modifyImageProperty修改属性会改变属性字节长度，使用buffer创建的ImageSource调用modifyImageProperty会导致buffer内容覆盖，目前buffer创建的ImageSource不支持调用此接口，请改用fd或path创建的ImageSource。
-> 
+>
 > - 调用modifyImageProperty接口修改Exif字段时，必须确保对应的图片文件有写权限，否则会导致字段修改不成功。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageSource

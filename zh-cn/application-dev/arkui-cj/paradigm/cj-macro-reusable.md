@@ -505,10 +505,10 @@ class ReusableChildComponent {
 }
  ```
 
- ### Swiper使用场景
+### Swiper使用场景
 
  在Swiper滑动场景中，条目中的子组件频繁创建和销毁。可以将这些子组件封装成自定义组件，并使用@Reusable宏修饰，以实现组件复用。
- 
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -580,7 +580,7 @@ class SwiperItem {
 }
 ```
 
- ### 列表滚动-ListItemGroup使用场景
+### 列表滚动-ListItemGroup使用场景
 
 可以视作特殊List滑动场景，将ListItem需要移除重建的子组件封装成自定义组件，并使用@Reusable装饰器修饰，使其具备组件复用能力。
 

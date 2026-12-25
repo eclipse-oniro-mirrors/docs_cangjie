@@ -8,7 +8,7 @@
         - [声明权限](./cj-declare-permissions.md)（Beta特性）
         - [向用户申请授权](./cj-request-user-authorization.md)（Beta特性）
         - [向用户申请单次授权](./cj-one-time-authorization.md)（Beta特性）
-        - [申请使用受限权限](./cj-declare-permissions-in-acl.md)（Beta特性）
+        - [申请受限权限](./cj-declare-permissions-in-acl.md)（Beta特性）
     - [应用权限列表](./cj-app-permissions.md)（Beta特性）
         - [开放权限（系统授权）](./cj-permissions-for-all.md)（Beta特性）
         - [开放权限（用户授权）](./cj-permissions-for-all-user.md)（Beta特性）

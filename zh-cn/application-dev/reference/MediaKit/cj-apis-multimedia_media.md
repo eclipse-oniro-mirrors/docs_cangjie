@@ -131,6 +131,7 @@ public func createAVPlayer(callback: AsyncCallback<AVPlayer>): Unit
 ```
 
 **功能：** 异步方式创建音视频播放实例。
+
 - 推荐单个应用创建的音视频播放实例（即音频、视频、音视频三类相加）不超过16个。
 - 可创建的音视频播放实例数量依赖于设备芯片的支持情况，如芯片支持创建的数量少于上述情况，请以芯片规格为准。如RK3568推荐单个应用创建6个以内的音视频播放实例。
 - 应用需要按照实际业务需求合理使用AVPlayer对象，按需创建并及时释放，避免持有过多AVPlayer实例导致内存消耗过大，否则在一定情况下可能导致系统终止应用。
@@ -351,7 +352,7 @@ public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int6
 
 **功能：** 用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。
 
-**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array<UInt8>, UInt32, Int64, Int32>
+**类型：** [Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>
 
 **读写能力：** 可读写
 
@@ -375,7 +376,7 @@ public mut prop fileSize: Int64
 
 **起始版本：** 26.1.0
 
-### init(Int64, Callback3ArgumentWithReturn\<Array<UInt8>, UInt32, Int64, Int32>)
+### init(Int64, Callback3ArgumentWithReturn\<Array\<UInt8>, UInt32, Int64, Int32>)
 
 ```cangjie
 public init(
@@ -395,7 +396,7 @@ public init(
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |fileSize|Int64|是|-|待播放文件大小（字节），-1代表大小未知。如果fileSize设置为-1，播放模式类似于直播，不能进行seek及setSpeed操作，不能设置loop属性，因此不能重新播放。|
-|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array<UInt8>, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos：表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
+|callback|[Callback3ArgumentWithReturn](../arkinterop/cj-api-callback_invoke.md#class-callback3argumentwithreturna-b-c-d)\<Array\<UInt8>, UInt32, Int64, Int32>|是|-|用户设置的回调函数，用于填写数据。 - buffer: 表示被填写的内存，必选。 - length: 表示被填写内存的最大长度，必选。 - pos: 表示填写的数据在资源文件中的位置，可选。当fileSize设置为-1时，该参数禁止被使用。 - 返回值，number类型，返回填充数据的长度。返回-1表示到达流的末尾，返回-2表示遇到不可恢复的错误。|
 
 **示例：**
 
@@ -1231,7 +1232,7 @@ public prop currentTime: Int32
 public mut prop dataSrc: ?AVDataSrcDescriptor
 ```
 
-**功能：** 流式媒体资源描述，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 使用场景：应用播放从远端下载到本地的文件，在应用未下载完整音视频资源时，提前播放已获取的资源数据。若将已获取的资源数据写入到本地文件中，同时从本地文件中读取数据，即可实现边播边缓存的能力。 支持的视频格式（mp4、mpeg-ts、mkv）。 支持的音频格式（m4a、aac、mp3、ogg、wav、flac、amr、ape）。 使用示例： 假设用户正在从远端服务器获取音视频媒体文件，希望下载到本地的同时播放已经下载好的部分： 1.用户需要获取媒体文件的总大小size（单位为字节），获取不到时设置为-1。 2.用户需要实现回调函数func用于填写数据，如果size = -1，则func形式为：func(buffer: Array<UInt8>, length: number)，此时播放器只会按照顺序获取数据；否则func形式为：func(buffer: Array<UInt8>, length: number, pos: number)，播放器会按需跳转并获取数据。 3.用户设置AVDataSrcDescriptor {fileSize = size, callback = func}。 注意事项： 如果播放的是mp4/m4a格式用户需要保证moov字段（媒体信息字段）在mdat字段（媒体数据字段）之前，或者moov之前的字段小于10M，否则会导致解析失败无法播放。
+**功能：** 流式媒体资源描述，只允许在idle状态下设置。不设置时播放器无播放源，无法播放。 使用场景：应用播放从远端下载到本地的文件，在应用未下载完整音视频资源时，提前播放已获取的资源数据。若将已获取的资源数据写入到本地文件中，同时从本地文件中读取数据，即可实现边播边缓存的能力。 支持的视频格式（mp4、mpeg-ts、mkv）。 支持的音频格式（m4a、aac、mp3、ogg、wav、flac、amr、ape）。 使用示例： 假设用户正在从远端服务器获取音视频媒体文件，希望下载到本地的同时播放已经下载好的部分： 1.用户需要获取媒体文件的总大小size（单位为字节），获取不到时设置为-1。 2.用户需要实现回调函数func用于填写数据，如果size = -1，则func形式为：`func(buffer: Array<UInt8>, length: number)`，此时播放器只会按照顺序获取数据；否则func形式为：`func(buffer: Array<UInt8>, length: number, pos: number)`，播放器会按需跳转并获取数据。 3.用户设置AVDataSrcDescriptor {fileSize = size, callback = func}。 注意事项： 如果播放的是mp4/m4a格式用户需要保证moov字段（媒体信息字段）在mdat字段（媒体数据字段）之前，或者moov之前的字段小于10M，否则会导致解析失败无法播放。
 
 **类型：** ?[AVDataSrcDescriptor](#class-avdatasrcdescriptor)
 
@@ -3824,6 +3825,7 @@ public class AVRecorder {}
 ```
 
 **功能：** AVRecorder是音视频录制管理类，用于音视频录制的全流程管理，支持音频录制、视频录制及音视频混合录制，可灵活配置编码参数、添加水印、设置元数据、监听录制状态和错误事件等。适用于录制音视频并保存到文件的场景，包括需要在音频流打断期间保持录制连续性、实时监控音频振幅等场景。在调用AVRecorder的方法前，需要先调用createAVRecorder接口构建一个AVRecorder实例。典型录制流程：[createAVRecorder](#func-createavrecorderasynccallbackavrecorder) → prepare → getInputSurface（纯视频/音视频录制时） → start → pause/resume → stop → release。
+
 - 相机视频录制功能需配合相机模块使用，相机模块接口的使用详情请参考相机管理。
 - 使用相机进行视频录制时，需要与相机模块配合，相机模块接口的使用详情见相机管理。
 音视频录制示例可参考：音频录制开发指导、视频录制开发指导。
@@ -4328,7 +4330,6 @@ public func onError(callback: Callback0Argument): Unit
   | 5411011 | IO unsupported request. |
   | 5411012 | Http cleartext traffic is not permitted. |
 
-
 **示例：**
 
 <!-- compile -->
@@ -4499,7 +4500,6 @@ public func prepare(config: AVRecorderConfig, callback: AsyncCallback<Unit>): Un
   | 5400102 | Operate not permit. Return by callback. |
   | 5400106 | Unsupported format. Return by callback. |
 
-
 **示例：**
 
 <!-- compile -->
@@ -4609,7 +4609,6 @@ public func reset(callback: AsyncCallback<Unit>): Unit
   | 5400102 | Operation not allowed. |
   | 5400103 | IO error. Return by callback. |
   | 5400105 | Service died. Return by callback. |
-
 
 **示例：**
 
@@ -6748,6 +6747,7 @@ public class SoundPool {}
 ```
 
 **功能：** 音频池提供了短音频的加载、播放、音量设置、循环设置、停止播放、资源卸载等功能。SoundPool适用于游戏音效、UI交互音效、通知音等需要快速响应和低延迟播放的场景。
+
 - 当前页面仅包含本模块的系统接口，其他公开接口参考SoundPool（音频池）。
 - 在使用SoundPool实例的方法时，建议开发者注册相关回调，主动获取当前状态变化。
 - [onLoadComplete](#func-onloadcompletecallback1argumentint32)：监听资源加载完成。建议开发者监听此回调以确保音频在加载完成后进行播放。
@@ -6767,6 +6767,7 @@ public func load(uri: String, callback: AsyncCallback<Int32>): Unit
 ```
 
 **功能：** 加载音频资源。
+
 - 将资源句柄（fd）或加载路径描述（uri）传递给音频池播放器之后，请不要通过该资源句柄或加载路径描述做其他读写操作，包括但不限于将同一个资源句柄或加载路径描述传递给多个音频池播放器。
 - 同一时间通过同一个资源句柄或加载路径描述读写文件时存在竞争关系，将导致播放异常。
 
@@ -6826,6 +6827,7 @@ public func load(fd: Int32, offset: Int64, length: Int64, callback: AsyncCallbac
 
 **功能：** 加载音频资源。
 通过callback异步回调获取资源ID，入参URL通过获取文件fd生成以"fd://"开头的文件描述字符串。
+
 - 将资源句柄（fd）或加载路径描述（uri）传递给音频池播放器之后，请不要通过该资源句柄或加载路径描述做其他读写操作，包括但不限于将同一个资源句柄或加载路径描述传递给多个音频池播放器。
 - 同一时间通过同一个资源句柄或加载路径描述读写文件时存在竞争关系，将导致播放异常。
 
@@ -11587,4 +11589,3 @@ let value = VideoSourceType.VideoSourceTypeSurfaceYuv
 Hilog.info(0, "MediaDemo", value.toString())
 
 ```
-

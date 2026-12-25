@@ -815,7 +815,6 @@ List() {
 
 ![edge_effect_spring](figures/edge_effect_spring.gif)
 
-
 设置.edgeEffect(EdgeEffect.None)时，List无边缘滑动效果，如下图所示。
 
 **图19** 无边缘滑动效果

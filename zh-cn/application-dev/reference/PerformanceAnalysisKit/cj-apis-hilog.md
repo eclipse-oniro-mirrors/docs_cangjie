@@ -208,7 +208,6 @@ try {
 }
 ```
 
-
 ### static func info(UInt32, String, String, Array\<String>)
 
 ```cangjie

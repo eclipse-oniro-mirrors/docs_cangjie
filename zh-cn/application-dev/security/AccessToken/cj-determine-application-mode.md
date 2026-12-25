@@ -21,8 +21,8 @@
 | :-------- | :-------- | :-------- |
 | [开放权限（系统授权）](./cj-permissions-for-all.md) | system_grant | [声明权限](./cj-declare-permissions.md) &gt; 访问接口 |
 | [开放权限（用户授权）](./cj-permissions-for-all-user.md) | user_grant  | [声明权限](./cj-declare-permissions.md) &gt; [向用户申请授权](./cj-request-user-authorization.md) &gt; 访问接口 |
-| <!--Del-->[允许通过ACL申请的系统权限（系统授权）](./cj-permissions-for-system-apps.md)<br><!--DelEnd-->[受限开放权限](./cj-restricted-permissions.md) | system_grant | <!--RP1-->[申请使用受限权限](./cj-declare-permissions-in-acl.md)<!--RP1End--> &gt; [声明权限](./cj-declare-permissions.md) &gt; 访问接口 |
-| <!--Del-->[允许通过ACL申请的系统权限（用户授权）](./cj-permissions-for-system-apps-user.md)<br><!--DelEnd-->[受限开放权限](./cj-restricted-permissions.md) | user_grant | <!--RP1-->[申请使用受限权限](./cj-declare-permissions-in-acl.md)<!--RP1End--> &gt; [声明权限](./cj-declare-permissions.md) &gt; [向用户申请授权](./cj-request-user-authorization.md) &gt; 访问接口 |
+| <!--Del-->[允许通过ACL申请的系统权限（系统授权）](./cj-permissions-for-system-apps.md)<br><!--DelEnd-->[受限开放权限](./cj-restricted-permissions.md) | system_grant | <!--RP1-->[申请受限权限](./cj-declare-permissions-in-acl.md)<!--RP1End--> &gt; [声明权限](./cj-declare-permissions.md) &gt; 访问接口 |
+| <!--Del-->[允许通过ACL申请的系统权限（用户授权）](./cj-permissions-for-system-apps-user.md)<br><!--DelEnd-->[受限开放权限](./cj-restricted-permissions.md) | user_grant | <!--RP1-->[申请受限权限](./cj-declare-permissions-in-acl.md)<!--RP1End--> &gt; [声明权限](./cj-declare-permissions.md) &gt; [向用户申请授权](./cj-request-user-authorization.md) &gt; 访问接口 |
 
 <!--Del-->
 > **说明：**
@@ -36,8 +36,8 @@
 | -------- | -------- | -------- | -------- |
 | normal、system_basic | system_grant | - | [声明权限](./cj-declare-permissions.md) &gt; 访问接口 |
 | normal、system_basic | user_grant | - | [声明权限](./cj-declare-permissions.md) &gt; [向用户申请授权](./cj-request-user-authorization.md) &gt; 访问接口 |
-| system_core | system_grant | true | [申请使用受限权限](./cj-declare-permissions-in-acl.md) &gt; [声明权限](./cj-declare-permissions.md) &gt; 访问接口 |
-| system_core | user_grant | true | [申请使用受限权限](./cj-declare-permissions-in-acl.md) &gt; [声明权限](./cj-declare-permissions.md) &gt; [向用户申请授权](./cj-request-user-authorization.md) &gt; 访问接口 |
+| system_core | system_grant | true | [申请受限权限](./cj-declare-permissions-in-acl.md) &gt; [声明权限](./cj-declare-permissions.md) &gt; 访问接口 |
+| system_core | user_grant | true | [申请受限权限](./cj-declare-permissions-in-acl.md) &gt; [声明权限](./cj-declare-permissions.md) &gt; [向用户申请授权](./cj-request-user-authorization.md) &gt; 访问接口 |
 
 如果应用需要将自身的APL等级声明为system_basic及以上，在开发应用安装包时，需要修改应用的HarmonyAppProvision配置文件即SDK目录下的“`Toolchains/_{Version}_/lib/UnsignedReleasedProfileTemplate.json`”文件，并重新进行应用签名。
 

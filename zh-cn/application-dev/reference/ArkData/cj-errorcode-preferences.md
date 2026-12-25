@@ -35,6 +35,7 @@ Inner error.
 3. 尝试重试，如果依然无法解决，可以提示用户重启应用、升级应用或升级设备版本。
 
 ## 15500010 删除用户首选项持久化文件失败
+
 **错误信息**
 
 Failed to delete the user preferences persistence file.

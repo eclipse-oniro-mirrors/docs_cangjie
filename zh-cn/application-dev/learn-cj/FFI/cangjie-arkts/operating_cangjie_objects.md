@@ -357,14 +357,14 @@ console.log("id is " + id);
 3. ArkTS调用仓颉函数：
 
     ```typescript
-// 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
-import { Data } from "libohos_app_cangjie_entry.so";
+    // 导入仓颉动态库，该动态库名称为仓颉包名的名称，该名称需要和互操作接口所在的包名一致
+    import { Data } from "libohos_app_cangjie_entry.so";
 
-// 创建共享对象
-let data = new Data();
-// 操作对象属性
-data.setId(3);
-let id = data.getId();
+    // 创建共享对象
+    let data = new Data();
+    // 操作对象属性
+    data.setId(3);
+    let id = data.getId();
 
-console.log("id is " + id);
-```
+    console.log("id is " + id);
+    ```
