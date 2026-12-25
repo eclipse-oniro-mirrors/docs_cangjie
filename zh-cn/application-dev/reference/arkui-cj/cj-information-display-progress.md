@@ -131,7 +131,7 @@ public func value(value: ?Float64): This
 ### interface CommonProgressStyleOptions
 
 ```cangjie
-sealed interface CommonProgressStyleOptions {}
+sealed interface CommonProgressStyleOptions
 ```
 
 **功能：** 进度条通用样式选项。
@@ -143,14 +143,7 @@ sealed interface CommonProgressStyleOptions {}
 ### class RingStyleOptions
 
 ```cangjie
-public class RingStyleOptions <: CommonProgressStyleOptions {
-    public var strokeWidth: ?Length
-    public var shadow: ?Bool
-    public var status: ?ProgressStatus
-    public var enableSmoothEffect: ?Bool
-    public var enableScanEffect: ?Bool
-    public init(strokeWidth!: ?Length = None, shadow!: ?Bool = None, status!: ?ProgressStatus = None, enableSmoothEffect!: ?Bool = None, enableScanEffect!: ?Bool = None)
-}
+public class RingStyleOptions <: CommonProgressStyleOptions
 ```
 
 **功能：** 环形进度条样式选项。
@@ -268,11 +261,7 @@ public init(strokeWidth!: ?Length = None, shadow!: ?Bool = None, status!: ?Progr
 ### enum ProgressStatus
 
 ```cangjie
-public enum ProgressStatus <: Equatable<ProgressStatus> {
-    | Loading
-    | Progressing
-    | ...
-}
+public enum ProgressStatus <: Equatable<ProgressStatus>
 ```
 
 **功能：** 当前进度条的状态。

@@ -383,9 +383,7 @@ public func onFinish(event: ?() -> Unit): This
 ### class ColorFilter
 
 ```cangjie
-public class ColorFilter {
-    public init(value: ?Array<Float32>)
-}
+public class ColorFilter
 ```
 
 **Function:** A color filter matrix.
@@ -415,11 +413,7 @@ public init(value: ?Array<Float32>)
 ### class ImageError
 
 ```cangjie
-public class ImageError {
-    public var componentWidth: ?Float64
-    public var componentHeight: ?Float64
-    public var message: ?String
-}
+public class ImageError
 ```
 
 **Function:** The return object for the callback triggered when an image loading error occurs.
@@ -479,17 +473,7 @@ public var message: ?String
 ### class ImageLoadResult
 
 ```cangjie
-public class ImageLoadResult {
-    public var width: ?Float64
-    public var height: ?Float64
-    public var componentWidth: ?Float64
-    public var componentHeight: ?Float64
-    public var loadingStatus: ?Int32
-    public var contentWidth: ?Float64
-    public var contentHeight: ?Float64
-    public var contentOffsetX: ?Float64
-    public var contentOffsetY: ?Float64
-}
+public class ImageLoadResult
 ```
 
 **Function:** The type returned when an image is successfully loaded.
@@ -532,7 +516,7 @@ public var componentWidth: ?Float64
 
 #### var contentHeight
 
-```## type ImageCompleteCallback
+## type ImageCompleteCallback
 
 ```cangjie
 public type ImageCompleteCallback = (ImageLoadResult) -> Unit

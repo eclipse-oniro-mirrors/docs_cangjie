@@ -17,11 +17,7 @@ import kit.ArkUI.*
 ## interface CollectionEx\<T>
 
 ```cangjie
-public interface CollectionEx<T> {
-    prop size: Int64
-    operator func [](idx: Int64, value!: T): Unit
-    operator func [](idx: Int64): T
-}
+public interface CollectionEx<T>
 ```
 
 **Functionality:** Collection extension interface.
@@ -108,10 +104,7 @@ operator func [](idx: Int64): T
 ## interface Length
 
 ```cangjie
-public interface Length {
-    prop value: Float64
-    prop unitType: LengthUnit
-}
+public interface Length
 ```
 
 **Functionality:** Float64, Int64, and AppResource all implement the Length interface type.
@@ -155,13 +148,7 @@ prop unitType: LengthUnit
 ## interface LengthProp
 
 ```cangjie
-public interface LengthProp {
-    prop px: Length
-    prop vp: Length
-    prop fp: Length
-    prop percent: Length
-    prop lpx: Length
-}
+public interface LengthProp
 ```
 
 **Functionality:** Standard interface for length properties.
@@ -257,7 +244,7 @@ prop lpx: Length
 ### extend Float64 <: LengthProp & Length
 
 ```cangjie
-extend Float64 <: LengthProp & Length {}
+extend Float64 <: LengthProp & Length
 ```
 
 **Functionality:** Extend `Float64` as a subclass of `LengthProp` and `Length`.
@@ -381,7 +368,7 @@ public prop unitType: LengthUnit
 ### extend Int64 <: LengthProp & Length
 
 ```cangjie
-extend Int64 <: LengthProp & Length {}
+extend Int64 <: LengthProp & Length
 ```
 
 **Functionality:** Extend Int64 as a subclass of LengthProp and Length.
@@ -501,9 +488,7 @@ public prop unitType: LengthUnit
 ## interface ResourceColor
 
 ```cangjie
-public interface ResourceColor {
-    func toUInt32(): UInt32
-}
+public interface ResourceColor
 ```
 
 **Functionality:** Color, UInt32, Int64, and AppResource all implement the ResourceColor interface type.
@@ -515,9 +500,7 @@ public interface ResourceColor {
 ### extend Int64 <: ResourceColor
 
 ```cangjie
-extend Int64 <: ResourceColor {
-    public func toUInt32(): UInt32
-}
+extend Int64 <: ResourceColor
 ```
 
 **Functionality:** Extends Int64 as a subtype of ResourceColor.
@@ -543,9 +526,7 @@ func toUInt32(): UInt32
 ### extend UInt32 <: ResourceColor
 
 ```cangjie
-extend UInt32 <: ResourceColor {
-    public func toUInt32(): UInt32
-}
+extend UInt32 <: ResourceColor
 ```
 
 **Functionality:** Extends UInt32 as a subtype of ResourceColor.
@@ -589,7 +570,7 @@ func toUInt32(): UInt32
 ## interface ResourceStr
 
 ```cangjie
-public interface ResourceStr {}
+public interface ResourceStr
 ```
 
 **Functionality:** String type, used to describe the types that can be used for string parameters.
@@ -601,7 +582,7 @@ public interface ResourceStr {}
 ## interface TextContentControllerBase
 
 ```cangjie
-public interface TextContentControllerBase {}
+public interface TextContentControllerBase
 ```
 
 **Functionality:** Base interface for text content controllers.
@@ -613,11 +594,7 @@ public interface TextContentControllerBase {}
 ## class Bindable\<T>
 
 ```cangjie
-public class Bindable<T> {
-    public let value: T
-    public let onChange: (T) -> Unit
-    public init(value: T, onChange: (T) -> Unit)
-}
+public class Bindable<T>
 ```
 
 **Functionality:** Defines bindable properties.
@@ -680,10 +657,7 @@ public let onChange: (T) -> Unit
 ## class LengthMetrics
 
 ```cangjie
-public class LengthMetrics <: Length {
-    public init(value: Float64, unit!: LengthUnit = LengthUnit.Vp)
-    public static let AUTO: Length
-}
+public class LengthMetrics <: Length
 ```
 
 **Description:** Represents length attributes.
@@ -766,20 +740,7 @@ public static let AUTO: Length
 ## class Color
 
 ```cangjie
-public class Color <: ResourceColor {
-    public static let Black: Color = Color(0xff000000)
-    public static let Blue: Color = Color(0xff0000ff)
-    public static let Gray: Color = Color(0xff808080)
-    public static let Green: Color = Color(0xff008000)
-    public static let Red: Color = Color(0xffff0000)
-    public static let White: Color = Color(0xffffffff)
-    public static let Transparent: Color = Color(0, 0, 0, alpha: 0.0)
-    public static let Grey: Color = Color(0xff808080)
-    public static let Orange: Color = Color(0xffffa500)
-    public static let Yellow: Color = Color(0xffffff00)
-    public init(red: UInt8, green: UInt8, blue: UInt8, alpha!: ?Float32 = None)
-    public init(value: UInt32)
-}
+public class Color <: ResourceColor
 ```
 
 **Description:** Color type.
@@ -1012,9 +973,7 @@ public func toUInt32(): UInt32
 ## class ReuseParams
 
 ```cangjie
-public class ReuseParams {
-    public init(arr: Array<(String, Any)>)
-}
+public class ReuseParams
 ```
 
 **Description:** Parameters for the aboutToReuse lifecycle function, from which developers can obtain the construction parameters of reusable components.
@@ -1068,17 +1027,7 @@ public func get<T>(key: String): ?T
 ## class KeyEvent
 
 ```cangjie
-public class KeyEvent {
-    public var keyType: KeyType
-    public var keyCode: Int32
-    public var keyText: String
-    public var keySource: KeySource
-    public var deviceId: Int64
-    public var metaKey: Int32
-    public var timestamp: Int64
-    public init(keyText: String, keyType: KeyType, keyCode: Int32, keySource: KeySource, metaKey: Int32,
-        deviceId: Int64, timestamp: Int64)
-}
+public class KeyEvent
 ```
 
 **Description:** Key event.
@@ -1222,18 +1171,12 @@ public init(keyText: String, keyType: KeyType, keyCode: Int32, keySource: KeySou
 | keySource | [KeySource](./cj-common-types.md#enum-keysource) | Yes | - | Type of input device that triggered the current key event. |
 | metaKey | Int32 | Yes | - | State of the meta key when the key event occurred. 1 indicates pressed state, 0 indicates unpressed state. |
 | deviceId | Int64 | Yes | - | ID of the input device that triggered the current key event. |
-| timestamp | Int64 | Yes | - | Timestamp when the key event occurred. |## class TouchObject
+| timestamp | Int64 | Yes | - | Timestamp when the key event occurred. |
+
+## class TouchObject
 
 ```cangjie
-public class TouchObject {
-    public var touchType: TouchType
-    public var id: Int32
-    public var screenX: Float64
-    public var screenY: Float64
-    public var x: Float64
-    public var y: Float64
-    public init(touchType: TouchType, id: Int32, screenX: Float64, screenY: Float64, x: Float64, y: Float64)
-}
+public class TouchObject
 ```
 
 **Description:** Represents the type of finger information that has changed.
@@ -1364,12 +1307,7 @@ public init(touchType: TouchType, id: Int32, screenX: Float64, screenY: Float64,
 ## class BaseEvent
 
 ```cangjie
-abstract sealed class BaseEvent {
-    public var target: ?EventTarget
-    public var timestamp: Int64
-    public var source: ?SourceType
-    public var deviceId: ?Int64
-}
+abstract sealed class BaseEvent
 ```
 
 **Description:** Base event type.
@@ -1437,14 +1375,7 @@ public var deviceId: ?Int64
 ## class ClickEvent
 
 ```cangjie
-public class ClickEvent <: BaseEvent {
-    public var displayX: Float64
-    public var displayY: Float64
-    public var windowX: Float64
-    public var windowY: Float64
-    public var x: Float64
-    public var y: Float64
-}
+public class ClickEvent <: BaseEvent
 ```
 
 **Description:** Describes the type of click event.
@@ -1544,15 +1475,7 @@ public var y: Float64
 ## class MouseEvent
 
 ```cangjie
-public class MouseEvent <: BaseEvent {
-    public var button: MouseButton
-    public var screenX: Float64
-    public var screenY: Float64
-    public var x: Float64
-    public var y: Float64
-    public var action: MouseAction
-    public init(timestamp: Int64, screenX: Float64, screenY: Float64, x: Float64, y: Float64, button: MouseButton, action: MouseAction)
-}
+public class MouseEvent <: BaseEvent
 ```
 
 **Description:** An object used to describe mouse events.
@@ -1704,11 +1627,7 @@ public init(timestamp: Int64, screenX: Float64, screenY: Float64, x: Float64, y:
 ## class TouchEvent
 
 ```cangjie
-public class TouchEvent <: BaseEvent {
-    public var eventType: TouchType
-    public var touches: Array<TouchObject>
-    public var changedTouches: Array<TouchObject>
-}
+public class TouchEvent <: BaseEvent
 ```
 
 **Description:** In non-event injection scenarios, `changedTouches` contains points resampled at the screen refresh rate, while `touches` contains points reported at the device refresh rate. The data in `changedTouches` may differ from that in `touches`.
@@ -1784,7 +1703,7 @@ public func stopPropagation(): Unit
 ## class GestureType
 
 ```cangjie
-sealed abstract class GestureType {}
+sealed abstract class GestureType
 ```
 
 **Description:** Defines the gesture type. It is the base class of all gesture types, and all concrete gestures inherit from this class. It can be bound to components through [gesture](./cj-universal-attribute-gesture.md) or [parallelGesture](./cj-universal-attribute-gesture.md#func-parallelgesturegesturetype).
@@ -1800,22 +1719,7 @@ sealed abstract class GestureType {}
 ## class GestureEvent
 
 ```cangjie
-public class GestureEvent <: BaseEvent {
-    public var offsetX: Float64
-    public var offsetY: Float64
-    public var repeat: Bool
-    public var fingerList: Array<FingerInfo>
-    public var fingerInfos: ?Array<FingerInfo>
-    public var angle: Float64
-    public var speed: Float64
-    public var scale: Float64
-    public var pinchCenterX: Float64
-    public var pinchCenterY: Float64
-    public var velocityX: Float64
-    public var velocityY: Float64
-    public var velocity: Float64
-    public var tapLocation: ?EventLocationInfo
-}
+public class GestureEvent <: BaseEvent
 ```
 
 **Description:** Defines the gesture event information. Inherits from [BaseEvent](#class-baseevent).
@@ -2065,18 +1969,7 @@ public var tapLocation: ?EventLocationInfo
 ## class FingerInfo
 
 ```cangjie
-public class FingerInfo {
-    public var id: Int32
-    public var globalDisplayX: ?Float64
-    public var globalDisplayY: ?Float64
-    public var globalX: Float64
-    public var globalY: Float64
-    public var localX: Float64
-    public var localY: Float64
-    public var displayX: Float64
-    public var displayY: Float64
-    public var hand: ?InteractionHand
-}
+public class FingerInfo
 ```
 
 **Description:** Defines the finger information type.
@@ -2251,16 +2144,7 @@ public var hand: ?InteractionHand
 ## class EventLocationInfo
 
 ```cangjie
-public class EventLocationInfo {
-    public var x: Float64
-    public var y: Float64
-    public var windowX: Float64
-    public var windowY: Float64
-    public var displayX: Float64
-    public var displayY: Float64
-    public var globalDisplayX: ?Float64
-    public var globalDisplayY: ?Float64
-}
+public class EventLocationInfo
 ```
 
 **Description:** Provides coordinate information for tap gestures.
@@ -2400,10 +2284,7 @@ public var globalDisplayY: ?Float64
 ## class EventTarget
 
 ```cangjie
-public class EventTarget {
-    public var area: Area
-    public init(area: Area)
-}
+public class EventTarget
 ```
 
 **Description:** The event target object.
@@ -2449,13 +2330,7 @@ public init(area: Area)
 ## class Area
 
 ```cangjie
-public class Area {
-    public var width: Length
-    public var height: Length
-    public var position: Position
-    public var globalPosition: Position
-    public init(width: Length, height: Length, position: Position, globalPosition: Position)
-}
+public class Area
 ```
 
 **Description:** The current target area.
@@ -2552,11 +2427,7 @@ public init(width: Length, height: Length, position: Position, globalPosition: P
 ## class Position
 
 ```cangjie
-public class Position {
-    public var x: ?Length
-    public var y: ?Length
-    public init(x!: ?Length = None, y!: ?Length = None)
-}
+public class Position
 ```
 
 **Description:** Position information.
@@ -2614,16 +2485,12 @@ public init(x!: ?Length = None, y!: ?Length = None)
 |Parameter|Type|Required|Default Value|Description|
 |:---|:---|:---|:---|:---|
 |x|?[Length](./cj-common-types.md#interface-length)|No|None|**Named parameter.** The x-coordinate, in vp.|
-|y|?[Length](./cj-common-types.md#interface-length)|No|None|**Named parameter.** The y-coordinate, in vp.|## class MotionPathOptions
+|y|?[Length](./cj-common-types.md#interface-length)|No|None|**Named parameter.** The y-coordinate, in vp.|
+
+## class MotionPathOptions
 
 ```cangjie
-public class MotionPathOptions {
-    public var path: ?String
-    public var from: ?Float64
-    public var to: ?Float64
-    public var rotatable: ?Bool
-    public init(path!: ?String, from!: ?Float64 = None, to!: ?Float64 = None, rotatable!: ?Bool = None)
-}
+public class MotionPathOptions
 ```
 
 **Function:** Configures animation path options.
@@ -2720,15 +2587,7 @@ public init(path!: ?String, from!: ?Float64 = None, to!: ?Float64 = None, rotata
 ## class SharedTransitionOptions
 
 ```cangjie
-public class SharedTransitionOptions {
-    public var duration: ?Int32
-    public var curve: ?Curve
-    public var delay: ?Int32
-    public var motionPath: ?MotionPathOptions
-    public var zIndex: ?Int32
-    public var effectType: ?SharedTransitionEffectType
-    public init(duration!: ?Int32 = None, curve!: ?Curve = None, delay!: ?Int32 = None, motionPath!: ?MotionPathOptions = None, zIndex!: ?Int32 = None, effectType!: ?SharedTransitionEffectType = None)
-}
+public class SharedTransitionOptions
 ```
 
 **Function:** Shared transition options.
@@ -2859,18 +2718,7 @@ public init(duration!: ?Int32 = None, curve!: ?Curve = None, delay!: ?Int32 = No
 ## class AnimateParam
 
 ```cangjie
-public class AnimateParam {
-    public var duration: ?Int32
-    public var tempo: ?Float32
-    public var curve: ?Curve
-    public var delay: ?Int32
-    public var iterations: ?Int32
-    public var playMode: ?PlayMode
-    public var onFinish: Option<() -> Unit>
-    public var finishCallbackType: ?FinishCallbackType
-    public var expectedFrameRateRange: Option<ExpectedFrameRateRange>
-    public init(duration!: ?Int32 = None, tempo!: ?Float32 = None, curve!: ?Curve = None, delay!: ?Int32 = None, iterations!: ?Int32 = None, playMode!: ?PlayMode = None, onFinish!: Option<() -> Unit> = Option.None, finishCallbackType!: ?FinishCallbackType = None, expectedFrameRateRange!: Option<ExpectedFrameRateRange> = Option.None)
-}
+public class AnimateParam
 ```
 
 **Function:** Configures animation effect parameters.
@@ -3052,11 +2900,7 @@ public init(duration!: ?Int32 = None, tempo!: ?Float32 = None, curve!: ?Curve = 
 ## class HorizontalAlignParam
 
 ```cangjie
-public class HorizontalAlignParam {
-    public var anchor: ?String
-    public var align: ?HorizontalAlign
-    public init(anchor: ?String, align: ?HorizontalAlign)
-}
+public class HorizontalAlignParam
 ```
 
 **Function:** Horizontal alignment configuration.
@@ -3119,11 +2963,7 @@ public init(anchor: ?String, align: ?HorizontalAlign)
 ## class VerticalAlignParam
 
 ```cangjie
-public class VerticalAlignParam {
-    public var anchor: ?String
-    public var align: ?VerticalAlign
-    public init(anchor: ?String, align: ?VerticalAlign)
-}
+public class VerticalAlignParam
 ```
 
 **Function:** Vertical alignment configuration.
@@ -3186,11 +3026,7 @@ public init(anchor: ?String, align: ?VerticalAlign)
 ## class Bias
 
 ```cangjie
-public class Bias {
-    public var horizontal: ?Float32
-    public var vertical: ?Float32
-    public init(horizontal!: ?Float32 = None, vertical!: ?Float32 = None)
-}
+public class Bias
 ```
 
 **Function:** Sets the offset for component alignment.
@@ -3253,13 +3089,7 @@ public init(horizontal!: ?Float32 = None, vertical!: ?Float32 = None)
 ## class Fonts
 
 ```cangjie
-public class Fonts {
-    public var size: ?Length
-    public var weight: ?FontWeight
-    public var family: ?String
-    public var style: ?FontStyle
-    public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?ResourceStr = None, style!: ?FontStyle = None)
-}
+public class Fonts
 ```
 
 **Function:** Text style configuration.
@@ -3356,13 +3186,7 @@ public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?Resour
 ## class BorderRadiuses
 
 ```cangjie
-public class BorderRadiuses {
-    public var topLeft: ?Length
-    public var topRight: ?Length
-    public var bottomLeft: ?Length
-    public var bottomRight: ?Length
-    public init(topLeft!: ?Length = None, topRight!: ?Length = None, bottomLeft!: ?Length = None, bottomRight!: ?Length = None)
-}
+public class BorderRadiuses
 ```
 
 **Function:** Border radius type, used to describe the corner radius of component borders.
@@ -3459,9 +3283,7 @@ public init(topLeft!: ?Length = None, topRight!: ?Length = None, bottomLeft!: ?L
 ## class Margin
 
 ```cangjie
-public class Margin {
-    public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = None, left!: ?Length = None)
-}
+public class Margin
 ```
 
 **Function:** Margin type, used to describe the margins of a component in different directions.
@@ -3494,15 +3316,7 @@ public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = Non
 ## class ShadowOptions
 
 ```cangjie
-public class ShadowOptions {
-    public var radius: ?Float64
-    public var shadowType: ?ShadowType
-    public var color: ?ResourceColor
-    public var offsetX: ?Float64
-    public var offsetY: ?Float64
-    public var fill: ?Bool
-    public init(radius!: ?Float64, shadowType!: ?ShadowType = None, color!: ?ResourceColor = None, offsetX!: ?Float64 = None, offsetY!: ?Float64 = None, fill!: ?Bool = None)
-}
+public class ShadowOptions
 ```
 
 **Function:** Shadow options.
@@ -3633,11 +3447,7 @@ public init(radius!: ?Float64, shadowType!: ?ShadowType = None, color!: ?Resourc
 ## class Offset
 
 ```cangjie
-public class Offset {
-    public var dx: ?Length
-    public var dy: ?Length
-    public init(dx: ?Length, dy: ?Length)
-}
+public class Offset
 ```
 
 **Function:** Coordinate offset for relative layout completion.
@@ -3700,12 +3510,7 @@ public init(dx: ?Length, dy: ?Length)
 ## class ExpectedFrameRateRange
 
 ```cangjie
-public class ExpectedFrameRateRange {
-    public var min: ?Int32
-    public var max: ?Int32
-    public var expected: ?Int32
-    public init(min!: ?Int32, max!: ?Int32, expected!: ?Int32)
-}
+public class ExpectedFrameRateRange
 ```
 
 **Function:** Sets the expected frame rate range for animations.
@@ -3785,16 +3590,7 @@ public init(min!: ?Int32, max!: ?Int32, expected!: ?Int32)
 ## class AlignRuleOption
 
 ```cangjie
-public class AlignRuleOption {
-    public var left: ?HorizontalAlignParam
-    public var right: ?HorizontalAlignParam
-    public var middle: ?HorizontalAlignParam
-    public var top: ?VerticalAlignParam
-    public var bottom: ?VerticalAlignParam
-    public var center: ?VerticalAlignParam
-    public var bias: ?Bias
-    public init(left!: ?HorizontalAlignParam = None, right!: ?HorizontalAlignParam = None, middle!: ?HorizontalAlignParam = None, top!: ?VerticalAlignParam = None, bottom!: ?VerticalAlignParam = None, center!: ?VerticalAlignParam = None, bias!: ?Bias = None)
-}
+public class AlignRuleOption
 ```
 
 **Function:** Sets component alignment rule options.
@@ -3942,14 +3738,7 @@ public init(left!: ?HorizontalAlignParam = None, right!: ?HorizontalAlignParam =
 ## class EdgeEffectOptions
 
 ```cangjie
-public class EdgeEffectOptions {
-    public var alwaysEnabled: Bool
-    public var effectEdge: ?Int32
-    public init(
-        alwaysEnabled: Bool,
-        effectEdge!: ?Int32 = None
-    )
-}
+public class EdgeEffectOptions
 ```
 
 **Function:** Implements an object used to configure the [edgeEffect](./cj-scroll-swipe-list.md#func-edgeeffectedgeeffect-edgeeffectoptions) attribute.
@@ -4015,13 +3804,7 @@ public init(
 ## class EdgeStyles
 
 ```cangjie
-public class EdgeStyles {
-    public var top: ?BorderStyle
-    public var right: ?BorderStyle
-    public var bottom: ?BorderStyle
-    public var left: ?BorderStyle
-    public init(top!: ?BorderStyle = None, right!: ?BorderStyle = None, bottom!: ?BorderStyle = None, left!: ?BorderStyle = None)
-}
+public class EdgeStyles
 ```
 
 **Function:** Border styles used to describe the styling of a component's four edges.
@@ -4118,11 +3901,7 @@ public init(top!: ?BorderStyle = None, right!: ?BorderStyle = None, bottom!: ?Bo
 ## class MultiShadowOptions
 
 ```cangjie
-public open class MultiShadowOptions {
-    public var radius: ?Length
-    public var offsetX: ?Length
-    public var offsetY: ?Length
-}
+public open class MultiShadowOptions
 ```
 
 **Function:** Multiple shadow options.
@@ -4189,11 +3968,7 @@ Unit: vp.
 ## class PickerTextStyle
 
 ```cangjie
-public class PickerTextStyle {
-    public var color: ?ResourceColor
-    public var font: ?Font
-    public init(color!: ?ResourceColor = None, font!: ?Font = None)
-}
+public class PickerTextStyle
 ```
 
 **Function:** Picker text style.
@@ -4256,13 +4031,7 @@ public init(color!: ?ResourceColor = None, font!: ?Font = None)
 ## class Font
 
 ```cangjie
-public class Font {
-    public var size: ?Length
-    public var weight: ?FontWeight
-    public var family: ?ResourceStr
-    public var style: ?FontStyle
-    public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?ResourceStr = None, style!: ?FontStyle = None)
-}
+public class Font
 ```
 
 **Function:** Font style.
@@ -4359,10 +4128,7 @@ public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?Resour
 ## class BlurOptions
 
 ```cangjie
-public class BlurOptions {
-    public var grayscale: ?VArray<Float32, $2>
-    public init(grayscale: ?VArray<Float32, $2>)
-}
+public class BlurOptions
 ```
 
 **Function:** Grayscale blur parameters.
@@ -4403,16 +4169,12 @@ public init(grayscale: ?VArray<Float32, $2>)
 
 | Name | Type | Required | Default | Description |
 |:---|:---|:---|:---|:---|
-| grayscale | ?VArray<Float32, $2> | Yes | - | Grayscale blur parameters, with value range [0, 127]. |## class ForegroundBlurStyleOptions
+| grayscale | ?VArray<Float32, $2> | Yes | - | Grayscale blur parameters, with value range [0, 127]. |
+
+## class ForegroundBlurStyleOptions
 
 ```cangjie
-public class ForegroundBlurStyleOptions {
-    public var colorMode: ?ThemeColorMode
-    public var adaptiveColor: ?AdaptiveColor
-    public var blurOptions: ?BlurOptions
-    public var scale: ?Float32
-    public init(colorMode!: ?ThemeColorMode = None, adaptiveColor!: ?AdaptiveColor = None, blurOptions!: ?BlurOptions = None, scale!: ?Float32 = None)
-}
+public class ForegroundBlurStyleOptions
 ```
 
 **Function:** Content blur options.
@@ -4509,9 +4271,7 @@ public init(colorMode!: ?ThemeColorMode = None, adaptiveColor!: ?AdaptiveColor =
 ## class PopupButton
 
 ```cangjie
-public class PopupButton {
-    public init(value!: ?String, action!: () -> Unit)
-}
+public class PopupButton
 ```
 
 **Function:** Constructs a popup button.
@@ -4542,10 +4302,7 @@ public init(value!: ?String, action!: () -> Unit)
 ## class PopupStateChangeParam
 
 ```cangjie
-public class PopupStateChangeParam {
-    public var isVisible: Bool
-    public init(value: Bool)
-}
+public class PopupStateChangeParam
 ```
 
 **Function:** The click event of the button.
@@ -4591,58 +4348,7 @@ public init(value: Bool)
 ## class PopupOptions
 
 ```cangjie
-public class PopupOptions {
-    public var message: ?String
-    public var placement: ?Placement
-    public var primaryButton: ?PopupButton
-    public var secondaryButton: ?PopupButton
-    public var onStateChange: ?(PopupStateChangeParam) -> Unit
-    public var arrowOffset: ?Length
-    public var showInSubWindow: ?Bool
-    public var mask: ?ResourceColor
-    public var messageOptions: ?PopupMessageOptions
-    public var targetSpace: ?Length
-    public var enableArrow: ?Bool
-    public var offset: ?Position
-    public var popupColor: ?ResourceColor
-    public var autoCancel: ?Bool
-    public var width: ?Length
-    public var arrowPointPosition: Option<ArrowPointPosition>
-    public var arrowWidth: ?Length
-    public var arrowHeight: ?Length
-    public var radius: ?Length
-    public var shadow: ?ShadowStyle
-    public var backgroundBlurStyle: ?BlurStyle
-    public var transition: ?TransitionEffect
-    public var onWillDismiss: ?(DismissPopupAction) -> Unit
-    public var followTransformOfTarget: ?Bool
-    public init(
-        message!: ?String,
-        placement!: ?Placement = Option.None,
-        primaryButton!: ?PopupButton = None,
-        secondaryButton!: ?PopupButton = None,
-        onStateChange!: Option<(PopupStateChangeParam) -> Unit> = Option.None,
-        arrowOffset!: ?Length = None,
-        showInSubWindow!: ?Bool = None,
-        mask!: ?Color = None,
-        messageOptions!: ?PopupMessageOptions = None,
-        targetSpace!: ?Length = None,
-        enableArrow!: ?Bool = None,
-        offset!: ?Position = None,
-        popupColor!: ?Color = None,
-        autoCancel!: ?Bool = None,
-        width!: ?Length = None,
-        arrowPointPosition!: ?ArrowPointPosition = None,
-        arrowWidth!: ?Length = None,
-        arrowHeight!: ?Length = None,
-        radius!: ?Length = None,
-        shadow!: ?ShadowStyle = None,
-        backgroundBlurStyle!: ?BlurStyle = Option.None,
-        transition!: ?TransitionEffect = Option.None,
-        onWillDismiss!: Option<(DismissPopupAction) -> Unit> = None,
-        followTransformOfTarget!: ?Bool = None
-    )
-}
+public class PopupOptions
 ```
 
 **Function:** Parameters for the popup.
@@ -5114,9 +4820,7 @@ public init(
 ## class MenuElement
 
 ```cangjie
-public class MenuElement {
-    public init(value!: ?ResourceStr, action!: () -> Unit)
-}
+public class MenuElement
 ```
 
 **Function:** Configures menu item icons and text.
@@ -5147,32 +4851,7 @@ public init(value!: ?ResourceStr, action!: () -> Unit)
 ## class CustomPopupOptions
 
 ```cangjie
-public class CustomPopupOptions {
-    public var builder: CustomBuilder
-    public var placement: ?Placement
-    public var backgroundColor: ?Color
-    public var enableArrow: ?Bool
-    public var autoCancel: ?Bool
-    public var onStateChange: Option<(PopupStateChangeParam) -> Unit>
-    public var popupColor: ?Color
-    public var arrowOffset: ?Length
-    public var showInSubWindow: ?Bool
-    public var mask: ?Color
-    public var targetSpace: ?Length
-    public var offset: ?Position
-    public var width: ?Length
-    public var arrowPointPosition: Option<ArrowPointPosition>
-    public var arrowWidth: ?Length
-    public var arrowHeight: ?Length
-    public var radius: ?Length
-    public var shadow: ?ShadowStyle
-    public var backgroundBlurStyle: ?BlurStyle
-    public var focusable: ?Bool
-    public var transition: Option<TransitionEffect>
-    public var onWillDismiss: Option<(DismissPopupAction) -> Unit>
-    public var followTransformOfTarget: ?Bool
-    public init(builder!: () -> Unit, placement!: ?Placement = Option.None, popupColor!: ?Color = None, enableArrow!: ?Bool = None, autoCancel!: ?Bool = None, onStateChange!: Option<(PopupStateChangeParam) -> Unit> = Option.None, showInSubWindow!: ?Bool = None, backgroundColor!: ?Color = None, arrowOffset!: ?Length = None, mask!: ?Color = None, targetSpace!: ?Length = None, offset!: ?Position = None, width!: ?Length = None, arrowPointPosition!: ?ArrowPointPosition = None, arrowWidth!: ?Length = None, arrowHeight!: ?Length = None, radius!: ?Length = None, shadow!: ?ShadowStyle = None, backgroundBlurStyle!: ?BlurStyle = Option.None, focusable!: ?Bool = None, transition!: Option<TransitionEffect> = Option.None, onWillDismiss!: Option<(DismissPopupAction) -> Unit> = None, followTransformOfTarget!: ?Bool = None)
-}
+public class CustomPopupOptions
 ```
 
 **Function:** Parameters for displaying popup windows.
@@ -5588,9 +5267,7 @@ public init(builder!: () -> Unit, placement!: ?Placement = Option.None, popupCol
 ## class SheetOptions
 
 ```cangjie
-public class SheetOptions <: BindOptions {
-    public init(backgroundColor!: Option<ResourceColor> = Option.None, onAppear!: Option<() -> Unit> = Option.None, onDisappear!: Option<() -> Unit> = Option.None, onWillAppear!: Option<() -> Unit> = Option.None, onWillDisappear!: Option<() -> Unit> = Option.None, height!: Option<SheetSize> = Option.None, detents!: Option<Array<SheetSize>> = Option.None, preferType!: Option<SheetType> = Option.None, showClose!: Option<Bool> = Option.None, dragBar!: Option<Bool> = Option.None, blurStyle!: Option<BlurStyle> = Option.None, maskColor!: Option<Color> = Option.None, title!: Option<() -> Unit> = Option.None, enableOutsideInteractive!: Option<Bool> = Option.None, shouldDismiss!: Option<(SheetDismiss) -> Unit> = Option.None, onWillDismiss!: Option<(DismissSheetAction) -> Unit> = Option.None, onWillSpringBackWhenDismiss!: Option<(SpringBackAction) -> Unit> = Option.None, onHeightDidChange!: Option<(Float32) -> Unit> = Option.None, onDetentsDidChange!: Option<(Float32) -> Unit> = Option.None, onWidthDidChange!: Option<(Float32) -> Unit> = Option.None, onTypeDidChange!: Option<(Float32) -> Unit> = Option.None, borderWidth!: Option<Length> = None, borderColor!: Option<Color> = None, borderStyle!: Option<EdgeStyles> = None, width!: Option<Length> = None, shadow!: Option<ShadowOptions> = None, mode!: Option<SheetMode> = None, scrollSizeMode!: Option<ScrollSizeMode> = None)
-}
+public class SheetOptions <: BindOptions
 ```
 
 **Function:** Configures optional properties for semi-modal pages.
@@ -5651,11 +5328,7 @@ public init(backgroundColor!: Option<ResourceColor> = Option.None, onAppear!: Op
 ## class PopupMessageOptions
 
 ```cangjie
-public class PopupMessageOptions {
-    public var textColor: ?ResourceColor
-    public var font: ?Font
-    public init(textColor!: ?ResourceColor = None, font!: ?Font = None)
-}
+public class PopupMessageOptions
 ```
 
 **Function:** Parameters for popup message text.
@@ -5718,11 +5391,7 @@ public init(textColor!: ?ResourceColor = None, font!: ?Font = None)
 ## class OverlayOffset
 
 ```cangjie
-public class OverlayOffset {
-    public var x: ?Float64
-    public var y: ?Float64
-    public init(x!: ?Float64 = None, y!: ?Float64 = None)
-}
+public class OverlayOffset
 ```
 
 **Function:** Sets the offset of the overlay.
@@ -5779,10 +5448,12 @@ public init(x!: ?Float64 = None, y!: ?Float64 = None)
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| x | ?Float64 |## class SpringBackAction
+| x | ?Float64 |
+
+## class SpringBackAction
 
 ```cangjie
-public class SpringBackAction {}
+public class SpringBackAction
 ```
 
 **Function:** Controls the rebound type before semi-modal closure.
@@ -5806,13 +5477,7 @@ public func springBack(): Unit
 ## class EdgeWidths
 
 ```cangjie
-public class EdgeWidths {
-    public var top: ?Length
-    public var right: ?Length
-    public var bottom: ?Length
-    public var left: ?Length
-    public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = None, left!: ?Length = None)
-}
+public class EdgeWidths
 ```
 
 **Function:** Sets the border width of the dialog background. At least one parameter must be passed in when this object is introduced.
@@ -5909,10 +5574,7 @@ public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = Non
 ## class ResizableOptions
 
 ```cangjie
-public class ResizableOptions {
-    public var slice: ?EdgeWidths
-    public init(slice!: ?EdgeWidths)
-}
+public class ResizableOptions
 ```
 
 **Function:** Resizable image options for image stretching, used to define the stretchable area and fixed area of the image.
@@ -5967,13 +5629,7 @@ public init(slice!: ?EdgeWidths)
 ## class Rectangle
 
 ```cangjie
-public class Rectangle {
-    public var x: ?Length
-    public var y: ?Length
-    public var width: ?Length
-    public var height: ?Length
-    public init(x!: ?Length = None, y!: ?Length = None, width!: ?Length = None, height!: ?Length = None)
-}
+public class Rectangle
 ```
 
 **Function:** Defines the region position type.
@@ -6070,9 +5726,7 @@ public init(x!: ?Length = None, y!: ?Length = None, width!: ?Length = None, heig
 ## class DismissPopupAction
 
 ```cangjie
-public class DismissPopupAction {
-    public let reason: DismissReason
-}
+public class DismissPopupAction
 ```
 
 **Function:** Sets the popup interactive closure interception switch and interception callback function.
@@ -6112,22 +5766,7 @@ public func dismiss(): Unit
 ## class ContextMenuOptions
 
 ```cangjie
-public class ContextMenuOptions {
-    public var offset: ?Position
-    public var placement: Option<Placement>
-    public var enableArrow: ?Bool
-    public var arrowOffset: ?Length
-    public var preview: ?CustomBuilder
-    public var previewAnimationOptions: ?ContextMenuAnimationOptions
-    public var onAppear: ?() -> Unit
-    public var onDisappear: ?() -> Unit
-    public var aboutToAppear: ?() -> Unit
-    public var aboutToDisappear: ?() -> Unit
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var transition: ?TransitionEffect
-    public init(offset!: ?Position = None, placement!: Option<Placement> = Option.None, enableArrow!: ?Bool = None, arrowOffset!: ?Length = None, preview!: Option<() -> Unit> = Option.None, previewAnimationOptions!: ?ContextMenuAnimationOptions = None, onAppear!: ?() -> Unit = None, onDisappear!: ?() -> Unit = None, aboutToAppear!: ?() -> Unit = None, aboutToDisappear!: ?() -> Unit = None, backgroundColor!: ?ResourceColor = None, backgroundBlurStyle!: ?BlurStyle = Option.None, transition!: ?TransitionEffect = None, borderRadius!: ?BorderRadiuses = None, layoutRegionMargin!: ?Margin = None)
-}
+public class ContextMenuOptions
 ```
 
 **Function:** Configures parameters for the popup menu.
@@ -6366,12 +6005,12 @@ public init(offset!: ?Position = None, placement!: Option<Placement> = Option.No
 | arrowOffset | ?[Length](./cj-common-types.md#interface-length) | No | None | **Named parameter.** The offset of the arrow at the menu. The offset must be valid and greater than 0 when converted to a specific value. Additionally, this value will not cause the arrow to exceed the safe distance around the menu when it takes effect.<br> Unit: vp<br> **Note:**<br> The safe distance around the menu is the sum of the menu corner radius and half the arrow width.<br> The offset is calculated in the horizontal or vertical direction based on the configured placement.<br> When the arrow is in the horizontal direction of the menu, the offset is the distance from the arrow to the leftmost safe distance of the arrow. When the arrow is in the vertical direction of the menu, the offset is the distance from the arrow to the topmost safe distance of the arrow.<br> The default position of the arrow varies based on the configured placement:<br> When the menu does not avoid, and placement is set to Placement.Top or Placement.Bottom, the arrow is displayed horizontally and centered by default;<br> When placement is set to Placement.Left or Placement.Right, the arrow is displayed vertically and centered by default;<br> When placement is set to Placement.TopLeft or Placement.BottomLeft, the arrow is displayed horizontally by default, and the distance from the left edge of the menu is the arrow safe distance;<br> When placement is set to Placement.TopRight or Placement.BottomRight, the arrow is displayed horizontally by default, and the distance from the right edge of the menu is the arrow safe distance;<br> When placement is set to Placement.LeftTop or Placement.RightTop, the arrow is displayed vertically by default, and the distance from the top edge of the menu is the arrow safe distance;<br> When placement is set to Placement.LeftBottom or Placement.RightBottom, the arrow is displayed vertically by default, and the distance from the bottom edge of the menu is the arrow safe distance. |
 | preview | Option\<() -> Unit> | No | Option.None | **Named parameter.** The preview content style for long-press floating menus or menus displayed using bindContextMenu, which is user-defined content.<br> **Note:** <br> - Only supports receiving custom builder functions decorated with @Builder.<br> - Not supported when triggered by responseType as ResponseType.RightClick. If responseType is ResponseType.RightClick, the preview content will not be displayed.<br> - When the preview parameter is not set, the enableArrow parameter takes effect.<br> - When the preview parameter is set to CustomBuilder, the arrow is not displayed even if enableArrow is true. |
 | previewAnimationOptions | ?[ContextMenuAnimationOptions](#class-contextmenuanimationoptions) | No | None | **Named parameter.** Controls the start and end scaling factors (relative to the original preview image) for the long-press preview display animation. |
-| onAppear | ?() -> Unit |## class DismissContentCoverAction
+| onAppear | ?() -> Unit |
+
+## class DismissContentCoverAction
 
 ```cangjie
-public class DismissContentCoverAction {
-    public let reason: DismissReason
-}
+public class DismissContentCoverAction
 ```
 
 **Function:** Core callback class for handling full-screen modal page dismissal logic, responsible for intercepting close operations through callback mechanisms when triggered by user actions.
@@ -6411,12 +6050,7 @@ public func dismiss(): Unit
 ## class ContextMenuAnimationOptions
 
 ```cangjie
-public class ContextMenuAnimationOptions {
-    public var scale: ?VArray<Float64, $2>
-    public var transition: ?TransitionEffect
-    public var hoverScale: ?VArray<Float64, $2>
-    public init(scale!: ?VArray<Float64, $2> = None, transition!: ?TransitionEffect = None, hoverScale!: ?VArray<Float64, $2> = None)
-}
+public class ContextMenuAnimationOptions
 ```
 
 **Function:** Controls the start and end scaling ratios (relative to the original preview image) for long-press preview display animations.
@@ -6496,9 +6130,7 @@ public init(scale!: ?VArray<Float64, $2> = None, transition!: ?TransitionEffect 
 ## class DismissSheetAction
 
 ```cangjie
-public class DismissSheetAction {
-    public var reason: ?DismissReason
-}
+public class DismissSheetAction
 ```
 
 **Function:** Callback function type for semi-modal page dismissal.
@@ -6538,14 +6170,7 @@ public func dismiss(): Unit
 ## enum LengthUnit
 
 ```cangjie
-public enum LengthUnit <: Equatable<LengthUnit> {
-    | Px
-    | Vp
-    | Fp
-    | Percent
-    | Lpx
-    | ...
-}
+public enum LengthUnit <: Equatable<LengthUnit>
 ```
 
 **Function:** Length unit.
@@ -6709,12 +6334,7 @@ public static func parse(value: Int32): LengthUnit
 ## enum ModalTransition
 
 ```cangjie
-public enum ModalTransition <: Equatable<ModalTransition> {
-    | Default
-    | None
-    | Alpha
-    | ...
-}
+public enum ModalTransition <: Equatable<ModalTransition>
 ```
 
 **Function:** Full-screen modal transition animation.
@@ -6805,16 +6425,11 @@ public operator func !=(other: ModalTransition): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if not equal, otherwise false. |```markdown
+| Bool | Returns true if not equal, otherwise false. |
 ## enum SheetSize
 
 ```cangjie
-public enum SheetSize <: Equatable<SheetSize> {
-    | Medium
-    | Large
-    | FitContent
-    | ...
-}
+public enum SheetSize <: Equatable<SheetSize>
 ```
 
 **Function:** Sets the height levels for semi-modal page transitions.
@@ -6914,12 +6529,7 @@ public operator func !=(other: SheetSize): Bool
 ## enum SheetType
 
 ```cangjie
-public enum SheetType <: Equatable<SheetType> {
-    | Bottom
-    | Center
-    | Popup
-    | ...
-}
+public enum SheetType <: Equatable<SheetType>
 ```
 
 **Function:** Sets the style of semi-modal dialogs.
@@ -7019,11 +6629,7 @@ public operator func !=(other: SheetType): Bool
 ## enum SheetMode
 
 ```cangjie
-public enum SheetMode <: Equatable<SheetMode> {
-    | Overlay
-    | Embedded
-    | ...
-}
+public enum SheetMode <: Equatable<SheetMode>
 ```
 
 **Function:** Sets the display hierarchy of semi-modal pages.
@@ -7111,11 +6717,7 @@ public operator func !=(other: SheetMode): Bool
 ## enum ScrollSizeMode
 
 ```cangjie
-public enum ScrollSizeMode <: Equatable<ScrollSizeMode> {
-    | FollowDetent
-    | Continuous
-    | ...
-}
+public enum ScrollSizeMode <: Equatable<ScrollSizeMode>
 ```
 
 **Function:** Sets the refresh timing of the content area during semi-modal panel sliding.
@@ -7203,11 +6805,7 @@ public operator func !=(other: ScrollSizeMode): Bool
 ## enum KeySource
 
 ```cangjie
-public enum KeySource <: Equatable<KeySource> {
-    | Unknown
-    | Keyboard
-    | ...
-}
+public enum KeySource <: Equatable<KeySource>
 ```
 
 **Function:** Key source.
@@ -7291,15 +6889,10 @@ public operator func !=(other: KeySource): Bool
 |Type|Description|
 |:----|:----|
 |Bool|Returns true if the two enums are not equal, otherwise false.|
-```## enum KeyType
+## enum KeyType
 
 ```cangjie
-public enum KeyType <: Equatable<KeyType> {
-    | Unknown
-    | Down
-    | Up
-    | ...
-}
+public enum KeyType <: Equatable<KeyType>
 ```
 
 **Function:** Type of key event.
@@ -7399,12 +6992,7 @@ public operator func !=(other: KeyType): Bool
 ## enum ModifierKey
 
 ```cangjie
-public enum ModifierKey <: Equatable<ModifierKey> {
-    | Ctrl
-    | Shift
-    | Alt
-    | ...
-}
+public enum ModifierKey <: Equatable<ModifierKey>
 ```
 
 **Function:** Input method modifier key types.
@@ -7504,23 +7092,7 @@ public operator func !=(other: ModifierKey): Bool
 ## enum FunctionKey
 
 ```cangjie
-public enum FunctionKey <: Equatable<FunctionKey> {
-    | Esc
-    | F1
-    | F2
-    | F3
-    | F4
-    | F5
-    | F6
-    | F7
-    | F8
-    | F9
-    | F10
-    | F11
-    | F12
-    | Tab
-    | ...
-}
+public enum FunctionKey <: Equatable<FunctionKey>
 ```
 
 **Function:** Keyboard function keys.
@@ -7743,14 +7315,12 @@ public operator func !=(other: FunctionKey): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum DataPanelType
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum DataPanelType
 
 ```cangjie
-public enum DataPanelType <: Equatable<DataPanelType> {
-    | Circle
-    | Line
-    | ...
-}
+public enum DataPanelType <: Equatable<DataPanelType>
 ```
 
 **Function:** Data panel type.
@@ -7834,13 +7404,7 @@ public operator func !=(other: DataPanelType): Bool
 ## enum ItemState
 
 ```cangjie
-public enum ItemState <: Equatable<ItemState> {
-    | Normal
-    | Disabled
-    | Waiting
-    | Skip
-    | ...
-}
+public enum ItemState <: Equatable<ItemState>
 ```
 
 **Function:** Item state.
@@ -7948,14 +7512,7 @@ public operator func !=(other: ItemState): Bool
 ## enum RefreshStatus
 
 ```cangjie
-public enum RefreshStatus <: Equatable<RefreshStatus> {
-    | Inactive
-    | Drag
-    | OverDrag
-    | Refresh
-    | Done
-    | ...
-}
+public enum RefreshStatus <: Equatable<RefreshStatus>
 ```
 
 **Function:** Pull-down refresh status.
@@ -8075,13 +7632,7 @@ public operator func !=(other: RefreshStatus): Bool
 ## enum SeekMode
 
 ```cangjie
-public enum SeekMode <: Equatable<SeekMode> {
-    | PreviousKeyframe
-    | NextKeyframe
-    | ClosestKeyframe
-    | Accurate
-    | ...
-}
+public enum SeekMode <: Equatable<SeekMode>
 ```
 
 **Function:** Seek mode.
@@ -8184,18 +7735,11 @@ public operator func !=(other: SeekMode): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|```markdown
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
 ## enum PlaybackSpeed
 
 ```cangjie
-public enum PlaybackSpeed <: Equatable<PlaybackSpeed> {
-    | SpeedForward075X
-    | SpeedForward100X
-    | SpeedForward125X
-    | SpeedForward175X
-    | SpeedForward200X
-    | ...
-}
+public enum PlaybackSpeed <: Equatable<PlaybackSpeed>
 ```
 
 **Function:** Defines playback speed.
@@ -8315,12 +7859,7 @@ public operator func !=(other: PlaybackSpeed): Bool
 ## enum SelectStatus
 
 ```cangjie
-public enum SelectStatus <: Equatable<SelectStatus> {
-    | All
-    | Part
-    | None
-    | ...
-}
+public enum SelectStatus <: Equatable<SelectStatus>
 ```
 
 **Function:** Defines the selection status type for checkboxes.
@@ -8416,13 +7955,7 @@ public operator func !=(other: SelectStatus): Bool
 ## enum AnimationStatus
 
 ```cangjie
-public enum AnimationStatus <: Equatable<AnimationStatus> {
-    | Initial
-    | Running
-    | Paused
-    | Stopped
-    | ...
-}
+public enum AnimationStatus <: Equatable<AnimationStatus>
 ```
 
 **Function:** Defines animation playback status.
@@ -8530,13 +8063,7 @@ public operator func !=(other: AnimationStatus): Bool
 ## enum FillMode
 
 ```cangjie
-public enum FillMode <: Equatable<FillMode> {
-    | None
-    | Forwards
-    | Backwards
-    | Both
-    | ...
-}
+public enum FillMode <: Equatable<FillMode>
 ```
 
 **Function:** Defines the state before animation starts and after it ends in the current playback direction.
@@ -8640,14 +8167,10 @@ public operator func !=(other: FillMode): Bool
 | Type | Description |
 |:----|:----|
 | Bool | Returns true if the two enums are not equal, otherwise returns false. |
-```## enum SwipeEdgeEffect
+## enum SwipeEdgeEffect
 
 ```cangjie
-public enum SwipeEdgeEffect <: Equatable<SwipeEdgeEffect> {
-    | Spring
-    | None
-    | ...
-}
+public enum SwipeEdgeEffect <: Equatable<SwipeEdgeEffect>
 ```
 
 **Function:** Swipe effect.
@@ -8731,11 +8254,7 @@ public operator func !=(other: SwipeEdgeEffect): Bool
 ## enum SharedTransitionEffectType
 
 ```cangjie
-public enum SharedTransitionEffectType <: Equatable<SharedTransitionEffectType> {
-    | Static
-    | Exchange
-    | ...
-}
+public enum SharedTransitionEffectType <: Equatable<SharedTransitionEffectType>
 ```
 
 **Function:** Shared element transition animation type.
@@ -8819,12 +8338,7 @@ public operator func !=(other: SharedTransitionEffectType): Bool
 ## enum ScrollState
 
 ```cangjie
-public enum ScrollState <: Equatable<ScrollState> {
-    | Idle
-    | Scroll
-    | Fling
-    | ...
-}
+public enum ScrollState <: Equatable<ScrollState>
 ```
 
 **Function:** Sets the current scroll state.
@@ -8920,12 +8434,7 @@ public operator func !=(other: ScrollState): Bool
 ## enum ImageSmoothingQuality
 
 ```cangjie
-public enum ImageSmoothingQuality <: Equatable<ImageSmoothingQuality> {
-    | Low
-    | Medium
-    | High
-    | ...
-}
+public enum ImageSmoothingQuality <: Equatable<ImageSmoothingQuality>
 ```
 
 **Function:** Sets the image smoothing quality.
@@ -9021,11 +8530,7 @@ public operator func !=(other: ImageSmoothingQuality): Bool
 ## enum GestureMask
 
 ```cangjie
-public enum GestureMask <: Equatable<GestureMask> {
-    | Normal
-    | IgnoreInternal
-    | ...
-}
+public enum GestureMask <: Equatable<GestureMask>
 ```
 
 **Function:** Gesture mask.
@@ -9104,15 +8609,12 @@ public operator func !=(other: GestureMask): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |## enum SwipeDirection
+| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
+
+## enum SwipeDirection
 
 ```cangjie
-public enum SwipeDirection <: Equatable<SwipeDirection> {
-    | Horizontal
-    | Vertical
-    | All
-    | ...
-}
+public enum SwipeDirection <: Equatable<SwipeDirection>
 ```
 
 **Function:** Specifies the swipe direction for triggering swipe gestures.
@@ -9208,18 +8710,7 @@ public operator func !=(other: SwipeDirection): Bool
 ## enum PanDirection
 
 ```cangjie
-public enum PanDirection <: Equatable<PanDirection> {
-    | None
-    | Left
-    | Right
-    | Horizontal
-    | Up
-    | Down
-    | Vertical
-    | All
-    | Computed(UInt32)
-    | ...
-}
+public enum PanDirection <: Equatable<PanDirection>
 ```
 
 **Function:** Specifies the direction for pan gestures.
@@ -9427,12 +8918,7 @@ public operator func &(right: PanDirection): PanDirection
 ## enum GestureMode
 
 ```cangjie
-public enum GestureMode <: Equatable<GestureMode> {
-    | Sequence
-    | Parallel
-    | Exclusive
-    | ...
-}
+public enum GestureMode <: Equatable<GestureMode>
 ```
 
 **Function:** Specifies the recognition mode for combined gestures.
@@ -9523,14 +9009,12 @@ public operator func !=(other: GestureMode): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum Axis
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum Axis
 
 ```cangjie
-public enum Axis <: Equatable<Axis> {
-    | Vertical
-    | Horizontal
-    | ...
-}
+public enum Axis <: Equatable<Axis>
 ```
 
 **Function:** Axis direction.
@@ -9614,12 +9098,7 @@ public operator func !=(other: Axis): Bool
 ## enum InteractionHand
 
 ```cangjie
-public enum InteractionHand <: Equatable<InteractionHand> {
-    | None
-    | Left
-    | Right
-    | ...
-}
+public enum InteractionHand <: Equatable<InteractionHand>
 ```
 
 **Function:** Enumerates how an input event is triggered.
@@ -9719,11 +9198,7 @@ public operator func !=(other: InteractionHand): Bool
 ## enum ResponseType
 
 ```cangjie
-public enum ResponseType <: Equatable<ResponseType> {
-    | RightClick
-    | LongPress
-    | ...
-}
+public enum ResponseType <: Equatable<ResponseType>
 ```
 
 **Function:** Response type.
@@ -9807,12 +9282,7 @@ public operator func !=(other: ResponseType): Bool
 ## enum CopyOptions
 
 ```cangjie
-public enum CopyOptions <: Equatable<CopyOptions> {
-    | None
-    | InApp
-    | LocalDevice
-    | ...
-}
+public enum CopyOptions <: Equatable<CopyOptions>
 ```
 
 **Function:** Text copy mode for input.
@@ -9908,14 +9378,7 @@ public operator func !=(other: CopyOptions): Bool
 ## enum TouchType
 
 ```cangjie
-public enum TouchType <: Equatable<TouchType> {
-    | Down
-    | Up
-    | Move
-    | Cancel
-    | Unknown
-    | ...
-}
+public enum TouchType <: Equatable<TouchType>
 ```
 
 **Function:** Touch trigger method.
@@ -10030,15 +9493,12 @@ public operator func !=(other: TouchType): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum SideBarContainerType
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum SideBarContainerType
 
 ```cangjie
-public enum SideBarContainerType <: Equatable<SideBarContainerType> {
-    | Embed
-    | Overlay
-    | Auto
-    | ...
-}
+public enum SideBarContainerType <: Equatable<SideBarContainerType>
 ```
 
 **Function:** Enumeration for sidebar container styles.
@@ -10134,11 +9594,7 @@ public operator func !=(other: SideBarContainerType): Bool
 ## enum SideBarPosition
 
 ```cangjie
-public enum SideBarPosition <: Equatable<SideBarPosition> {
-    | Start
-    | End
-    | ...
-}
+public enum SideBarPosition <: Equatable<SideBarPosition>
 ```
 
 **Function:** Sets the display position of the sidebar.
@@ -10222,12 +9678,7 @@ public operator func !=(other: SideBarPosition): Bool
 ## enum SourceType
 
 ```cangjie
-public enum SourceType <: Equatable<SourceType> {
-    | Unknown
-    | Mouse
-    | TouchScreen
-    | ...
-}
+public enum SourceType <: Equatable<SourceType>
 ```
 
 **Function:** Event input device.
@@ -10323,15 +9774,7 @@ public operator func !=(other: SourceType): Bool
 ## enum MouseButton
 
 ```cangjie
-public enum MouseButton <: Equatable<MouseButton> {
-    | None
-    | Left
-    | Right
-    | Middle
-    | Back
-    | Forward
-    | ...
-}
+public enum MouseButton <: Equatable<MouseButton>
 ```
 
 **Function:** Mouse buttons.
@@ -10458,17 +9901,12 @@ public operator func !=(other: MouseButton): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum MouseAction
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum MouseAction
 
 ```cangjie
-public enum MouseAction <: Equatable<MouseAction> {
-    | None
-    | Press
-    | Release
-    | Move
-    | Hover
-    | ...
-}
+public enum MouseAction <: Equatable<MouseAction>
 ```
 
 **Description:** Mouse actions.
@@ -10588,11 +10026,7 @@ public operator func !=(other: MouseAction): Bool
 ## enum SliderStyle
 
 ```cangjie
-public enum SliderStyle <: Equatable<SliderStyle> {
-    | OutSet
-    | InSet
-    | ...
-}
+public enum SliderStyle <: Equatable<SliderStyle>
 ```
 
 **Description:** Display style of the slider and track in Slider.
@@ -10676,13 +10110,7 @@ public operator func !=(other: SliderStyle): Bool
 ## enum ImageInterpolation
 
 ```cangjie
-public enum ImageInterpolation <: Equatable<ImageInterpolation> {
-    | None
-    | High
-    | Medium
-    | Low
-    | ...
-}
+public enum ImageInterpolation <: Equatable<ImageInterpolation>
 ```
 
 **Description:** Image interpolation method.
@@ -10790,12 +10218,7 @@ public operator func !=(other: ImageInterpolation): Bool
 ## enum BarState
 
 ```cangjie
-public enum BarState <: Equatable<BarState> {
-    | Off
-    | Auto
-    | On
-    | ...
-}
+public enum BarState <: Equatable<BarState>
 ```
 
 **Description:** Display mode of the scrollbar.
@@ -10891,12 +10314,7 @@ public operator func !=(other: BarState): Bool
 ## enum Visibility
 
 ```cangjie
-public enum Visibility <: Equatable<Visibility> {
-    | Visible
-    | Hidden
-    | None
-    | ...
-}
+public enum Visibility <: Equatable<Visibility>
 ```
 
 **Function:** Controls the display or hiding of the current component.
@@ -10992,15 +10410,7 @@ public operator func !=(other: Visibility): Bool
 ## enum HitTestMode
 
 ```cangjie
-public enum HitTestMode <: Equatable<HitTestMode> {
-    | Default
-    | Block
-    | Transparent
-    | None
-    | BlockHierarchy
-    | BlockDescendants
-    | ...
-}
+public enum HitTestMode <: Equatable<HitTestMode>
 ```
 
 **Function:** Sets the touch hit test mode of a component to control the hit and blocking policy of touch events.
@@ -11136,13 +10546,7 @@ public operator func !=(other: HitTestMode): Bool
 ## enum HoverEffect
 
 ```cangjie
-public enum HoverEffect <: Equatable<HoverEffect> {
-    | Auto
-    | Scale
-    | Highlight
-    | None
-    | ...
-}
+public enum HoverEffect <: Equatable<HoverEffect>
 ```
 
 **Function:** Sets the hover effect of a component.
@@ -11254,12 +10658,7 @@ public operator func !=(other: HoverEffect): Bool
 ## enum LineCapStyle
 
 ```cangjie
-public enum LineCapStyle <: Equatable<LineCapStyle> {
-    | Butt
-    | Round
-    | Square
-    | ...
-}
+public enum LineCapStyle <: Equatable<LineCapStyle>
 ```
 
 **Function:** Line cap style.
@@ -11355,14 +10754,7 @@ public operator func !=(other: LineCapStyle): Bool
 ## enum ProgressType
 
 ```cangjie
-public enum ProgressType <: Equatable<ProgressType> {
-    | Linear
-    | Ring
-    | Eclipse
-    | ScaleRing
-    | Capsule
-    | ...
-}
+public enum ProgressType <: Equatable<ProgressType>
 ```
 
 **Function:** Style type of the Progress component.
@@ -11482,11 +10874,7 @@ public operator func !=(other: ProgressType): Bool
 ## enum ImageRenderMode
 
 ```cangjie
-public enum ImageRenderMode <: Equatable<ImageRenderMode> {
-    | Original
-    | Template
-    | ...
-}
+public enum ImageRenderMode <: Equatable<ImageRenderMode>
 ```
 
 **Function:** Image rendering mode.
@@ -11565,15 +10953,12 @@ public operator func !=(other: ImageRenderMode): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum NavigationType
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum NavigationType
 
 ```cangjie
-public enum NavigationType <: Equatable<NavigationType> {
-    | Push
-    | Replace
-    | Back
-    | ...
-}
+public enum NavigationType <: Equatable<NavigationType>
 ```
 
 **Function:** Page navigation method.
@@ -11669,10 +11054,7 @@ public operator func !=(other: NavigationType): Bool
 ## enum SwiperDisplayMode
 
 ```cangjie
-public enum SwiperDisplayMode <: Equatable<SwiperDisplayMode> {
-    | Stretch
-    | ...
-}
+public enum SwiperDisplayMode <: Equatable<SwiperDisplayMode>
 ```
 
 **Function:** Enumeration for Swiper's size mode on the main axis.
@@ -11744,22 +11126,7 @@ public operator func !=(other: SwiperDisplayMode): Bool
 ## enum Curve
 
 ```cangjie
-public enum Curve <: Equatable<Curve> {
-    | Linear
-    | Ease
-    | EaseIn
-    | EaseOut
-    | EaseInOut
-    | FastOutSlowIn
-    | LinearOutSlowIn
-    | FastOutLinearIn
-    | ExtremeDeceleration
-    | Sharp
-    | Rhythm
-    | Smooth
-    | Friction
-    | ...
-}
+public enum Curve <: Equatable<Curve>
 ```
 
 **Function:** Animation curves.
@@ -11970,15 +11337,12 @@ public operator func !=(other: Curve): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum EdgeEffect
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum EdgeEffect
 
 ```cangjie
-public enum EdgeEffect <: Equatable<EdgeEffect> {
-    | Spring
-    | Fade
-    | None
-    | ...
-}
+public enum EdgeEffect <: Equatable<EdgeEffect>
 ```
 
 **Function:** Edge scrolling effect.
@@ -12074,13 +11438,7 @@ public operator func !=(other: EdgeEffect): Bool
 ## enum Edge
 
 ```cangjie
-public enum Edge <: Equatable<Edge> {
-    | Top
-    | Start
-    | Bottom
-    | End
-    | ...
-}
+public enum Edge <: Equatable<Edge>
 ```
 
 **Function:** Scrolling to container edges.
@@ -12188,21 +11546,7 @@ public operator func !=(other: Edge): Bool
 ## enum Placement
 
 ```cangjie
-public enum Placement <: Equatable<Placement> {
-    | Left
-    | Right
-    | Top
-    | Bottom
-    | TopLeft
-    | TopRight
-    | BottomLeft
-    | BottomRight
-    | LeftTop
-    | LeftBottom
-    | RightTop
-    | RightBottom
-    | ...
-}
+public enum Placement <: Equatable<Placement>
 ```
 
 **Function:** Bubble prompt position setting.
@@ -12401,15 +11745,12 @@ public operator func !=(other: Placement): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum LineJoinStyle
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum LineJoinStyle
 
 ```cangjie
-public enum LineJoinStyle <: Equatable<LineJoinStyle> {
-    | Miter
-    | Round
-    | Bevel
-    | ...
-}
+public enum LineJoinStyle <: Equatable<LineJoinStyle>
 ```
 
 **Description:** Path segment joining style.
@@ -12505,11 +11846,7 @@ public operator func !=(other: LineJoinStyle): Bool
 ## enum BarPosition
 
 ```cangjie
-public enum BarPosition <: Equatable<BarPosition> {
-    | Start
-    | End
-    | ...
-}
+public enum BarPosition <: Equatable<BarPosition>
 ```
 
 **Description:** Sets the layout position of TabBar.
@@ -12593,11 +11930,7 @@ public operator func !=(other: BarPosition): Bool
 ## enum BarMode
 
 ```cangjie
-public enum BarMode <: Equatable<BarMode> {
-    | Fixed
-    | Scrollable
-    | ...
-}
+public enum BarMode <: Equatable<BarMode>
 ```
 
 **Description:** TabBar layout mode enumeration.
@@ -12681,11 +12014,7 @@ public operator func !=(other: BarMode): Bool
 ## enum ShadowType
 
 ```cangjie
-public enum ShadowType <: Equatable<ShadowType> {
-    | Color
-    | Blur
-    | ...
-}
+public enum ShadowType <: Equatable<ShadowType>
 ```
 
 **Description:** Shadow type.
@@ -12769,13 +12098,7 @@ public operator func !=(other: ShadowType): Bool
 ## enum TextDecorationType
 
 ```cangjie
-public enum TextDecorationType <: Equatable<TextDecorationType> {
-    | None
-    | Underline
-    | Overline
-    | LineThrough
-    | ...
-}
+public enum TextDecorationType <: Equatable<TextDecorationType>
 ```
 
 **Description:** Text decoration line type enumeration.
@@ -12878,15 +12201,12 @@ public operator func !=(other: TextDecorationType): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum TextAlign
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum TextAlign
 
 ```cangjie
-public enum TextAlign <: Equatable<TextAlign> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum TextAlign <: Equatable<TextAlign>
 ```
 
 **Description:** Text alignment mode.
@@ -12982,12 +12302,7 @@ public operator func !=(other: TextAlign): Bool
 ## enum TextOverflow
 
 ```cangjie
-public enum TextOverflow <: Equatable<TextOverflow> {
-    | Clip
-    | Ellipsis
-    | None
-    | ...
-}
+public enum TextOverflow <: Equatable<TextOverflow>
 ```
 
 **Description:** Display mode when text overflows.
@@ -13083,12 +12398,7 @@ public operator func !=(other: TextOverflow): Bool
 ## enum WordBreak
 
 ```cangjie
-public enum WordBreak <: Equatable<WordBreak> {
-    | Normal
-    | BreakAll
-    | BreakWord
-    | ...
-}
+public enum WordBreak <: Equatable<WordBreak>
 ```
 
 **Description:** Sets text line-breaking rules.
@@ -13184,13 +12494,7 @@ public operator func !=(other: WordBreak): Bool
 ## enum ImageRepeat
 
 ```cangjie
-public enum ImageRepeat <: Equatable<ImageRepeat> {
-    | NoRepeat
-    | X
-    | Y
-    | XY
-    | ...
-}
+public enum ImageRepeat <: Equatable<ImageRepeat>
 ```
 
 **Description:** Image repetition mode.
@@ -13293,15 +12597,12 @@ public operator func !=(other: ImageRepeat): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum ImageSize
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum ImageSize
 
 ```cangjie
-public enum ImageSize <: Equatable<ImageSize> {
-    | Contain
-    | Cover
-    | Auto
-    | ...
-}
+public enum ImageSize <: Equatable<ImageSize>
 ```
 
 **Function:** Image display size settings.
@@ -13397,15 +12698,7 @@ public operator func !=(other: ImageSize): Bool
 ## enum ShadowStyle
 
 ```cangjie
-public enum ShadowStyle <: Equatable<ShadowStyle> {
-    | OuterDefaultXS
-    | OuterDefaultSM
-    | OuterDefaultMD
-    | OuterDefaultLG
-    | OuterFloatingSM
-    | OuterFloatingMD
-    | ...
-}
+public enum ShadowStyle <: Equatable<ShadowStyle>
 ```
 
 **Function:** Shadow style settings.
@@ -13537,12 +12830,7 @@ public operator func !=(other: ShadowStyle): Bool
 ## enum TextCase
 
 ```cangjie
-public enum TextCase <: Equatable<TextCase> {
-    | Normal
-    | LowerCase
-    | UpperCase
-    | ...
-}
+public enum TextCase <: Equatable<TextCase>
 ```
 
 **Function:** Text case formatting.
@@ -13638,12 +12926,7 @@ public operator func !=(other: TextCase): Bool
 ## enum BorderStyle
 
 ```cangjie
-public enum BorderStyle <: Equatable<BorderStyle> {
-    | Solid
-    | Dashed
-    | Dotted
-    | ...
-}
+public enum BorderStyle <: Equatable<BorderStyle>
 ```
 
 **Function:** Border style settings, used to describe the style of all four borders of a component.
@@ -13734,18 +13017,12 @@ public operator func !=(other: BorderStyle): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum ImageFit
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum ImageFit
 
 ```cangjie
-public enum ImageFit <: Equatable<ImageFit> {
-    | Fill
-    | Contain
-    | Cover
-    | Auto
-    | None
-    | ScaleDown
-    | ...
-}
+public enum ImageFit <: Equatable<ImageFit>
 ```
 
 **Description:** Image display adaptation modes.
@@ -13877,12 +13154,7 @@ public operator func !=(other: ImageFit): Bool
 ## enum Direction
 
 ```cangjie
-public enum Direction <: Equatable<Direction> {
-    | Ltr
-    | Rtl
-    | Auto
-    | ...
-}
+public enum Direction <: Equatable<Direction>
 ```
 
 **Description:** Element layout direction.
@@ -13978,12 +13250,7 @@ public operator func !=(other: Direction): Bool
 ## enum ScrollDirection
 
 ```cangjie
-public enum ScrollDirection <: Equatable<ScrollDirection> {
-    | Vertical
-    | Horizontal
-    | None
-    | ...
-}
+public enum ScrollDirection <: Equatable<ScrollDirection>
 ```
 
 **Description:** Scroll direction enumeration.
@@ -14079,11 +13346,7 @@ public operator func !=(other: ScrollDirection): Bool
 ## enum ScrollBarDirection
 
 ```cangjie
-public enum ScrollBarDirection <: Equatable<ScrollBarDirection> {
-    | Vertical
-    | Horizontal
-    | ...
-}
+public enum ScrollBarDirection <: Equatable<ScrollBarDirection>
 ```
 
 **Description:** Sets the scrollbar direction.
@@ -14162,16 +13425,12 @@ public operator func !=(other: ScrollBarDirection): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the enums are not equal, otherwise false. |## enum SliderChangeMode
+| Bool | Returns true if the enums are not equal, otherwise false. |
+
+## enum SliderChangeMode
 
 ```cangjie
-public enum SliderChangeMode <: Equatable<SliderChangeMode> {
-    | Begin
-    | Moving
-    | End
-    | Click
-    | ...
-}
+public enum SliderChangeMode <: Equatable<SliderChangeMode>
 ```
 
 **Function:** State values triggered when the Slider is dragged or clicked.
@@ -14279,11 +13538,7 @@ public operator func !=(other: SliderChangeMode): Bool
 ## enum IndexerAlign
 
 ```cangjie
-public enum IndexerAlign <: Equatable<IndexerAlign> {
-    | Left
-    | Right
-    | ...
-}
+public enum IndexerAlign <: Equatable<IndexerAlign>
 ```
 
 **Function:** Indexer alignment mode.
@@ -14367,14 +13622,7 @@ public operator func !=(other: IndexerAlign): Bool
 ## enum InputType
 
 ```cangjie
-public enum InputType <: Equatable<InputType> {
-    | Normal
-    | Number
-    | Email
-    | Password
-    | PhoneNumber
-    | ...
-}
+public enum InputType <: Equatable<InputType>
 ```
 
 **Function:** Represents the type of input box.
@@ -14494,16 +13742,7 @@ public operator func !=(other: InputType): Bool
 ## enum EnterKeyType
 
 ```cangjie
-public enum EnterKeyType <: Equatable<EnterKeyType> {
-    | Go
-    | Search
-    | Send
-    | Next
-    | Done
-    | Previous
-    | NewLine
-    | ...
-}
+public enum EnterKeyType <: Equatable<EnterKeyType>
 ```
 
 **Function:** Represents the type of keyboard action button.
@@ -14642,16 +13881,12 @@ public operator func !=(other: EnterKeyType): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum FlexDirection
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum FlexDirection
 
 ```cangjie
-public enum FlexDirection <: Equatable<FlexDirection> {
-    | Row
-    | Column
-    | RowReverse
-    | ColumnReverse
-    | ...
-}
+public enum FlexDirection <: Equatable<FlexDirection>
 ```
 
 **Function:** Flex container direction.
@@ -14759,12 +13994,7 @@ public operator func !=(other: FlexDirection): Bool
 ## enum FlexWrap
 
 ```cangjie
-public enum FlexWrap <: Equatable<FlexWrap> {
-    | NoWrap
-    | Wrap
-    | WrapReverse
-    | ...
-}
+public enum FlexWrap <: Equatable<FlexWrap>
 ```
 
 **Function:** Description of FlexWrap enum.
@@ -14860,15 +14090,7 @@ public operator func !=(other: FlexWrap): Bool
 ## enum FlexAlign
 
 ```cangjie
-public enum FlexAlign <: Equatable<FlexAlign> {
-    | Start
-    | Center
-    | End
-    | SpaceBetween
-    | SpaceAround
-    | SpaceEvenly
-    | ...
-}
+public enum FlexAlign <: Equatable<FlexAlign>
 ```
 
 **Function:** Flex container alignment method.
@@ -15000,15 +14222,7 @@ public operator func !=(other: FlexAlign): Bool
 ## enum ItemAlign
 
 ```cangjie
-public enum ItemAlign <: Equatable<ItemAlign> {
-    | Auto
-    | Start
-    | Center
-    | End
-    | Stretch
-    | Baseline
-    | ...
-}
+public enum ItemAlign <: Equatable<ItemAlign>
 ```
 
 **Function:** Element alignment method.
@@ -15135,15 +14349,12 @@ public operator func !=(other: ItemAlign): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum ToggleType
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum ToggleType
 
 ```cangjie
-public enum ToggleType <: Equatable<ToggleType> {
-    | Checkbox
-    | Switch
-    | Button
-    | ...
-}
+public enum ToggleType <: Equatable<ToggleType>
 ```
 
 **Function:** Toggle component types.
@@ -15245,11 +14456,7 @@ public operator func !=(other: ToggleType): Bool
 ## enum FontStyle
 
 ```cangjie
-public enum FontStyle <: Equatable<FontStyle> {
-    | Normal
-    | Italic
-    | ...
-}
+public enum FontStyle <: Equatable<FontStyle>
 ```
 
 **Function:** Font styles.
@@ -15333,18 +14540,7 @@ public operator func !=(other: FontStyle): Bool
 ## enum Alignment
 
 ```cangjie
-public enum Alignment <: Equatable<Alignment> {
-    | TopStart
-    | Top
-    | TopEnd
-    | Start
-    | Center
-    | End
-    | BottomStart
-    | Bottom
-    | BottomEnd
-    | ...
-}
+public enum Alignment <: Equatable<Alignment>
 ```
 
 **Function:** Alignment methods.
@@ -15512,12 +14708,7 @@ public operator func !=(other: Alignment): Bool
 ## enum HorizontalAlign
 
 ```cangjie
-public enum HorizontalAlign <: Equatable<HorizontalAlign> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum HorizontalAlign <: Equatable<HorizontalAlign>
 ```
 
 **Function:** Horizontal alignment methods.
@@ -15608,15 +14799,12 @@ public operator func !=(other: HorizontalAlign): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum VerticalAlign
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum VerticalAlign
 
 ```cangjie
-public enum VerticalAlign <: Equatable<VerticalAlign> {
-    | Top
-    | Center
-    | Bottom
-    | ...
-}
+public enum VerticalAlign <: Equatable<VerticalAlign>
 ```
 
 **Function:** Vertical alignment method.
@@ -15712,24 +14900,7 @@ public operator func !=(other: VerticalAlign): Bool
 ## enum FontWeight
 
 ```cangjie
-public enum FontWeight <: Equatable<FontWeight> {
-    | Normal
-    | Bold
-    | Bolder
-    | Lighter
-    | Medium
-    | Regular
-    | W100
-    | W200
-    | W300
-    | W400
-    | W500
-    | W600
-    | W700
-    | W800
-    | W900
-    | ...
-}
+public enum FontWeight <: Equatable<FontWeight>
 ```
 
 **Function:** Sets the font weight of text. Setting too large may result in truncation with different fonts.
@@ -15969,12 +15140,7 @@ public operator func !=(other: FontWeight): Bool
 ## enum ListItemAlign
 
 ```cangjie
-public enum ListItemAlign <: Equatable<ListItemAlign> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum ListItemAlign <: Equatable<ListItemAlign>
 ```
 
 **Function:** Alignment method of ListItem along the cross axis in a List.
@@ -16065,15 +15231,12 @@ public operator func !=(other: ListItemAlign): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum StickyStyle
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum StickyStyle
 
 ```cangjie
-public enum StickyStyle <: Equatable<StickyStyle> {
-    | None
-    | Header
-    | Footer
-    | ...
-}
+public enum StickyStyle <: Equatable<StickyStyle>
 ```
 
 **Function:** Sets whether the header and footer in ListItemGroup should stick to the top or bottom.
@@ -16169,12 +15332,7 @@ public operator func !=(other: StickyStyle): Bool
 ## enum RichEditorSpanType
 
 ```cangjie
-public enum RichEditorSpanType <: Equatable<RichEditorSpanType> {
-    | Text
-    | Image
-    | Mixed
-    | ...
-}
+public enum RichEditorSpanType <: Equatable<RichEditorSpanType>
 ```
 
 **Function:** Represents the type information of a Span.
@@ -16270,13 +15428,7 @@ public operator func !=(other: RichEditorSpanType): Bool
 ## enum ImageSpanAlignment
 
 ```cangjie
-public enum ImageSpanAlignment <: Equatable<ImageSpanAlignment> {
-    | Top
-    | Center
-    | Bottom
-    | Baseline
-    | ...
-}
+public enum ImageSpanAlignment <: Equatable<ImageSpanAlignment>
 ```
 
 **Function:** The alignment of an image relative to the line height.
@@ -16384,11 +15536,7 @@ public operator func !=(other: ImageSpanAlignment): Bool
 ## enum RichEditorDeleteDirection
 
 ```cangjie
-public enum RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection> {
-    | Backward
-    | Forward
-    | ...
-}
+public enum RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection>
 ```
 
 **Function:** Represents the direction of a delete operation.
@@ -16467,15 +15615,12 @@ public operator func !=(other: RichEditorDeleteDirection): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum MixedMode
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum MixedMode
 
 ```cangjie
-public enum MixedMode <: Equatable<MixedMode> {
-    | All
-    | Compatible
-    | None
-    | ...
-}
+public enum MixedMode <: Equatable<MixedMode>
 ```
 
 **Function:** Sets the security loading mode for mixed content.
@@ -16571,13 +15716,7 @@ public operator func !=(other: MixedMode): Bool
 ## enum PlayMode
 
 ```cangjie
-public enum PlayMode <: Equatable<PlayMode> {
-    | Normal
-    | Reverse
-    | Alternate
-    | AlternateReverse
-    | ...
-}
+public enum PlayMode <: Equatable<PlayMode>
 ```
 
 **Function:** Sets the animation playback direction.
@@ -16685,18 +15824,7 @@ public operator func !=(other: PlayMode): Bool
 ## enum GradientDirection
 
 ```cangjie
-public enum GradientDirection <: Equatable<GradientDirection> {
-    | Left
-    | Top
-    | Right
-    | Bottom
-    | LeftTop
-    | LeftBottom
-    | RightTop
-    | RightBottom
-    | None
-    | ...
-}
+public enum GradientDirection <: Equatable<GradientDirection>
 ```
 
 **Function:** Gradient direction.
@@ -16864,25 +15992,7 @@ public operator func !=(other: GradientDirection): Bool
 ## enum RenderFit
 
 ```cangjie
-public enum RenderFit <: Equatable<RenderFit> {
-    | Center
-    | Top
-    | Bottom
-    | Left
-    | Right
-    | TopLeft
-    | TopRight
-    | BottomLeft
-    | BottomRight
-    | ResizeFill
-    | ResizeContain
-    | ResizeContainTopLeft
-    | ResizeContainBottomRight
-    | ResizeCover
-    | ResizeCoverTopLeft
-    | ResizeCoverBottomRight
-    | ...
-}
+public enum RenderFit <: Equatable<RenderFit>
 ```
 
 **Function:** Component content fill style.
@@ -17129,22 +16239,12 @@ public operator func !=(other: RenderFit): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum DialogAlignment
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum DialogAlignment
 
 ```cangjie
-public enum DialogAlignment <: Equatable<DialogAlignment> {
-    | Top
-    | Center
-    | Bottom
-    | Default
-    | TopStart
-    | TopEnd
-    | CenterStart
-    | CenterEnd
-    | BottomStart
-    | BottomEnd
-    | ...
-}
+public enum DialogAlignment <: Equatable<DialogAlignment>
 ```
 
 **Description:** Vertical alignment method for dialogs.
@@ -17324,13 +16424,7 @@ public operator func !=(other: DialogAlignment): Bool
 ## enum BarrierDirection
 
 ```cangjie
-public enum BarrierDirection <: Equatable<BarrierDirection> {
-    | Left
-    | Right
-    | Top
-    | Bottom
-    | ...
-}
+public enum BarrierDirection <: Equatable<BarrierDirection>
 ```
 
 **Description:** Defines the direction of barrier lines.
@@ -17438,12 +16532,7 @@ public operator func !=(other: BarrierDirection): Bool
 ## enum SafeAreaType
 
 ```cangjie
-public enum SafeAreaType <: Equatable<SafeAreaType> {
-    | System
-    | Cutout
-    | Keyboard
-    | ...
-}
+public enum SafeAreaType <: Equatable<SafeAreaType>
 ```
 
 **Description:** Enumeration type for extended safe areas.
@@ -17539,13 +16628,7 @@ public operator func !=(other: SafeAreaType): Bool
 ## enum SafeAreaEdge
 
 ```cangjie
-public enum SafeAreaEdge <: Equatable<SafeAreaEdge> {
-    | Top
-    | Bottom
-    | Start
-    | End
-    | ...
-}
+public enum SafeAreaEdge <: Equatable<SafeAreaEdge>
 ```
 
 **Function:** Extends the direction of the safe area.
@@ -17653,10 +16736,7 @@ public operator func !=(other: SafeAreaEdge): Bool
 ## enum ColoringStrategy
 
 ```cangjie
-public enum ColoringStrategy <: Equatable<ColoringStrategy> {
-    | Invert
-    | ...
-}
+public enum ColoringStrategy <: Equatable<ColoringStrategy>
 ```
 
 **Function:** Smart color selection enum type.
@@ -17728,13 +16808,7 @@ public operator func !=(other: ColoringStrategy): Bool
 ## enum NestedScrollMode
 
 ```cangjie
-public enum NestedScrollMode <: Equatable<NestedScrollMode> {
-    | SelfOnly
-    | SelfFirst
-    | ParentFirst
-    | Parallel
-    | ...
-}
+public enum NestedScrollMode <: Equatable<NestedScrollMode>
 ```
 
 **Function:** Nested scrolling options when a scrollable component scrolls to the end.
@@ -17842,12 +16916,7 @@ public operator func !=(other: NestedScrollMode): Bool
 ## enum ThemeColorMode
 
 ```cangjie
-public enum ThemeColorMode <: Equatable<ThemeColorMode> {
-    | System
-    | Light
-    | Dark
-    | ...
-}
+public enum ThemeColorMode <: Equatable<ThemeColorMode>
 ```
 
 **Function:** Theme color mode.
@@ -17938,14 +17007,12 @@ public operator func !=(other: ThemeColorMode): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|## enum AdaptiveColor
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## enum AdaptiveColor
 
 ```cangjie
-public enum AdaptiveColor <: Equatable<AdaptiveColor> {
-    | Default
-    | Average
-    | ...
-}
+public enum AdaptiveColor <: Equatable<AdaptiveColor>
 ```
 
 **Function:** Color sampling mode.
@@ -18029,11 +17096,7 @@ public operator func !=(other: AdaptiveColor): Bool
 ## enum ControlSize
 
 ```cangjie
-public enum ControlSize <: Equatable<ControlSize> {
-    | Small
-    | Normal
-    | ...
-}
+public enum ControlSize <: Equatable<ControlSize>
 ```
 
 **Function:** Control size.
@@ -18117,11 +17180,7 @@ public operator func !=(other: ControlSize): Bool
 ## enum OptionWidthMode
 
 ```cangjie
-public enum OptionWidthMode <: Equatable<OptionWidthMode> {
-    | FitContent
-    | FitTrigger
-    | ...
-}
+public enum OptionWidthMode <: Equatable<OptionWidthMode>
 ```
 
 **Function:** Dropdown menu width setting.
@@ -18205,11 +17264,7 @@ public operator func !=(other: OptionWidthMode): Bool
 ## enum ArrowPosition
 
 ```cangjie
-public enum ArrowPosition <: Equatable<ArrowPosition> {
-    | End
-    | Start
-    | ...
-}
+public enum ArrowPosition <: Equatable<ArrowPosition>
 ```
 
 **Function:** Alignment between dropdown menu item text and arrow.
@@ -18293,12 +17348,7 @@ public operator func !=(other: ArrowPosition): Bool
 ## enum MenuAlignType
 
 ```cangjie
-public enum MenuAlignType <: Equatable<MenuAlignType> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum MenuAlignType <: Equatable<MenuAlignType>
 ```
 
 **Function:** Menu alignment type.
@@ -18389,16 +17439,11 @@ public operator func !=(other: MenuAlignType): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |```markdown
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
 ## enum WebDarkMode
 
 ```cangjie
-public enum WebDarkMode <: Equatable<WebDarkMode> {
-    | Off
-    | On
-    | Auto
-    | ...
-}
+public enum WebDarkMode <: Equatable<WebDarkMode>
 ```
 
 **Description:** Web dark mode, disabled by default.
@@ -18494,15 +17539,7 @@ public operator func !=(other: WebDarkMode): Bool
 ## enum SourceTool
 
 ```cangjie
-public enum SourceTool <: Equatable<SourceTool> {
-    | Unknown
-    | Finger
-    | Pen
-    | Mouse
-    | Touchpad
-    | Joystick
-    | ...
-}
+public enum SourceTool <: Equatable<SourceTool>
 ```
 
 **Description:** Event input source.
@@ -18634,15 +17671,7 @@ public operator func !=(other: SourceTool): Bool
 ## enum Repetition
 
 ```cangjie
-public enum Repetition <: Equatable<Repetition> {
-    | Repeat
-    | RepeatX
-    | RepeatY
-    | NoRepeat
-    | Clamp
-    | Mirror
-    | ...
-}
+public enum Repetition <: Equatable<Repetition>
 ```
 
 **Description:** Sets the image repetition method.
@@ -18774,17 +17803,7 @@ public operator func !=(other: Repetition): Bool
 ## enum ScrollSource
 
 ```cangjie
-public enum ScrollSource <: Equatable<ScrollSource> {
-    | Drag
-    | Fling
-    | EdgeEffect
-    | OtherUserInput
-    | ScrollBar
-    | ScrollBarFling
-    | Scroller
-    | ScrollerAnimation
-    | ...
-}
+public enum ScrollSource <: Equatable<ScrollSource>
 ```
 
 **Description:** Source of scroll operations.
@@ -18936,33 +17955,10 @@ public operator func !=(other: ScrollSource): Bool
 |Type|Description|
 |:----|:----|
 |Bool|Returns true if the two enums are not equal, otherwise returns false.|
-```## enum ContentType
+## enum ContentType
 
 ```cangjie
-public enum ContentType <: Equatable<ContentType> {
-    | UserName
-    | Password
-    | NewPassword
-    | FullStreetAddress
-    | HouseNumber
-    | DistrictAddress
-    | CityAddress
-    | ProvinceAddress
-    | CountryAddress
-    | PersonFullName
-    | PersonLastName
-    | PersonFirstName
-    | PhoneNumber
-    | PhoneCountryCode
-    | FullPhoneNumber
-    | EmailAddress
-    | BankCardNumber
-    | IdCardNumber
-    | Nickname
-    | DetailInfoWithoutStreet
-    | FormatAddress
-    | ...
-}
+public enum ContentType <: Equatable<ContentType>
 ```
 
 **Function:** Auto-fill content types.
@@ -19274,12 +18270,7 @@ public operator func !=(other: ContentType): Bool
 ## enum MenuPolicy
 
 ```cangjie
-public enum MenuPolicy <: Equatable<MenuPolicy> {
-    | Default
-    | Hide
-    | Show
-    | ...
-}
+public enum MenuPolicy <: Equatable<MenuPolicy>
 ```
 
 **Function:** Menu display policy.
@@ -19370,17 +18361,12 @@ public operator func !=(other: MenuPolicy): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum TextDecorationStyle
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum TextDecorationStyle
 
 ```cangjie
-public enum TextDecorationStyle <: Equatable<TextDecorationStyle> {
-    | Solid
-    | Double
-    | Dotted
-    | Dashed
-    | Wavy
-    | ...
-}
+public enum TextDecorationStyle <: Equatable<TextDecorationStyle>
 ```
 
 **Description:** Sets the style of text decoration lines.
@@ -19500,12 +18486,7 @@ public operator func !=(other: TextDecorationStyle): Bool
 ## enum LineBreakStrategy
 
 ```cangjie
-public enum LineBreakStrategy <: Equatable<LineBreakStrategy> {
-    | Greedy
-    | HighQuality
-    | Balanced
-    | ...
-}
+public enum LineBreakStrategy <: Equatable<LineBreakStrategy>
 ```
 
 **Description:** Text line breaking rules.
@@ -19601,11 +18582,7 @@ public operator func !=(other: LineBreakStrategy): Bool
 ## enum TextContentStyle
 
 ```cangjie
-public enum TextContentStyle <: Equatable<TextContentStyle> {
-    | Default
-    | Inline
-    | ...
-}
+public enum TextContentStyle <: Equatable<TextContentStyle>
 ```
 
 **Description:** Polymorphic styles for text boxes.
@@ -19692,11 +18669,7 @@ public operator func !=(other: TextContentStyle): Bool
 ## enum CheckBoxShape
 
 ```cangjie
-public enum CheckBoxShape <: Equatable<CheckBoxShape> {
-    | Circle
-    | RoundedSquare
-    | ...
-}
+public enum CheckBoxShape <: Equatable<CheckBoxShape>
 ```
 
 **Description:** Checkbox shape types.
@@ -19775,15 +18748,12 @@ public operator func !=(other: CheckBoxShape): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum TextHeightAdaptivePolicy
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum TextHeightAdaptivePolicy
 
 ```cangjie
-public enum TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy> {
-    | MaxLinesFirst
-    | MinFontSizeFirst
-    | LayoutConstraintFirst
-    | ...
-}
+public enum TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy>
 ```
 
 **Function:** Sets the text height adaptation method.
@@ -19879,12 +18849,7 @@ public operator func !=(other: TextHeightAdaptivePolicy): Bool
 ## enum ArrowPointPosition
 
 ```cangjie
-public enum ArrowPointPosition <: Equatable<ArrowPointPosition> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum ArrowPointPosition <: Equatable<ArrowPointPosition>
 ```
 
 **Function:** Arrow pointing position.
@@ -19980,11 +18945,7 @@ public operator func !=(other: ArrowPointPosition): Bool
 ## enum TitleHeight
 
 ```cangjie
-public enum TitleHeight <: Equatable<TitleHeight> {
-    | MainOnly
-    | MainWithSub
-    | ...
-}
+public enum TitleHeight <: Equatable<TitleHeight>
 ```
 
 **Function:** Sets the title bar height.
@@ -20068,11 +19029,7 @@ public operator func !=(other: TitleHeight): Bool
 ## enum DialogButtonStyle
 
 ```cangjie
-public enum DialogButtonStyle <: Equatable<DialogButtonStyle> {
-    | Default
-    | Highlight
-    | ...
-}
+public enum DialogButtonStyle <: Equatable<DialogButtonStyle>
 ```
 
 **Function:** Dialog button style.
@@ -20156,11 +19113,7 @@ public operator func !=(other: DialogButtonStyle): Bool
 ## enum LengthMetricsUnit
 
 ```cangjie
-public enum LengthMetricsUnit <: Equatable<LengthMetricsUnit> {
-    | Default
-    | Px
-    | ...
-}
+public enum LengthMetricsUnit <: Equatable<LengthMetricsUnit>
 ```
 
 **Function:** Length metrics unit enum.
@@ -20239,15 +19192,12 @@ public operator func !=(other: LengthMetricsUnit): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum CanvasDirection
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum CanvasDirection
 
 ```cangjie
-public enum CanvasDirection <: Equatable<CanvasDirection> {
-    | Inherit
-    | Ltr
-    | Rtl
-    | ...
-}
+public enum CanvasDirection <: Equatable<CanvasDirection>
 ```
 
 **Description:** Sets the text direction for drawing text.
@@ -20343,11 +19293,7 @@ public operator func !=(other: CanvasDirection): Bool
 ## enum CanvasFillRule
 
 ```cangjie
-public enum CanvasFillRule <: Equatable<CanvasFillRule> {
-    | EvenOdd
-    | NonZero
-    | ...
-}
+public enum CanvasFillRule <: Equatable<CanvasFillRule>
 ```
 
 **Description:** Specifies the rule for filling objects.
@@ -20431,11 +19377,7 @@ public operator func !=(other: CanvasFillRule): Bool
 ## enum FinishCallbackType
 
 ```cangjie
-public enum FinishCallbackType <: Equatable<FinishCallbackType> {
-    | Removed
-    | Logically
-    | ...
-}
+public enum FinishCallbackType <: Equatable<FinishCallbackType>
 ```
 
 **Description:** Callback type when an animation finishes.
@@ -20519,22 +19461,7 @@ public operator func !=(other: FinishCallbackType): Bool
 ## enum BlurStyle
 
 ```cangjie
-public enum BlurStyle <: Equatable<BlurStyle> {
-    | Thin
-    | Regular
-    | Thick
-    | BackgroundThin
-    | BackgroundRegular
-    | BackgroundThick
-    | BackgroundUltraThick
-    | None
-    | ComponentUltraThin
-    | ComponentThin
-    | ComponentRegular
-    | ComponentThick
-    | ComponentUltraThick
-    | ...
-}
+public enum BlurStyle <: Equatable<BlurStyle>
 ```
 
 **Description:** Foreground blur style.
@@ -20745,16 +19672,12 @@ public operator func !=(other: BlurStyle): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |## enum DismissReason
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## enum DismissReason
 
 ```cangjie
-public enum DismissReason <: Equatable<DismissReason> {
-    | PressBack
-    | TouchOutside
-    | CloseButton
-    | SlideDown
-    | ...
-}
+public enum DismissReason <: Equatable<DismissReason>
 ```
 
 **Function:** Reasons for popup dismissal.
@@ -20862,11 +19785,7 @@ public operator func !=(other: DismissReason): Bool
 ## enum TextInputStyle
 
 ```cangjie
-public enum TextInputStyle <: Equatable<TextInputStyle> {
-    | Default
-    | Inline
-    | ...
-}
+public enum TextInputStyle <: Equatable<TextInputStyle>
 ```
 
 **Function:** Represents text input styles.
@@ -20950,15 +19869,7 @@ public operator func !=(other: TextInputStyle): Bool
 ## enum TextAreaType
 
 ```cangjie
-public enum TextAreaType <: Equatable<TextAreaType> {
-    | Normal
-    | Number
-    | PhoneNumber
-    | Email
-    | NumberDecimal
-    | Url
-    | ...
-}
+public enum TextAreaType <: Equatable<TextAreaType>
 ```
 
 **Function:** Represents input field types.
@@ -21090,14 +20001,7 @@ public operator func !=(other: TextAreaType): Bool
 ## enum EllipsisMode
 
 ```cangjie
-public enum EllipsisMode <: Equatable<EllipsisMode> {
-    | Start
-    | Center
-    | End
-    | MultilineStart
-    | MultilineCenter
-    | ...
-}
+public enum EllipsisMode <: Equatable<EllipsisMode>
 ```
 
 **Function:** The position of the ellipsis.
@@ -21221,12 +20125,7 @@ public operator func !=(other: EllipsisMode): Bool
 ## enum DynamicRangeMode
 
 ```cangjie
-public enum DynamicRangeMode <: Equatable<DynamicRangeMode> {
-    | High
-    | Constraint
-    | Standard
-    | ...
-}
+public enum DynamicRangeMode <: Equatable<DynamicRangeMode>
 ```
 
 **Function:** Describes the dynamic range of the image that is expected to be displayed.

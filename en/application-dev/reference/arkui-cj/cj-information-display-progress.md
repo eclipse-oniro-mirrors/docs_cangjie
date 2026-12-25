@@ -131,7 +131,7 @@ public func value(value: ?Float64): This
 ### interface CommonProgressStyleOptions
 
 ```cangjie
-sealed interface CommonProgressStyleOptions {}
+sealed interface CommonProgressStyleOptions
 ```
 
 **Function:** Common style options for progress bars.
@@ -143,14 +143,7 @@ sealed interface CommonProgressStyleOptions {}
 ### class RingStyleOptions
 
 ```cangjie
-public class RingStyleOptions <: CommonProgressStyleOptions {
-    public var strokeWidth: ?Length
-    public var shadow: ?Bool
-    public var status: ?ProgressStatus
-    public var enableSmoothEffect: ?Bool
-    public var enableScanEffect: ?Bool
-    public init(strokeWidth!: ?Length = None, shadow!: ?Bool = None, status!: ?ProgressStatus = None, enableSmoothEffect!: ?Bool = None, enableScanEffect!: ?Bool = None)
-}
+public class RingStyleOptions <: CommonProgressStyleOptions
 ```
 
 **Function:** Style options for a circular (Ring) progress bar.
@@ -268,11 +261,7 @@ public init(strokeWidth!: ?Length = None, shadow!: ?Bool = None, status!: ?Progr
 ### enum ProgressStatus
 
 ```cangjie
-public enum ProgressStatus <: Equatable<ProgressStatus> {
-    | Loading
-    | Progressing
-    | ...
-}
+public enum ProgressStatus <: Equatable<ProgressStatus>
 ```
 
 **Function:** The current status of the progress bar.
@@ -443,7 +432,9 @@ class EntryView {
 }
 ```
 
-![progress1](./figures/progress1.PNG)### Example 2 (Setting Circular Progress Bar Properties)
+![progress1](./figures/progress1.PNG)
+
+### Example 2 (Setting Circular Progress Bar Properties)
 
 This example demonstrates the visual property configuration of a circular progress bar using the `strokeWidth` and `shadow` attributes of the style interface.
 

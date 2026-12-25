@@ -136,12 +136,7 @@ public func onChange(callback: ?(Bool) -> Unit): This
 ### enum RadioIndicatorType
 
 ```cangjie
-public enum RadioIndicatorType <: Equatable<RadioIndicatorType> {
-    | Tick
-    | Dot
-    | Custom
-    | ...
-}
+public enum RadioIndicatorType <: Equatable<RadioIndicatorType>
 ```
 
 **功能：** 单选框选中状态指示器的图标样式枚举。

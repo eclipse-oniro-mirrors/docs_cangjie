@@ -566,14 +566,14 @@ public func onSubmit(callback: ?(EnterKeyType) -> Unit): This
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?([EnterKeyType](./cj-common-types.md#enum-enterkeytype)) -> Unit | Yes | - | Callback function upon submission.<br>Default: { _ => }. |## Basic Type Definitions
+| callback | ?([EnterKeyType](./cj-common-types.md#enum-enterkeytype)) -> Unit | Yes | - | Callback function upon submission.<br>Default: { _ => }. |
+
+## Basic Type Definitions
 
 ### class TextInputController
 
 ```cangjie
-public class TextInputController {
-    public init()
-}
+public class TextInputController
 ```
 
 **Function:** TextInputController is the controller for the TextInput component. You can define an object of this type and bind it to a TextInput component to control the component.

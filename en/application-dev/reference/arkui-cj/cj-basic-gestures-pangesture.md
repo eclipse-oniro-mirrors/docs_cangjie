@@ -31,9 +31,7 @@ import kit.ArkUI.*
 ## class PanGesture
 
 ```cangjie
-public class PanGesture <: GestureType {
-    public init(fingers!: ?Int32 = Option<Int32>.None, direction!: ?PanDirection = Option<PanDirection>.None, distance!: ?Float64 = Option<Float64>.None)
-}
+public class PanGesture <: GestureType
 ```
 
 **Description:** Defines a pan gesture, which is triggered when the distance a finger pans on the screen reaches the specified minimum value. It inherits from [GestureType](./cj-common-types.md#class-gesturetype) and can be bound to a component through [gesture](./cj-universal-attribute-gesture.md) or [parallelGesture](./cj-universal-attribute-gesture.md#func-parallelgesturegesturetype).

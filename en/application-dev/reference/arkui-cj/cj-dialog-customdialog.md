@@ -17,9 +17,7 @@ import kit.ArkUI.*
 ## class CustomDialogController
 
 ```cangjie
-public class CustomDialogController {
-    public init(value: CustomDialogControllerOptions)
-}
+public class CustomDialogController
 ```
 
 **Function:** Constructs an object of type CustomDialogController.
@@ -85,55 +83,7 @@ public func releaseSelf(): Unit
 ## class CustomDialogControllerOptions
 
 ```cangjie
-public class CustomDialogControllerOptions {
-    public var cancel: ?VoidCallback
-    public var autoCancel: ?Bool
-    public var alignment: ?DialogAlignment
-    public var offset: ?Offset
-    public var customStyle: ?Bool
-    public var gridCount: ?UInt32
-    public var maskColor: ?ResourceColor
-    public var maskRect: ?Rectangle
-    public var openAnimation: ?AnimateParam
-    public var closeAnimation: ?AnimateParam
-    public var showInSubWindow: ?Bool
-    public var backgroundColor: ?ResourceColor
-    public var cornerRadius: ?Length
-    public var isModal: ?Bool
-    public var onWillDismiss: ?Callback<DismissDialogAction, Unit>
-    public var width: ?Length
-    public var height: ?Length
-    public var borderWidth: ?Length
-    public var borderColor: ?ResourceColor
-    public var borderStyle: ?EdgeStyles
-    public var shadow: ?ShadowOptions
-    public var backgroundBlurStyle: ?BlurStyle
-    public init(
-        builder!: CustomView,
-        cancel!: ?VoidCallback = None,
-        autoCancel!: ?Bool = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        customStyle!: ?Bool = None,
-        gridCount!: ?UInt32 = None,
-        maskColor!: ?ResourceColor = None,
-        maskRect!: ?Rectangle = None,
-        openAnimation!: ?AnimateParam = None,
-        closeAnimation!: ?AnimateParam = None,
-        showInSubWindow!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        cornerRadius!: ?Length = None,
-        isModal!: ?Bool = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?ResourceColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        backgroundBlurStyle!: ?BlurStyle = None
-    )
-}
+public class CustomDialogControllerOptions
 ```
 
 **Function:** Declares parameters related to custom dialog settings.

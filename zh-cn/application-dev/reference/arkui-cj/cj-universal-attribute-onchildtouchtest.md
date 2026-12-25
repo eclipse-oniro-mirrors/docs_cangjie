@@ -46,12 +46,7 @@ func onChildTouchTest(callback: ?(Array<TouchTestInfo>) -> TouchResult): T
 ## class ComponentRect
 
 ```cangjie
-public class ComponentRect {
-    public var x: Float64
-    public var y: Float64
-    public var width: Float64
-    public var height: Float64
-}
+public class ComponentRect
 ```
 
 **功能：** 描述组件的位置和宽高。该类对象由框架创建，在[TouchTestInfo](#class-touchtestinfo)的rect字段中返回，开发者无需构造。
@@ -127,11 +122,7 @@ public var height: Float64
 ## class TouchResult
 
 ```cangjie
-public class TouchResult {
-    public var strategy: TouchTestStrategy
-    public var id: ?String
-    public init(strategy: TouchTestStrategy, id!: ?String = None)
-}
+public class TouchResult
 ```
 
 **功能：** 自定义事件分发结果，开发者通过返回结果来影响事件分发。
@@ -194,16 +185,7 @@ public init(strategy: TouchTestStrategy, id!: ?String = None)
 ## class TouchTestInfo
 
 ```cangjie
-public class TouchTestInfo {
-    public var windowX: Float64
-    public var windowY: Float64
-    public var parentX: Float64
-    public var parentY: Float64
-    public var x: Float64
-    public var y: Float64
-    public var rect: ComponentRect
-    public var id: String
-}
+public class TouchTestInfo
 ```
 
 **功能：** 当前屏幕触点相对于窗口、父组件和子组件的坐标，以及子组件的id、位置和尺寸相关信息。该类对象由框架创建，在[onChildTouchTest](#func-onchildtouchtestarraytouchtestinfo---touchresult)回调中传给开发者。
@@ -343,12 +325,7 @@ public var id: String
 ## enum TouchTestStrategy
 
 ```cangjie
-public enum TouchTestStrategy <: Equatable<TouchTestStrategy> {
-    | Default
-    | ForwardCompetition
-    | Forward
-    | ...
-}
+public enum TouchTestStrategy <: Equatable<TouchTestStrategy>
 ```
 
 **功能：** 事件派发策略。

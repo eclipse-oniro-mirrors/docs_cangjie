@@ -315,9 +315,7 @@ public func onTabBarClick(event: ?(Int32) -> Unit): This
 ### class TabsController
 
 ```cangjie
-public class TabsController {
-    public init()
-}
+public class TabsController
 ```
 
 **Function:** Tabs controller.
@@ -359,11 +357,7 @@ public func changeIndex(value: ?Int32): Unit
 ### class TabsAnimationEvent
 
 ```cangjie
-public class TabsAnimationEvent {
-    public var currentOffset: Float32
-    public var targetOffset: Float32
-    public var velocity: Float32
-}
+public class TabsAnimationEvent
 ```
 
 **Function:** Collection of animation-related information for the Tabs component.

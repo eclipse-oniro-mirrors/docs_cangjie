@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class ContextMenuController
 
 ```cangjie
-public class ContextMenuController {}
+public class ContextMenuController
 ```
 
 **功能：** 菜单控制器类。

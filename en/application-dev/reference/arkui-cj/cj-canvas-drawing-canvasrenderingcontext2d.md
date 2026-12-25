@@ -22,7 +22,7 @@ import kit.ArkUI.*
 ## interface FillStyle
 
 ```cangjie
-public interface FillStyle {}
+public interface FillStyle
 ```
 
 **Function:** Interface for fill styles.
@@ -38,7 +38,7 @@ public interface FillStyle {}
 ### extend Int64 <: FillStyle
 
 ```cangjie
-extend Int64 <: FillStyle {}
+extend Int64 <: FillStyle
 ```
 
 **Function:** Extends Int64 as a subclass of FillStyle.
@@ -50,7 +50,7 @@ extend Int64 <: FillStyle {}
 ### extend UInt32 <: FillStyle
 
 ```cangjie
-extend UInt32 <: FillStyle {}
+extend UInt32 <: FillStyle
 ```
 
 **Function:** Extends UInt32 as a subclass of FillStyle.
@@ -62,7 +62,7 @@ extend UInt32 <: FillStyle {}
 ### extend Color <: FillStyle
 
 ```cangjie
-extend Color <: FillStyle {}
+extend Color <: FillStyle
 ```
 
 **Function:** Extends Color as a subclass of FillStyle.
@@ -74,7 +74,7 @@ extend Color <: FillStyle {}
 ### extend CanvasGradient <: FillStyle
 
 ```cangjie
-extend CanvasGradient <: FillStyle {}
+extend CanvasGradient <: FillStyle
 ```
 
 **Function:** Extends CanvasGradient as a subclass of FillStyle.
@@ -86,7 +86,7 @@ extend CanvasGradient <: FillStyle {}
 ### extend CanvasPattern <: FillStyle
 
 ```cangjie
-extend CanvasPattern <: FillStyle {}
+extend CanvasPattern <: FillStyle
 ```
 
 **Function:** Extends CanvasPattern as a subclass of FillStyle.
@@ -94,7 +94,7 @@ extend CanvasPattern <: FillStyle {}
 ## interface StrokeStyle
 
 ```cangjie
-public interface StrokeStyle {}
+public interface StrokeStyle
 ```
 
 **Function:** Interface for stroke styles.
@@ -110,7 +110,7 @@ public interface StrokeStyle {}
 ### extend Int64 <: StrokeStyle
 
 ```cangjie
-extend Int64 <: StrokeStyle {}
+extend Int64 <: StrokeStyle
 ```
 
 **Function:** Extends Int64 as a subclass of StrokeStyle.
@@ -122,7 +122,7 @@ extend Int64 <: StrokeStyle {}
 ### extend UInt32 <: StrokeStyle
 
 ```cangjie
-extend UInt32 <: StrokeStyle {}
+extend UInt32 <: StrokeStyle
 ```
 
 **Function:** Extends UInt32 as a subclass of StrokeStyle.
@@ -134,7 +134,7 @@ extend UInt32 <: StrokeStyle {}
 ### extend Color <: StrokeStyle
 
 ```cangjie
-extend Color <: StrokeStyle {}
+extend Color <: StrokeStyle
 ```
 
 **Function:** Extends Color as a subclass of StrokeStyle.
@@ -146,7 +146,7 @@ extend Color <: StrokeStyle {}
 ### extend CanvasGradient <: StrokeStyle
 
 ```cangjie
-extend CanvasGradient <: StrokeStyle {}
+extend CanvasGradient <: StrokeStyle
 ```
 
 **Function:** Extends CanvasGradient as a subclass of StrokeStyle.
@@ -158,7 +158,7 @@ extend CanvasGradient <: StrokeStyle {}
 ### extend CanvasPattern <: StrokeStyle
 
 ```cangjie
-extend CanvasPattern <: StrokeStyle {}
+extend CanvasPattern <: StrokeStyle
 ```
 
 **Function:** Extends CanvasPattern as a subclass of StrokeStyle.
@@ -166,9 +166,7 @@ extend CanvasPattern <: StrokeStyle {}
 ## class CanvasRenderingContext2D
 
 ```cangjie
-public class CanvasRenderingContext2D {
-    public init(settings: ?RenderingContextSettings)
-}
+public class CanvasRenderingContext2D
 ```
 
 **Function:** Drawing context object for Canvas components.
@@ -417,7 +415,9 @@ public mut prop shadowColor: Option<ResourceColor>
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
-**Since:** 22### prop shadowOffsetX
+**Since:** 22
+
+### prop shadowOffsetX
 
 ```cangjie
 public mut prop shadowOffsetX: Option<Float64>
@@ -830,7 +830,9 @@ public func bezierCurveTo(cp1x: Float64, cp1y: Float64, cp2x: Float64, cp2y: Flo
 | cp2x | Float64 | Yes | - | The x-coordinate of the second Bézier parameter.<br>Default unit: vp. |
 | cp2y | Float64 | Yes | - | The y-coordinate of the second Bézier parameter.<br>Default unit: vp. |
 | x | Float64 | Yes | - | The x-coordinate at the end of the path.<br>Default unit: vp. |
-| y | Float64 | Yes | - | The y-coordinate at the end of the path.<br>Default unit: vp. |### func quadraticCurveTo(Float64, Float64, Float64, Float64)
+| y | Float64 | Yes | - | The y-coordinate at the end of the path.<br>Default unit: vp. |
+
+### func quadraticCurveTo(Float64, Float64, Float64, Float64)
 
 ```cangjie
 public func quadraticCurveTo(cpx: Float64, cpy: Float64, x: Float64, y: Float64): Unit

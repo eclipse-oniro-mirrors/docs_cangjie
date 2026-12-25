@@ -341,9 +341,7 @@ public func onScrollIndex(event: ?(Int32, Int32, Int32) -> Unit): This
 List组件的滚动控制器，通过它控制List组件的滚动，仅支持一对一绑定到List组件。
 
 ```cangjie
-public class ListScroller <: Scroller {
-    public init()
-}
+public class ListScroller <: Scroller
 ```
 
 **功能：** List组件的控制器，继承自[Scroller](./cj-scroll-swipe-scroll.md#class-scroller)，在Scroller能力基础上提供分组列表项的滚动与布局信息查询能力。
@@ -514,10 +512,7 @@ public func getVisibleListContentInfo(x: Float64, y: Float64): VisibleListConten
 ### class OnScrollFrameBeginHandlerResult
 
 ```cangjie
-public class OnScrollFrameBeginHandlerResult {
-    public var offsetRemain: ?Float64
-    public init(offsetRemain!: ?Float64)
-}
+public class OnScrollFrameBeginHandlerResult
 ```
 
 **功能：** 滚动帧开始处理结果。
@@ -563,13 +558,7 @@ public init(offsetRemain!: ?Float64)
 ### class VisibleListContentInfo
 
 ```cangjie
-public class VisibleListContentInfo {
-    public var index: Int32
-    public var itemGroupArea: ?ListItemGroupArea
-    public var itemIndexInGroup: ?Int32
-    public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGroupArea>.None,
-        itemIndexInGroup!: ?Int32 = None)
-}
+public class VisibleListContentInfo
 ```
 
 **功能：** 用于表示List可见内容区子组件的详细信息。
@@ -650,13 +639,7 @@ public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGr
 ### enum ListItemGroupArea
 
 ```cangjie
-public enum ListItemGroupArea <: Equatable<ListItemGroupArea> {
-    | None
-    | InListItemArea
-    | InHeaderArea
-    | InFooterArea
-    | ...
-}
+public enum ListItemGroupArea <: Equatable<ListItemGroupArea>
 ```
 
 枚举了ListItemGroup各个区域。
@@ -768,13 +751,7 @@ public operator func !=(other: ListItemGroupArea): Bool
 ### enum ScrollSnapAlign
 
 ```cangjie
-public enum ScrollSnapAlign <: Equatable<ScrollSnapAlign> {
-    | None
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum ScrollSnapAlign <: Equatable<ScrollSnapAlign>
 ```
 
 设置列表项滚动结束对齐效果。

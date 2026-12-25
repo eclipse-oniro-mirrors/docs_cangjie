@@ -21,8 +21,7 @@ import kit.ArkUI.*
 ## class AnimatorResult
 
 ```cangjie
-public class AnimatorResult {
-}
+public class AnimatorResult
 ```
 
 **Description:** Defines the Animator result type.
@@ -282,26 +281,7 @@ public func setExpectedFrameRateRange(rateRange: ExpectedFrameRateRange): Unit
 ## class AnimatorOptions
 
 ```cangjie
-public class AnimatorOptions {
-    public var duration: Int32
-    public var easing: String
-    public var delay: Int32
-    public var fill: AnimatorFill
-    public var direction: AnimatorDirection
-    public var iterations: Int32
-    public var begin: Float64
-    public var end: Float64
-    public init(
-        duration!: Int32,
-        easing!: String,
-        delay!: Int32,
-        fill!: AnimatorFill,
-        direction!: AnimatorDirection,
-        iterations!: Int32,
-        begin!: Float64,
-        end!: Float64
-    )
-}
+public class AnimatorOptions
 ```
 
 **Description:** Defines animation options.
@@ -470,16 +450,12 @@ public init(
 |direction|[AnimatorDirection](#enum-animatordirection)|Yes|-|**Named parameter.** Animation playback mode.|
 |iterations|Int32|Yes|-|**Named parameter.** Number of animation playback iterations. When set to 0, no playback occurs. When set to -1, playback is infinite. When set to a value greater than 0, it represents the number of playback iterations.|
 |begin|Float64|Yes|-|**Named parameter.** Starting point of animation interpolation.|
-|end|Float64|Yes|-|**Named parameter.** Ending point of animation interpolation.|## enum AnimatorFill
+|end|Float64|Yes|-|**Named parameter.** Ending point of animation interpolation.|
+
+## enum AnimatorFill
 
 ```cangjie
-public enum AnimatorFill <: Equatable<AnimatorFill> {
-    | None
-    | Forwards
-    | Backwards
-    | Both
-    | ...
-}
+public enum AnimatorFill <: Equatable<AnimatorFill>
 ```
 
 **Function:** The state after animation execution.
@@ -591,13 +567,7 @@ public operator func ==(other: AnimatorFill): Bool
 ## enum AnimatorDirection
 
 ```cangjie
-public enum AnimatorDirection <: Equatable<AnimatorDirection> {
-    | Normal
-    | Reverse
-    | Alternate
-    | AlternateReverse
-    | ...
-}
+public enum AnimatorDirection <: Equatable<AnimatorDirection>
 ```
 
 **Function:** Animation playback mode.

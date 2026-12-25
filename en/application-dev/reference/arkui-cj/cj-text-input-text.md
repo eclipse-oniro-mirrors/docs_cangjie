@@ -389,9 +389,7 @@ public func textOverflow(value: ?TextOverflow): This
 ### class TextController
 
 ```cangjie
-public class TextController {
-    public init()
-}
+public class TextController
 ```
 
 **Function:** TextController is the controller for the Text component. An object of this type can be defined and bound to the Text component to control it.
@@ -431,7 +429,6 @@ public func closeSelectionMenu(): Unit
 package ohos_app_cangjie_entry
 import kit.ArkUI.*
 import kit.LocalizationKit.*
-``````markdown
 import ohos.arkui.state_macro_manage.*
 import kit.PerformanceAnalysisKit.*
 import kit.ArkUI.CopyOptions as MyCopyOptions
@@ -616,4 +613,3 @@ class EntryView {
 ```
 
 ![text](figures/text1.png)
-```

@@ -46,12 +46,7 @@ func onChildTouchTest(callback: ?(Array<TouchTestInfo>) -> TouchResult): T
 ## class ComponentRect
 
 ```cangjie
-public class ComponentRect {
-    public var x: Float64
-    public var y: Float64
-    public var width: Float64
-    public var height: Float64
-}
+public class ComponentRect
 ```
 
 **Description:** Describes the position, width, and height of a component. Objects of this class are created by the framework and returned in the rect field of [TouchTestInfo](#class-touchtestinfo). Developers do not need to construct such objects.
@@ -127,11 +122,7 @@ public var height: Float64
 ## class TouchResult
 
 ```cangjie
-public class TouchResult {
-    public var strategy: TouchTestStrategy
-    public var id: ?String
-    public init(strategy: TouchTestStrategy, id!: ?String = None)
-}
+public class TouchResult
 ```
 
 **Description:** Custom event dispatch result. Developers affect event dispatch by returning this result.
@@ -194,16 +185,7 @@ public init(strategy: TouchTestStrategy, id!: ?String = None)
 ## class TouchTestInfo
 
 ```cangjie
-public class TouchTestInfo {
-    public var windowX: Float64
-    public var windowY: Float64
-    public var parentX: Float64
-    public var parentY: Float64
-    public var x: Float64
-    public var y: Float64
-    public var rect: ComponentRect
-    public var id: String
-}
+public class TouchTestInfo
 ```
 
 **Description:** Coordinates of the current touch point relative to the window, parent component, and child component, as well as the ID, position, and size information of the child component. Objects of this class are created by the framework and passed to the developer in the [onChildTouchTest](#func-onchildtouchtestarraytouchtestinfo---touchresult) callback.
@@ -343,12 +325,7 @@ public var id: String
 ## enum TouchTestStrategy
 
 ```cangjie
-public enum TouchTestStrategy <: Equatable<TouchTestStrategy> {
-    | Default
-    | ForwardCompetition
-    | Forward
-    | ...
-}
+public enum TouchTestStrategy <: Equatable<TouchTestStrategy>
 ```
 
 **Description:** Event dispatch strategy.

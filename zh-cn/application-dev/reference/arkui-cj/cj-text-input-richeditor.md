@@ -286,7 +286,7 @@ public func onDidChange(callback: ?OnDidChangeCallback): This
 ### interface RichEditorSpanResult
 
 ```cangjie
-public interface RichEditorSpanResult {}
+public interface RichEditorSpanResult
 ```
 
 **功能：** 定义RichEditor span结果。
@@ -298,14 +298,7 @@ public interface RichEditorSpanResult {}
 ### class RichEditorSpanPosition
 
 ```cangjie
-public class RichEditorSpanPosition {
-    public var spanIndex: ?Int32
-    public var spanRange: ?(Int32, Int32)
-    public init(
-        spanIndex: ?Int32,
-        spanRange: ?(Int32, Int32)
-    )
-}
+public class RichEditorSpanPosition
 ```
 
 **功能：** 定义span位置。
@@ -371,22 +364,7 @@ public init(
 ### class RichEditorTextStyleResult
 
 ```cangjie
-public class RichEditorTextStyleResult {
-    public var fontColor: String
-    public var fontSize: Float64
-    public var fontStyle: FontStyle
-    public var fontWeight: Int32
-    public var fontFamily: String
-    public var decoration: DecorationStyleResult
-    public init(
-        fontColor: String,
-        fontSize: Float64,
-        fontStyle: FontStyle,
-        fontWeight: Int32,
-        fontFamily: String,
-        decoration: DecorationStyleResult
-    )
-}
+public class RichEditorTextStyleResult
 ```
 
 **功能：** 定义文本样式结果。
@@ -524,12 +502,7 @@ public init(
 ### class RichEditorImageSpanStyleResult
 
 ```cangjie
-public class RichEditorImageSpanStyleResult {
-    public var size: ?(Float64, Float64)
-    public var verticalAlign: ?ImageSpanAlignment
-    public var objectFit: ?ImageFit
-    public var layoutStyle: ?RichEditorLayoutStyle
-}
+public class RichEditorImageSpanStyleResult
 ```
 
 **功能：** 定义span图像样式结果。
@@ -605,18 +578,7 @@ public var layoutStyle: ?RichEditorLayoutStyle
 ### class RichEditorTextSpanResult
 
 ```cangjie
-public class RichEditorTextSpanResult <: RichEditorSpanResult {
-    public var spanPosition: RichEditorSpanPosition
-    public var value: String
-    public var textStyle: RichEditorTextStyleResult
-    public var offsetInSpan: (Int32, Int32)
-    public init(
-        spanPosition: RichEditorSpanPosition,
-        value: String,
-        textStyle: RichEditorTextStyleResult,
-        offsetInSpan: (Int32, Int32)
-    )
-}
+public class RichEditorTextSpanResult <: RichEditorSpanResult
 ```
 
 **功能：** 定义文本span结果。
@@ -722,20 +684,7 @@ public init(
 ### class RichEditorImageSpanResult
 
 ```cangjie
-public class RichEditorImageSpanResult <: RichEditorSpanResult {
-    public var spanPosition: ?RichEditorSpanPosition
-    public var valuePixelMap: Option<PixelMap>
-    public var valueResourceStr: ?String
-    public var imageStyle: ?RichEditorImageSpanStyleResult
-    public var offsetInSpan: ?(Int32, Int32)
-    public init(
-        spanPosition!: ?RichEditorSpanPosition = Option.None,
-        valuePixelMap!: Option<PixelMap> = Option.None,
-        valueResourceStr!: ?String = None,
-        imageStyle!: ?RichEditorImageSpanStyleResult = None,
-        offsetInSpan!: ?(Int32, Int32) = None
-    )
-}
+public class RichEditorImageSpanResult <: RichEditorSpanResult
 ```
 
 **功能：** 定义图像span。
@@ -859,11 +808,7 @@ public init(
 ### class RichEditorSelection
 
 ```cangjie
-public class RichEditorSelection {
-    public var selection: (Int32, Int32)
-    public var spans: ArrayList<RichEditorSpanResult>
-    public init(selection: ?(Int32, Int32), spans: ?ArrayList<RichEditorSpanResult>)
-}
+public class RichEditorSelection
 ```
 
 **功能：** 选中内容信息。
@@ -926,18 +871,7 @@ public init(selection: ?(Int32, Int32), spans: ?ArrayList<RichEditorSpanResult>)
 ### class RichEditorDeleteValue
 
 ```cangjie
-public class RichEditorDeleteValue {
-    public var offset: Int32
-    public var direction: RichEditorDeleteDirection
-    public var length: Int32
-    public var richEditorDeleteSpans: ArrayList<RichEditorSpanResult>
-    public init(
-        offset: Int32,
-        direction: RichEditorDeleteDirection,
-        length: Int32,
-        richEditorDeleteSpans: ArrayList<RichEditorSpanResult>
-    )
-}
+public class RichEditorDeleteValue
 ```
 
 **功能：** 提供从文本中删除值的接口。
@@ -1039,11 +973,7 @@ public init(
 ### class TextRange
 
 ```cangjie
-public class TextRange {
-    public var start: ?Int32
-    public var end: ?Int32
-    public init(start: ?Int32, end: ?Int32)
-}
+public class TextRange
 ```
 
 **功能：** 定义文本类型组件的范围。
@@ -1106,7 +1036,7 @@ public init(start: ?Int32, end: ?Int32)
 ### class PasteEvent
 
 ```cangjie
-public class PasteEvent {}
+public class PasteEvent
 ```
 
 **功能：** 定义粘贴事件。
@@ -1130,14 +1060,7 @@ public func preventDefault(): Unit
 ### class RichEditorInsertValue
 
 ```cangjie
-public class RichEditorInsertValue {
-    public var insertOffset: Int32
-    public var insertValue: String
-    public init(
-        insertOffset: ?Int32,
-        insertValue: ?String
-    )
-}
+public class RichEditorInsertValue
 ```
 
 **功能：** 定义RichEditor插入值。
@@ -1203,14 +1126,7 @@ public init(
 ### class DecorationStyleResult
 
 ```cangjie
-public class DecorationStyleResult {
-    public var decorationType: ?TextDecorationType
-    public var color: ResourceColor
-    public init(
-        decorationType: TextDecorationType,
-        color: ResourceColor
-    )
-}
+public class DecorationStyleResult
 ```
 
 **功能：** 定义装饰样式结果。
@@ -1276,11 +1192,7 @@ public init(
 ### class SelectionMenuOptions
 
 ```cangjie
-public class SelectionMenuOptions {
-    public var onAppear: ?VoidCallback
-    public var onDisappear: ?VoidCallback
-    public init(onAppear!: ?() -> Unit = None, onDisappear!: ?() -> Unit = None)
-}
+public class SelectionMenuOptions
 ```
 
 **功能：** 定义选择菜单选项。
@@ -1343,22 +1255,7 @@ public init(onAppear!: ?() -> Unit = None, onDisappear!: ?() -> Unit = None)
 ### class RichEditorTextStyle
 
 ```cangjie
-public class RichEditorTextStyle {
-    public var fontColor: ?ResourceColor
-    public var fontSize: ?Length
-    public var fontStyle: ?FontStyle
-    public var fontWeight: ?FontWeight
-    public var fontFamily: ?ResourceStr
-    public var decoration: ?TextDecorationOptions
-    public init(
-        fontColor!: ?ResourceColor = None,
-        fontSize!: ?Length = None,
-        fontStyle!: ?FontStyle = None,
-        fontWeight!: ?FontWeight = None,
-        fontFamily!: ?ResourceStr = None,
-        decoration!: ?TextDecorationOptions = None
-    )
-}
+public class RichEditorTextStyle
 ```
 
 **功能：** 定义span文本样式。
@@ -1496,11 +1393,7 @@ public init(
 ### class RichEditorTextSpanOptions
 
 ```cangjie
-public class RichEditorTextSpanOptions {
-    public var offset: ?Int32
-    public var style: ?RichEditorTextStyle
-    public init(offset!: ?Int32 = None, style!: ?RichEditorTextStyle = None)
-}
+public class RichEditorTextSpanOptions
 ```
 
 **功能：** 定义RichEditor的span选项。
@@ -1563,12 +1456,7 @@ public init(offset!: ?Int32 = None, style!: ?RichEditorTextStyle = None)
 ### class RichEditorLayoutStyle
 
 ```cangjie
-public class RichEditorLayoutStyle {
-    public var margin: ?Margin
-    public var borderRadius: ?BorderRadiuses
-    public init(margin!: ?Margin = None, borderRadius!: ?BorderRadiuses = None)
-    public init(margin!: ?Length, borderRadius!: ?Length)
-}
+public class RichEditorLayoutStyle
 ```
 
 **功能：** 定义richEditor图像布局样式。
@@ -1650,16 +1538,7 @@ public init(margin!: ?Length, borderRadius!: ?Length)
 ### class RichEditorImageSpanStyle
 
 ```cangjie
-public class RichEditorImageSpanStyle {
-    public var size: Option<(Length, Length)>
-    public var verticalAlign: ?ImageSpanAlignment
-    public var objectFit: ?ImageFit
-    public init(
-        size!: Option<(Length, Length)> = Option.None,
-        verticalAlign!: ?ImageSpanAlignment = Option.None,
-        objectFit!: ?ImageFit = Option.None
-    )
-}
+public class RichEditorImageSpanStyle
 ```
 
 **功能：** 定义span图像样式。
@@ -1743,14 +1622,7 @@ public init(
 ### class RichEditorImageSpanOptions
 
 ```cangjie
-public class RichEditorImageSpanOptions {
-    public var offset: ?Int32
-    public var imageStyle: ?RichEditorImageSpanStyle
-    public init(
-        offset!: ?Int32 = None,
-        imageStyle!: ?RichEditorImageSpanStyle = None
-    )
-}
+public class RichEditorImageSpanOptions
 ```
 
 **功能：** 定义RichEditor的图像span选项。
@@ -1816,13 +1688,7 @@ public init(
 ### class RichEditorParagraphStyle
 
 ```cangjie
-public class RichEditorParagraphStyle {
-    public var textAlign: ?TextAlign
-    public var leadingMargin: ?LeadingMarginType
-    public init(textAlign!: ?TextAlign = None)
-    public init(textAlign!: ?TextAlign = None, leadingMargin!: ?Length)
-    public init(textAlign!: ?TextAlign = None, leadingMargin!: ?LeadingMarginPlaceholder)
-}
+public class RichEditorParagraphStyle
 ```
 
 **功能：** 定义段落样式。
@@ -1922,11 +1788,7 @@ public init(textAlign!: ?TextAlign = None, leadingMargin!: ?LeadingMarginPlaceho
 ### class TextDecorationOptions
 
 ```cangjie
-public class TextDecorationOptions {
-    public var decorationType: ?TextDecorationType
-    public var color: ?ResourceColor
-    public init(decorationType!: ?TextDecorationType, color!: ?ResourceColor = None)
-}
+public class TextDecorationOptions
 ```
 
 **功能：** 定义文本装饰选项。
@@ -1989,11 +1851,7 @@ public init(decorationType!: ?TextDecorationType, color!: ?ResourceColor = None)
 ### class LeadingMarginPlaceholder
 
 ```cangjie
-public class LeadingMarginPlaceholder {
-    public var pixelMap: PixelMap
-    public var size: ?(Length, Length)
-    public init(pixelMap!: PixelMap, size!: ?(Length, Length))
-}
+public class LeadingMarginPlaceholder
 ```
 
 **功能：** 定义段落的首行缩进占位符。
@@ -2056,7 +1914,7 @@ public init(pixelMap!: PixelMap, size!: ?(Length, Length))
 ### class RichEditorBaseController
 
 ```cangjie
-public open class RichEditorBaseController {}
+public open class RichEditorBaseController
 ```
 
 **功能：** 提供RichEditor的基础控制器。
@@ -2110,9 +1968,7 @@ public func setCaretOffset(offset: ?Int32): Bool
 ### class RichEditorController
 
 ```cangjie
-public class RichEditorController <: RichEditorBaseController {
-    public init()
-}
+public class RichEditorController <: RichEditorBaseController
 ```
 
 **功能：** 提供RichEditor的控制器。
@@ -2310,12 +2166,7 @@ public func getSpans(start!: ?Int32 = None, end!: ?Int32 = None): ArrayList<Rich
 ### enum LeadingMarginType
 
 ```cangjie
-public enum LeadingMarginType {
-    | LengthType(Length)
-    | PlaceholderType(LeadingMarginPlaceholder)
-    | None
-    | ...
-}
+public enum LeadingMarginType
 ```
 
 **功能：** 定义首行缩进类型。

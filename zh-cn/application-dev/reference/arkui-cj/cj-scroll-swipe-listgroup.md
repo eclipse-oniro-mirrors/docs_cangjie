@@ -92,18 +92,7 @@ public func divider(value: Option<ListDividerOptions>): This
 ### class ListDividerOptions
 
 ```cangjie
-public class ListDividerOptions {
-    public var strokeWidth: ?Length
-    public var color: ?ResourceColor
-    public var startMargin: ?Length
-    public var endMargin: ?Length
-    public init(
-        strokeWidth!: ?Length,
-        color!: ?ResourceColor = None,
-        startMargin!: ?Length = None,
-        endMargin!: ?Length = None
-    )
-}
+public class ListDividerOptions
 ```
 
 **功能：** ListItem分割线样式。
@@ -205,11 +194,7 @@ public init(
 ### enum ListItemGroupStyle
 
 ```cangjie
-public enum ListItemGroupStyle <: Equatable<ListItemGroupStyle> {
-    | None
-    | Card
-    | ...
-}
+public enum ListItemGroupStyle <: Equatable<ListItemGroupStyle>
 ```
 
 **功能：** 设置List组件卡片样式。

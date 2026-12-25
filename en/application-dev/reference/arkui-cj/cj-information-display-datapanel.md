@@ -151,11 +151,7 @@ public func valueColors(value: ?Array<LinearGradient>): This
 ### class ColorStop
 
 ```cangjie
-public class ColorStop {
-    public var color: ResourceColor
-    public var offset: Length
-    public init(color: ResourceColor, offset: Length)
-}
+public class ColorStop
 ```
 
 **Function:** Color stop type, used to describe gradient color stops.
@@ -218,10 +214,7 @@ public init(color: ResourceColor, offset: Length)
 ### class DataPanelShadowOptions
 
 ```cangjie
-public class DataPanelShadowOptions <: MultiShadowOptions {
-    public var colors: ?Array<LinearGradient>
-    public init(radius!: ?Length = None, colors!: ?Array<LinearGradient> = None, offsetX!: ?Length = None, offsetY!: ?Length = None)
-}
+public class DataPanelShadowOptions <: MultiShadowOptions
 ```
 
 **Function:** Shadow style.
@@ -279,10 +272,7 @@ public init(radius!: ?Length = None, colors!: ?Array<LinearGradient> = None, off
 ### class LinearGradient
 
 ```cangjie
-public class LinearGradient {
-    public init(colorStops: Array<ColorStop>)
-    public init(color: ResourceColor)
-}
+public class LinearGradient
 ```
 
 **Function:** Linear gradient color description.
@@ -459,7 +449,9 @@ class EntryView {
 }
 ```
 
-![LinearGradientDataPanel](./figures/LinearGradientDataPanel.png)### Example 3 (Disabling Animation and Shadow)
+![LinearGradientDataPanel](./figures/LinearGradientDataPanel.png)
+
+### Example 3 (Disabling Animation and Shadow)
 
 This example demonstrates how to disable the data panel closing animation and shadow effects using the `closeEffect` interface.
 

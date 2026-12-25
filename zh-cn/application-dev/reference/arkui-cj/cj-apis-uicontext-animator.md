@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class AnimatorResult
 
 ```cangjie
-public class AnimatorResult {}
+public class AnimatorResult
 ```
 
 **功能：** 定义Animator结果类型。
@@ -281,26 +281,7 @@ public func setExpectedFrameRateRange(rateRange: ExpectedFrameRateRange): Unit
 ## class AnimatorOptions
 
 ```cangjie
-public class AnimatorOptions {
-    public var duration: Int32
-    public var easing: String
-    public var delay: Int32
-    public var fill: AnimatorFill
-    public var direction: AnimatorDirection
-    public var iterations: Int32
-    public var begin: Float64
-    public var end: Float64
-    public init(
-        duration!: Int32,
-        easing!: String,
-        delay!: Int32,
-        fill!: AnimatorFill,
-        direction!: AnimatorDirection,
-        iterations!: Int32,
-        begin!: Float64,
-        end!: Float64
-    )
-}
+public class AnimatorOptions
 ```
 
 **功能：** 定义动画选项。
@@ -474,13 +455,7 @@ public init(
 ## enum AnimatorFill
 
 ```cangjie
-public enum AnimatorFill <: Equatable<AnimatorFill> {
-    | None
-    | Forwards
-    | Backwards
-    | Both
-    | ...
-}
+public enum AnimatorFill <: Equatable<AnimatorFill>
 ```
 
 **功能：** 动画执行后的状态。
@@ -592,13 +567,7 @@ public operator func ==(other: AnimatorFill): Bool
 ## enum AnimatorDirection
 
 ```cangjie
-public enum AnimatorDirection <: Equatable<AnimatorDirection> {
-    | Normal
-    | Reverse
-    | Alternate
-    | AlternateReverse
-    | ...
-}
+public enum AnimatorDirection <: Equatable<AnimatorDirection>
 ```
 
 **功能：** 动画播放模式。

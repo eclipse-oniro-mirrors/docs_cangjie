@@ -218,33 +218,7 @@ public func onDateChange(callback: ?(Int64) -> Unit): This
 ### class DateTimeOptions
 
 ```cangjie
-public class DateTimeOptions {
-    public var locale: ?String
-    public var dateStyle: ?String
-    public var timeStyle: ?String
-    public var hourCycle: ?String
-    public var timeZone: ?String
-    public var numberingSystem: ?String
-    public var hour12: ?Bool
-    public var weekday: ?String
-    public var era: ?String
-    public var year: ?String
-    public var month: ?String
-    public var day: ?String
-    public var hour: ?String
-    public var minute: ?String
-    public var second: ?String
-    public var timeZoneName: ?String
-    public var dayPeriod: ?String
-    public var localeMatcher: ?String
-    public var formatMatcher: ?String
-    public init(locale!: ?String = None, dateStyle!: ?String = None, timeStyle!: ?String = None,
-    hourCycle!: ?String = None, timeZone!: ?String = None, numberingSystem!: ?String = None, hour12!: ?Bool = None,
-    weekday!: ?String = None, era!: ?String = None, year!: ?String = None, month!: ?String = None,
-    day!: ?String = None, hour!: ?String = None, minute!: ?String = None, second!: ?String = None,
-    timeZoneName!: ?String = None, dayPeriod!: ?String = None, localeMatcher!: ?String = None,
-    formatMatcher!: ?String = None)
-}
+public class DateTimeOptions
 ```
 
 **Function:** Defines options for the DateTimeOptions object.
@@ -584,7 +558,9 @@ public init(locale!: ?String = None, dateStyle!: ?String = None, timeStyle!: ?St
 | hourCycle | ?String | No | None | **Named parameter.** Hour cycle. Default: "h11". |
 | timeZone | ?String | No | None | **Named parameter.** Time zone. Default: "". |
 | numberingSystem | ?String | No | None | **Named parameter.** Numbering system. Default: "adlm". |
-| hour12 | ?Bool | No | None | **Named parameter.** Whether to use 12## Sample Code
+| hour12 | ?Bool | No | None | **Named parameter.** Whether to use 12-hour format. Initial value: false. |
+
+## Sample Code
 
 ### Example 1 (Setting Text Shadow Style)
 

@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class UIContext
 
 ```cangjie
-public class UIContext {}
+public class UIContext
 ```
 
 **Description:** UI context class that provides various UI-related functionalities.

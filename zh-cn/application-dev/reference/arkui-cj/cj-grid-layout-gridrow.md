@@ -184,13 +184,7 @@ public func onBreakpointChange(callback: ?(String) -> Unit): This
 ### class BreakPoints
 
 ```cangjie
-public class BreakPoints {
-    public var value: ?Array<Length>
-    public var reference: ?BreakpointsReference
-    public init(value!: ?Array<Length> = None,
-        reference!: ?BreakpointsReference = None
-    )
-}
+public class BreakPoints
 ```
 
 **功能：** 构建栅格容器组件的断点。
@@ -255,23 +249,7 @@ public init(value!: ?Array<Length> = None,
 ### class GridRowSizeOption
 
 ```cangjie
-public class GridRowSizeOption {
-    public var xs: ?Length
-    public var sm: ?Length
-    public var md: ?Length
-    public var lg: ?Length
-    public var xl: ?Length
-    public var xxl: ?Length
-    public init(
-        xs!: ?Length = None,
-        sm!: ?Length = None,
-        md!: ?Length = None,
-        lg!: ?Length = None,
-        xl!: ?Length = None,
-        xxl!: ?Length = None
-    )
-    public init(value: ?Length)
-}
+public class GridRowSizeOption
 ```
 
 **功能：** 栅格在不同宽度设备类型下，gutter的大小。
@@ -427,10 +405,7 @@ public init(value: ?Length)
 ### class GutterOption
 
 ```cangjie
-public class GutterOption {
-    public init(x!: ?Length = None, y!: ?Length = None)
-    public init(x!: ?GridRowSizeOption, y!: ?GridRowSizeOption)
-}
+public class GutterOption
 ```
 
 **功能：** 栅格布局间距类型，用于描述栅格子组件不同方向的间距。
@@ -480,23 +455,7 @@ public init(x!: ?GridRowSizeOption, y!: ?GridRowSizeOption)
 ### class GridRowOptions
 
 ```cangjie
-public class GridRowOptions {
-    public var xs: ?Int32
-    public var sm: ?Int32
-    public var md: ?Int32
-    public var lg: ?Int32
-    public var xl: ?Int32
-    public var xxl: ?Int32
-    public init(
-        xs!: ?Int32 = None,
-        sm!: ?Int32 = None,
-        md!: ?Int32 = None,
-        lg!: ?Int32 = None,
-        xl!: ?Int32 = None,
-        xxl!: ?Int32 = None
-    )
-    public init(value: ?Int32)
-}
+public class GridRowOptions
 ```
 
 **功能：** 栅格在不同宽度设备类型下，栅格列数。
@@ -652,11 +611,7 @@ public init(value: ?Int32)
 ### enum BreakpointsReference
 
 ```cangjie
-public enum BreakpointsReference <: Equatable<BreakpointsReference> {
-    | WindowSize
-    | ComponentSize
-    | ...
-}
+public enum BreakpointsReference <: Equatable<BreakpointsReference>
 ```
 
 **功能：** 设置以窗口为参照或以容器为参照。
@@ -742,11 +697,7 @@ public operator func ==(other: BreakpointsReference): Bool
 ### enum GridRowDirection
 
 ```cangjie
-public enum GridRowDirection <: Equatable<GridRowDirection> {
-    | Row
-    | RowReverse
-    | ...
-}
+public enum GridRowDirection <: Equatable<GridRowDirection>
 ```
 
 **功能：** 栅格元素按照行或列方向排列。

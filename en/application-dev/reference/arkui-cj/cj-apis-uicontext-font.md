@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class Font
 
 ```cangjie
-public class Font {}
+public class Font
 ```
 
 **Functionality:** Font class, providing font registration, system font list retrieval, and font information retrieval by name.
@@ -102,18 +102,7 @@ public func registerFont(familyName!: ResourceStr, familySrc!: ResourceStr): Uni
 ## class FontInfo
 
 ```cangjie
-public class FontInfo {
-    public var path: String
-    public var postScriptName: String
-    public var fullName: String
-    public var family: String
-    public var subfamily: String
-    public var weight: UInt32
-    public var width: UInt32
-    public var italic: Bool
-    public var monoSpace: Bool
-    public var symbolic: Bool
-}
+public class FontInfo
 ```
 
 **Functionality:** Detailed information about a font.
@@ -382,7 +371,6 @@ class EntryView {
                             Hilog.info(0, "AppLogCj", "${v.symbolic}")
                         case None => Hilog.error(0, "AppLogCj", "None")
                     }
-``````
                 })
             }.width(100.percent)
         }.height(100.percent)

@@ -109,12 +109,7 @@ public func guideLine(value: ?Array<GuideLineStyle>): This
 ### class BarrierStyle
 
 ```cangjie
-public class BarrierStyle {
-    public var id: ?String
-    public var direction: ?BarrierDirection
-    public var referencedId: ?Array<String>
-    public init(id: ?String, direction: ?BarrierDirection, referencedId: ?Array<String>)
-}
+public class BarrierStyle
 ```
 
 **功能：** barrier参数，用于定义一条barrier的id、方向和生成时所依赖的组件。
@@ -194,11 +189,7 @@ public init(id: ?String, direction: ?BarrierDirection, referencedId: ?Array<Stri
 ### class GuideLinePosition
 
 ```cangjie
-public class GuideLinePosition {
-    public var start: ?Length
-    public var end: ?Length
-    public init(start!: ?Length = None, end!: ?Length = None)
-}
+public class GuideLinePosition
 ```
 
 **功能：** guideLine位置参数，用于定义guideline的位置。
@@ -261,12 +252,7 @@ public init(start!: ?Length = None, end!: ?Length = None)
 ### class GuideLineStyle
 
 ```cangjie
-public class GuideLineStyle {
-    public var id: ?String
-    public var direction: ?Axis
-    public var position: ?GuideLinePosition
-    public init(id: ?String, direction: ?Axis, position: ?GuideLinePosition)
-}
+public class GuideLineStyle
 ```
 
 **功能：** guideLine参数，用于定义一条guideline的id、方向和位置。
@@ -346,13 +332,7 @@ public init(id: ?String, direction: ?Axis, position: ?GuideLinePosition)
 ### class LocalizedBarrierStyle
 
 ```cangjie
-public class LocalizedBarrierStyle {
-    public var id: String
-    public var localizedDirection: LocalizedBarrierDirection
-    public var referencedId: Array<String>
-    public init(id: String, localizedDirection: LocalizedBarrierDirection,
-        referencedId: Array<String>)
-}
+public class LocalizedBarrierStyle
 ```
 
 **功能：** barrier参数，用于定义一条支持镜像模式的barrier的id、方向和生成时所依赖的组件，子组件可通过barrier的id引用屏障作为锚点进行对齐定位。
@@ -433,13 +413,7 @@ public init(id: String, localizedDirection: LocalizedBarrierDirection,
 ### enum LocalizedBarrierDirection
 
 ```cangjie
-public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection> {
-    | Start
-    | End
-    | Top
-    | Bottom
-    | ...
-}
+public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
 ```
 
 定义支持镜像模式的屏障线的方向。

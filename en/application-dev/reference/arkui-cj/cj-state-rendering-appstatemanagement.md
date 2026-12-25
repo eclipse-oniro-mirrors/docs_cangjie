@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class AppStorage
 
 ```cangjie
-public class AppStorage {}
+public class AppStorage
 ```
 
 **Functionality:** AppStorage is a global UI state storage for applications, bound to the application process. It is created by the UI framework when the application starts, serving as a centralized storage for application UI state properties. Establishes a one-way property binding with the corresponding propName in AppStorage. If the given propName exists in AppStorage, returns the one-way bound data corresponding to that propName. If the propName does not exist in AppStorage, returns None. Modifications to the one-way bound data will not be synchronized back to AppStorage.
@@ -303,7 +303,7 @@ public static func size(): Int64
 ## class Environment
 
 ```cangjie
-public class Environment {}
+public class Environment
 ```
 
 **Functionality:** Environment is bound to the application process and is created by the UI framework when the application starts, providing a centralized storage for device environment states.
@@ -358,9 +358,7 @@ public static func keys(): Array<String>
 ## class LocalStorage
 
 ```cangjie
-public class LocalStorage {
-    public init()
-}
+public class LocalStorage
 ```
 
 **Functionality:** LocalStorage is a page-level UI state storage that interacts with AppStorage through decorators.
@@ -602,10 +600,13 @@ public func setAndLink<T>(propName: String, defaultValue: T): ObservedProperty<T
 **Return Value:**
 
 | Type | Description |
-|:## class PersistentStorage
+|:----|:----|
+| Int64 | Returns the number of properties in LocalStorage. |
+
+## class PersistentStorage
 
 ```cangjie
-public class PersistentStorage {}
+public class PersistentStorage
 ```
 
 **Function:** PersistentStorage is used for persistently storing UI states, typically working in conjunction with AppStorage to persist selected AppStorage properties to files.
@@ -690,11 +691,7 @@ public static func persistProps<T>(props: Array<(String, T)>): Unit
 ## enum ColorMode
 
 ```cangjie
-public enum ColorMode <: Equatable<ColorMode> {
-    | Light
-    | Dark
-    | ...
-}
+public enum ColorMode <: Equatable<ColorMode>
 ```
 
 **Function:** Defines the color mode of the device.
@@ -782,12 +779,7 @@ public operator func ==(other: ColorMode): Bool
 ## enum LayoutDirection
 
 ```cangjie
-public enum LayoutDirection <: Equatable<LayoutDirection> {
-    | Ltr
-    | Rtl
-    | Auto
-    | ...
-}
+public enum LayoutDirection <: Equatable<LayoutDirection>
 ```
 
 **Function:** Defines the layout direction of the device.

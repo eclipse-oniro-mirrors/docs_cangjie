@@ -380,9 +380,7 @@ When using Swiper with LazyForEach, do not trigger UI refresh of child pages in 
 ### class DotIndicator
 
 ```cangjie
-public class DotIndicator <: Indicator {
-    public init()
-}
+public class DotIndicator <: Indicator
 ```
 
 **Function:** Constructor for DotIndicator.
@@ -560,8 +558,7 @@ public func selectedItemWidth(value: ?Length): This
 ### class Indicator
 
 ```cangjie
-public open class Indicator {
-}
+public open class Indicator
 ```
 
 **Function:** Sets the distance between the navigation dots and the Swiper component. Due to the default interactive area of the navigation dots (32 vp in height), it is not possible to make the visible part completely flush with the bottom.
@@ -717,9 +714,7 @@ public func top(value: ?Length): This
 ### class SwiperController
 
 ```cangjie
-public class SwiperController {
-    public init()
-}
+public class SwiperController
 ```
 
 **Function:** SwiperController is the controller for the Swiper container component. An object of this type can be defined and bound to a Swiper component to control page-turning for child components.
@@ -792,7 +787,9 @@ public func showPrevious(): Unit
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
-**Since:** 22## Sample Code
+**Since:** 22
+
+## Sample Code
 
 ### Sample Code 1 (Setting Navigation Point Interaction and Page Flip Animation)
 

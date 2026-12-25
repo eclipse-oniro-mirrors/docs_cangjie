@@ -79,18 +79,7 @@ Common Events: All supported.
 ### class BadgeStyle
 
 ```cangjie
-public class BadgeStyle {
-    public var color: ?ResourceColor
-    public var fontSize: ?Length
-    public var badgeSize: ?Length
-    public var badgeColor: ?ResourceColor
-    public var borderColor: ?ResourceColor
-    public var borderWidth: ?Length
-    public var fontWeight: ?FontWeight
-    public init(color!: ?ResourceColor = None, fontSize!: ?Length = None, badgeSize!: ?Length = None,
-        badgeColor!: ?ResourceColor = None, borderColor!: ?ResourceColor = None,
-        borderWidth!: ?Length = None, fontWeight!: ?FontWeight = None)
-}
+public class BadgeStyle
 ```
 
 **Function:** Contains style parameters for the Badge component.
@@ -240,12 +229,7 @@ public init(color!: ?ResourceColor = None, fontSize!: ?Length = None, badgeSize!
 ### enum BadgePosition
 
 ```cangjie
-public enum BadgePosition <: Equatable<BadgePosition> {
-    | RightTop
-    | Right
-    | Left
-    | ...
-}
+public enum BadgePosition <: Equatable<BadgePosition>
 ```
 
 **Function:** Defines the position attributes of the badge.
@@ -428,7 +412,9 @@ class EntryView {
 }
 ```
 
-![badge](./figures/badge.png)### Example 2 (Controlling Badge Visibility with Numeric Values)
+![badge](./figures/badge.png)
+
+### Example 2 (Controlling Badge Visibility with Numeric Values)
 
 This example demonstrates how to toggle the visibility of badge components by setting the `count` property to 0 or 1.
 

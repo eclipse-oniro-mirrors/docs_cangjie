@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class CommonTransition
 
 ```cangjie
-sealed abstract class CommonTransition {}
+sealed abstract class CommonTransition
 ```
 
 **功能：** 页面转场通用动效。
@@ -117,14 +117,7 @@ public func opacity(value: Float64): This
 ## class PageTransitionEnter
 
 ```cangjie
-public class PageTransitionEnter <: CommonTransition {
-    public init(
-        routeType!: ?RouteType = Option.None,
-        duration!: ?Int32 = None,
-        curve!: ?Curve = None,
-        delay!: ?Int32 = None
-    )
-}
+public class PageTransitionEnter <: CommonTransition
 ```
 
 **功能：** 当前页面的自定义入场动效类型。
@@ -184,14 +177,7 @@ public func onEnter(event: ?PageTransitionCallback)
 ## class PageTransitionExit
 
 ```cangjie
-public class PageTransitionExit <: CommonTransition {
-    public init(
-        routeType!: ?RouteType = Option.None,
-        duration!: ?Int32 = None,
-        curve!: ?Curve = None,
-        delay!: ?Int32 = None
-    )
-}
+public class PageTransitionExit <: CommonTransition
 ```
 
 **功能：** 当前页面的自定义退场动效类型。
@@ -251,12 +237,7 @@ public func onExit(event: ?PageTransitionCallback)
 ## enum RouteType
 
 ```cangjie
-public enum RouteType <: Equatable<RouteType> {
-    | None
-    | Push
-    | Pop
-    | ...
-}
+public enum RouteType <: Equatable<RouteType>
 ```
 
 **功能：** 页面转场类型。
@@ -356,13 +337,7 @@ public operator func ==(other: RouteType): Bool
 ## enum SlideEffect
 
 ```cangjie
-public enum SlideEffect <: Equatable<SlideEffect> {
-    | Left
-    | Right
-    | Top
-    | Bottom
-    | ...
-}
+public enum SlideEffect <: Equatable<SlideEffect>
 ```
 
 **功能：** 页面转场时的滑入滑出效果。

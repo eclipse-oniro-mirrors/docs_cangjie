@@ -73,12 +73,7 @@ func transition(value: ?TransitionEffect, onFinish: ?TransitionFinishCallback): 
 ## class TranslateOptions
 
 ```cangjie
-public class TranslateOptions {
-    public var x: ?Length
-    public var y: ?Length
-    public var z: ?Length
-    public init(x!: ?Length = None, y!: ?Length = None, z!: ?Length = None)
-}
+public class TranslateOptions
 ```
 
 **Function:** Defines translation options.
@@ -158,15 +153,7 @@ public init(x!: ?Length = None, y!: ?Length = None, z!: ?Length = None)
 ## class ScaleOptions
 
 ```cangjie
-public class ScaleOptions {
-    public var x: ?Float32
-    public var y: ?Float32
-    public var z: ?Float32
-    public var centerX: ?Length
-    public var centerY: ?Length
-    public init(x!: ?Float32 = None, y!: ?Float32 = None, z!: ?Float32 = None, centerX!: ?Length = None,
-        centerY!: ?Length = None)
-}
+public class ScaleOptions
 ```
 
 **Function:** Scaling parameters.
@@ -290,18 +277,7 @@ public init(x!: ?Float32 = None, y!: ?Float32 = None, z!: ?Float32 = None, cente
 ## class RotateOptions
 
 ```cangjie
-public class RotateOptions {
-    public var x: ?Float32
-    public var y: ?Float32
-    public var z: ?Float32
-    public var centerX: ?Length
-    public var centerY: ?Length
-    public var centerZ: ?Length
-    public var perspective: ?Float32
-    public var angle: ?Float32
-    public init(angle: ?Float32, x!: ?Float32 = None, y!: ?Float32 = None, z!: ?Float32 = None, centerX!: ?Length = None,
-        centerY!: ?Length = None, centerZ!: ?Length = None, perspective!: ?Float32 = None)
-}
+public class RotateOptions
 ```
 
 **Function:** Rotation parameters.
@@ -467,13 +443,7 @@ public init(angle: ?Float32, x!: ?Float32 = None, y!: ?Float32 = None, z!: ?Floa
 ## class TransitionEffect
 
 ```cangjie
-public class TransitionEffect {
-    public static let IDENTITY: TransitionEffect
-    public static let OPACITY: TransitionEffect = TransitionEffect.opacity(0.0)
-    public static let SLIDE: TransitionEffect = TransitionEffect.asymmetric(TransitionEffect.move(TransitionEdge.Start),
-        TransitionEffect.move(TransitionEdge.End))
-    public static let SLIDE_SWITCH: TransitionEffect
-}
+public class TransitionEffect
 ```
 
 **Function:** Specifies the type of transition effect in function form.
@@ -767,13 +737,7 @@ public func combine(transitionEffect: TransitionEffect): TransitionEffect
 ## enum TransitionEdge
 
 ```cangjie
-public enum TransitionEdge <: Equatable<TransitionEdge> {
-    | Top
-    | Bottom
-    | Start
-    | End
-    | ...
-}
+public enum TransitionEdge <: Equatable<TransitionEdge>
 ```
 
 **Function:** Defines edge objects.

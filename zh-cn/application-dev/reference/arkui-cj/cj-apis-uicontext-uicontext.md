@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class UIContext
 
 ```cangjie
-public class UIContext {}
+public class UIContext
 ```
 
 **功能：** UI上下文类，提供各种UI相关功能。

@@ -17,10 +17,7 @@ import kit.ArkUI.*
 ## class Path2D
 
 ```cangjie
-public class Path2D {
-    public init()
-    public init(d: ?String)
-}
+public class Path2D
 ```
 
 **Description:** A path object that supports path description through object interfaces and rendering via Canvas's stroke or fill interfaces.

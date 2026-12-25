@@ -184,13 +184,7 @@ public func onBreakpointChange(callback: ?(String) -> Unit): This
 ### class BreakPoints
 
 ```cangjie
-public class BreakPoints {
-    public var value: ?Array<Length>
-    public var reference: ?BreakpointsReference
-    public init(value!: ?Array<Length> = None,
-        reference!: ?BreakpointsReference = None
-    )
-}
+public class BreakPoints
 ```
 
 **Function:** Constructs breakpoints for the grid container component.
@@ -255,23 +249,7 @@ public init(value!: ?Array<Length> = None,
 ### class GridRowSizeOption
 
 ```cangjie
-public class GridRowSizeOption {
-    public var xs: ?Length
-    public var sm: ?Length
-    public var md: ?Length
-    public var lg: ?Length
-    public var xl: ?Length
-    public var xxl: ?Length
-    public init(
-        xs!: ?Length = None,
-        sm!: ?Length = None,
-        md!: ?Length = None,
-        lg!: ?Length = None,
-        xl!: ?Length = None,
-        xxl!: ?Length = None
-    )
-    public init(value: ?Length)
-}
+public class GridRowSizeOption
 ```
 
 **Function:** Gutter size for grids on devices of different widths.
@@ -427,10 +405,7 @@ public init(value: ?Length)
 ### class GutterOption
 
 ```cangjie
-public class GutterOption {
-    public init(x!: ?Length = None, y!: ?Length = None)
-    public init(x!: ?GridRowSizeOption, y!: ?GridRowSizeOption)
-}
+public class GutterOption
 ```
 
 **Function:** Grid layout spacing type, used to describe the spacing between grid subcomponents in different directions.
@@ -480,23 +455,7 @@ public init(x!: ?GridRowSizeOption, y!: ?GridRowSizeOption)
 ### class GridRowOptions
 
 ```cangjie
-public class GridRowOptions {
-    public var xs: ?Int32
-    public var sm: ?Int32
-    public var md: ?Int32
-    public var lg: ?Int32
-    public var xl: ?Int32
-    public var xxl: ?Int32
-    public init(
-        xs!: ?Int32 = None,
-        sm!: ?Int32 = None,
-        md!: ?Int32 = None,
-        lg!: ?Int32 = None,
-        xl!: ?Int32 = None,
-        xxl!: ?Int32 = None
-    )
-    public init(value: ?Int32)
-}
+public class GridRowOptions
 ```
 
 **Function:** Number of grid columns under different device width types.
@@ -652,11 +611,7 @@ public init(value: ?Int32)
 ### enum BreakpointsReference
 
 ```cangjie
-public enum BreakpointsReference <: Equatable<BreakpointsReference> {
-    | WindowSize
-    | ComponentSize
-    | ...
-}
+public enum BreakpointsReference <: Equatable<BreakpointsReference>
 ```
 
 **Function:** Sets the reference to either window size or container size.
@@ -742,11 +697,7 @@ public operator func ==(other: BreakpointsReference): Bool
 ### enum GridRowDirection
 
 ```cangjie
-public enum GridRowDirection <: Equatable<GridRowDirection> {
-    | Row
-    | RowReverse
-    | ...
-}
+public enum GridRowDirection <: Equatable<GridRowDirection>
 ```
 
 **Function:** Arranges grid elements in row or column direction.
@@ -827,7 +778,9 @@ public operator func ==(other: GridRowDirection): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Returns true if the two enum values are equal, otherwise returns false. |## Sample Code
+| Bool | Returns true if the two enum values are equal, otherwise returns false. |
+
+## Sample Code
 
 <!-- run -->
 

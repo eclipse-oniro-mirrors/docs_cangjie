@@ -149,16 +149,7 @@ public func onDateChange(callback: ?Callback<DateTime, Unit>): This
 ### class DatePickerResult
 
 ```cangjie
-public class DatePickerResult {
-    public var year: Int64
-    public var month: Int64
-    public var day: Int64
-    public init(
-        year: Int64,
-        month: Int64,
-        day: Int64
-    )
-}
+public class DatePickerResult
 ```
 
 **Function:** Records the selection result of the date picker popup.

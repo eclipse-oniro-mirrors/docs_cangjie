@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class MeasureUtils
 
 ```cangjie
-public class MeasureUtils {}
+public class MeasureUtils
 ```
 
 **Function:** Provides calculations related to text width, height, etc.
@@ -81,25 +81,7 @@ public func measureTextSize(options: MeasureOptions): SizeOptions
 ## class MeasureOptions
 
 ```cangjie
-public class MeasureOptions {
-    public init(
-        textContent!: String,
-        fontWeight!: FontWeight = FontWeight.Normal,
-        fontFamily!: String = "HarmonyOS Sans",
-        constraintWidth!: ?Length = None,
-        fontSize!: ?Length = 16.fp,
-        lineHeight!: ?Length = None,
-        baselineOffset!: ?Length = 0.0.vp,
-        letterSpacing!: ?Length = None,
-        textIndent!: ?Length = None,
-        maxLines!: UInt32 = 0,
-        textAlign!: TextAlign = TextAlign.Start,
-        fontStyle!: FontStyle = FontStyle.Normal,
-        overflow!: TextOverflow = TextOverflow.Clip,
-        textCase!: TextCase = TextCase.Normal,
-        wordBreak!: WordBreak = WordBreak.BreakWord
-    )
-}
+public class MeasureOptions
 ```
 
 **Function:** Attributes of the text to be calculated.
@@ -159,11 +141,7 @@ public init(
 ## class SizeOptions
 
 ```cangjie
-public class SizeOptions {
-    public var width: Length = 0
-    public var height: Length = 0
-    public init(width!: Length = 0, height!: Length = 0)
-}
+public class SizeOptions
 ```
 
 **Function:** Width and height dimension type, used to describe the size dimensions of components during layout.

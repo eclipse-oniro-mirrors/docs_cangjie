@@ -296,12 +296,7 @@ public func onChange(callback: ?(Bool) -> Unit): This
 ### class ButtonIconOptions
 
 ```cangjie
-public class ButtonIconOptions {
-    public var shown: ?ResourceStr
-    public var hidden: ?ResourceStr
-    public var switching: ?ResourceStr
-    public init(shown!: ?ResourceStr, hidden!: ?ResourceStr, switching!: ?ResourceStr = None)
-}
+public class ButtonIconOptions
 ```
 
 **功能：** 表示图标类型。
@@ -381,20 +376,7 @@ public init(shown!: ?ResourceStr, hidden!: ?ResourceStr, switching!: ?ResourceSt
 ### class ButtonStyle
 
 ```cangjie
-public class ButtonStyle {
-    public var left: ?Float64
-    public var top: ?Float64
-    public var width: ?Float64
-    public var height: ?Float64
-    public var icons: ?ButtonIconOptions
-    public init(
-        left!: ?Float64 = None,
-        top!: ?Float64 = None,
-        width!: ?Float64 = None,
-        height!: ?Float64 = None,
-        icons!: ?ButtonIconOptions = None
-    )
-}
+public class ButtonStyle
 ```
 
 **功能：** 侧边栏控制按钮属性类型。
@@ -514,14 +496,7 @@ public init(
 ### class DividerStyle
 
 ```cangjie
-public class DividerStyle {
-    public var strokeWidth: ?Length
-    public var color: ?ResourceColor
-    public var startMargin: ?Length
-    public var endMargin: ?Length
-    public init(strokeWidth!: ?Length, color!: ?ResourceColor = None, startMargin!: ?Length = None,
-        endMargin!: ?Length = None)
-}
+public class DividerStyle
 ```
 
 **功能：** SideBar分割线样式。

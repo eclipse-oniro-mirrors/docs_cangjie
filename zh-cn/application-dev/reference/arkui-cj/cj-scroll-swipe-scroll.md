@@ -273,10 +273,7 @@ public func onScrollEdge(event: ?OnScrollEdgeCallback): This
 ### class ScrollResult
 
 ```cangjie
-public class ScrollResult {
-    public var offsetRemain: Float64
-    public init(offsetRemain!: Float64)
-}
+public class ScrollResult
 ```
 
 **功能：** 表示滚动操作产生的滚动值。
@@ -322,11 +319,7 @@ public init(offsetRemain!: Float64)
 ### class OffsetResult
 
 ```cangjie
-public class OffsetResult {
-    public var xOffset: Float64
-    public var yOffset: Float64
-    public init(xOffset: Float64, yOffset: Float64)
-}
+public class OffsetResult
 ```
 
 **功能：** 表示滚动操作产生的偏移值。
@@ -389,18 +382,7 @@ public init(xOffset: Float64, yOffset: Float64)
 ### class RectResult
 
 ```cangjie
-public class RectResult {
-    public var x: ?Float64
-    public var y: ?Float64
-    public var width: ?Float64
-    public var height: ?Float64
-    public init(
-        x: Float64,
-        y: Float64,
-        width: Float64,
-        height: Float64
-    )
-}
+public class RectResult
 ```
 
 **功能：** 表示滚动操作产生的矩形值。
@@ -502,16 +484,7 @@ public init(
 ### class ScrollAnimationOptions
 
 ```cangjie
-public class ScrollAnimationOptions {
-    public var duration: ?Float64
-    public var curve: ?Curve
-    public var canOverScroll: ?Bool
-    public init(
-        duration!: ?Float64 = None,
-        curve!: ?Curve = None,
-        canOverScroll!: ?Bool = None
-    )
-}
+public class ScrollAnimationOptions
 ```
 
 **功能：** 提供自定义滚动动画的参数。
@@ -595,11 +568,7 @@ public init(
 ### class NestedScrollOptions
 
 ```cangjie
-public class NestedScrollOptions {
-    public var scrollForward: ?NestedScrollMode
-    public var scrollBackward: ?NestedScrollMode
-    public init(scrollForward: ?NestedScrollMode, scrollBackward: ?NestedScrollMode)
-}
+public class NestedScrollOptions
 ```
 
 **功能：** 提供自定义滚动嵌套的参数。
@@ -662,10 +631,7 @@ public init(scrollForward: ?NestedScrollMode, scrollBackward: ?NestedScrollMode)
 ### class FadingEdgeOptions
 
 ```cangjie
-public class FadingEdgeOptions {
-    public var fadingEdgeLength: ?Length
-    public init(fadingEdgeLength!: ?Length = None)
-}
+public class FadingEdgeOptions
 ```
 
 **功能：** 提供自定义淡出边缘的参数。
@@ -711,10 +677,7 @@ public init(fadingEdgeLength!: ?Length = None)
 ### class ScrollEdgeOptions
 
 ```cangjie
-public class ScrollEdgeOptions {
-    public var velocity: ?Float32
-    public init(velocity!: ?Float32 = None)
-}
+public class ScrollEdgeOptions
 ```
 
 **功能：** 提供滚动边缘选项参数。
@@ -760,10 +723,7 @@ public init(velocity!: ?Float32 = None)
 ### class ScrollToIndexOptions
 
 ```cangjie
-public class ScrollToIndexOptions {
-    public var extraOffset: ?Length
-    public init(extraOffset!: ?Length = None)
-}
+public class ScrollToIndexOptions
 ```
 
 **功能：** 提供滚动到索引选项参数。
@@ -809,9 +769,7 @@ public init(extraOffset!: ?Length = None)
 ### class Scroller
 
 ```cangjie
-public open class Scroller {
-    public init()
-}
+public open class Scroller
 ```
 
 **功能：** 定义可滚动容器组件的控制器。
@@ -1102,13 +1060,7 @@ public func getItemIndex(x: Float64, y: Float64): Int32
 ### enum ScrollAlign
 
 ```cangjie
-public enum ScrollAlign <: Equatable<ScrollAlign> {
-    | Start
-    | Center
-    | End
-    | Auto
-    | ...
-}
+public enum ScrollAlign <: Equatable<ScrollAlign>
 ```
 
 **功能：** 枚举对齐模式。
@@ -1220,12 +1172,7 @@ public operator func ==(other: ScrollAlign): Bool
 ### enum ContentClipMode
 
 ```cangjie
-public enum ContentClipMode <: Equatable<ContentClipMode> {
-    | ContentOnly
-    | Boundary
-    | SafeArea
-    | ...
-}
+public enum ContentClipMode <: Equatable<ContentClipMode>
 ```
 
 **功能：** 枚举内容裁剪模式。

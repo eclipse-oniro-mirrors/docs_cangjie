@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class ComponentSnapshot
 
 ```cangjie
-public class ComponentSnapshot {}
+public class ComponentSnapshot
 ```
 
 **Description:** Component snapshot class, which provides the capability to obtain snapshots of loaded components.
@@ -126,20 +126,7 @@ class EntryView {
 ## class SnapshotOptions
 
 ```cangjie
-public class SnapshotOptions {
-    public var scale: ?Float64
-    public var waitUntilRenderFinished: ?Bool
-    public var region: ?SnapshotRegionType
-    public var colorMode: ?ColorModeOptions
-    public var dynamicRangeMode: ?DynamicRangeModeOptions
-    public init(
-        scale!: ?Float64 = None,
-        waitUntilRenderFinished!: ?Bool = None,
-        region!: ?SnapshotRegionType = None,
-        colorMode!: ?ColorModeOptions = None,
-        dynamicRangeMode!: ?DynamicRangeModeOptions = None
-    )
-}
+public class SnapshotOptions
 ```
 
 **Description:** Snapshot options configuration class, used to customize the snapshot scale, the strategy for waiting for rendering to complete, the snapshot region, the color mode, and the dynamic range mode.
@@ -243,13 +230,7 @@ public init(
 ## class SnapshotRegion
 
 ```cangjie
-public class SnapshotRegion {
-    public var left: Float64
-    public var right: Float64
-    public var top: Float64
-    public var bottom: Float64
-    public init(left!: Float64, right!: Float64, top!: Float64, bottom!: Float64)
-}
+public class SnapshotRegion
 ```
 
 **Description:** Defines the rectangular region for component snapshotting.
@@ -330,13 +311,7 @@ public init(left!: Float64, right!: Float64, top!: Float64, bottom!: Float64)
 ## class LocalizedSnapshotRegion
 
 ```cangjie
-public class LocalizedSnapshotRegion {
-    public var start: Float64
-    public var end: Float64
-    public var top: Float64
-    public var bottom: Float64
-    public init(start!: Float64, end!: Float64, top!: Float64, bottom!: Float64)
-}
+public class LocalizedSnapshotRegion
 ```
 
 **Description:** Defines the rectangular region for component snapshotting. The values of start and end are specified as left and right when the layout direction is LTR, and as right and left when the layout direction is RTL.
@@ -417,7 +392,7 @@ public init(start!: Float64, end!: Float64, top!: Float64, bottom!: Float64)
 ## interface SnapshotRegionType
 
 ```cangjie
-public interface SnapshotRegionType {}
+public interface SnapshotRegionType
 ```
 
 **Description:** Defines the type of the snapshot region. SnapshotRegionType is the union type of SnapshotRegion and LocalizedSnapshotRegion.
@@ -429,7 +404,7 @@ public interface SnapshotRegionType {}
 ### extend SnapshotRegion <: SnapshotRegionType
 
 ```cangjie
-extend SnapshotRegion <: SnapshotRegionType {}
+extend SnapshotRegion <: SnapshotRegionType
 ```
 
 **Description:** Extends SnapshotRegion as a subclass of SnapshotRegionType.
@@ -437,7 +412,7 @@ extend SnapshotRegion <: SnapshotRegionType {}
 ### extend LocalizedSnapshotRegion <: SnapshotRegionType
 
 ```cangjie
-extend LocalizedSnapshotRegion <: SnapshotRegionType {}
+extend LocalizedSnapshotRegion <: SnapshotRegionType
 ```
 
 **Description:** Extends LocalizedSnapshotRegion as a subclass of SnapshotRegionType.
@@ -520,14 +495,7 @@ class EntryView {
 ## class ColorModeOptions
 
 ```cangjie
-public class ColorModeOptions {
-    public var colorSpace: ?ColorSpace
-    public var isAuto: ?Bool
-    public init(
-        colorSpace!: ?ColorSpace = None,
-        isAuto!: ?Bool = None
-    )
-}
+public class ColorModeOptions
 ```
 
 **Description:** Defines the color space used for snapshotting.
@@ -651,14 +619,7 @@ class EntryView {
 ## class DynamicRangeModeOptions
 
 ```cangjie
-public class DynamicRangeModeOptions {
-    public var dynamicRangeMode: ?DynamicRangeMode
-    public var isAuto: ?Bool
-    public init(
-        dynamicRangeMode!: ?DynamicRangeMode = None,
-        isAuto!: ?Bool = None
-    )
-}
+public class DynamicRangeModeOptions
 ```
 
 **Description:** Defines the dynamic range mode used for snapshotting.

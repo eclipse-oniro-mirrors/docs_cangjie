@@ -17,11 +17,7 @@ import kit.ArkUI.*
 ## interface CollectionEx\<T>
 
 ```cangjie
-public interface CollectionEx<T> {
-    prop size: Int64
-    operator func [](idx: Int64, value!: T): Unit
-    operator func [](idx: Int64): T
-}
+public interface CollectionEx<T>
 ```
 
 **功能：** 集合扩展接口。
@@ -108,10 +104,7 @@ operator func [](idx: Int64): T
 ## interface Length
 
 ```cangjie
-public interface Length {
-    prop value: Float64
-    prop unitType: LengthUnit
-}
+public interface Length
 ```
 
 **功能：** Float64、Int64、AppResource均实现了Length接口类型。
@@ -156,13 +149,7 @@ prop unitType: LengthUnit
 ## interface LengthProp
 
 ```cangjie
-public interface LengthProp {
-    prop px: Length
-    prop vp: Length
-    prop fp: Length
-    prop percent: Length
-    prop lpx: Length
-}
+public interface LengthProp
 ```
 
 **功能：** 长度属性标准接口。
@@ -254,7 +241,7 @@ prop lpx: Length
 ### extend Float64 <: LengthProp & Length
 
 ```cangjie
-extend Float64 <: LengthProp & Length {}
+extend Float64 <: LengthProp & Length
 ```
 
 **功能：** 扩展Float64为LengthProp和Length的子类。
@@ -374,7 +361,7 @@ public prop unitType: LengthUnit
 ### extend Int64 <: LengthProp & Length
 
 ```cangjie
-extend Int64 <: LengthProp & Length {}
+extend Int64 <: LengthProp & Length
 ```
 
 **功能：** 扩展Int64为LengthProp和Length的子类。
@@ -494,9 +481,7 @@ public prop unitType: LengthUnit
 ## interface ResourceColor
 
 ```cangjie
-public interface ResourceColor {
-    func toUInt32(): UInt32
-}
+public interface ResourceColor
 ```
 
 **功能：** Color、UInt32、Int64、AppResource均实现了ResourceColor接口类型。
@@ -508,9 +493,7 @@ public interface ResourceColor {
 ### extend Int64 <: ResourceColor
 
 ```cangjie
-extend Int64 <: ResourceColor {
-    public func toUInt32(): UInt32
-}
+extend Int64 <: ResourceColor
 ```
 
 **功能：** 扩展Int64为ResourceColor子类型。
@@ -536,9 +519,7 @@ public func toUInt32(): UInt32
 ### extend UInt32 <: ResourceColor
 
 ```cangjie
-extend UInt32 <: ResourceColor {
-    public func toUInt32(): UInt32
-}
+extend UInt32 <: ResourceColor
 ```
 
 **功能：** 扩展UInt32为ResourceColor子类型。
@@ -582,7 +563,7 @@ func toUInt32(): UInt32
 ## interface ResourceStr
 
 ```cangjie
-public interface ResourceStr {}
+public interface ResourceStr
 ```
 
 **功能：** 字符串类型，用于描述字符串入参可以使用的类型。
@@ -594,7 +575,7 @@ public interface ResourceStr {}
 ### extend String <: ResourceStr
 
 ```cangjie
-extend String <: ResourceStr {}
+extend String <: ResourceStr
 ```
 
 **功能：** 扩展String为ResourceStr子类。
@@ -602,7 +583,7 @@ extend String <: ResourceStr {}
 ## interface TextContentControllerBase
 
 ```cangjie
-public interface TextContentControllerBase {}
+public interface TextContentControllerBase
 ```
 
 **功能：** 文本内容控制器基础接口。
@@ -614,11 +595,7 @@ public interface TextContentControllerBase {}
 ## class Bindable\<T>
 
 ```cangjie
-public class Bindable<T> {
-    public let value: T
-    public let onChange: (T) -> Unit
-    public init(value: T, onChange: (T) -> Unit)
-}
+public class Bindable<T>
 ```
 
 **功能：** 定义可绑定属性。
@@ -681,10 +658,7 @@ public let onChange: (T) -> Unit
 ## class LengthMetrics
 
 ```cangjie
-public class LengthMetrics <: Length {
-    public init(value: Float64, unit!: LengthUnit = LengthUnit.Vp)
-    public static let AUTO: Length
-}
+public class LengthMetrics <: Length
 ```
 
 **功能：** 表示长度属性。
@@ -767,20 +741,7 @@ public static let AUTO: Length
 ## class Color
 
 ```cangjie
-public class Color <: ResourceColor {
-    public static let Black: Color = Color(0xff000000)
-    public static let Blue: Color = Color(0xff0000ff)
-    public static let Gray: Color = Color(0xff808080)
-    public static let Green: Color = Color(0xff008000)
-    public static let Red: Color = Color(0xffff0000)
-    public static let White: Color = Color(0xffffffff)
-    public static let Transparent: Color = Color(0, 0, 0, alpha: 0.0)
-    public static let Grey: Color = Color(0xff808080)
-    public static let Orange: Color = Color(0xffffa500)
-    public static let Yellow: Color = Color(0xffffff00)
-    public init(red: UInt8, green: UInt8, blue: UInt8, alpha!: ?Float32 = None)
-    public init(value: UInt32)
-}
+public class Color <: ResourceColor
 ```
 
 **功能：** 颜色类型。
@@ -1013,9 +974,7 @@ public func toUInt32(): UInt32
 ## class ReuseParams
 
 ```cangjie
-public class ReuseParams {
-    public init(arr: Array<(String, Any)>)
-}
+public class ReuseParams
 ```
 
 **功能：** aboutToReuse生命周期函数的参数，开发者可以从中获取可复用组件的构造参数。
@@ -1069,17 +1028,7 @@ public func get<T>(key: String): ?T
 ## class KeyEvent
 
 ```cangjie
-public class KeyEvent {
-    public var keyType: KeyType
-    public var keyCode: Int32
-    public var keyText: String
-    public var keySource: KeySource
-    public var deviceId: Int64
-    public var metaKey: Int32
-    public var timestamp: Int64
-    public init(keyText: String, keyType: KeyType, keyCode: Int32, keySource: KeySource, metaKey: Int32,
-        deviceId: Int64, timestamp: Int64)
-}
+public class KeyEvent
 ```
 
 **功能：** 按键事件。
@@ -1240,15 +1189,7 @@ public func stopPropagation(): Unit
 ## class TouchObject
 
 ```cangjie
-public class TouchObject {
-    public var touchType: TouchType
-    public var id: Int32
-    public var screenX: Float64
-    public var screenY: Float64
-    public var x: Float64
-    public var y: Float64
-    public init(touchType: TouchType, id: Int32, screenX: Float64, screenY: Float64, x: Float64, y: Float64)
-}
+public class TouchObject
 ```
 
 **功能：** 表示当前发生变化的手指信息类型。
@@ -1379,12 +1320,7 @@ public init(touchType: TouchType, id: Int32, screenX: Float64, screenY: Float64,
 ## class BaseEvent
 
 ```cangjie
-sealed abstract class BaseEvent {
-    public var target: ?EventTarget
-    public var timestamp: Int64
-    public var source: ?SourceType
-    public var deviceId: ?Int64
-}
+sealed abstract class BaseEvent
 ```
 
 **功能：** 基础事件类型。
@@ -1460,14 +1396,7 @@ public var deviceId: ?Int64
 ## class ClickEvent
 
 ```cangjie
-public class ClickEvent <: BaseEvent {
-    public var displayX: Float64
-    public var displayY: Float64
-    public var windowX: Float64
-    public var windowY: Float64
-    public var x: Float64
-    public var y: Float64
-}
+public class ClickEvent <: BaseEvent
 ```
 
 **功能：** 描述点击事件的类型。
@@ -1579,12 +1508,7 @@ public var y: Float64
 ## class DragItemInfo
 
 ```cangjie
-public class DragItemInfo {
-    public var pixelMap: ?PixelMap
-    public var builder: ?CustomBuilder
-    public var extraInfo: ?String
-    public init(pixelMap: ?PixelMap, builder: ?CustomBuilder, extraInfo: ?String)
-}
+public class DragItemInfo
 ```
 
 **功能：** 拖拽过程中显示的组件信息。
@@ -1664,15 +1588,7 @@ public init(pixelMap: ?PixelMap, builder: ?CustomBuilder, extraInfo: ?String)
 ## class MouseEvent
 
 ```cangjie
-public class MouseEvent <: BaseEvent {
-    public var button: MouseButton
-    public var screenX: Float64
-    public var screenY: Float64
-    public var x: Float64
-    public var y: Float64
-    public var action: MouseAction
-    public init(timestamp: Int64, screenX: Float64, screenY: Float64, x: Float64, y: Float64, button: MouseButton, action: MouseAction)
-}
+public class MouseEvent <: BaseEvent
 ```
 
 **功能：** 用于描述鼠标事件的对象。
@@ -1808,11 +1724,7 @@ public init(timestamp: Int64, screenX: Float64, screenY: Float64, x: Float64, y:
 ## class TouchEvent
 
 ```cangjie
-public class TouchEvent <: BaseEvent {
-    public var eventType: TouchType
-    public var touches: Array<TouchObject>
-    public var changedTouches: Array<TouchObject>
-}
+public class TouchEvent <: BaseEvent
 ```
 
 **功能：** 非事件注入场景下，changedTouches是按屏幕显示刷新率重采样的点，touches是按器件刷新率报上来的点，changedTouches的数据可能会和touches里面的不相同。
@@ -1888,7 +1800,7 @@ public func stopPropagation(): Unit
 ## class GestureType
 
 ```cangjie
-sealed abstract class GestureType {}
+sealed abstract class GestureType
 ```
 
 **功能：** 定义手势类型。该类是所有手势类型的基类，具体的手势类型均继承自该类，可通过[gesture](./cj-universal-attribute-gesture.md)或[parallelGesture](./cj-universal-attribute-gesture.md#func-parallelgesturegesturetype)绑定到组件上。
@@ -1904,22 +1816,7 @@ sealed abstract class GestureType {}
 ## class GestureEvent
 
 ```cangjie
-public class GestureEvent <: BaseEvent {
-    public var offsetX: Float64
-    public var offsetY: Float64
-    public var repeat: Bool
-    public var fingerList: Array<FingerInfo>
-    public var fingerInfos: ?Array<FingerInfo>
-    public var angle: Float64
-    public var speed: Float64
-    public var scale: Float64
-    public var pinchCenterX: Float64
-    public var pinchCenterY: Float64
-    public var velocityX: Float64
-    public var velocityY: Float64
-    public var velocity: Float64
-    public var tapLocation: ?EventLocationInfo
-}
+public class GestureEvent <: BaseEvent
 ```
 
 **功能：** 定义手势事件信息。继承自[BaseEvent](#class-baseevent)。
@@ -2169,18 +2066,7 @@ public var tapLocation: ?EventLocationInfo
 ## class FingerInfo
 
 ```cangjie
-public class FingerInfo {
-    public var id: Int32
-    public var globalDisplayX: ?Float64
-    public var globalDisplayY: ?Float64
-    public var globalX: Float64
-    public var globalY: Float64
-    public var localX: Float64
-    public var localY: Float64
-    public var displayX: Float64
-    public var displayY: Float64
-    public var hand: ?InteractionHand
-}
+public class FingerInfo
 ```
 
 **功能：** 定义手指信息类型。
@@ -2355,16 +2241,7 @@ public var hand: ?InteractionHand
 ## class EventLocationInfo
 
 ```cangjie
-public class EventLocationInfo {
-    public var x: Float64
-    public var y: Float64
-    public var windowX: Float64
-    public var windowY: Float64
-    public var displayX: Float64
-    public var displayY: Float64
-    public var globalDisplayX: ?Float64
-    public var globalDisplayY: ?Float64
-}
+public class EventLocationInfo
 ```
 
 **功能：** 定义点击手势的坐标信息。
@@ -2504,10 +2381,7 @@ public var globalDisplayY: ?Float64
 ## class EventTarget
 
 ```cangjie
-public class EventTarget {
-    public var area: Area
-    public init(area: Area)
-}
+public class EventTarget
 ```
 
 **功能：** 事件目标对象。
@@ -2553,13 +2427,7 @@ public init(area: Area)
 ## class Area
 
 ```cangjie
-public class Area {
-    public var width: Length
-    public var height: Length
-    public var position: Position
-    public var globalPosition: Position
-    public init(width: Length, height: Length, position: Position, globalPosition: Position)
-}
+public class Area
 ```
 
 **功能：** 当前目标区域。
@@ -2656,11 +2524,7 @@ public init(width: Length, height: Length, position: Position, globalPosition: P
 ## class Position
 
 ```cangjie
-public class Position {
-    public var x: ?Length
-    public var y: ?Length
-    public init(x!: ?Length = None, y!: ?Length = None)
-}
+public class Position
 ```
 
 **功能：** 位置信息。
@@ -2723,13 +2587,7 @@ public init(x!: ?Length = None, y!: ?Length = None)
 ## class MotionPathOptions
 
 ```cangjie
-public class MotionPathOptions {
-    public var path: ?String
-    public var from: ?Float64
-    public var to: ?Float64
-    public var rotatable: ?Bool
-    public init(path!: ?String, from!: ?Float64 = None, to!: ?Float64 = None, rotatable!: ?Bool = None)
-}
+public class MotionPathOptions
 ```
 
 **功能：** 设置动画路径选项。
@@ -2826,15 +2684,7 @@ public init(path!: ?String, from!: ?Float64 = None, to!: ?Float64 = None, rotata
 ## class SharedTransitionOptions
 
 ```cangjie
-public class SharedTransitionOptions {
-    public var duration: ?Int32
-    public var curve: ?Curve
-    public var delay: ?Int32
-    public var motionPath: ?MotionPathOptions
-    public var zIndex: ?Int32
-    public var effectType: ?SharedTransitionEffectType
-    public init(duration!: ?Int32 = None, curve!: ?Curve = None, delay!: ?Int32 = None, motionPath!: ?MotionPathOptions = None, zIndex!: ?Int32 = None, effectType!: ?SharedTransitionEffectType = None)
-}
+public class SharedTransitionOptions
 ```
 
 **功能：** 共享转场选项。
@@ -2965,18 +2815,7 @@ public init(duration!: ?Int32 = None, curve!: ?Curve = None, delay!: ?Int32 = No
 ## class AnimateParam
 
 ```cangjie
-public class AnimateParam {
-    public var duration: ?Int32
-    public var tempo: ?Float32
-    public var curve: ?Curve
-    public var delay: ?Int32
-    public var iterations: ?Int32
-    public var playMode: ?PlayMode
-    public var onFinish: Option<() -> Unit>
-    public var finishCallbackType: ?FinishCallbackType
-    public var expectedFrameRateRange: Option<ExpectedFrameRateRange>
-    public init(duration!: ?Int32 = None, tempo!: ?Float32 = None, curve!: ?Curve = None, delay!: ?Int32 = None, iterations!: ?Int32 = None, playMode!: ?PlayMode = None, onFinish!: Option<() -> Unit> = Option.None, finishCallbackType!: ?FinishCallbackType = None, expectedFrameRateRange!: Option<ExpectedFrameRateRange> = Option.None)
-}
+public class AnimateParam
 ```
 
 **功能：** 设置动画效果相关参数。
@@ -3158,11 +2997,7 @@ public init(duration!: ?Int32 = None, tempo!: ?Float32 = None, curve!: ?Curve = 
 ## class HorizontalAlignParam
 
 ```cangjie
-public class HorizontalAlignParam {
-    public var anchor: ?String
-    public var align: ?HorizontalAlign
-    public init(anchor: ?String, align: ?HorizontalAlign)
-}
+public class HorizontalAlignParam
 ```
 
 **功能：** 水平对齐方式。
@@ -3225,11 +3060,7 @@ public init(anchor: ?String, align: ?HorizontalAlign)
 ## class VerticalAlignParam
 
 ```cangjie
-public class VerticalAlignParam {
-    public var anchor: ?String
-    public var align: ?VerticalAlign
-    public init(anchor: ?String, align: ?VerticalAlign)
-}
+public class VerticalAlignParam
 ```
 
 **功能：** 垂直对齐方式。
@@ -3292,11 +3123,7 @@ public init(anchor: ?String, align: ?VerticalAlign)
 ## class Bias
 
 ```cangjie
-public class Bias {
-    public var horizontal: ?Float32
-    public var vertical: ?Float32
-    public init(horizontal!: ?Float32 = None, vertical!: ?Float32 = None)
-}
+public class Bias
 ```
 
 **功能：** 设置组件对齐的偏移量。
@@ -3359,13 +3186,7 @@ public init(horizontal!: ?Float32 = None, vertical!: ?Float32 = None)
 ## class Fonts
 
 ```cangjie
-public class Fonts {
-    public var size: ?Length
-    public var weight: ?FontWeight
-    public var family: ?String
-    public var style: ?FontStyle
-    public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?ResourceStr = None, style!: ?FontStyle = None)
-}
+public class Fonts
 ```
 
 **功能：** 文本样式。
@@ -3462,13 +3283,7 @@ public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?Resour
 ## class BorderRadiuses
 
 ```cangjie
-public class BorderRadiuses {
-    public var topLeft: ?Length
-    public var topRight: ?Length
-    public var bottomLeft: ?Length
-    public var bottomRight: ?Length
-    public init(topLeft!: ?Length = None, topRight!: ?Length = None, bottomLeft!: ?Length = None, bottomRight!: ?Length = None)
-}
+public class BorderRadiuses
 ```
 
 **功能：** 圆角类型，用于描述组件边框圆角半径。
@@ -3565,9 +3380,7 @@ public init(topLeft!: ?Length = None, topRight!: ?Length = None, bottomLeft!: ?L
 ## class Margin
 
 ```cangjie
-public class Margin {
-    public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = None, left!: ?Length = None)
-}
+public class Margin
 ```
 
 **功能：** 外边距类型，用于描述组件不同方向的外边距。
@@ -3600,15 +3413,7 @@ public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = Non
 ## class ShadowOptions
 
 ```cangjie
-public class ShadowOptions {
-    public var radius: ?Float64
-    public var shadowType: ?ShadowType
-    public var color: ?ResourceColor
-    public var offsetX: ?Float64
-    public var offsetY: ?Float64
-    public var fill: ?Bool
-    public init(radius!: ?Float64, shadowType!: ?ShadowType = None, color!: ?ResourceColor = None, offsetX!: ?Float64 = None, offsetY!: ?Float64 = None, fill!: ?Bool = None)
-}
+public class ShadowOptions
 ```
 
 **功能：** 阴影选项。
@@ -3739,11 +3544,7 @@ public init(radius!: ?Float64, shadowType!: ?ShadowType = None, color!: ?Resourc
 ## class Offset
 
 ```cangjie
-public class Offset {
-    public var dx: ?Length
-    public var dy: ?Length
-    public init(dx: ?Length, dy: ?Length)
-}
+public class Offset
 ```
 
 **功能：** 相对布局完成位置坐标偏移量。
@@ -3806,12 +3607,7 @@ public init(dx: ?Length, dy: ?Length)
 ## class ExpectedFrameRateRange
 
 ```cangjie
-public class ExpectedFrameRateRange {
-    public var min: ?Int32
-    public var max: ?Int32
-    public var expected: ?Int32
-    public init(min!: ?Int32, max!: ?Int32, expected!: ?Int32)
-}
+public class ExpectedFrameRateRange
 ```
 
 **功能：** 设置动画的期望帧率范围。
@@ -3891,16 +3687,7 @@ public init(min!: ?Int32, max!: ?Int32, expected!: ?Int32)
 ## class AlignRuleOption
 
 ```cangjie
-public class AlignRuleOption {
-    public var left: ?HorizontalAlignParam
-    public var right: ?HorizontalAlignParam
-    public var middle: ?HorizontalAlignParam
-    public var top: ?VerticalAlignParam
-    public var bottom: ?VerticalAlignParam
-    public var center: ?VerticalAlignParam
-    public var bias: ?Bias
-    public init(left!: ?HorizontalAlignParam = None, right!: ?HorizontalAlignParam = None, middle!: ?HorizontalAlignParam = None, top!: ?VerticalAlignParam = None, bottom!: ?VerticalAlignParam = None, center!: ?VerticalAlignParam = None, bias!: ?Bias = None)
-}
+public class AlignRuleOption
 ```
 
 **功能：** 设置组件对齐规则选项。
@@ -4048,14 +3835,7 @@ public init(left!: ?HorizontalAlignParam = None, right!: ?HorizontalAlignParam =
 ## class EdgeEffectOptions
 
 ```cangjie
-public class EdgeEffectOptions {
-    public var alwaysEnabled: Bool
-    public var effectEdge: ?Int32
-    public init(
-        alwaysEnabled: Bool,
-        effectEdge!: ?Int32 = None
-    )
-}
+public class EdgeEffectOptions
 ```
 
 **功能：** [edgeEffect](./cj-scroll-swipe-list.md#func-edgeeffectedgeeffect-edgeeffectoptions)属性参数对象。
@@ -4121,13 +3901,7 @@ public init(
 ## class EdgeStyles
 
 ```cangjie
-public class EdgeStyles {
-    public var top: ?BorderStyle
-    public var right: ?BorderStyle
-    public var bottom: ?BorderStyle
-    public var left: ?BorderStyle
-    public init(top!: ?BorderStyle = None, right!: ?BorderStyle = None, bottom!: ?BorderStyle = None, left!: ?BorderStyle = None)
-}
+public class EdgeStyles
 ```
 
 **功能：** 边框样式，用于描述组件边框四条边的样式。
@@ -4224,11 +3998,7 @@ public init(top!: ?BorderStyle = None, right!: ?BorderStyle = None, bottom!: ?Bo
 ## class MultiShadowOptions
 
 ```cangjie
-public open class MultiShadowOptions {
-    public var radius: ?Length
-    public var offsetX: ?Length
-    public var offsetY: ?Length
-}
+public open class MultiShadowOptions
 ```
 
 **功能：** 多阴影选项。
@@ -4295,11 +4065,7 @@ public var offsetY: ?Length
 ## class PickerTextStyle
 
 ```cangjie
-public class PickerTextStyle {
-    public var color: ?ResourceColor
-    public var font: ?Font
-    public init(color!: ?ResourceColor = None, font!: ?Font = None)
-}
+public class PickerTextStyle
 ```
 
 **功能：** 选择器文本样式。
@@ -4362,13 +4128,7 @@ public init(color!: ?ResourceColor = None, font!: ?Font = None)
 ## class Font
 
 ```cangjie
-public class Font {
-    public var size: ?Length
-    public var weight: ?FontWeight
-    public var family: ?ResourceStr
-    public var style: ?FontStyle
-    public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?ResourceStr = None, style!: ?FontStyle = None)
-}
+public class Font
 ```
 
 **功能：** 字体样式。
@@ -4465,10 +4225,7 @@ public init(size!: ?Length = None, weight!: ?FontWeight = None, family!: ?Resour
 ## class BlurOptions
 
 ```cangjie
-public class BlurOptions {
-    public var grayscale: ?VArray<Float32, $2>
-    public init(grayscale: ?VArray<Float32, $2>)
-}
+public class BlurOptions
 ```
 
 **功能：** 灰阶模糊参数。
@@ -4514,13 +4271,7 @@ public init(grayscale: ?VArray<Float32, $2>)
 ## class ForegroundBlurStyleOptions
 
 ```cangjie
-public class ForegroundBlurStyleOptions {
-    public var colorMode: ?ThemeColorMode
-    public var adaptiveColor: ?AdaptiveColor
-    public var blurOptions: ?BlurOptions
-    public var scale: ?Float32
-    public init(colorMode!: ?ThemeColorMode = None, adaptiveColor!: ?AdaptiveColor = None, blurOptions!: ?BlurOptions = None, scale!: ?Float32 = None)
-}
+public class ForegroundBlurStyleOptions
 ```
 
 **功能：** 内容模糊选项。
@@ -4617,11 +4368,7 @@ public init(colorMode!: ?ThemeColorMode = None, adaptiveColor!: ?AdaptiveColor =
 ## class PopupButton
 
 ```cangjie
-public class PopupButton {
-    public var value: ?String
-    public var action: () -> Unit
-    public init(value!: ?String, action!: () -> Unit)
-}
+public class PopupButton
 ```
 
 **功能：** 构建弹窗按钮。
@@ -4684,10 +4431,7 @@ public init(value!: ?String, action!: () -> Unit)
 ## class PopupStateChangeParam
 
 ```cangjie
-public class PopupStateChangeParam {
-    public var isVisible: Bool
-    public init(value: Bool)
-}
+public class PopupStateChangeParam
 ```
 
 **功能：** 按钮的点击事件。
@@ -4733,58 +4477,7 @@ public init(value: Bool)
 ## class PopupOptions
 
 ```cangjie
-public class PopupOptions {
-    public var message: ?String
-    public var placement: ?Placement
-    public var primaryButton: ?PopupButton
-    public var secondaryButton: ?PopupButton
-    public var onStateChange: ?(PopupStateChangeParam) -> Unit
-    public var arrowOffset: ?Length
-    public var showInSubWindow: ?Bool
-    public var mask: ?ResourceColor
-    public var messageOptions: ?PopupMessageOptions
-    public var targetSpace: ?Length
-    public var enableArrow: ?Bool
-    public var offset: ?Position
-    public var popupColor: ?ResourceColor
-    public var autoCancel: ?Bool
-    public var width: ?Length
-    public var arrowPointPosition: Option<ArrowPointPosition>
-    public var arrowWidth: ?Length
-    public var arrowHeight: ?Length
-    public var radius: ?Length
-    public var shadow: ?ShadowStyle
-    public var backgroundBlurStyle: ?BlurStyle
-    public var transition: ?TransitionEffect
-    public var onWillDismiss: ?(DismissPopupAction) -> Unit
-    public var followTransformOfTarget: ?Bool
-    public init(
-        message!: ?String,
-        placement!: ?Placement = Option.None,
-        primaryButton!: ?PopupButton = None,
-        secondaryButton!: ?PopupButton = None,
-        onStateChange!: Option<(PopupStateChangeParam) -> Unit> = Option.None,
-        arrowOffset!: ?Length = None,
-        showInSubWindow!: ?Bool = None,
-        mask!: ?Color = None,
-        messageOptions!: ?PopupMessageOptions = None,
-        targetSpace!: ?Length = None,
-        enableArrow!: ?Bool = None,
-        offset!: ?Position = None,
-        popupColor!: ?Color = None,
-        autoCancel!: ?Bool = None,
-        width!: ?Length = None,
-        arrowPointPosition!: ?ArrowPointPosition = None,
-        arrowWidth!: ?Length = None,
-        arrowHeight!: ?Length = None,
-        radius!: ?Length = None,
-        shadow!: ?ShadowStyle = None,
-        backgroundBlurStyle!: ?BlurStyle = Option.None,
-        transition!: ?TransitionEffect = Option.None,
-        onWillDismiss!: Option<(DismissPopupAction) -> Unit> = None,
-        followTransformOfTarget!: ?Bool = None
-    )
-}
+public class PopupOptions
 ```
 
 **功能：** 弹窗的参数。
@@ -5256,9 +4949,7 @@ public init(
 ## class MenuElement
 
 ```cangjie
-public class MenuElement {
-    public init(value!: ?ResourceStr, action!: () -> Unit)
-}
+public class MenuElement
 ```
 
 **功能：** 配置菜单项图标和文本。
@@ -5289,56 +4980,7 @@ public init(value!: ?ResourceStr, action!: () -> Unit)
 ## class CustomPopupOptions
 
 ```cangjie
-public class CustomPopupOptions {
-    public var builder: CustomBuilder
-    public var placement: ?Placement
-    public var backgroundColor: ?Color
-    public var enableArrow: ?Bool
-    public var autoCancel: ?Bool
-    public var onStateChange: Option<(PopupStateChangeParam) -> Unit>
-    public var popupColor: ?Color
-    public var arrowOffset: ?Length
-    public var showInSubWindow: ?Bool
-    public var mask: ?Color
-    public var targetSpace: ?Length
-    public var offset: ?Position
-    public var width: ?Length
-    public var arrowPointPosition: Option<ArrowPointPosition>
-    public var arrowWidth: ?Length
-    public var arrowHeight: ?Length
-    public var radius: ?Length
-    public var shadow: ?ShadowStyle
-    public var backgroundBlurStyle: ?BlurStyle
-    public var focusable: ?Bool
-    public var transition: Option<TransitionEffect>
-    public var onWillDismiss: Option<(DismissPopupAction) -> Unit>
-    public var followTransformOfTarget: ?Bool
-    public init(
-        builder!: () -> Unit,
-        placement!: ?Placement = Option.None,
-        popupColor!: ?Color = None,
-        enableArrow!: ?Bool = None,
-        autoCancel!: ?Bool = None,
-        onStateChange!: Option<(PopupStateChangeParam) -> Unit> = Option.None,
-        showInSubWindow!: ?Bool = None,
-        backgroundColor!: ?Color = None,
-        arrowOffset!: ?Length = None,
-        mask!: ?Color = None,
-        targetSpace!: ?Length = None,
-        offset!: ?Position = None,
-        width!: ?Length = None,
-        arrowPointPosition!: ?ArrowPointPosition = None,
-        arrowWidth!: ?Length = None,
-        arrowHeight!: ?Length = None,
-        radius!: ?Length = None,
-        shadow!: ?ShadowStyle = None,
-        backgroundBlurStyle!: ?BlurStyle = Option.None,
-        focusable!: ?Bool = None,
-        transition!: Option<TransitionEffect> = Option.None,
-        onWillDismiss!: Option<(DismissPopupAction) -> Unit> = None,
-        followTransformOfTarget!: ?Bool = None
-    )
-}
+public class CustomPopupOptions
 ```
 
 **功能：** 弹出弹窗的参数。
@@ -5783,9 +5425,7 @@ public init(
 ## class SheetOptions
 
 ```cangjie
-public class SheetOptions <: BindOptions {
-    public init(backgroundColor!: Option<ResourceColor> = Option.None, onAppear!: Option<() -> Unit> = Option.None, onDisappear!: Option<() -> Unit> = Option.None, onWillAppear!: Option<() -> Unit> = Option.None, onWillDisappear!: Option<() -> Unit> = Option.None, height!: Option<SheetSize> = Option.None, detents!: Option<Array<SheetSize>> = Option.None, preferType!: Option<SheetType> = Option.None, showClose!: Option<Bool> = Option.None, dragBar!: Option<Bool> = Option.None, blurStyle!: Option<BlurStyle> = Option.None, maskColor!: Option<Color> = Option.None, title!: Option<() -> Unit> = Option.None, enableOutsideInteractive!: Option<Bool> = Option.None, shouldDismiss!: Option<(SheetDismiss) -> Unit> = Option.None, onWillDismiss!: Option<(DismissSheetAction) -> Unit> = Option.None, onWillSpringBackWhenDismiss!: Option<(SpringBackAction) -> Unit> = Option.None, onHeightDidChange!: Option<(Float32) -> Unit> = Option.None, onDetentsDidChange!: Option<(Float32) -> Unit> = Option.None, onWidthDidChange!: Option<(Float32) -> Unit> = Option.None, onTypeDidChange!: Option<(Float32) -> Unit> = Option.None, borderWidth!: Option<Length> = None, borderColor!: Option<Color> = None, borderStyle!: Option<EdgeStyles> = None, width!: Option<Length> = None, shadow!: Option<ShadowOptions> = None, mode!: Option<SheetMode> = None, scrollSizeMode!: Option<ScrollSizeMode> = None)
-}
+public class SheetOptions <: BindOptions
 ```
 
 **功能：** 配置半模态页面的可选属性。
@@ -5846,11 +5486,7 @@ public init(backgroundColor!: Option<ResourceColor> = Option.None, onAppear!: Op
 ## class PopupMessageOptions
 
 ```cangjie
-public class PopupMessageOptions {
-    public var textColor: ?ResourceColor
-    public var font: ?Font
-    public init(textColor!: ?ResourceColor = None, font!: ?Font = None)
-}
+public class PopupMessageOptions
 ```
 
 **功能：** 弹窗信息文本参数。
@@ -5913,11 +5549,7 @@ public init(textColor!: ?ResourceColor = None, font!: ?Font = None)
 ## class OverlayOffset
 
 ```cangjie
-public class OverlayOffset {
-    public var x: ?Float64
-    public var y: ?Float64
-    public init(x!: ?Float64 = None, y!: ?Float64 = None)
-}
+public class OverlayOffset
 ```
 
 **功能：** 设置浮层的偏移量。
@@ -5980,13 +5612,7 @@ public init(x!: ?Float64 = None, y!: ?Float64 = None)
 ## class EdgeWidths
 
 ```cangjie
-public class EdgeWidths {
-    public var top: ?Length
-    public var right: ?Length
-    public var bottom: ?Length
-    public var left: ?Length
-    public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = None, left!: ?Length = None)
-}
+public class EdgeWidths
 ```
 
 **功能：** 设置弹窗背板的边框宽度。引入该对象时，至少传入一个参数。
@@ -6083,10 +5709,7 @@ public init(top!: ?Length = None, right!: ?Length = None, bottom!: ?Length = Non
 ## class ResizableOptions
 
 ```cangjie
-public class ResizableOptions {
-    public var slice: ?EdgeWidths
-    public init(slice!: ?EdgeWidths)
-}
+public class ResizableOptions
 ```
 
 **功能：** 图像拉伸时可调整大小的图像选项，用于定义图片中可拉伸区域与固定不变的区域。
@@ -6141,9 +5764,7 @@ public init(slice!: ?EdgeWidths)
 ## class BindOptions
 
 ```cangjie
-public open class BindOptions {
-    public init(backgroundColor!: ?ResourceColor = None, onAppear!: ?() -> Unit = None, onDisappear!: ?() -> Unit = None, onWillAppear!: ?() -> Unit = None, onWillDisappear!: ?() -> Unit = None)
-}
+public open class BindOptions
 ```
 
 **功能：** 配置半模态页面的可选属性
@@ -6177,18 +5798,7 @@ public init(backgroundColor!: ?ResourceColor = None, onAppear!: ?() -> Unit = No
 ## class ContentCoverOptions
 
 ```cangjie
-public class ContentCoverOptions <: BindOptions {
-    public init(
-        modalTransition!: ?ModalTransition = Option.None,
-        onWillDismiss!: ?(DismissContentCoverAction) -> Unit = Option.None,
-        transition!: ?TransitionEffect = Option.None,
-        backgroundColor!: ?ResourceColor = Option.None,
-        onAppear!: ?() -> Unit = Option.None,
-        onDisappear!: ?() -> Unit = Option.None,
-        onWillAppear!: ?() -> Unit = Option.None,
-        onWillDisappear!: ?() -> Unit = Option.None
-    )
-}
+public class ContentCoverOptions <: BindOptions
 ```
 
 **功能：** 全屏模态页面转场
@@ -6238,7 +5848,7 @@ public init(
 ## class SheetDismiss
 
 ```cangjie
-public class SheetDismiss {}
+public class SheetDismiss
 ```
 
 **功能：** 控制半模态的关闭类型。
@@ -6262,7 +5872,7 @@ public func dismiss(): Unit
 ## class SpringBackAction
 
 ```cangjie
-public class SpringBackAction {}
+public class SpringBackAction
 ```
 
 **功能：** 控制半模态关闭前的回弹类型。
@@ -6286,13 +5896,7 @@ public func springBack(): Unit
 ## class Rectangle
 
 ```cangjie
-public class Rectangle {
-    public var x: ?Length
-    public var y: ?Length
-    public var width: ?Length
-    public var height: ?Length
-    public init(x!: ?Length = None, y!: ?Length = None, width!: ?Length = None, height!: ?Length = None)
-}
+public class Rectangle
 ```
 
 **功能：** 定义区域位置类型。
@@ -6389,9 +5993,7 @@ public init(x!: ?Length = None, y!: ?Length = None, width!: ?Length = None, heig
 ## class DismissPopupAction
 
 ```cangjie
-public class DismissPopupAction {
-    public let reason: DismissReason
-}
+public class DismissPopupAction
 ```
 
 **功能：** 设置popup交互式关闭拦截开关及拦截回调函数。
@@ -6431,38 +6033,7 @@ public func dismiss(): Unit
 ## class ContextMenuOptions
 
 ```cangjie
-public class ContextMenuOptions {
-    public var offset: ?Position
-    public var placement: Option<Placement>
-    public var enableArrow: ?Bool
-    public var arrowOffset: ?Length
-    public var preview: ?CustomBuilder
-    public var previewAnimationOptions: ?ContextMenuAnimationOptions
-    public var onAppear: ?() -> Unit
-    public var onDisappear: ?() -> Unit
-    public var aboutToAppear: ?() -> Unit
-    public var aboutToDisappear: ?() -> Unit
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var transition: ?TransitionEffect
-    public init(
-        offset!: ?Position = None,
-        placement!: Option<Placement> = Option.None,
-        enableArrow!: ?Bool = None,
-        arrowOffset!: ?Length = None,
-        preview!: Option<() -> Unit> = Option.None,
-        previewAnimationOptions!: ?ContextMenuAnimationOptions = None,
-        onAppear!: ?() -> Unit = None,
-        onDisappear!: ?() -> Unit = None,
-        aboutToAppear!: ?() -> Unit = None,
-        aboutToDisappear!: ?() -> Unit = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = Option.None,
-        transition!: ?TransitionEffect = None,
-        borderRadius!: ?BorderRadiuses = None,
-        layoutRegionMargin!: ?Margin = None
-    )
-}
+public class ContextMenuOptions
 ```
 
 **功能：** 配置弹出菜单的参数。
@@ -6730,9 +6301,7 @@ public init(
 ## class DismissContentCoverAction
 
 ```cangjie
-public class DismissContentCoverAction {
-    public let reason: DismissReason
-}
+public class DismissContentCoverAction
 ```
 
 **功能：** 用于处理全屏模态页面关闭逻辑的核心回调类，负责在用户触发关闭操作时，通过回调机制拦截关闭行为。
@@ -6772,12 +6341,7 @@ public func dismiss(): Unit
 ## class ContextMenuAnimationOptions
 
 ```cangjie
-public class ContextMenuAnimationOptions {
-    public var scale: ?VArray<Float64, $2>
-    public var transition: ?TransitionEffect
-    public var hoverScale: ?VArray<Float64, $2>
-    public init(scale!: ?VArray<Float64, $2> = None, transition!: ?TransitionEffect = None, hoverScale!: ?VArray<Float64, $2> = None)
-}
+public class ContextMenuAnimationOptions
 ```
 
 **功能：** 控制长按预览显示动画开始倍率和结束倍率（相对预览原图比例）参数。
@@ -6857,9 +6421,7 @@ public init(scale!: ?VArray<Float64, $2> = None, transition!: ?TransitionEffect 
 ## class DismissSheetAction
 
 ```cangjie
-public class DismissSheetAction {
-    public var reason: DismissReason
-}
+public class DismissSheetAction
 ```
 
 **功能：** 半模态页面关闭回调函数类型。
@@ -6899,14 +6461,7 @@ public func dismiss(): Unit
 ## enum LengthUnit
 
 ```cangjie
-public enum LengthUnit <: Equatable<LengthUnit> {
-    | Px
-    | Vp
-    | Fp
-    | Percent
-    | Lpx
-    | ...
-}
+public enum LengthUnit <: Equatable<LengthUnit>
 ```
 
 **功能：** 长度单位。
@@ -7070,12 +6625,7 @@ public static func parse(value: Int32): LengthUnit
 ## enum ModalTransition
 
 ```cangjie
-public enum ModalTransition <: Equatable<ModalTransition> {
-    | Default
-    | None
-    | Alpha
-    | ...
-}
+public enum ModalTransition <: Equatable<ModalTransition>
 ```
 
 **功能：** 全屏模态切换动画。
@@ -7175,12 +6725,7 @@ public operator func !=(other: ModalTransition): Bool
 ## enum SheetSize
 
 ```cangjie
-public enum SheetSize <: Equatable<SheetSize> {
-    | Medium
-    | Large
-    | FitContent
-    | ...
-}
+public enum SheetSize <: Equatable<SheetSize>
 ```
 
 **功能：** 设置半模态页面的切换高度档位。
@@ -7280,12 +6825,7 @@ public operator func !=(other: SheetSize): Bool
 ## enum SheetType
 
 ```cangjie
-public enum SheetType <: Equatable<SheetType> {
-    | Bottom
-    | Center
-    | Popup
-    | ...
-}
+public enum SheetType <: Equatable<SheetType>
 ```
 
 **功能：** 设置半模态弹窗的样式。
@@ -7385,11 +6925,7 @@ public operator func !=(other: SheetType): Bool
 ## enum SheetMode
 
 ```cangjie
-public enum SheetMode <: Equatable<SheetMode> {
-    | Overlay
-    | Embedded
-    | ...
-}
+public enum SheetMode <: Equatable<SheetMode>
 ```
 
 **功能：** 设置半模态页面的显示层级。
@@ -7477,11 +7013,7 @@ public operator func !=(other: SheetMode): Bool
 ## enum ScrollSizeMode
 
 ```cangjie
-public enum ScrollSizeMode <: Equatable<ScrollSizeMode> {
-    | FollowDetent
-    | Continuous
-    | ...
-}
+public enum ScrollSizeMode <: Equatable<ScrollSizeMode>
 ```
 
 **功能：** 设置半模态面板滑动时，内容区域刷新时机。
@@ -7569,11 +7101,7 @@ public operator func !=(other: ScrollSizeMode): Bool
 ## enum KeySource
 
 ```cangjie
-public enum KeySource <: Equatable<KeySource> {
-    | Unknown
-    | Keyboard
-    | ...
-}
+public enum KeySource <: Equatable<KeySource>
 ```
 
 **功能：** 按键来源。
@@ -7661,12 +7189,7 @@ public operator func !=(other: KeySource): Bool
 ## enum KeyType
 
 ```cangjie
-public enum KeyType <: Equatable<KeyType> {
-    | Unknown
-    | Down
-    | Up
-    | ...
-}
+public enum KeyType <: Equatable<KeyType>
 ```
 
 **功能：** 按键的类型。
@@ -7766,12 +7289,7 @@ public operator func !=(other: KeyType): Bool
 ## enum ModifierKey
 
 ```cangjie
-public enum ModifierKey <: Equatable<ModifierKey> {
-    | Ctrl
-    | Shift
-    | Alt
-    | ...
-}
+public enum ModifierKey <: Equatable<ModifierKey>
 ```
 
 **功能：** 输入法修饰键类型。
@@ -7871,23 +7389,7 @@ public operator func !=(other: ModifierKey): Bool
 ## enum FunctionKey
 
 ```cangjie
-public enum FunctionKey <: Equatable<FunctionKey> {
-    | Esc
-    | F1
-    | F2
-    | F3
-    | F4
-    | F5
-    | F6
-    | F7
-    | F8
-    | F9
-    | F10
-    | F11
-    | F12
-    | Tab
-    | ...
-}
+public enum FunctionKey <: Equatable<FunctionKey>
 ```
 
 **功能：** 键盘功能键。
@@ -8119,11 +7621,7 @@ public operator func !=(other: FunctionKey): Bool
 ## enum DataPanelType
 
 ```cangjie
-public enum DataPanelType <: Equatable<DataPanelType> {
-    | Circle
-    | Line
-    | ...
-}
+public enum DataPanelType <: Equatable<DataPanelType>
 ```
 
 **功能：** 数据面板类型。
@@ -8211,13 +7709,7 @@ public operator func !=(other: DataPanelType): Bool
 ## enum ItemState
 
 ```cangjie
-public enum ItemState <: Equatable<ItemState> {
-    | Normal
-    | Disabled
-    | Waiting
-    | Skip
-    | ...
-}
+public enum ItemState <: Equatable<ItemState>
 ```
 
 **功能：** 项目状态。
@@ -8329,14 +7821,7 @@ public operator func !=(other: ItemState): Bool
 ## enum RefreshStatus
 
 ```cangjie
-public enum RefreshStatus <: Equatable<RefreshStatus> {
-    | Inactive
-    | Drag
-    | OverDrag
-    | Refresh
-    | Done
-    | ...
-}
+public enum RefreshStatus <: Equatable<RefreshStatus>
 ```
 
 **功能：** 下拉状态。
@@ -8460,13 +7945,7 @@ public operator func !=(other: RefreshStatus): Bool
 ## enum SeekMode
 
 ```cangjie
-public enum SeekMode <: Equatable<SeekMode> {
-    | PreviousKeyframe
-    | NextKeyframe
-    | ClosestKeyframe
-    | Accurate
-    | ...
-}
+public enum SeekMode <: Equatable<SeekMode>
 ```
 
 **功能：** 跳转模式。
@@ -8578,14 +8057,7 @@ public operator func !=(other: SeekMode): Bool
 ## enum PlaybackSpeed
 
 ```cangjie
-public enum PlaybackSpeed <: Equatable<PlaybackSpeed> {
-    | SpeedForward075X
-    | SpeedForward100X
-    | SpeedForward125X
-    | SpeedForward175X
-    | SpeedForward200X
-    | ...
-}
+public enum PlaybackSpeed <: Equatable<PlaybackSpeed>
 ```
 
 **功能：** 定义播放速度。
@@ -8709,12 +8181,7 @@ public operator func !=(other: PlaybackSpeed): Bool
 ## enum SelectStatus
 
 ```cangjie
-public enum SelectStatus <: Equatable<SelectStatus> {
-    | All
-    | Part
-    | None
-    | ...
-}
+public enum SelectStatus <: Equatable<SelectStatus>
 ```
 
 **功能：** 多选框选择状态类型。
@@ -8814,13 +8281,7 @@ public operator func !=(other: SelectStatus): Bool
 ## enum AnimationStatus
 
 ```cangjie
-public enum AnimationStatus <: Equatable<AnimationStatus> {
-    | Initial
-    | Running
-    | Paused
-    | Stopped
-    | ...
-}
+public enum AnimationStatus <: Equatable<AnimationStatus>
 ```
 
 **功能：** 动画播放状态。
@@ -8932,13 +8393,7 @@ public operator func !=(other: AnimationStatus): Bool
 ## enum FillMode
 
 ```cangjie
-public enum FillMode <: Equatable<FillMode> {
-    | None
-    | Forwards
-    | Backwards
-    | Both
-    | ...
-}
+public enum FillMode <: Equatable<FillMode>
 ```
 
 **功能：** 当前播放方向下，动画开始前和结束后的状态。
@@ -9050,11 +8505,7 @@ public operator func !=(other: FillMode): Bool
 ## enum SwipeEdgeEffect
 
 ```cangjie
-public enum SwipeEdgeEffect <: Equatable<SwipeEdgeEffect> {
-    | Spring
-    | None
-    | ...
-}
+public enum SwipeEdgeEffect <: Equatable<SwipeEdgeEffect>
 ```
 
 **功能：** 滑动效果。
@@ -9142,11 +8593,7 @@ public operator func !=(other: SwipeEdgeEffect): Bool
 ## enum SharedTransitionEffectType
 
 ```cangjie
-public enum SharedTransitionEffectType <: Equatable<SharedTransitionEffectType> {
-    | Static
-    | Exchange
-    | ...
-}
+public enum SharedTransitionEffectType <: Equatable<SharedTransitionEffectType>
 ```
 
 **功能：** 共享元素转场动效类型。
@@ -9234,12 +8681,7 @@ public operator func !=(other: SharedTransitionEffectType): Bool
 ## enum ScrollState
 
 ```cangjie
-public enum ScrollState <: Equatable<ScrollState> {
-    | Idle
-    | Scroll
-    | Fling
-    | ...
-}
+public enum ScrollState <: Equatable<ScrollState>
 ```
 
 **功能：** 设置当前滑动状态
@@ -9339,12 +8781,7 @@ public operator func !=(other: ScrollState): Bool
 ## enum ImageSmoothingQuality
 
 ```cangjie
-public enum ImageSmoothingQuality <: Equatable<ImageSmoothingQuality> {
-    | Low
-    | Medium
-    | High
-    | ...
-}
+public enum ImageSmoothingQuality <: Equatable<ImageSmoothingQuality>
 ```
 
 **功能：** 设置图像平滑度。
@@ -9444,11 +8881,7 @@ public operator func !=(other: ImageSmoothingQuality): Bool
 ## enum GestureMask
 
 ```cangjie
-public enum GestureMask <: Equatable<GestureMask> {
-    | Normal
-    | IgnoreInternal
-    | ...
-}
+public enum GestureMask <: Equatable<GestureMask>
 ```
 
 **功能：** 手势掩码。
@@ -9536,12 +8969,7 @@ public operator func !=(other: GestureMask): Bool
 ## enum SwipeDirection
 
 ```cangjie
-public enum SwipeDirection <: Equatable<SwipeDirection> {
-    | Horizontal
-    | Vertical
-    | All
-    | ...
-}
+public enum SwipeDirection <: Equatable<SwipeDirection>
 ```
 
 **功能：** 触发滑动手势的滑动方向。
@@ -9641,18 +9069,7 @@ public operator func !=(other: SwipeDirection): Bool
 ## enum PanDirection
 
 ```cangjie
-public enum PanDirection <: Equatable<PanDirection> {
-    | None
-    | Left
-    | Right
-    | Horizontal
-    | Up
-    | Down
-    | Vertical
-    | All
-    | Computed(UInt32)
-    | ...
-}
+public enum PanDirection <: Equatable<PanDirection>
 ```
 
 **功能：** 拖动手势方向。
@@ -9872,12 +9289,7 @@ public operator func &(right: PanDirection): PanDirection
 ## enum GestureMode
 
 ```cangjie
-public enum GestureMode <: Equatable<GestureMode> {
-    | Sequence
-    | Parallel
-    | Exclusive
-    | ...
-}
+public enum GestureMode <: Equatable<GestureMode>
 ```
 
 **功能：** 组合手势的识别模式。
@@ -9977,12 +9389,7 @@ public operator func !=(other: GestureMode): Bool
 ## enum InteractionHand
 
 ```cangjie
-public enum InteractionHand <: Equatable<InteractionHand> {
-    | None
-    | Left
-    | Right
-    | ...
-}
+public enum InteractionHand <: Equatable<InteractionHand>
 ```
 
 **功能：** 输入事件的触发手别。
@@ -10082,11 +9489,7 @@ public operator func !=(other: InteractionHand): Bool
 ## enum Axis
 
 ```cangjie
-public enum Axis <: Equatable<Axis> {
-    | Vertical
-    | Horizontal
-    | ...
-}
+public enum Axis <: Equatable<Axis>
 ```
 
 **功能：** 轴方向。
@@ -10174,11 +9577,7 @@ public operator func !=(other: Axis): Bool
 ## enum ResponseType
 
 ```cangjie
-public enum ResponseType <: Equatable<ResponseType> {
-    | RightClick
-    | LongPress
-    | ...
-}
+public enum ResponseType <: Equatable<ResponseType>
 ```
 
 **功能：** 响应类型。
@@ -10266,12 +9665,7 @@ public operator func !=(other: ResponseType): Bool
 ## enum CopyOptions
 
 ```cangjie
-public enum CopyOptions <: Equatable<CopyOptions> {
-    | None
-    | InApp
-    | LocalDevice
-    | ...
-}
+public enum CopyOptions <: Equatable<CopyOptions>
 ```
 
 **功能：** 输入的文本复制模式。
@@ -10371,14 +9765,7 @@ public operator func !=(other: CopyOptions): Bool
 ## enum TouchType
 
 ```cangjie
-public enum TouchType <: Equatable<TouchType> {
-    | Down
-    | Up
-    | Move
-    | Cancel
-    | Unknown
-    | ...
-}
+public enum TouchType <: Equatable<TouchType>
 ```
 
 **功能：** 触摸触发方式。
@@ -10502,12 +9889,7 @@ public operator func !=(other: TouchType): Bool
 ## enum SideBarContainerType
 
 ```cangjie
-public enum SideBarContainerType <: Equatable<SideBarContainerType> {
-    | Embed
-    | Overlay
-    | Auto
-    | ...
-}
+public enum SideBarContainerType <: Equatable<SideBarContainerType>
 ```
 
 **功能：** 容器内侧边栏样式枚举。
@@ -10607,11 +9989,7 @@ public operator func !=(other: SideBarContainerType): Bool
 ## enum SideBarPosition
 
 ```cangjie
-public enum SideBarPosition <: Equatable<SideBarPosition> {
-    | Start
-    | End
-    | ...
-}
+public enum SideBarPosition <: Equatable<SideBarPosition>
 ```
 
 **功能：** 设置侧边栏显示位置。
@@ -10699,12 +10077,7 @@ public operator func !=(other: SideBarPosition): Bool
 ## enum SourceType
 
 ```cangjie
-public enum SourceType <: Equatable<SourceType> {
-    | Unknown
-    | Mouse
-    | TouchScreen
-    | ...
-}
+public enum SourceType <: Equatable<SourceType>
 ```
 
 **功能：** 事件输入设备。
@@ -10804,15 +10177,7 @@ public operator func !=(other: SourceType): Bool
 ## enum MouseButton
 
 ```cangjie
-public enum MouseButton <: Equatable<MouseButton> {
-    | None
-    | Left
-    | Right
-    | Middle
-    | Back
-    | Forward
-    | ...
-}
+public enum MouseButton <: Equatable<MouseButton>
 ```
 
 **功能：** 鼠标按键。
@@ -10948,14 +10313,7 @@ public operator func !=(other: MouseButton): Bool
 ## enum MouseAction
 
 ```cangjie
-public enum MouseAction <: Equatable<MouseAction> {
-    | None
-    | Press
-    | Release
-    | Move
-    | Hover
-    | ...
-}
+public enum MouseAction <: Equatable<MouseAction>
 ```
 
 **功能：** 鼠标动作。
@@ -11079,11 +10437,7 @@ public operator func !=(other: MouseAction): Bool
 ## enum SliderStyle
 
 ```cangjie
-public enum SliderStyle <: Equatable<SliderStyle> {
-    | OutSet
-    | InSet
-    | ...
-}
+public enum SliderStyle <: Equatable<SliderStyle>
 ```
 
 **功能：** Slider的滑块与滑轨显示样式。
@@ -11171,13 +10525,7 @@ public operator func !=(other: SliderStyle): Bool
 ## enum ImageInterpolation
 
 ```cangjie
-public enum ImageInterpolation <: Equatable<ImageInterpolation> {
-    | None
-    | High
-    | Medium
-    | Low
-    | ...
-}
+public enum ImageInterpolation <: Equatable<ImageInterpolation>
 ```
 
 **功能：** 图像插值方式。
@@ -11289,12 +10637,7 @@ public operator func !=(other: ImageInterpolation): Bool
 ## enum BarState
 
 ```cangjie
-public enum BarState <: Equatable<BarState> {
-    | Off
-    | Auto
-    | On
-    | ...
-}
+public enum BarState <: Equatable<BarState>
 ```
 
 **功能：** 滚动条的显示模式。
@@ -11394,12 +10737,7 @@ public operator func !=(other: BarState): Bool
 ## enum Visibility
 
 ```cangjie
-public enum Visibility <: Equatable<Visibility> {
-    | Visible
-    | Hidden
-    | None
-    | ...
-}
+public enum Visibility <: Equatable<Visibility>
 ```
 
 **功能：** 当前组件显示或隐藏。
@@ -11499,15 +10837,7 @@ public operator func !=(other: Visibility): Bool
 ## enum HitTestMode
 
 ```cangjie
-public enum HitTestMode <: Equatable<HitTestMode> {
-    | Default
-    | Block
-    | Transparent
-    | None
-    | BlockHierarchy
-    | BlockDescendants
-    | ...
-}
+public enum HitTestMode <: Equatable<HitTestMode>
 ```
 
 **功能：** 设置组件的触摸命中测试模式，控制触摸事件的命中与阻断策略。
@@ -11643,13 +10973,7 @@ public operator func !=(other: HitTestMode): Bool
 ## enum HoverEffect
 
 ```cangjie
-public enum HoverEffect <: Equatable<HoverEffect> {
-    | Auto
-    | Scale
-    | Highlight
-    | None
-    | ...
-}
+public enum HoverEffect <: Equatable<HoverEffect>
 ```
 
 **功能：** 设置组件的鼠标悬浮态显示效果。
@@ -11761,12 +11085,7 @@ public operator func !=(other: HoverEffect): Bool
 ## enum LineCapStyle
 
 ```cangjie
-public enum LineCapStyle <: Equatable<LineCapStyle> {
-    | Butt
-    | Round
-    | Square
-    | ...
-}
+public enum LineCapStyle <: Equatable<LineCapStyle>
 ```
 
 **功能：** 线条样式。
@@ -11866,14 +11185,7 @@ public operator func !=(other: LineCapStyle): Bool
 ## enum ProgressType
 
 ```cangjie
-public enum ProgressType <: Equatable<ProgressType> {
-    | Linear
-    | Ring
-    | Eclipse
-    | ScaleRing
-    | Capsule
-    | ...
-}
+public enum ProgressType <: Equatable<ProgressType>
 ```
 
 **功能：** Progress组件的样式类型。
@@ -11997,11 +11309,7 @@ public operator func !=(other: ProgressType): Bool
 ## enum ImageRenderMode
 
 ```cangjie
-public enum ImageRenderMode <: Equatable<ImageRenderMode> {
-    | Original
-    | Template
-    | ...
-}
+public enum ImageRenderMode <: Equatable<ImageRenderMode>
 ```
 
 **功能：** 图像渲染模式。
@@ -12089,12 +11397,7 @@ public operator func !=(other: ImageRenderMode): Bool
 ## enum NavigationType
 
 ```cangjie
-public enum NavigationType <: Equatable<NavigationType> {
-    | Push
-    | Replace
-    | Back
-    | ...
-}
+public enum NavigationType <: Equatable<NavigationType>
 ```
 
 **功能：** 页面路由方式。
@@ -12194,10 +11497,7 @@ public operator func !=(other: NavigationType): Bool
 ## enum SwiperDisplayMode
 
 ```cangjie
-public enum SwiperDisplayMode <: Equatable<SwiperDisplayMode> {
-    | Stretch
-    | ...
-}
+public enum SwiperDisplayMode <: Equatable<SwiperDisplayMode>
 ```
 
 **功能：** Swiper在主轴上的尺寸大小模式枚举。
@@ -12273,22 +11573,7 @@ public operator func !=(other: SwiperDisplayMode): Bool
 ## enum Curve
 
 ```cangjie
-public enum Curve <: Equatable<Curve> {
-    | Linear
-    | Ease
-    | EaseIn
-    | EaseOut
-    | EaseInOut
-    | FastOutSlowIn
-    | LinearOutSlowIn
-    | FastOutLinearIn
-    | ExtremeDeceleration
-    | Sharp
-    | Rhythm
-    | Smooth
-    | Friction
-    | ...
-}
+public enum Curve <: Equatable<Curve>
 ```
 
 **功能：** 动画曲线。
@@ -12508,12 +11793,7 @@ public operator func !=(other: Curve): Bool
 ## enum EdgeEffect
 
 ```cangjie
-public enum EdgeEffect <: Equatable<EdgeEffect> {
-    | Spring
-    | Fade
-    | None
-    | ...
-}
+public enum EdgeEffect <: Equatable<EdgeEffect>
 ```
 
 **功能：** 边缘滑动效果。
@@ -12613,13 +11893,7 @@ public operator func !=(other: EdgeEffect): Bool
 ## enum Edge
 
 ```cangjie
-public enum Edge <: Equatable<Edge> {
-    | Top
-    | Start
-    | Bottom
-    | End
-    | ...
-}
+public enum Edge <: Equatable<Edge>
 ```
 
 **功能：** 滚动到容器边缘。
@@ -12731,21 +12005,7 @@ public operator func !=(other: Edge): Bool
 ## enum Placement
 
 ```cangjie
-public enum Placement <: Equatable<Placement> {
-    | Left
-    | Right
-    | Top
-    | Bottom
-    | TopLeft
-    | TopRight
-    | BottomLeft
-    | BottomRight
-    | LeftTop
-    | LeftBottom
-    | RightTop
-    | RightBottom
-    | ...
-}
+public enum Placement <: Equatable<Placement>
 ```
 
 **功能：** 气泡提示位置设置。
@@ -12953,12 +12213,7 @@ public operator func !=(other: Placement): Bool
 ## enum LineJoinStyle
 
 ```cangjie
-public enum LineJoinStyle <: Equatable<LineJoinStyle> {
-    | Miter
-    | Round
-    | Bevel
-    | ...
-}
+public enum LineJoinStyle <: Equatable<LineJoinStyle>
 ```
 
 **功能：** 路径段连接方式。
@@ -13058,11 +12313,7 @@ public operator func !=(other: LineJoinStyle): Bool
 ## enum BarPosition
 
 ```cangjie
-public enum BarPosition <: Equatable<BarPosition> {
-    | Start
-    | End
-    | ...
-}
+public enum BarPosition <: Equatable<BarPosition>
 ```
 
 **功能：** 设置TabBar的布局位置。
@@ -13150,11 +12401,7 @@ public operator func !=(other: BarPosition): Bool
 ## enum BarMode
 
 ```cangjie
-public enum BarMode <: Equatable<BarMode> {
-    | Fixed
-    | Scrollable
-    | ...
-}
+public enum BarMode <: Equatable<BarMode>
 ```
 
 **功能：** TabBar布局模式枚举。
@@ -13242,11 +12489,7 @@ public operator func !=(other: BarMode): Bool
 ## enum ShadowType
 
 ```cangjie
-public enum ShadowType <: Equatable<ShadowType> {
-    | Color
-    | Blur
-    | ...
-}
+public enum ShadowType <: Equatable<ShadowType>
 ```
 
 **功能：** 阴影类型。
@@ -13334,13 +12577,7 @@ public operator func !=(other: ShadowType): Bool
 ## enum TextDecorationType
 
 ```cangjie
-public enum TextDecorationType <: Equatable<TextDecorationType> {
-    | None
-    | Underline
-    | Overline
-    | LineThrough
-    | ...
-}
+public enum TextDecorationType <: Equatable<TextDecorationType>
 ```
 
 **功能：** 装饰线类型枚举。
@@ -13452,12 +12689,7 @@ public operator func !=(other: TextDecorationType): Bool
 ## enum TextAlign
 
 ```cangjie
-public enum TextAlign <: Equatable<TextAlign> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum TextAlign <: Equatable<TextAlign>
 ```
 
 **功能：** 文本对齐方式。
@@ -13557,12 +12789,7 @@ public operator func !=(other: TextAlign): Bool
 ## enum TextOverflow
 
 ```cangjie
-public enum TextOverflow <: Equatable<TextOverflow> {
-    | Clip
-    | Ellipsis
-    | None
-    | ...
-}
+public enum TextOverflow <: Equatable<TextOverflow>
 ```
 
 **功能：** 文本超长时的显示方式。
@@ -13662,12 +12889,7 @@ public operator func !=(other: TextOverflow): Bool
 ## enum WordBreak
 
 ```cangjie
-public enum WordBreak <: Equatable<WordBreak> {
-    | Normal
-    | BreakAll
-    | BreakWord
-    | ...
-}
+public enum WordBreak <: Equatable<WordBreak>
 ```
 
 **功能：** 设置文本断行规则。
@@ -13767,13 +12989,7 @@ public operator func !=(other: WordBreak): Bool
 ## enum ImageRepeat
 
 ```cangjie
-public enum ImageRepeat <: Equatable<ImageRepeat> {
-    | NoRepeat
-    | X
-    | Y
-    | XY
-    | ...
-}
+public enum ImageRepeat <: Equatable<ImageRepeat>
 ```
 
 **功能：** 图片重复方式。
@@ -13885,12 +13101,7 @@ public operator func !=(other: ImageRepeat): Bool
 ## enum ImageSize
 
 ```cangjie
-public enum ImageSize <: Equatable<ImageSize> {
-    | Contain
-    | Cover
-    | Auto
-    | ...
-}
+public enum ImageSize <: Equatable<ImageSize>
 ```
 
 **功能：** 图片尺寸显示设置。
@@ -13990,15 +13201,7 @@ public operator func !=(other: ImageSize): Bool
 ## enum ShadowStyle
 
 ```cangjie
-public enum ShadowStyle <: Equatable<ShadowStyle> {
-    | OuterDefaultXS
-    | OuterDefaultSM
-    | OuterDefaultMD
-    | OuterDefaultLG
-    | OuterFloatingSM
-    | OuterFloatingMD
-    | ...
-}
+public enum ShadowStyle <: Equatable<ShadowStyle>
 ```
 
 **功能：** 阴影样式。
@@ -14134,12 +13337,7 @@ public operator func !=(other: ShadowStyle): Bool
 ## enum TextCase
 
 ```cangjie
-public enum TextCase <: Equatable<TextCase> {
-    | Normal
-    | LowerCase
-    | UpperCase
-    | ...
-}
+public enum TextCase <: Equatable<TextCase>
 ```
 
 **功能：** 文本大小写格式。
@@ -14239,12 +13437,7 @@ public operator func !=(other: TextCase): Bool
 ## enum BorderStyle
 
 ```cangjie
-public enum BorderStyle <: Equatable<BorderStyle> {
-    | Solid
-    | Dashed
-    | Dotted
-    | ...
-}
+public enum BorderStyle <: Equatable<BorderStyle>
 ```
 
 **功能：** 边框样式，用于描述组件边框四条边的样式。
@@ -14344,15 +13537,7 @@ public operator func !=(other: BorderStyle): Bool
 ## enum ImageFit
 
 ```cangjie
-public enum ImageFit <: Equatable<ImageFit> {
-    | Fill
-    | Contain
-    | Cover
-    | Auto
-    | None
-    | ScaleDown
-    | ...
-}
+public enum ImageFit <: Equatable<ImageFit>
 ```
 
 **功能：** 图片的显示适配方式。
@@ -14488,12 +13673,7 @@ public operator func !=(other: ImageFit): Bool
 ## enum Direction
 
 ```cangjie
-public enum Direction <: Equatable<Direction> {
-    | Ltr
-    | Rtl
-    | Auto
-    | ...
-}
+public enum Direction <: Equatable<Direction>
 ```
 
 **功能：** 元素布局方向。
@@ -14593,12 +13773,7 @@ public operator func !=(other: Direction): Bool
 ## enum ScrollDirection
 
 ```cangjie
-public enum ScrollDirection <: Equatable<ScrollDirection> {
-    | Vertical
-    | Horizontal
-    | None
-    | ...
-}
+public enum ScrollDirection <: Equatable<ScrollDirection>
 ```
 
 **功能：** 滚动方向枚举。
@@ -14698,11 +13873,7 @@ public operator func !=(other: ScrollDirection): Bool
 ## enum ScrollBarDirection
 
 ```cangjie
-public enum ScrollBarDirection <: Equatable<ScrollBarDirection> {
-    | Vertical
-    | Horizontal
-    | ...
-}
+public enum ScrollBarDirection <: Equatable<ScrollBarDirection>
 ```
 
 **功能：** 设置滚动条的方向。
@@ -14790,13 +13961,7 @@ public operator func !=(other: ScrollBarDirection): Bool
 ## enum SliderChangeMode
 
 ```cangjie
-public enum SliderChangeMode <: Equatable<SliderChangeMode> {
-    | Begin
-    | Moving
-    | End
-    | Click
-    | ...
-}
+public enum SliderChangeMode <: Equatable<SliderChangeMode>
 ```
 
 **功能：** Slider拖动或点击时触发事件的状态值。
@@ -14908,11 +14073,7 @@ public operator func !=(other: SliderChangeMode): Bool
 ## enum IndexerAlign
 
 ```cangjie
-public enum IndexerAlign <: Equatable<IndexerAlign> {
-    | Left
-    | Right
-    | ...
-}
+public enum IndexerAlign <: Equatable<IndexerAlign>
 ```
 
 **功能：** 索引器对齐方式。
@@ -15000,14 +14161,7 @@ public operator func !=(other: IndexerAlign): Bool
 ## enum InputType
 
 ```cangjie
-public enum InputType <: Equatable<InputType> {
-    | Normal
-    | Number
-    | Email
-    | Password
-    | PhoneNumber
-    | ...
-}
+public enum InputType <: Equatable<InputType>
 ```
 
 **功能：** 表示输入框的类型。
@@ -15131,16 +14285,7 @@ public operator func !=(other: InputType): Bool
 ## enum EnterKeyType
 
 ```cangjie
-public enum EnterKeyType <: Equatable<EnterKeyType> {
-    | Go
-    | Search
-    | Send
-    | Next
-    | Done
-    | Previous
-    | NewLine
-    | ...
-}
+public enum EnterKeyType <: Equatable<EnterKeyType>
 ```
 
 **功能：** 表示键盘操作按钮的类型。
@@ -15288,13 +14433,7 @@ public operator func !=(other: EnterKeyType): Bool
 ## enum FlexDirection
 
 ```cangjie
-public enum FlexDirection <: Equatable<FlexDirection> {
-    | Row
-    | Column
-    | RowReverse
-    | ColumnReverse
-    | ...
-}
+public enum FlexDirection <: Equatable<FlexDirection>
 ```
 
 **功能：** Flex布局容器方向。
@@ -15406,12 +14545,7 @@ public operator func !=(other: FlexDirection): Bool
 ## enum FlexWrap
 
 ```cangjie
-public enum FlexWrap <: Equatable<FlexWrap> {
-    | NoWrap
-    | Wrap
-    | WrapReverse
-    | ...
-}
+public enum FlexWrap <: Equatable<FlexWrap>
 ```
 
 **功能：** FlexWrap枚举描述。
@@ -15511,15 +14645,7 @@ public operator func !=(other: FlexWrap): Bool
 ## enum FlexAlign
 
 ```cangjie
-public enum FlexAlign <: Equatable<FlexAlign> {
-    | Start
-    | Center
-    | End
-    | SpaceBetween
-    | SpaceAround
-    | SpaceEvenly
-    | ...
-}
+public enum FlexAlign <: Equatable<FlexAlign>
 ```
 
 **功能：** Flex容器对齐方式。
@@ -15655,15 +14781,7 @@ public operator func !=(other: FlexAlign): Bool
 ## enum ItemAlign
 
 ```cangjie
-public enum ItemAlign <: Equatable<ItemAlign> {
-    | Auto
-    | Start
-    | Center
-    | End
-    | Stretch
-    | Baseline
-    | ...
-}
+public enum ItemAlign <: Equatable<ItemAlign>
 ```
 
 **功能：** 元素对齐方式。
@@ -15799,12 +14917,7 @@ public operator func !=(other: ItemAlign): Bool
 ## enum ToggleType
 
 ```cangjie
-public enum ToggleType <: Equatable<ToggleType> {
-    | Checkbox
-    | Switch
-    | Button
-    | ...
-}
+public enum ToggleType <: Equatable<ToggleType>
 ```
 
 **功能：** 开关组件类型。
@@ -15910,11 +15023,7 @@ public operator func !=(other: ToggleType): Bool
 ## enum FontStyle
 
 ```cangjie
-public enum FontStyle <: Equatable<FontStyle> {
-    | Normal
-    | Italic
-    | ...
-}
+public enum FontStyle <: Equatable<FontStyle>
 ```
 
 **功能：** 字体样式。
@@ -16002,18 +15111,7 @@ public operator func !=(other: FontStyle): Bool
 ## enum Alignment
 
 ```cangjie
-public enum Alignment <: Equatable<Alignment> {
-    | TopStart
-    | Top
-    | TopEnd
-    | Start
-    | Center
-    | End
-    | BottomStart
-    | Bottom
-    | BottomEnd
-    | ...
-}
+public enum Alignment <: Equatable<Alignment>
 ```
 
 **功能：** 对齐方式。
@@ -16185,12 +15283,7 @@ public operator func !=(other: Alignment): Bool
 ## enum HorizontalAlign
 
 ```cangjie
-public enum HorizontalAlign <: Equatable<HorizontalAlign> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum HorizontalAlign <: Equatable<HorizontalAlign>
 ```
 
 **功能：** 水平方向对齐方式。
@@ -16290,12 +15383,7 @@ public operator func !=(other: HorizontalAlign): Bool
 ## enum VerticalAlign
 
 ```cangjie
-public enum VerticalAlign <: Equatable<VerticalAlign> {
-    | Top
-    | Center
-    | Bottom
-    | ...
-}
+public enum VerticalAlign <: Equatable<VerticalAlign>
 ```
 
 **功能：** 垂直方向上对齐方式。
@@ -16395,24 +15483,7 @@ public operator func !=(other: VerticalAlign): Bool
 ## enum FontWeight
 
 ```cangjie
-public enum FontWeight <: Equatable<FontWeight> {
-    | Normal
-    | Bold
-    | Bolder
-    | Lighter
-    | Medium
-    | Regular
-    | W100
-    | W200
-    | W300
-    | W400
-    | W500
-    | W600
-    | W700
-    | W800
-    | W900
-    | ...
-}
+public enum FontWeight <: Equatable<FontWeight>
 ```
 
 **功能：** 设置文本的字体粗细，设置过大可能会在不同字体下有截断。
@@ -16656,12 +15727,7 @@ public operator func !=(other: FontWeight): Bool
 ## enum ListItemAlign
 
 ```cangjie
-public enum ListItemAlign <: Equatable<ListItemAlign> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum ListItemAlign <: Equatable<ListItemAlign>
 ```
 
 **功能：** ListItem在List中，交叉轴方向的对齐方式。
@@ -16761,12 +15827,7 @@ public operator func !=(other: ListItemAlign): Bool
 ## enum StickyStyle
 
 ```cangjie
-public enum StickyStyle <: Equatable<StickyStyle> {
-    | None
-    | Header
-    | Footer
-    | ...
-}
+public enum StickyStyle <: Equatable<StickyStyle>
 ```
 
 **功能：** 设置ListItemGroup中header和footer是否要吸顶或吸底。
@@ -16866,12 +15927,7 @@ public operator func !=(other: StickyStyle): Bool
 ## enum RichEditorSpanType
 
 ```cangjie
-public enum RichEditorSpanType <: Equatable<RichEditorSpanType> {
-    | Text
-    | Image
-    | Mixed
-    | ...
-}
+public enum RichEditorSpanType <: Equatable<RichEditorSpanType>
 ```
 
 **功能：** 表示Span类型信息。
@@ -16971,13 +16027,7 @@ public operator func !=(other: RichEditorSpanType): Bool
 ## enum ImageSpanAlignment
 
 ```cangjie
-public enum ImageSpanAlignment <: Equatable<ImageSpanAlignment> {
-    | Top
-    | Center
-    | Bottom
-    | Baseline
-    | ...
-}
+public enum ImageSpanAlignment <: Equatable<ImageSpanAlignment>
 ```
 
 **功能：** 图片基于行高的对齐方式。
@@ -17089,11 +16139,7 @@ public operator func !=(other: ImageSpanAlignment): Bool
 ## enum RichEditorDeleteDirection
 
 ```cangjie
-public enum RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection> {
-    | Backward
-    | Forward
-    | ...
-}
+public enum RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection>
 ```
 
 **功能：** 表示删除操作的方向。
@@ -17181,12 +16227,7 @@ public operator func !=(other: RichEditorDeleteDirection): Bool
 ## enum MixedMode
 
 ```cangjie
-public enum MixedMode <: Equatable<MixedMode> {
-    | All
-    | Compatible
-    | None
-    | ...
-}
+public enum MixedMode <: Equatable<MixedMode>
 ```
 
 **功能：** 设置混合内容安全加载模式。
@@ -17286,13 +16327,7 @@ public operator func !=(other: MixedMode): Bool
 ## enum PlayMode
 
 ```cangjie
-public enum PlayMode <: Equatable<PlayMode> {
-    | Normal
-    | Reverse
-    | Alternate
-    | AlternateReverse
-    | ...
-}
+public enum PlayMode <: Equatable<PlayMode>
 ```
 
 **功能：** 动画播放方向设置。
@@ -17404,18 +16439,7 @@ public operator func !=(other: PlayMode): Bool
 ## enum GradientDirection
 
 ```cangjie
-public enum GradientDirection <: Equatable<GradientDirection> {
-    | Left
-    | Top
-    | Right
-    | Bottom
-    | LeftTop
-    | LeftBottom
-    | RightTop
-    | RightBottom
-    | None
-    | ...
-}
+public enum GradientDirection <: Equatable<GradientDirection>
 ```
 
 **功能：** 梯度方向。
@@ -17587,25 +16611,7 @@ public operator func !=(other: GradientDirection): Bool
 ## enum RenderFit
 
 ```cangjie
-public enum RenderFit <: Equatable<RenderFit> {
-    | Center
-    | Top
-    | Bottom
-    | Left
-    | Right
-    | TopLeft
-    | TopRight
-    | BottomLeft
-    | BottomRight
-    | ResizeFill
-    | ResizeContain
-    | ResizeContainTopLeft
-    | ResizeContainBottomRight
-    | ResizeCover
-    | ResizeCoverTopLeft
-    | ResizeCoverBottomRight
-    | ...
-}
+public enum RenderFit <: Equatable<RenderFit>
 ```
 
 **功能：** 组件内容填充样式。
@@ -17861,19 +16867,7 @@ public operator func !=(other: RenderFit): Bool
 ## enum DialogAlignment
 
 ```cangjie
-public enum DialogAlignment <: Equatable<DialogAlignment> {
-    | Top
-    | Center
-    | Bottom
-    | Default
-    | TopStart
-    | TopEnd
-    | CenterStart
-    | CenterEnd
-    | BottomStart
-    | BottomEnd
-    | ...
-}
+public enum DialogAlignment <: Equatable<DialogAlignment>
 ```
 
 **功能：** 弹窗在竖直方向上的对齐方式。
@@ -18057,13 +17051,7 @@ public operator func !=(other: DialogAlignment): Bool
 ## enum BarrierDirection
 
 ```cangjie
-public enum BarrierDirection <: Equatable<BarrierDirection> {
-    | Left
-    | Right
-    | Top
-    | Bottom
-    | ...
-}
+public enum BarrierDirection <: Equatable<BarrierDirection>
 ```
 
 **功能：** 定义屏障线的方向。
@@ -18175,12 +17163,7 @@ public operator func !=(other: BarrierDirection): Bool
 ## enum SafeAreaType
 
 ```cangjie
-public enum SafeAreaType <: Equatable<SafeAreaType> {
-    | System
-    | Cutout
-    | Keyboard
-    | ...
-}
+public enum SafeAreaType <: Equatable<SafeAreaType>
 ```
 
 **功能：** 扩展安全区域的枚举类型。
@@ -18280,13 +17263,7 @@ public operator func !=(other: SafeAreaType): Bool
 ## enum SafeAreaEdge
 
 ```cangjie
-public enum SafeAreaEdge <: Equatable<SafeAreaEdge> {
-    | Top
-    | Bottom
-    | Start
-    | End
-    | ...
-}
+public enum SafeAreaEdge <: Equatable<SafeAreaEdge>
 ```
 
 **功能：** 扩展安全区域的方向。
@@ -18398,10 +17375,7 @@ public operator func !=(other: SafeAreaEdge): Bool
 ## enum ColoringStrategy
 
 ```cangjie
-public enum ColoringStrategy <: Equatable<ColoringStrategy> {
-    | Invert
-    | ...
-}
+public enum ColoringStrategy <: Equatable<ColoringStrategy>
 ```
 
 **功能：** 智能取色枚举类型。
@@ -18477,13 +17451,7 @@ public operator func !=(other: ColoringStrategy): Bool
 ## enum NestedScrollMode
 
 ```cangjie
-public enum NestedScrollMode <: Equatable<NestedScrollMode> {
-    | SelfOnly
-    | SelfFirst
-    | ParentFirst
-    | Parallel
-    | ...
-}
+public enum NestedScrollMode <: Equatable<NestedScrollMode>
 ```
 
 **功能：** 可滚动组件往末尾端滚动时的嵌套滚动选项。
@@ -18595,12 +17563,7 @@ public operator func !=(other: NestedScrollMode): Bool
 ## enum ThemeColorMode
 
 ```cangjie
-public enum ThemeColorMode <: Equatable<ThemeColorMode> {
-    | System
-    | Light
-    | Dark
-    | ...
-}
+public enum ThemeColorMode <: Equatable<ThemeColorMode>
 ```
 
 **功能：** 主题颜色模式。
@@ -18700,11 +17663,7 @@ public operator func !=(other: ThemeColorMode): Bool
 ## enum AdaptiveColor
 
 ```cangjie
-public enum AdaptiveColor <: Equatable<AdaptiveColor> {
-    | Default
-    | Average
-    | ...
-}
+public enum AdaptiveColor <: Equatable<AdaptiveColor>
 ```
 
 **功能：** 取色模式。
@@ -18792,11 +17751,7 @@ public operator func !=(other: AdaptiveColor): Bool
 ## enum ControlSize
 
 ```cangjie
-public enum ControlSize <: Equatable<ControlSize> {
-    | Small
-    | Normal
-    | ...
-}
+public enum ControlSize <: Equatable<ControlSize>
 ```
 
 **功能：** 控制尺寸大小。
@@ -18884,11 +17839,7 @@ public operator func !=(other: ControlSize): Bool
 ## enum OptionWidthMode
 
 ```cangjie
-public enum OptionWidthMode <: Equatable<OptionWidthMode> {
-    | FitContent
-    | FitTrigger
-    | ...
-}
+public enum OptionWidthMode <: Equatable<OptionWidthMode>
 ```
 
 **功能：** 下拉菜单宽度设置。
@@ -18976,11 +17927,7 @@ public operator func !=(other: OptionWidthMode): Bool
 ## enum ArrowPosition
 
 ```cangjie
-public enum ArrowPosition <: Equatable<ArrowPosition> {
-    | End
-    | Start
-    | ...
-}
+public enum ArrowPosition <: Equatable<ArrowPosition>
 ```
 
 **功能：** 下拉菜单项的文本与箭头之间的对齐方式。
@@ -19068,12 +18015,7 @@ public operator func !=(other: ArrowPosition): Bool
 ## enum MenuAlignType
 
 ```cangjie
-public enum MenuAlignType <: Equatable<MenuAlignType> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum MenuAlignType <: Equatable<MenuAlignType>
 ```
 
 **功能：** 菜单对齐类型。
@@ -19173,12 +18115,7 @@ public operator func !=(other: MenuAlignType): Bool
 ## enum WebDarkMode
 
 ```cangjie
-public enum WebDarkMode <: Equatable<WebDarkMode> {
-    | Off
-    | On
-    | Auto
-    | ...
-}
+public enum WebDarkMode <: Equatable<WebDarkMode>
 ```
 
 **功能：** Web的深色模式，默认关闭。
@@ -19278,15 +18215,7 @@ public operator func !=(other: WebDarkMode): Bool
 ## enum SourceTool
 
 ```cangjie
-public enum SourceTool <: Equatable<SourceTool> {
-    | Unknown
-    | Finger
-    | Pen
-    | Mouse
-    | Touchpad
-    | Joystick
-    | ...
-}
+public enum SourceTool <: Equatable<SourceTool>
 ```
 
 **功能：** 事件输入源
@@ -19422,15 +18351,7 @@ public operator func !=(other: SourceTool): Bool
 ## enum Repetition
 
 ```cangjie
-public enum Repetition <: Equatable<Repetition> {
-    | Repeat
-    | RepeatX
-    | RepeatY
-    | NoRepeat
-    | Clamp
-    | Mirror
-    | ...
-}
+public enum Repetition <: Equatable<Repetition>
 ```
 
 **功能：** 设置图像重复的方式。
@@ -19566,17 +18487,7 @@ public operator func !=(other: Repetition): Bool
 ## enum ScrollSource
 
 ```cangjie
-public enum ScrollSource <: Equatable<ScrollSource> {
-    | Drag
-    | Fling
-    | EdgeEffect
-    | OtherUserInput
-    | ScrollBar
-    | ScrollBarFling
-    | Scroller
-    | ScrollerAnimation
-    | ...
-}
+public enum ScrollSource <: Equatable<ScrollSource>
 ```
 
 **功能：** 滑动操作的来源。
@@ -19736,30 +18647,7 @@ public operator func !=(other: ScrollSource): Bool
 ## enum ContentType
 
 ```cangjie
-public enum ContentType <: Equatable<ContentType> {
-    | UserName
-    | Password
-    | NewPassword
-    | FullStreetAddress
-    | HouseNumber
-    | DistrictAddress
-    | CityAddress
-    | ProvinceAddress
-    | CountryAddress
-    | PersonFullName
-    | PersonLastName
-    | PersonFirstName
-    | PhoneNumber
-    | PhoneCountryCode
-    | FullPhoneNumber
-    | EmailAddress
-    | BankCardNumber
-    | IdCardNumber
-    | Nickname
-    | DetailInfoWithoutStreet
-    | FormatAddress
-    | ...
-}
+public enum ContentType <: Equatable<ContentType>
 ```
 
 **功能：** 自动填充类型。
@@ -20075,12 +18963,7 @@ public operator func !=(other: ContentType): Bool
 ## enum MenuPolicy
 
 ```cangjie
-public enum MenuPolicy <: Equatable<MenuPolicy> {
-    | Default
-    | Hide
-    | Show
-    | ...
-}
+public enum MenuPolicy <: Equatable<MenuPolicy>
 ```
 
 **功能：** 菜单弹出的策略。
@@ -20180,14 +19063,7 @@ public operator func !=(other: MenuPolicy): Bool
 ## enum TextDecorationStyle
 
 ```cangjie
-public enum TextDecorationStyle <: Equatable<TextDecorationStyle> {
-    | Solid
-    | Double
-    | Dotted
-    | Dashed
-    | Wavy
-    | ...
-}
+public enum TextDecorationStyle <: Equatable<TextDecorationStyle>
 ```
 
 **功能：** 设置文本装饰线样式。
@@ -20311,12 +19187,7 @@ public operator func !=(other: TextDecorationStyle): Bool
 ## enum LineBreakStrategy
 
 ```cangjie
-public enum LineBreakStrategy <: Equatable<LineBreakStrategy> {
-    | Greedy
-    | HighQuality
-    | Balanced
-    | ...
-}
+public enum LineBreakStrategy <: Equatable<LineBreakStrategy>
 ```
 
 **功能：** 文本的折行规则。
@@ -20416,11 +19287,7 @@ public operator func !=(other: LineBreakStrategy): Bool
 ## enum TextContentStyle
 
 ```cangjie
-public enum TextContentStyle <: Equatable<TextContentStyle> {
-    | Default
-    | Inline
-    | ...
-}
+public enum TextContentStyle <: Equatable<TextContentStyle>
 ```
 
 **功能：** 文本框多态样式。
@@ -20511,11 +19378,7 @@ public operator func !=(other: TextContentStyle): Bool
 ## enum CheckBoxShape
 
 ```cangjie
-public enum CheckBoxShape <: Equatable<CheckBoxShape> {
-    | Circle
-    | RoundedSquare
-    | ...
-}
+public enum CheckBoxShape <: Equatable<CheckBoxShape>
 ```
 
 **功能：** 多选框形状类型。
@@ -20603,12 +19466,7 @@ public operator func !=(other: CheckBoxShape): Bool
 ## enum TextHeightAdaptivePolicy
 
 ```cangjie
-public enum TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy> {
-    | MaxLinesFirst
-    | MinFontSizeFirst
-    | LayoutConstraintFirst
-    | ...
-}
+public enum TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy>
 ```
 
 **功能：** 设置文本高度自适应方式。
@@ -20708,12 +19566,7 @@ public operator func !=(other: TextHeightAdaptivePolicy): Bool
 ## enum ArrowPointPosition
 
 ```cangjie
-public enum ArrowPointPosition <: Equatable<ArrowPointPosition> {
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum ArrowPointPosition <: Equatable<ArrowPointPosition>
 ```
 
 **功能：** 箭头指向位置。
@@ -20813,11 +19666,7 @@ public operator func !=(other: ArrowPointPosition): Bool
 ## enum TitleHeight
 
 ```cangjie
-public enum TitleHeight <: Equatable<TitleHeight> {
-    | MainOnly
-    | MainWithSub
-    | ...
-}
+public enum TitleHeight <: Equatable<TitleHeight>
 ```
 
 **功能：** 设置标题栏高度。
@@ -20905,11 +19754,7 @@ public operator func !=(other: TitleHeight): Bool
 ## enum DialogButtonStyle
 
 ```cangjie
-public enum DialogButtonStyle <: Equatable<DialogButtonStyle> {
-    | Default
-    | Highlight
-    | ...
-}
+public enum DialogButtonStyle <: Equatable<DialogButtonStyle>
 ```
 
 **功能：** 对话框按钮样式。
@@ -20997,11 +19842,7 @@ public operator func !=(other: DialogButtonStyle): Bool
 ## enum LengthMetricsUnit
 
 ```cangjie
-public enum LengthMetricsUnit <: Equatable<LengthMetricsUnit> {
-    | Default
-    | Px
-    | ...
-}
+public enum LengthMetricsUnit <: Equatable<LengthMetricsUnit>
 ```
 
 **功能：** 长度度量单位枚举。
@@ -21089,12 +19930,7 @@ public operator func !=(other: LengthMetricsUnit): Bool
 ## enum CanvasDirection
 
 ```cangjie
-public enum CanvasDirection <: Equatable<CanvasDirection> {
-    | Inherit
-    | Ltr
-    | Rtl
-    | ...
-}
+public enum CanvasDirection <: Equatable<CanvasDirection>
 ```
 
 **功能：** 设置绘制文字时使用的文字方向。
@@ -21194,11 +20030,7 @@ public operator func !=(other: CanvasDirection): Bool
 ## enum CanvasFillRule
 
 ```cangjie
-public enum CanvasFillRule <: Equatable<CanvasFillRule> {
-    | EvenOdd
-    | NonZero
-    | ...
-}
+public enum CanvasFillRule <: Equatable<CanvasFillRule>
 ```
 
 **功能：** 指定要填充对象的规则。
@@ -21286,11 +20118,7 @@ public operator func !=(other: CanvasFillRule): Bool
 ## enum FinishCallbackType
 
 ```cangjie
-public enum FinishCallbackType <: Equatable<FinishCallbackType> {
-    | Removed
-    | Logically
-    | ...
-}
+public enum FinishCallbackType <: Equatable<FinishCallbackType>
 ```
 
 **功能：** 动画结束时的回调类型。
@@ -21378,22 +20206,7 @@ public operator func !=(other: FinishCallbackType): Bool
 ## enum BlurStyle
 
 ```cangjie
-public enum BlurStyle <: Equatable<BlurStyle> {
-    | Thin
-    | Regular
-    | Thick
-    | BackgroundThin
-    | BackgroundRegular
-    | BackgroundThick
-    | BackgroundUltraThick
-    | None
-    | ComponentUltraThin
-    | ComponentThin
-    | ComponentRegular
-    | ComponentThick
-    | ComponentUltraThick
-    | ...
-}
+public enum BlurStyle <: Equatable<BlurStyle>
 ```
 
 **功能：** 前景模糊样式。
@@ -21613,13 +20426,7 @@ public operator func !=(other: BlurStyle): Bool
 ## enum DismissReason
 
 ```cangjie
-public enum DismissReason <: Equatable<DismissReason> {
-    | PressBack
-    | TouchOutside
-    | CloseButton
-    | SlideDown
-    | ...
-}
+public enum DismissReason <: Equatable<DismissReason>
 ```
 
 **功能：** 弹窗关闭原因。
@@ -21731,11 +20538,7 @@ public operator func !=(other: DismissReason): Bool
 ## enum TextInputStyle
 
 ```cangjie
-public enum TextInputStyle <: Equatable<TextInputStyle> {
-    | Default
-    | Inline
-    | ...
-}
+public enum TextInputStyle <: Equatable<TextInputStyle>
 ```
 
 **功能：** 表示输入风格。
@@ -21823,15 +20626,7 @@ public operator func !=(other: TextInputStyle): Bool
 ## enum TextAreaType
 
 ```cangjie
-public enum TextAreaType <: Equatable<TextAreaType> {
-    | Normal
-    | Number
-    | PhoneNumber
-    | Email
-    | NumberDecimal
-    | Url
-    | ...
-}
+public enum TextAreaType <: Equatable<TextAreaType>
 ```
 
 **功能：** 表示输入框类型。
@@ -21967,14 +20762,7 @@ public operator func !=(other: TextAreaType): Bool
 ## enum EllipsisMode
 
 ```cangjie
-public enum EllipsisMode <: Equatable<EllipsisMode> {
-    | Start
-    | Center
-    | End
-    | MultilineStart
-    | MultilineCenter
-    | ...
-}
+public enum EllipsisMode <: Equatable<EllipsisMode>
 ```
 
 **功能：** 省略的位置。
@@ -22098,12 +20886,7 @@ public operator func !=(other: EllipsisMode): Bool
 ## enum DynamicRangeMode
 
 ```cangjie
-public enum DynamicRangeMode <: Equatable<DynamicRangeMode> {
-    | High
-    | Constraint
-    | Standard
-    | ...
-}
+public enum DynamicRangeMode <: Equatable<DynamicRangeMode>
 ```
 
 **功能：** 描述期望展示的图像动态范围。

@@ -341,9 +341,7 @@ public func onFullscreenChange(callback: ?Callback<FullscreenInfo, Unit>): This
 ### class FullscreenInfo
 
 ```cangjie
-public class FullscreenInfo {
-    public var fullscreen: ?Bool
-}
+public class FullscreenInfo
 ```
 
 **功能：** 用于描述当前视频是否进入全屏播放状态。
@@ -371,9 +369,7 @@ public var fullscreen: ?Bool
 ### class PlaybackInfo
 
 ```cangjie
-public class PlaybackInfo {
-    public var time: ?Int32
-}
+public class PlaybackInfo
 ```
 
 **功能：** 用于描述当前视频播放的进度。
@@ -401,9 +397,7 @@ public var time: ?Int32
 ### class PreparedInfo
 
 ```cangjie
-public class PreparedInfo {
-    public var duration: ?Int32
-}
+public class PreparedInfo
 ```
 
 **功能：** 用于描述当前视频的时长。
@@ -431,9 +425,7 @@ public var duration: ?Int32
 ### class VideoController
 
 ```cangjie
-public class VideoController {
-    public init()
-}
+public class VideoController
 ```
 
 **功能：** 视频控制器。

@@ -143,7 +143,7 @@ func tabIndex(index: ?Int32): T
 ## class FocusControl
 
 ```cangjie
-public class FocusControl {}
+public class FocusControl
 ```
 
 **Function:** Focus control module.

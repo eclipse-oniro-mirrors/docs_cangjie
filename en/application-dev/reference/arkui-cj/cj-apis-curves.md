@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class Curves
 
 ```cangjie
-public class Curves {}
+public class Curves
 ```
 
 **Function:** Contains interpolator functions such as initialization, cubic Bézier curves, and spring curves.
@@ -237,7 +237,7 @@ public static func stepsCurve(count: Int32, end: Bool): ICurve
 ## class ICurve
 
 ```cangjie
-public class ICurve {}
+public class ICurve
 ```
 
 **Function:** A curve object that supports creating different types of curve objects via methods such as [cubicBezierCurve](#static-func-cubicbeziercurvefloat32-float32-float32-float32) and [interpolatingSpring](#static-func-interpolatingspringfloat32-float32-float32-float32) in this module. The curve object can call its member method [interpolate](#func-interpolatefloat32).

@@ -17,10 +17,7 @@ import kit.ArkUI.*
 ## class ForEach\<T>
 
 ```cangjie
-public class ForEach<T> {
-    public init(arr: CollectionEx<T>, itemGenerator!: ItemGeneratorFunc<T>,
-        keyGenerator!: ?KeyGeneratorFunc<T> = None) {}
-}
+public class ForEach<T>
 ```
 
 **功能：** 创建一个循环渲染组件。ForEach接口基于数组类型数据来进行循环渲染，需要与容器组件配合使用。

@@ -17,12 +17,7 @@ import kit.ArkUI.*
 ## interface IDataSource\<T>
 
 ```cangjie
-public interface IDataSource<T> {
-    func totalCount(): Int64
-    func getData(index: Int64): T
-    func registerDataChangeListener(listener: DataChangeListener): Unit
-    func unregisterDataChangeListener(listener: DataChangeListener): Unit
-}
+public interface IDataSource<T>
 ```
 
 **功能：** LazyForEach数据源，需要开发者实现相关接口。
@@ -112,7 +107,7 @@ func totalCount(): Int64
 ## class DataChangeListener
 
 ```cangjie
-public class DataChangeListener {}
+public class DataChangeListener
 ```
 
 **功能：** 数据变化监听器。
@@ -209,10 +204,7 @@ public func onDataReloaded(): Unit
 ## class LazyForEach\<T>
 
 ```cangjie
-public class LazyForEach<T> {
-    public init(dataSource: IDataSource<T>, itemGenerator!: ItemGeneratorFunc<T>,
-        keyGenerator!: ?KeyGeneratorFunc<T> = None)
-}
+public class LazyForEach<T>
 ```
 
 **功能：** 用于创建LazyForEach组件。

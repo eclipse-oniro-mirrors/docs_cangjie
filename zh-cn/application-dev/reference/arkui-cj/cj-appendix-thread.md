@@ -58,7 +58,7 @@ public func launch(task: () -> Unit): Unit
 ## class MainThreadContext
 
 ```cangjie
-public class MainThreadContext <: ThreadContext {}
+public class MainThreadContext <: ThreadContext
 ```
 
 **功能：** 主线程上下文类。

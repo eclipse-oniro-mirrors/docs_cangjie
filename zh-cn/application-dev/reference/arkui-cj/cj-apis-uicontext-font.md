@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class Font
 
 ```cangjie
-public class Font {}
+public class Font
 ```
 
 **功能：** 字体类，提供字体注册、获取系统字体列表和根据字体名称获取字体信息等功能。
@@ -102,18 +102,7 @@ public func registerFont(familyName!: ResourceStr, familySrc!: ResourceStr): Uni
 ## class FontInfo
 
 ```cangjie
-public class FontInfo {
-    public var path: String
-    public var postScriptName: String
-    public var fullName: String
-    public var family: String
-    public var subfamily: String
-    public var weight: UInt32
-    public var width: UInt32
-    public var italic: Bool
-    public var monoSpace: Bool
-    public var symbolic: Bool
-}
+public class FontInfo
 ```
 
 **功能：** 字体的详细信息。

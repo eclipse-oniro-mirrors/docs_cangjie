@@ -476,7 +476,9 @@ class EntryView {
 }
 ```
 
-![uni_image_effect](figures/uni_image_effect.png)### Example 2 (Setting Different Image Effects)
+![uni_image_effect](figures/uni_image_effect.png)
+
+### Example 2 (Setting Different Image Effects)
 
 This example primarily demonstrates:
 - Using `invert` to intelligently invert foreground colors

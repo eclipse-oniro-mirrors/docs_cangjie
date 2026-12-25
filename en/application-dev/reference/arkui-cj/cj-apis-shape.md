@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class BaseShape
 
 ```cangjie
-public abstract class BaseShape {}
+public abstract class BaseShape
 ```
 
 **Description:** The base class for shapes, providing basic properties and methods for graphical elements.
@@ -151,9 +151,7 @@ public func width(width: ?Length): This
 ## class CircleShape
 
 ```cangjie
-public class CircleShape <: BaseShape {
-    public init(width!: ?Length = None, height!: ?Length = None)
-}
+public class CircleShape <: BaseShape
 ```
 
 **Description:** Circular shape used for the [clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape) and [maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape) interfaces.
@@ -188,9 +186,7 @@ public init(width!: ?Length = None, height!: ?Length = None)
 ## class EllipseShape
 
 ```cangjie
-public class EllipseShape <: BaseShape {
-    public init(width!: ?Length = None, height!: ?Length = None)
-}
+public class EllipseShape <: BaseShape
 ```
 
 **Description:** Elliptical shape used for the [clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape) and [maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape) interfaces.
@@ -225,10 +221,7 @@ public init(width!: ?Length = None, height!: ?Length = None)
 ## class PathShape
 
 ```cangjie
-public class PathShape <: BaseShape {
-    public init(commands!: ?ResourceStr = None)
-    public init(width!: ?Length, height!: ?Length, commands!: ?ResourceStr = None)
-}
+public class PathShape <: BaseShape
 ```
 
 **Description:** Path used for the [clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape) and [maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape) interfaces.
@@ -282,9 +275,7 @@ public init(width!: ?Length, height!: ?Length, commands!: ?ResourceStr = None)
 ## class RectShape
 
 ```cangjie
-public class RectShape <: BaseShape {
-    public init(width!: ?Length = None, height!: ?Length = None)
-}
+public class RectShape <: BaseShape
 ```
 
 **Description:** Rectangular shape used for the [clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape) and [maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape) interfaces.

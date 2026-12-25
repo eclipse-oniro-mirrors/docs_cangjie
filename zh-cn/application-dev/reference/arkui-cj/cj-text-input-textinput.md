@@ -573,9 +573,7 @@ public func onSubmit(callback: ?(EnterKeyType) -> Unit): This
 ### class TextInputController
 
 ```cangjie
-public class TextInputController {
-    public init()
-}
+public class TextInputController
 ```
 
 **功能：** TextInputController是TextInput组件的控制器，可以定义该类型的对象并绑定至TextInput组件，实现对TextInput组件的控制。

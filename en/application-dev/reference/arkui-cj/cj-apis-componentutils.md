@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class ComponentUtils
 
 ```cangjie
-public class ComponentUtils {}
+public class ComponentUtils
 ```
 
 **Description:** Provides functionality to obtain the coordinates and dimensions of a specified component's drawing area.
@@ -53,18 +53,7 @@ public static func getRectangleById(id: String): ComponentInfo
 ## class ComponentInfo
 
 ```cangjie
-public class ComponentInfo {
-    public var size: Size
-    public var localOffset: Offset
-    public var windowOffset: Offset
-    public var screenOffset: Offset
-    public var translate: TranslateResult
-    public var scale: ScaleResult
-    public var rotate: RotateResult
-    public var transform: Matrix4Result
-    public init(size: Size, localOffset: Offset, windowOffset: Offset, screenOffset: Offset, translate: TranslateResult,
-    scale: ScaleResult, rotate: RotateResult, transform: Matrix4Result)
-}
+public class ComponentInfo
 ```
 
 **Description:** Information about the coordinate position and dimensions of a component instance object.
@@ -230,11 +219,7 @@ public init(size: Size, localOffset: Offset, windowOffset: Offset, screenOffset:
 ## class Offset
 
 ```cangjie
-public class Offset {
-    public var x: Float64
-    public var y: Float64
-    public init(x: Float64, y: Float64)
-}
+public class Offset
 ```
 
 **Description:** Defines offset properties.
@@ -297,15 +282,7 @@ public init(x: Float64, y: Float64)
 ## class RotateResult
 
 ```cangjie
-public class RotateResult {
-    public var x: Float64
-    public var y: Float64
-    public var z: Float64
-    public var centerX: Float64
-    public var centerY: Float64
-    public var angle: Float64
-    public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float64, angle: Float64)
-}
+public class RotateResult
 ```
 
 **Description:** Rotation result.
@@ -431,17 +408,12 @@ public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float
 | z | Float64 | Yes | - | The z-coordinate of the rotation axis vector. |
 | centerX | Float64 | Yes | - | The x-axis coordinate transformation of the center point. |
 | centerY | Float64 | Yes | - | The y-axis coordinate transformation of the center point. |
-| angle | Float64 | Yes | - | The rotation angle. |## class ScaleResult
+| angle | Float64 | Yes | - | The rotation angle. |
+
+## class ScaleResult
 
 ```cangjie
-public class ScaleResult {
-    public var x: Float64
-    public var y: Float64
-    public var z: Float64
-    public var centerX: Float64
-    public var centerY: Float64
-    public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float64)
-}
+public class ScaleResult
 ```
 
 **Function:** Scaling result.
@@ -555,11 +527,7 @@ public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float
 ## class Size
 
 ```cangjie
-public class Size {
-    public var width: Float64
-    public var height: Float64
-    public init(width: Float64, height: Float64)
-}
+public class Size
 ```
 
 **Function:** Defines size attributes.
@@ -622,12 +590,7 @@ public init(width: Float64, height: Float64)
 ## class TranslateResult
 
 ```cangjie
-public class TranslateResult {
-    public var x: Float64
-    public var y: Float64
-    public var z: Float64
-    public init(x: Float64, y: Float64, z: Float64)
-}
+public class TranslateResult
 ```
 
 **Function:** Translation result.

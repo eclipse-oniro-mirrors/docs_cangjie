@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class Router
 
 ```cangjie
-public class Router {}
+public class Router
 ```
 
 **Functionality:** The routing class, providing capabilities to navigate to a specified page within the application, return to the previous page, or navigate to a specified page.
@@ -108,18 +108,7 @@ public func getParams(): Option<String>
 ## class RouterState
 
 ```cangjie
-public class RouterState {
-    public var index: Int32
-    public var name: String
-    public var path: String
-    public var params: String
-    public init(
-        index!: Int32,
-        name!: String,
-        path!: String,
-        params!: String
-    )
-}
+public class RouterState
 ```
 
 **Functionality:** Page state information.
@@ -221,11 +210,7 @@ public init(
 ## enum RouterMode
 
 ```cangjie
-public enum RouterMode <: Equatable<RouterMode> {
-    | Standard
-    | Single
-    | ...
-}
+public enum RouterMode <: Equatable<RouterMode>
 ```
 
 **Functionality:** Routing navigation modes.

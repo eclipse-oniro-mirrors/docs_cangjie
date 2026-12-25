@@ -25,10 +25,7 @@ An array list type used for state management.
 ### class ObservedArrayList\<T>
 
 ```cangjie
-public class ObservedArrayList<T> <: CollectionEx<T> {
-    public init(initValue: ArrayList<T>)
-    public init(initValue: Array<T>)
-}
+public class ObservedArrayList<T> <: CollectionEx<T>
 ```
 
 **Function:** Represents an array list type used for state management.
@@ -392,7 +389,6 @@ class EntryView {
                 sleep(Duration.millisecond * 100)
             }
         }
-``````
     }
 }
 ```

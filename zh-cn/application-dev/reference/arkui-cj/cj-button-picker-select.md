@@ -426,11 +426,7 @@ public func onSelect(callback: ?OnSelectCallback): This
 ### class SelectOption
 
 ```cangjie
-public class SelectOption {
-    public var value: ?ResourceStr
-    public var icon: ?ResourceStr
-    public init(value!: ?ResourceStr, icon!: ?ResourceStr = None)
-}
+public class SelectOption
 ```
 
 **功能：** 设置下拉菜单组件参数的对象。

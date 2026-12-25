@@ -215,9 +215,7 @@ public func onPatternComplete(callback: ?(Array<Int32>) -> Unit): This
 ### class PatternLockController
 
 ```cangjie
-public class PatternLockController {
-    public init()
-}
+public class PatternLockController
 ```
 
 **功能：** PatternLock组件的控制器，可以通过它进行组件状态重置。

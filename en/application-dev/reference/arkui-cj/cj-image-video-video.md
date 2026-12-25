@@ -341,9 +341,7 @@ public func onFullscreenChange(callback: ?Callback<FullscreenInfo, Unit>): This
 ### class FullscreenInfo
 
 ```cangjie
-public class FullscreenInfo {
-    public var fullscreen: ?Bool
-}
+public class FullscreenInfo
 ```
 
 **Function:** Describes whether the video is in fullscreen playback mode.
@@ -361,9 +359,7 @@ public class FullscreenInfo {
 ### class PlaybackInfo
 
 ```cangjie
-public class PlaybackInfo {
-    public var time: ?Int32
-}
+public class PlaybackInfo
 ```
 
 **Function:** Describes the current playback progress of the video.
@@ -381,9 +377,7 @@ public class PlaybackInfo {
 ### class PreparedInfo
 
 ```cangjie
-public class PreparedInfo {
-    public var duration: ?Int32
-}
+public class PreparedInfo
 ```
 
 **Function:** Describes the duration of the current video.
@@ -401,9 +395,7 @@ public class PreparedInfo {
 ### class VideoController
 
 ```cangjie
-public class VideoController {
-    public init()
-}
+public class VideoController
 ```
 
 **Function:** Video controller.
@@ -507,7 +499,9 @@ public func stop(): Unit
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
-**Initial Version:** 22## Example Code
+**Initial Version:** 22
+
+## Example Code
 
 <!-- run -->
 

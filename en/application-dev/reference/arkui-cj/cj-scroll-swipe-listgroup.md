@@ -92,18 +92,7 @@ public func divider(value: Option<ListDividerOptions>): This
 ### class ListDividerOptions
 
 ```cangjie
-public class ListDividerOptions {
-    public var strokeWidth: ?Length
-    public var color: ?ResourceColor
-    public var startMargin: ?Length
-    public var endMargin: ?Length
-    public init(
-        strokeWidth!: ?Length,
-        color!: ?ResourceColor = None,
-        startMargin!: ?Length = None,
-        endMargin!: ?Length = None
-    )
-}
+public class ListDividerOptions
 ```
 
 **Function:** The divider style for ListItem.
@@ -205,11 +194,7 @@ public init(
 ### enum ListItemGroupStyle
 
 ```cangjie
-public enum ListItemGroupStyle <: Equatable<ListItemGroupStyle> {
-    | None
-    | Card
-    | ...
-}
+public enum ListItemGroupStyle <: Equatable<ListItemGroupStyle>
 ```
 
 **Function:** Sets the card style of the List component.

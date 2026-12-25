@@ -296,12 +296,7 @@ public func onChange(callback: ?(Bool) -> Unit): This
 ### class ButtonIconOptions
 
 ```cangjie
-public class ButtonIconOptions {
-    public var shown: ?ResourceStr
-    public var hidden: ?ResourceStr
-    public var switching: ?ResourceStr
-    public init(shown!: ?ResourceStr, hidden!: ?ResourceStr, switching!: ?ResourceStr = None)
-}
+public class ButtonIconOptions
 ```
 
 **Function:** Represents the icon type.
@@ -381,20 +376,7 @@ public init(shown!: ?ResourceStr, hidden!: ?ResourceStr, switching!: ?ResourceSt
 ### class ButtonStyle
 
 ```cangjie
-public class ButtonStyle {
-    public var left: ?Float64
-    public var top: ?Float64
-    public var width: ?Float64
-    public var height: ?Float64
-    public var icons: ?ButtonIconOptions
-    public init(
-        left!: ?Float64 = None,
-        top!: ?Float64 = None,
-        width!: ?Float64 = None,
-        height!: ?Float64 = None,
-        icons!: ?ButtonIconOptions = None
-    )
-}
+public class ButtonStyle
 ```
 
 **Function:** Represents the attributes of the sidebar control button.
@@ -508,7 +490,9 @@ public init(
 | left | ?Float64 | No | None | **Named parameter.** Sets the left margin of the control button from the container's left boundary.<br>Unit: vp.<br>Initial value: 16.0. |
 | top | ?Float64 | No | None | **Named parameter.** Sets the top margin of the control button from the container's top boundary.<br>Unit: vp.<br>Initial value: 48.0. |
 | width | ?Float64 | No | None | **Named parameter.** Sets the width of the control button.<br>Unit: vp.<br>Initial value: 24.0. |
-| height | ?Float64 | No | None | **Named parameter## Sample Code
+| height | ?Float64 | No | None | **Named parameter.** Sets the height of the control button.<br>Unit: vp.<br>Initial value: 24.0. |
+
+## Sample Code
 
 <!-- run -->
 

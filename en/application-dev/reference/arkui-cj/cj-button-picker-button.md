@@ -283,20 +283,7 @@ public func stateEffect(value: ?Bool): This
 ### class ButtonOptions
 
 ```cangjie
-public class ButtonOptions {
-    public var shape: ?ButtonType
-    public var stateEffect: ?Bool
-    public var buttonStyle: ?ButtonStyleMode
-    public var controlSize: ?ControlSize
-    public var role: ?ButtonRole
-    public init(
-        shape!: ?ButtonType = None,
-        stateEffect!: ?Bool = None,
-        buttonStyle!: ?ButtonStyleMode = None,
-        controlSize!: ?ControlSize = None,
-        role!: ?ButtonRole = None
-    )
-}
+public class ButtonOptions
 ```
 
 **Function:** Configures the display style of the button.
@@ -411,14 +398,12 @@ public init(
 | stateEffect | ?Bool | No | None | **Named parameter.** Whether to enable the pressed state display effect when the button is pressed. When set to false, the pressed effect is disabled. Initial value: true |
 | buttonStyle | ?[ButtonStyleMode](#enum-buttonstylemode) | No | None | **Named parameter.** Describes the style and importance level of the button. Initial value: ButtonStyleMode.Emphasized |
 | controlSize | ?[ControlSize](./cj-common-types.md#enum-controlsize) | No | None | **Named parameter.** Describes the size of the button. Initial value: ControlSize.Normal |
-| role | ?[ButtonRole](#enum-buttonrole) | No | None | **Named parameter.** Describes the role of the button. Initial value: ButtonRole.Normal |### enum ButtonRole
+| role | ?[ButtonRole](#enum-buttonrole) | No | None | **Named parameter.** Describes the role of the button. Initial value: ButtonRole.Normal |
+
+### enum ButtonRole
 
 ```cangjie
-public enum ButtonRole <: Equatable<ButtonRole> {
-    | Normal
-    | Error
-    | ...
-}
+public enum ButtonRole <: Equatable<ButtonRole>
 ```
 
 **Function:** The role of a button.
@@ -506,12 +491,7 @@ public operator func ==(other: ButtonRole): Bool
 ### enum ButtonStyleMode
 
 ```cangjie
-public enum ButtonStyleMode <: Equatable<ButtonStyleMode> {
-    | Normal
-    | Emphasized
-    | Textual
-    | ...
-}
+public enum ButtonStyleMode <: Equatable<ButtonStyleMode>
 ```
 
 **Function:** The importance level of a button.
@@ -611,13 +591,7 @@ public operator func ==(other: ButtonStyleMode): Bool
 ### enum ButtonType
 
 ```cangjie
-public enum ButtonType <: Equatable<ButtonType> {
-    | Normal
-    | Capsule
-    | Circle
-    | RoundedRectangle
-    | ...
-}
+public enum ButtonType <: Equatable<ButtonType>
 ```
 
 **Function:** The shape type of a button.
@@ -833,7 +807,9 @@ class EntryView {
 }
 ```
 
-![Button2](figures/button_2.gif)### Example 3 (Setting Importance Levels for Buttons of Different Sizes)
+![Button2](figures/button_2.gif)
+
+### Example 3 (Setting Importance Levels for Buttons of Different Sizes)
 
 This example demonstrates configuring the importance levels of buttons with different sizes through `controlSize` and `buttonStyle`.
 

@@ -340,10 +340,7 @@ public func onPageEnd(callback: ?Callback<OnPageEndEvent, Unit>): This
 ### class Header
 
 ```cangjie
-public class Header {
-    public var headerKey: ?String
-    public var headerValue: ?String
-}
+public class Header
 ```
 
 **功能：** 描述Web组件返回的请求/响应头对象。
@@ -387,10 +384,7 @@ public var headerValue: ?String
 ### class OnLoadInterceptEvent
 
 ```cangjie
-public class OnLoadInterceptEvent {
-    public var data: WebResourceRequest
-    public init(data: WebResourceRequest)
-}
+public class OnLoadInterceptEvent
 ```
 
 **功能：** 当资源加载被拦截时，加载拦截事件。
@@ -436,10 +430,7 @@ public init(data: WebResourceRequest)
 ### class OnPageBeginEvent
 
 ```cangjie
-public class OnPageBeginEvent {
-    public var url: String
-    public init(url: String)
-}
+public class OnPageBeginEvent
 ```
 
 **功能：** 定义网页加载开始时触发的函数。
@@ -485,10 +476,7 @@ public init(url: String)
 ### class OnPageEndEvent
 
 ```cangjie
-public class OnPageEndEvent {
-    public var url: String
-    public init(url: String)
-}
+public class OnPageEndEvent
 ```
 
 **功能：** 定义网页加载结束时触发的函数。
@@ -534,7 +522,7 @@ public init(url: String)
 ### class PermissionRequest
 
 ```cangjie
-public class PermissionRequest {}
+public class PermissionRequest
 ```
 
 **功能：** Web组件返回授权或拒绝权限功能的对象。示例代码参考[onPermissionRequest](#class-onpermissionrequestevent)事件。
@@ -612,7 +600,7 @@ public func grant(resources: Array<String>): Unit
 ### class WebResourceRequest
 
 ```cangjie
-public class WebResourceRequest {}
+public class WebResourceRequest
 ```
 
 **功能：** Web组件资源响应对象。
@@ -732,10 +720,7 @@ public func isRequestGesture(): Bool
 ### class OnPermissionRequestEvent
 
 ```cangjie
-public class OnPermissionRequestEvent {
-    public var request: PermissionRequest
-    public init(request: PermissionRequest)
-}
+public class OnPermissionRequestEvent
 ```
 
 **功能：** 描述通知收到获取权限请求的参数结构。

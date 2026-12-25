@@ -17,9 +17,7 @@ import kit.ArkUI.*
 ## class Matrix2D
 
 ```cangjie
-public class Matrix2D {
-    public init(unit!: ?LengthMetricsUnit = None)
-}
+public class Matrix2D
 ```
 
 **Description:** A 2D transformation matrix supporting rotation, translation, and scaling on both X and Y axes.

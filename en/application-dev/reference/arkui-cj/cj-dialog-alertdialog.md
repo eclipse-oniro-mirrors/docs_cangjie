@@ -17,24 +17,7 @@ import kit.ArkUI.*
 ## class AlertDialogButtonBaseOptions
 
 ```cangjie
-public open class AlertDialogButtonBaseOptions {
-    public var enabled: ?Bool
-    public var defaultFocus: ?Bool
-    public var style: ?DialogButtonStyle
-    public var value: ?ResourceStr
-    public var fontColor: ?ResourceColor
-    public var backgroundColor: ?ResourceColor
-    public var action: ?VoidCallback
-    public init(
-        enabled!: ?Bool = None,
-        defaultFocus!: ?Bool = None,
-        style!: ?DialogButtonStyle = None,
-        value!: ?ResourceStr,
-        fontColor!: ?ResourceColor = None,
-        backgroundColor!: ?ResourceColor = None,
-        action!: ?VoidCallback
-    )
-}
+public open class AlertDialogButtonBaseOptions
 ```
 
 **Function:** Defines buttons in an alert dialog.
@@ -190,19 +173,7 @@ public init(
 ## class AlertDialogButtonOptions
 
 ```cangjie
-public class AlertDialogButtonOptions <: AlertDialogButtonBaseOptions {
-    public var primary: ?Bool
-    public init(
-        enabled!: ?Bool = None,
-        defaultFocus!: ?Bool = None,
-        style!: ?DialogButtonStyle = None,
-        value!: ?ResourceStr,
-        fontColor!: ?ResourceColor = None,
-        backgroundColor!: ?ResourceColor = None,
-        action!: ?VoidCallback,
-        primary!: ?Bool = None
-    )
-}
+public class AlertDialogButtonOptions <: AlertDialogButtonBaseOptions
 ```
 
 **Function:** Defines buttons in an alert dialog.
@@ -268,56 +239,7 @@ public init(
 ## class AlertDialogParam
 
 ```cangjie
-public open class AlertDialogParam {
-    public var title: ?ResourceStr
-    public var subtitle: ?ResourceStr
-    public var message: ?ResourceStr
-    public var autoCancel: ?Bool
-    public var cancel: ?VoidCallback
-    public var alignment: ?DialogAlignment
-    public var offset: ?Offset
-    public var gridCount: ?UInt32
-    public var maskRect: ?Rectangle
-    public var showInSubWindow: ?Bool
-    public var isModal: ?Bool
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var onWillDismiss: ?Callback<DismissDialogAction, Unit>
-    public var transition: ?TransitionEffect
-    public var cornerRadius: ?BorderRadiuses
-    public var width: ?Length
-    public var height: ?Length
-    public var borderWidth: ?Length
-    public var borderColor: ?BorderColor
-    public var borderStyle: ?EdgeStyles
-    public var shadow: ?ShadowOptions
-    public var textStyle: ?WordBreak
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        transition!: ?TransitionEffect = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None
-    )
-}
+public open class AlertDialogParam
 ```
 
 **Function:** Defines an alert dialog.
@@ -404,7 +326,9 @@ public var borderColor: ?BorderColor
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
-**Since:** 22### var borderStyle
+**Since:** 22
+
+### var borderStyle
 
 ```cangjie
 public var borderStyle: ?EdgeStyles
@@ -759,37 +683,7 @@ public init(
 ## class AlertDialogParamWithButtons
 
 ```cangjie
-public class AlertDialogParamWithButtons <: AlertDialogParam {
-    public var primaryButton: ?AlertDialogButtonBaseOptions
-    public var secondaryButton: ?AlertDialogButtonBaseOptions
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        transition!: ?TransitionEffect = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None,
-        primaryButton!: ?AlertDialogButtonBaseOptions,
-        secondaryButton!: ?AlertDialogButtonBaseOptions
-    )
-}
+public class AlertDialogParamWithButtons <: AlertDialogParam
 ```
 
 **Function:** Defines an alert dialog with two confirmation buttons.
@@ -905,35 +799,7 @@ public init(
 ## class AlertDialogParamWithConfirm
 
 ```cangjie
-public class AlertDialogParamWithConfirm <: AlertDialogParam {
-    public var confirm: ?AlertDialogButtonBaseOptions
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        transition!: ?TransitionEffect = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None,
-        confirm!: ?AlertDialogButtonBaseOptions = None
-    )
-}
+public class AlertDialogParamWithConfirm <: AlertDialogParam
 ```
 
 **Function:** Defines an alert dialog with a confirmation button.
@@ -1031,37 +897,7 @@ public init(
 ## class AlertDialogParamWithOptions
 
 ```cangjie
-public class AlertDialogParamWithOptions <: AlertDialogParam {
-    public var buttons: ?Array<AlertDialogButtonOptions>
-    public var buttonDirection: ?DialogButtonDirection
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        transition!: ?TransitionEffect = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None,
-        buttons!: ?Array<AlertDialogButtonOptions>,
-        buttonDirection!: ?DialogButtonDirection = None
-    )
-}
+public class AlertDialogParamWithOptions <: AlertDialogParam
 ```
 
 **Function:** Defines an alert dialog with multiple buttons.

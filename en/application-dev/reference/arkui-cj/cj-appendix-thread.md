@@ -62,7 +62,7 @@ public func launch(task: () -> Unit): Unit
 ## class MainThreadContext
 
 ```cangjie
-public class MainThreadContext <: ThreadContext {}
+public class MainThreadContext <: ThreadContext
 ```
 
 **Function:** Main thread context class.

@@ -95,11 +95,7 @@ Common Events: All are supported.
 ### class FlexSpaceOptions
 
 ```cangjie
-public class FlexSpaceOptions {
-    public var mainSpacing: ?LengthMetrics
-    public var crossSpacing: ?LengthMetrics
-    public init(mainSpacing!: ?LengthMetrics = None, crossSpacing!: ?LengthMetrics = None)
-}
+public class FlexSpaceOptions
 ```
 
 **Function:** Sets the spacing between child components along the main axis or cross axis of the **Flex** component.

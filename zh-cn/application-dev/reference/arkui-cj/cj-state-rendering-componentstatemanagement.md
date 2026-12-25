@@ -17,10 +17,7 @@ import kit.ArkUI.*
 ## class ObservedArrayList\<T>
 
 ```cangjie
-public class ObservedArrayList<T> <:  CollectionEx<T> {
-    public init(initValue: ArrayList<T>)
-    public init(initValue: Array<T>)
-}
+public class ObservedArrayList<T> <:  CollectionEx<T>
 ```
 
 **功能：** 表示用于进行状态管理的数组列表类型。
