@@ -1744,7 +1744,7 @@ class WebView {
 public static func customizeSchemes(schemes: Array<WebCustomScheme>): Unit
 ```
 
-**功能：** 向Web内核注册自定义协议的跨域请求和抓取请求权限。当Web发起自定义协议的跨域抓取时，抓取请求可被[onInterceptRequest](../arkui-cj/cj-web-web.md)事件拦截，开发者可进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+**功能：** 向Web内核注册自定义协议的跨域请求和抓取请求权限。建议在任何Web组件初始化之前调用该接口。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2938,7 +2938,7 @@ public func onInactive(): Unit
 
 **功能：** 通知Web组件进入未激活状态。开发者可实现应用失去焦点后需要执行的行为。
 
-调用该接口时，动画、地理位置等可安全暂停的内容会尽可能暂停，但JavaScript不会暂停。如需全局暂停JavaScript，使用pauseAllTimers；如需重新激活Web组件，使用onActive。
+调用该接口时，动画、地理位置等可安全暂停的内容会尽可能暂停，但JavaScript不会暂停。如需重新激活Web组件，使用onActive。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

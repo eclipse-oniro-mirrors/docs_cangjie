@@ -1558,7 +1558,7 @@ class EntryView {
 public static func customizeSchemes(schemes: Array<WebCustomScheme>): Unit
 ```
 
-**Function:** Grants the cross-origin request and fetch request permissions for custom protocols to the web kernel. When the Web performs a cross-origin fetch of a custom protocol, the fetch request can be intercepted by the [onInterceptRequest](../arkui-cj/cj-web-web.md) event, so that developers can further process the request. It is recommended to call this API before any **Web** component is initialized.
+**Function:** Grants the cross-origin request and fetch request permissions for custom protocols to the web kernel. It is recommended to call this API before any **Web** component is initialized.
 
 **System Capability:** SystemCapability.Web.Webview.Core
 
@@ -2783,7 +2783,7 @@ public func onInactive(): Unit
 
 **Function:** Notifies the **Web** component that it enters the inactive state. You can implement the behavior to perform after the application loses focus.
 
-When this API is called, any content that can be safely paused, such as animations and geographical locations, is paused as much as possible. However, the JavaScript is not paused. To pause the JavaScript globally, use pauseAllTimers. To reactivate the **Web** component, use onActive.
+When this API is called, any content that can be safely paused, such as animations and geographical locations, is paused as much as possible. However, the JavaScript is not paused. To reactivate the **Web** component, use onActive.
 
 **System Capability:** SystemCapability.Web.Webview.Core
 
