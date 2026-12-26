@@ -69,10 +69,7 @@ public func onReady(callback: ?() -> Unit): This
 ### class RenderingContextSettings
 
 ```cangjie
-public class RenderingContextSettings {
-    public var antialias: ?Bool
-    public init(antialias!: ?Bool = None)
-}
+public class RenderingContextSettings
 ```
 
 **功能：** 用于创建渲染上下文时设置相关属性的对象。
@@ -118,10 +115,7 @@ public init(antialias!: ?Bool = None)
 ### class TextMetrics
 
 ```cangjie
-public class TextMetrics {
-    public let width: Float64
-    public let height: Float64
-}
+public class TextMetrics
 ```
 
 **功能：** 文本的尺寸信息。
@@ -165,7 +159,7 @@ public let height: Float64
 ### class CanvasGradient
 
 ```cangjie
-public class CanvasGradient {}
+public class CanvasGradient
 ```
 
 **功能：** 描述渐变的不透明对象，由createLinearGradient()或createRadialGradient()创建。

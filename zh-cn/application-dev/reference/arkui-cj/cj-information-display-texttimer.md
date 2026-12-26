@@ -220,9 +220,7 @@ public func onTimer(event: ?(Int64, Int64) -> Unit): This
 ### class TextTimerController
 
 ```cangjie
-public class TextTimerController {
-    public init()
-}
+public class TextTimerController
 ```
 
 **功能：** TextTimerController是TextTimer组件的控制器，可以定义该类型的对象并绑定至TextTimer组件，实现对TextTimer组件的控制。

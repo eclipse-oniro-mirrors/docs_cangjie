@@ -157,11 +157,7 @@ public func onReady(callback: ?Callback<NavDestinationContext, Unit>): This
 ### class NavDestinationContext
 
 ```cangjie
-public class NavDestinationContext {
-    public var pathInfo: ?NavPathInfo
-    public var pathStack: ?NavPathStack
-    public var navDestinationId: ?String
-}
+public class NavDestinationContext
 ```
 
 **Function:** Context information for NavDestination.

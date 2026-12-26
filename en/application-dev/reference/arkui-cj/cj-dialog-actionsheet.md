@@ -17,16 +17,7 @@ import kit.ArkUI.*
 ## class SheetInfo
 
 ```cangjie
-public class SheetInfo {
-    public var title: ?ResourceStr
-    public var icon: ?ResourceStr
-    public var action: ?VoidCallback
-    public init(
-        title!: ?ResourceStr,
-        icon!: ?ResourceStr = None,
-        action!: ?VoidCallback
-    )
-}
+public class SheetInfo
 ```
 
 **Function:** Configures the content of each option, supporting image, text, and selection callback settings.
@@ -110,20 +101,7 @@ public init(
 ## class ActionSheetButtonOptions
 
 ```cangjie
-public class ActionSheetButtonOptions {
-    public var enabled: ?Bool
-    public var defaultFocus: ?Bool
-    public var style: ?DialogButtonStyle
-    public var value: ?ResourceStr
-    public var action: ?VoidCallback
-    public init(
-        enabled!: ?Bool = None,
-        defaultFocus!: ?Bool = None,
-        style!: ?DialogButtonStyle = None,
-        value!: ?ResourceStr,
-        action!: ?VoidCallback
-    )
-}
+public class ActionSheetButtonOptions
 ```
 
 **Function:** Style of buttons in the dialog.
@@ -243,10 +221,7 @@ public init(
 ## class DismissDialogAction
 
 ```cangjie
-public class DismissDialogAction {
-    public var reason: ?DismissReason
-    public init(reason: ?DismissReason)
-}
+public class DismissDialogAction
 ```
 
 **Function:** Information about dialog dismissal.
@@ -304,14 +279,7 @@ public func dismiss(): Unit
 ## class ActionSheetOffset
 
 ```cangjie
-public class ActionSheetOffset {
-    public var dx: ?Length
-    public var dy: ?Length
-    public init(
-        dx!: ?Length,
-        dy!: ?Length
-    )
-}
+public class ActionSheetOffset
 ```
 
 **Function:** Alignment method for the dialog.
@@ -377,56 +345,7 @@ public init(
 ## class ActionSheetOptions
 
 ```cangjie
-public class ActionSheetOptions {
-    public var title: ?ResourceStr
-    public var subtitle: ?ResourceStr
-    public var message: ?ResourceStr
-    public var confirm: ?ActionSheetButtonOptions
-    public var cancel: ?VoidCallback
-    public var sheets: ?Array<SheetInfo>
-    public var autoCancel: ?Bool
-    public var alignment: ?DialogAlignment
-    public var offset: ?ActionSheetOffset
-    public var maskRect: ?Rectangle
-    public var showInSubWindow: ?Bool
-    public var isModal: ?Bool
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var onWillDismiss: ?Callback<DismissDialogAction, Unit>
-    public var transition: ?TransitionEffect
-    public var cornerRadius: ?BorderRadiuses
-    public var width: ?Length
-    public var height: ?Length
-    public var borderWidth: ?Length
-    public var borderColor: ?ResourceColor
-    public var borderStyle: ?EdgeStyles
-    public var shadow: ?ShadowOptions
-    public init(
-        title!: ?ResourceStr,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        confirm!: ?ActionSheetButtonOptions = None,
-        cancel!: ?VoidCallback = None,
-        sheets!: ?Array<SheetInfo>,
-        autoCancel!: ?Bool = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?ActionSheetOffset = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        transition!: ?TransitionEffect = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?ResourceColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None
-    )
-}
+public class ActionSheetOptions
 ```
 
 **Function:** Configuration options for the ActionSheet dialog.

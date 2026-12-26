@@ -21,10 +21,7 @@ import kit.ArkUI.*
 ## class ImageData
 
 ```cangjie
-public class ImageData {
-    public init(width: ?Float64, height: ?Float64, data!: ?Array<UInt8>, unit!: ?LengthMetricsUnit = None)
-    public init(width: ?Float64, height: ?Float64, unit!: ?LengthMetricsUnit = None)
-}
+public class ImageData
 ```
 
 **Description:** The ImageData object can store pixel data rendered by a canvas.

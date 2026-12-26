@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class ComponentUtils
 
 ```cangjie
-public class ComponentUtils {}
+public class ComponentUtils
 ```
 
 **功能：** 提供获取指定组件绘制区域坐标和大小的能力。
@@ -53,18 +53,7 @@ public static func getRectangleById(id: String): ComponentInfo
 ## class ComponentInfo
 
 ```cangjie
-public class ComponentInfo {
-    public var size: Size
-    public var localOffset: Offset
-    public var windowOffset: Offset
-    public var screenOffset: Offset
-    public var translate: TranslateResult
-    public var scale: ScaleResult
-    public var rotate: RotateResult
-    public var transform: Matrix4Result
-    public init(size: Size, localOffset: Offset, windowOffset: Offset, screenOffset: Offset, translate: TranslateResult,
-    scale: ScaleResult, rotate: RotateResult, transform: Matrix4Result)
-}
+public class ComponentInfo
 ```
 
 **功能：** 组件实例对象的坐标位置和大小等信息。
@@ -230,11 +219,7 @@ public init(size: Size, localOffset: Offset, windowOffset: Offset, screenOffset:
 ## class Offset
 
 ```cangjie
-public class Offset {
-    public var x: Float64
-    public var y: Float64
-    public init(x: Float64, y: Float64)
-}
+public class Offset
 ```
 
 **功能：** 定义偏移属性。
@@ -297,15 +282,7 @@ public init(x: Float64, y: Float64)
 ## class RotateResult
 
 ```cangjie
-public class RotateResult {
-    public var x: Float64
-    public var y: Float64
-    public var z: Float64
-    public var centerX: Float64
-    public var centerY: Float64
-    public var angle: Float64
-    public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float64, angle: Float64)
-}
+public class RotateResult
 ```
 
 **功能：** 旋转结果。
@@ -436,14 +413,7 @@ public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float
 ## class ScaleResult
 
 ```cangjie
-public class ScaleResult {
-    public var x: Float64
-    public var y: Float64
-    public var z: Float64
-    public var centerX: Float64
-    public var centerY: Float64
-    public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float64)
-}
+public class ScaleResult
 ```
 
 **功能：** 缩放结果。
@@ -557,11 +527,7 @@ public init(x: Float64, y: Float64, z: Float64, centerX: Float64, centerY: Float
 ## class Size
 
 ```cangjie
-public class Size {
-    public var width: Float64
-    public var height: Float64
-    public init(width: Float64, height: Float64)
-}
+public class Size
 ```
 
 **功能：** 定义大小属性。
@@ -624,12 +590,7 @@ public init(width: Float64, height: Float64)
 ## class TranslateResult
 
 ```cangjie
-public class TranslateResult {
-    public var x: Float64
-    public var y: Float64
-    public var z: Float64
-    public init(x: Float64, y: Float64, z: Float64)
-}
+public class TranslateResult
 ```
 
 **功能：** 平移结果。

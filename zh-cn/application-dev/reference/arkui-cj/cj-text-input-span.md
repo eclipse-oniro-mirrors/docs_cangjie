@@ -238,7 +238,7 @@ public func onClick(event: ?(ClickEvent) -> Unit): This
 ### class BaseSpan
 
 ```cangjie
-public abstract class BaseSpan {}
+public abstract class BaseSpan
 ```
 
 **功能：** Span组件的基类。

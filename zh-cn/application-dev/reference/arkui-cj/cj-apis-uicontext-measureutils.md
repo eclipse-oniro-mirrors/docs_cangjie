@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class MeasureUtils
 
 ```cangjie
-public class MeasureUtils {}
+public class MeasureUtils
 ```
 
 **功能：** 提供文本宽度、高度等相关计算。
@@ -81,25 +81,7 @@ public func measureTextSize(options: MeasureOptions): SizeOptions
 ## class MeasureOptions
 
 ```cangjie
-public class MeasureOptions {
-    public init(
-        textContent!: String,
-        fontWeight!: FontWeight = FontWeight.Normal,
-        fontFamily!: String = "HarmonyOS Sans",
-        constraintWidth!: ?Length = None,
-        fontSize!: ?Length = 16.fp,
-        lineHeight!: ?Length = None,
-        baselineOffset!: ?Length = 0.0.vp,
-        letterSpacing!: ?Length = None,
-        textIndent!: ?Length = None,
-        maxLines!: UInt32 = 0,
-        textAlign!: TextAlign = TextAlign.Start,
-        fontStyle!: FontStyle = FontStyle.Normal,
-        overflow!: TextOverflow = TextOverflow.Clip,
-        textCase!: TextCase = TextCase.Normal,
-        wordBreak!: WordBreak = WordBreak.BreakWord
-    )
-}
+public class MeasureOptions
 ```
 
 **功能：** 被计算文本属性。
@@ -159,11 +141,7 @@ public init(
 ## class SizeOptions
 
 ```cangjie
-public class SizeOptions {
-    public var width: Length = 0
-    public var height: Length = 0
-    public init(width!: Length = 0, height!: Length = 0)
-}
+public class SizeOptions
 ```
 
 **功能：** 宽高尺寸类型，用于描述组件布局时的宽高尺寸大小。

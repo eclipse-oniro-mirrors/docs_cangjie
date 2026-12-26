@@ -391,9 +391,7 @@ public func textOverflow(value: ?TextOverflow): This
 ### class TextController
 
 ```cangjie
-public class TextController {
-    public init()
-}
+public class TextController
 ```
 
 **功能：** TextController是Text组件的控制器，可以定义该类型的对象并绑定至Text组件，实现对Text组件的控制。

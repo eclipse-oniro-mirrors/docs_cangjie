@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class CanvasPattern
 
 ```cangjie
-public class CanvasPattern {}
+public class CanvasPattern
 ```
 
 **功能：** 一个Object对象，使用createPattern方法创建，通过指定图像和重复方式创建图片填充的模板。

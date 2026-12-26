@@ -389,9 +389,7 @@ public func onSubmit(callback: ?(EnterKeyType) -> Unit): This
 ### class TextAreaController
 
 ```cangjie
-public class TextAreaController {
-    public init()
-}
+public class TextAreaController
 ```
 
 **功能：** TextAreaController是TextArea组件的控制器，可以定义该类型的对象并绑定至TextArea组件，实现对TextArea组件的控制。

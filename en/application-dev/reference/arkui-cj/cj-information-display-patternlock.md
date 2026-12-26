@@ -215,9 +215,7 @@ public func onPatternComplete(callback: ?(Array<Int32>) -> Unit): This
 ### class PatternLockController
 
 ```cangjie
-public class PatternLockController {
-    public init()
-}
+public class PatternLockController
 ```
 
 **Function:** The controller for the PatternLock component, which can be used to reset the component state.

@@ -425,17 +425,12 @@ try {
 } catch (e: BusinessException) {
     AppLog.error(e.toString())
 }
-```## class CutoutInfo
+```
+
+## class CutoutInfo
 
 ```cangjie
-public class CutoutInfo {
-    public let boundingRects: Array<Rect>
-    public let waterfallDisplayAreaRects: WaterfallDisplayAreaRects
-    public init(
-    boundingRects!: Array<Rect>,
-    waterfallDisplayAreaRects!: WaterfallDisplayAreaRects
-    )
-}
+public class CutoutInfo
 ```
 
 **Function:** Information about the display notch.
@@ -501,8 +496,7 @@ public init(
 ## class Display
 
 ```cangjie
-public class Display {
-}
+public class Display
 ```
 
 **Function:** Defines display properties. These properties do not update automatically.
@@ -785,14 +779,7 @@ func getCutoutInfoExample() {
 ## class FoldCreaseRegion
 
 ```cangjie
-public class FoldCreaseRegion {
-    public let displayId: UInt32
-    public let creaseRects: Array<Rect>
-    public init(
-        displayId!: UInt32,
-        creaseRects!: Array<Rect>
-    )
-}
+public class FoldCreaseRegion
 ```
 
 **Function:**  Constructs an object of type FoldCreaseRegion.
@@ -853,21 +840,12 @@ public init(
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | displayId | UInt32 | Yes | - | **Named parameter.** Display ID. |
-| creaseRects | Array\<[Rect](#class-rect)> | Yes | - | **Named parameter.** Crease region. |## class Rect
+| creaseRects | Array\<[Rect](#class-rect)> | Yes | - | **Named parameter.** Crease region. |
+
+## class Rect
 
 ```cangjie
-public class Rect {
-    public var left: Int32
-    public var top: Int32
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-    left!: Int32,
-    top!: Int32,
-    width!: UInt32,
-    height!: UInt32
-    )
-}
+public class Rect
 ```
 
 **Function:** Rectangle.
@@ -969,18 +947,7 @@ public init(
 ## class WaterfallDisplayAreaRects
 
 ```cangjie
-public class WaterfallDisplayAreaRects {
-    public let left: Rect
-    public let top: Rect
-    public let right: Rect
-    public let bottom: Rect
-    public init(
-    left!: Rect,
-    top!: Rect,
-    right!: Rect,
-    bottom!: Rect
-    )
-}
+public class WaterfallDisplayAreaRects
 ```
 
 **Function:** Curved area rectangles for waterfall screens.
@@ -1082,16 +1049,7 @@ public init(
 ## enum DisplayState
 
 ```cangjie
-public enum DisplayState <: Equatable<DisplayState> {
-    | StateUnknown
-    | StateOff
-    | StateOn
-    | StateDoze
-    | StateDozeSuspend
-    | StateVr
-    | StateOnSuspend
-    | ...
-}
+public enum DisplayState <: Equatable<DisplayState>
 ```
 
 **Function:** Enumeration of display states.
@@ -1239,14 +1197,7 @@ public operator func ==(other: DisplayState): Bool
 ## enum FoldDisplayMode
 
 ```cangjie
-public enum FoldDisplayMode <: Equatable<FoldDisplayMode> {
-    | FoldDisplayModeUnknown
-    | FoldDisplayModeFull
-    | FoldDisplayModeMain
-    | FoldDisplayModeSub
-    | FoldDisplayModeCoordination
-    | ...
-}
+public enum FoldDisplayMode <: Equatable<FoldDisplayMode>
 ```
 
 **Function:** Enumeration of foldable display modes.
@@ -1372,13 +1323,7 @@ public operator func ==(other: FoldDisplayMode): Bool
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation> {
-    | Portrait
-    | Landscape
-    | PortraitInverted
-    | LandscapeInverted
-    | ...
-}
+public enum Orientation <: Equatable<Orientation>
 ```
 
 **Description:** Enumerates screen orientations.

@@ -340,10 +340,7 @@ public func onPageEnd(callback: ?Callback<OnPageEndEvent, Unit>): This
 ### class Header
 
 ```cangjie
-public class Header {
-    public var headerKey: ?String
-    public var headerValue: ?String
-}
+public class Header
 ```
 
 **Functionality:** Describes the request/response header object returned by the Web component.
@@ -374,13 +371,12 @@ public var headerKey: ?String
 public var headerValue: ?String
 ```
 
-**Functionality:** The value of the request/response header### class OnPageBeginEvent
+**Functionality:** The value of the request/response header
+
+### class OnPageBeginEvent
 
 ```cangjie
-public class OnPageBeginEvent {
-    public var url: String
-    public init(url: String)
-}
+public class OnPageBeginEvent
 ```
 
 **Function:** Defines the function triggered when webpage loading begins.
@@ -426,10 +422,7 @@ public init(url: String)
 ### class OnPageEndEvent
 
 ```cangjie
-public class OnPageEndEvent {
-    public var url: String
-    public init(url: String)
-}
+public class OnPageEndEvent
 ```
 
 **Function:** Defines the function triggered when webpage loading completes.
@@ -475,7 +468,7 @@ public init(url: String)
 ### class PermissionRequest
 
 ```cangjie
-public class PermissionRequest {}
+public class PermissionRequest
 ```
 
 **Function:** The object returned by Web component for granting or denying permission functionality. Example code reference [onPermissionRequest](#class-onpermissionrequestevent) event.
@@ -553,7 +546,7 @@ public func grant(resources: Array<String>): Unit
 ### class WebResourceRequest
 
 ```cangjie
-public class WebResourceRequest {}
+public class WebResourceRequest
 ```
 
 **Function:** Web component resource response object.
@@ -673,10 +666,7 @@ public func isRequestGesture(): Bool
 ### class OnPermissionRequestEvent
 
 ```cangjie
-public class OnPermissionRequestEvent {
-    public var request: PermissionRequest
-    public init(request: PermissionRequest)
-}
+public class OnPermissionRequestEvent
 ```
 
 **Function:** Describes the parameter structure for notifying receipt of a permission request.

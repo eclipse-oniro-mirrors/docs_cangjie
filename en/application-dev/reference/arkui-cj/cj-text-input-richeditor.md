@@ -286,7 +286,7 @@ public func onDidChange(callback: ?OnDidChangeCallback): This
 ### interface RichEditorSpanResult
 
 ```cangjie
-public interface RichEditorSpanResult {}
+public interface RichEditorSpanResult
 ```
 
 **Function:** Defines RichEditor span result.
@@ -298,14 +298,7 @@ public interface RichEditorSpanResult {}
 ### class RichEditorSpanPosition
 
 ```cangjie
-public class RichEditorSpanPosition {
-    public var spanIndex: ?Int32
-    public var spanRange: ?(Int32, Int32)
-    public init(
-        spanIndex: ?Int32,
-        spanRange: ?(Int32, Int32)
-    )
-}
+public class RichEditorSpanPosition
 ```
 
 **Function:** Defines span position.
@@ -371,22 +364,7 @@ public init(
 ### class RichEditorTextStyleResult
 
 ```cangjie
-public class RichEditorTextStyleResult {
-    public var fontColor: String
-    public var fontSize: Float64
-    public var fontStyle: FontStyle
-    public var fontWeight: Int32
-    public var fontFamily: String
-    public var decoration: DecorationStyleResult
-    public init(
-        fontColor: String,
-        fontSize: Float64,
-        fontStyle: FontStyle,
-        fontWeight: Int32,
-        fontFamily: String,
-        decoration: DecorationStyleResult
-    )
-}
+public class RichEditorTextStyleResult
 ```
 
 **Function:** Defines text style result.
@@ -519,14 +497,12 @@ public init(
 | fontStyle | [FontStyle](./cj-common-types.md#enum-fontstyle) | Yes | - | Font style. |
 | fontWeight | Int32 | Yes | - | Font weight. |
 | fontFamily | String | Yes | - | Font family. |
-| decoration | [DecorationStyleResult](#class-decorationstyleresult) | Yes | - | Font decoration. |### class RichEditorImageSpanStyleResult
+| decoration | [DecorationStyleResult](#class-decorationstyleresult) | Yes | - | Font decoration. |
+
+### class RichEditorImageSpanStyleResult
 
 ```cangjie
-public class RichEditorImageSpanStyleResult {
-    public var size: ?(Float64, Float64)
-    public var verticalAlign: ?ImageSpanAlignment
-    public var objectFit: ?ImageFit
-}
+public class RichEditorImageSpanStyleResult
 ```
 
 **Function:** Defines the style result for span images.
@@ -586,18 +562,7 @@ public var objectFit: ?ImageFit
 ### class RichEditorTextSpanResult
 
 ```cangjie
-public class RichEditorTextSpanResult <: RichEditorSpanResult {
-    public var spanPosition: RichEditorSpanPosition
-    public var value: String
-    public var textStyle: RichEditorTextStyleResult
-    public var offsetInSpan: (Int32, Int32)
-    public init(
-        spanPosition: RichEditorSpanPosition,
-        value: String,
-        textStyle: RichEditorTextStyleResult,
-        offsetInSpan: (Int32, Int32)
-    )
-}
+public class RichEditorTextSpanResult <: RichEditorSpanResult
 ```
 
 **Function:** Defines the result for text spans.
@@ -703,20 +668,7 @@ public init(
 ### class RichEditorImageSpanResult
 
 ```cangjie
-public class RichEditorImageSpanResult <: RichEditorSpanResult {
-    public var spanPosition: ?RichEditorSpanPosition
-    public var valuePixelMap: Option<PixelMap>
-    public var valueResourceStr: ?String
-    public var imageStyle: ?RichEditorImageSpanStyleResult
-    public var offsetInSpan: ?(Int32, Int32)
-    public init(
-        spanPosition!: ?RichEditorSpanPosition = Option.None,
-        valuePixelMap!: Option<PixelMap> = Option.None,
-        valueResourceStr!: ?String = None,
-        imageStyle!: ?RichEditorImageSpanStyleResult = None,
-        offsetInSpan!: ?(Int32, Int32) = None
-    )
-}
+public class RichEditorImageSpanResult <: RichEditorSpanResult
 ```
 
 **Function:** Defines image spans.
@@ -840,11 +792,7 @@ public init(
 ### class RichEditorSelection
 
 ```cangjie
-public class RichEditorSelection {
-    public var selection: ?(Int32, Int32)
-    public var spans: ?ArrayList<RichEditorSpanResult>
-    public init(selection: ?(Int32, Int32), spans: ?ArrayList<RichEditorSpanResult>)
-}
+public class RichEditorSelection
 ```
 
 **Function:** Selected content information.
@@ -902,21 +850,12 @@ public init(selection: ?(Int32, Int32), spans: ?ArrayList<RichEditorSpanResult>)
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | selection | ?(Int32, Int32) | Yes | - | Position information. Initial value: (0, 0). |
-| spans | ?ArrayList\<[RichEditorSpanResult](#interface-richeditorspanresult)> | Yes | - | Selected text content. Initial value: ArrayList\<RichEditorSpanResult>(). |### class RichEditorDeleteValue
+| spans | ?ArrayList\<[RichEditorSpanResult](#interface-richeditorspanresult)> | Yes | - | Selected text content. Initial value: ArrayList\<RichEditorSpanResult>(). |
+
+### class RichEditorDeleteValue
 
 ```cangjie
-public class RichEditorDeleteValue {
-    public var offset: Int32
-    public var direction: RichEditorDeleteDirection
-    public var length: Int32
-    public var richEditorDeleteSpans: ArrayList<RichEditorSpanResult>
-    public init(
-        offset: Int32,
-        direction: RichEditorDeleteDirection,
-        length: Int32,
-        richEditorDeleteSpans: ArrayList<RichEditorSpanResult>
-    )
-}
+public class RichEditorDeleteValue
 ```
 
 **Function:** Provides an interface for deleting values from text.
@@ -1018,11 +957,7 @@ public init(
 ### class TextRange
 
 ```cangjie
-public class TextRange {
-    public var start: ?Int32
-    public var end: ?Int32
-    public init(start: ?Int32, end: ?Int32)
-}
+public class TextRange
 ```
 
 **Function:** Defines the range for text-type components.
@@ -1085,7 +1020,7 @@ public init(start: ?Int32, end: ?Int32)
 ### class PasteEvent
 
 ```cangjie
-public class PasteEvent {}
+public class PasteEvent
 ```
 
 **Function:** Defines the paste event.
@@ -1109,14 +1044,7 @@ public func preventDefault(): Unit
 ### class RichEditorInsertValue
 
 ```cangjie
-public class RichEditorInsertValue {
-    public var insertOffset: ?Int32
-    public var insertValue: ?String
-    public init(
-        insertOffset: ?Int32,
-        insertValue: ?String
-    )
-}
+public class RichEditorInsertValue
 ```
 
 **Function:** Defines the insertion value for RichEditor.
@@ -1182,14 +1110,7 @@ public init(
 ### class DecorationStyleResult
 
 ```cangjie
-public class DecorationStyleResult {
-    public var decorationType: ?TextDecorationType
-    public var color: ResourceColor
-    public init(
-        decorationType: TextDecorationType,
-        color: ResourceColor
-    )
-}
+public class DecorationStyleResult
 ```
 
 **Function:** Defines the decoration style result.
@@ -1255,11 +1176,7 @@ public init(
 ### class SelectionMenuOptions
 
 ```cangjie
-public class SelectionMenuOptions {
-    public var onAppear: ?VoidCallback
-    public var onDisappear: ?VoidCallback
-    public init(onAppear!: ?() -> Unit = None, onDisappear!: ?() -> Unit = None)
-}
+public class SelectionMenuOptions
 ```
 
 **Function:** Defines the selection menu options.
@@ -1322,22 +1239,7 @@ public init(onAppear!: ?() -> Unit = None, onDisappear!: ?() -> Unit = None)
 ### class RichEditorTextStyle
 
 ```cangjie
-public class RichEditorTextStyle {
-    public var fontColor: ?ResourceColor
-    public var fontSize: ?Length
-    public var fontStyle: ?FontStyle
-    public var fontWeight: ?FontWeight
-    public var fontFamily: ?ResourceStr
-    public var decoration: ?TextDecorationOptions
-    public init(
-        fontColor!: ?ResourceColor = None,
-        fontSize!: ?Length = None,
-        fontStyle!: ?FontStyle = None,
-        fontWeight!: ?FontWeight = None,
-        fontFamily!: ?ResourceStr = None,
-        decoration!: ?TextDecorationOptions = None
-    )
-}
+public class RichEditorTextStyle
 ```
 
 **Function:** Defines span text styles.
@@ -1475,11 +1377,7 @@ public init(
 ### class RichEditorTextSpanOptions
 
 ```cangjie
-public class RichEditorTextSpanOptions {
-    public var offset: ?Int32
-    public var style: ?RichEditorTextStyle
-    public init(offset!: ?Int32 = None, style!: ?RichEditorTextStyle = None)
-}
+public class RichEditorTextSpanOptions
 ```
 
 **Function:** Defines span options for RichEditor.
@@ -1542,12 +1440,7 @@ public init(offset!: ?Int32 = None, style!: ?RichEditorTextStyle = None)
 ### class RichEditorLayoutStyle
 
 ```cangjie
-public class RichEditorLayoutStyle {
-    public var margin: ?Margin
-    public var borderRadius: ?BorderRadiuses
-    public init(margin!: ?Margin = None, borderRadius!: ?BorderRadiuses = None)
-    public init(margin!: ?Length, borderRadius!: ?Length)
-}
+public class RichEditorLayoutStyle
 ```
 
 **Function:** Defines image layout styles for RichEditor.
@@ -1629,17 +1522,7 @@ public init(margin!: ?Length, borderRadius!: ?Length)
 ### class RichEditorImageSpanStyle
 
 ```cangjie
-public class RichEditorImageSpanStyle {
-    public var size: Option<(Length, Length)>
-    public var verticalAlign: ?ImageSpanAlignment
-    public var objectFit: ?ImageFit
-    public var layoutStyle: RichEditorLayoutStyle
-    public init(
-        size!: Option<(Length, Length)> = Option.None,
-        verticalAlign!: ?ImageSpanAlignment = Option.None,
-        objectFit!: ?ImageFit = Option.None
-    )
-}
+public class RichEditorImageSpanStyle
 ```
 
 **Function:** Defines image styles for spans.
@@ -1734,17 +1617,12 @@ public init(
 |:---|:---|:---|:---|:---|
 | size | Option\<([Length](./cj-common-types.md#interface-length), [Length](./cj-common-types.md#interface-length))> | No | Option.None | **Named parameter.** Image size. |
 | verticalAlign | ?[ImageSpanAlignment](./cj-common-types.md#enum-imagespanalignment) | No | Option.None | **Named parameter.** Vertical alignment of images. Initial value: ImageSpanAlignment.Bottom. |
-| objectFit | ?[ImageFit](./cj-common-types.md#enum-imagefit) | No | Option.None | **Named parameter.** Image fitting method. Initial value: ImageFit.Cover. |### class RichEditorImageSpanOptions
+| objectFit | ?[ImageFit](./cj-common-types.md#enum-imagefit) | No | Option.None | **Named parameter.** Image fitting method. Initial value: ImageFit.Cover. |
+
+### class RichEditorImageSpanOptions
 
 ```cangjie
-public class RichEditorImageSpanOptions {
-    public var offset: ?Int32
-    public var imageStyle: ?RichEditorImageSpanStyle
-    public init(
-        offset!: ?Int32 = None,
-        imageStyle!: ?RichEditorImageSpanStyle = None
-    )
-}
+public class RichEditorImageSpanOptions
 ```
 
 **Description:** Defines image span options for RichEditor.
@@ -1810,13 +1688,7 @@ public init(
 ### class RichEditorParagraphStyle
 
 ```cangjie
-public class RichEditorParagraphStyle {
-    public var textAlign: ?TextAlign
-    public var leadingMargin: ?LeadingMarginType
-    public init(textAlign!: ?TextAlign = None)
-    public init(textAlign!: ?TextAlign = None, leadingMargin!: ?Length)
-    public init(textAlign!: ?TextAlign = None, leadingMargin!: ?LeadingMarginPlaceholder)
-}
+public class RichEditorParagraphStyle
 ```
 
 **Description:** Defines paragraph styles.
@@ -1916,11 +1788,7 @@ public init(textAlign!: ?TextAlign = None, leadingMargin!: ?LeadingMarginPlaceho
 ### class TextDecorationOptions
 
 ```cangjie
-public class TextDecorationOptions {
-    public var decorationType: ?TextDecorationType
-    public var color: ?ResourceColor
-    public init(decorationType!: ?TextDecorationType, color!: ?ResourceColor = None)
-}
+public class TextDecorationOptions
 ```
 
 **Description:** Defines text decoration options.
@@ -1983,11 +1851,7 @@ public init(decorationType!: ?TextDecorationType, color!: ?ResourceColor = None)
 ### class LeadingMarginPlaceholder
 
 ```cangjie
-public class LeadingMarginPlaceholder {
-    public var pixelMap: PixelMap
-    public var size: ?(Length, Length)
-    public init(pixelMap!: PixelMap, size!: ?(Length, Length))
-}
+public class LeadingMarginPlaceholder
 ```
 
 **Description:** Defines a first-line indentation placeholder for paragraphs.
@@ -2050,8 +1914,7 @@ public init(pixelMap!: PixelMap, size!: ?(Length, Length))
 ### class RichEditorBaseController
 
 ```cangjie
-public open class RichEditorBaseController {
-}
+public open class RichEditorBaseController
 ```
 
 **Description:** Provides the base controller for RichEditor.
@@ -2105,9 +1968,7 @@ public func setCaretOffset(offset: ?Int32): Bool
 ### class RichEditorController
 
 ```cangjie
-public class RichEditorController <: RichEditorBaseController {
-    public init()
-}
+public class RichEditorController <: RichEditorBaseController
 ```
 
 **Description:** Provides the controller for RichEditor.
@@ -2294,7 +2155,9 @@ public func getSpans(start!: ?Int32 = None, end!: ?Int32 = None): ArrayList<Rich
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
 | start | ?Int32 | No | None | **Named parameter.** The start position. Initial value: -1. |
-| end | ?Int32 | No | None | **Named parameter.** The end position## Sample Code
+| end | ?Int32 | No | None | **Named parameter.** The end position. Initial value: -1. |
+
+## Sample Code
 
 <!-- run -->
 

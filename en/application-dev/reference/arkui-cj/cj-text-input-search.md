@@ -262,9 +262,7 @@ public func onPaste(callback: ?(String) -> Unit): This
 ### class SearchController
 
 ```cangjie
-public class SearchController <: TextContentControllerBase {
-    public init()
-}
+public class SearchController <: TextContentControllerBase
 ```
 
 **Function:** Controller for the Search component.

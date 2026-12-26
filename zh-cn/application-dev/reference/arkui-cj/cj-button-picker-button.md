@@ -283,20 +283,7 @@ public func stateEffect(value: ?Bool): This
 ### class ButtonOptions
 
 ```cangjie
-public class ButtonOptions {
-    public var shape: ?ButtonType
-    public var stateEffect: ?Bool
-    public var buttonStyle: ?ButtonStyleMode
-    public var controlSize: ?ControlSize
-    public var role: ?ButtonRole
-    public init(
-        shape!: ?ButtonType = None,
-        stateEffect!: ?Bool = None,
-        buttonStyle!: ?ButtonStyleMode = None,
-        controlSize!: ?ControlSize = None,
-        role!: ?ButtonRole = None
-    )
-}
+public class ButtonOptions
 ```
 
 **功能：** 配置按钮的显示样式。
@@ -416,11 +403,7 @@ public init(
 ### enum ButtonRole
 
 ```cangjie
-public enum ButtonRole <: Equatable<ButtonRole> {
-    | Normal
-    | Error
-    | ...
-}
+public enum ButtonRole <: Equatable<ButtonRole>
 ```
 
 **功能：** 按钮的角色。
@@ -508,12 +491,7 @@ public operator func ==(other: ButtonRole): Bool
 ### enum ButtonStyleMode
 
 ```cangjie
-public enum ButtonStyleMode <: Equatable<ButtonStyleMode> {
-    | Normal
-    | Emphasized
-    | Textual
-    | ...
-}
+public enum ButtonStyleMode <: Equatable<ButtonStyleMode>
 ```
 
 **功能：** 按钮的重要程度。
@@ -613,13 +591,7 @@ public operator func ==(other: ButtonStyleMode): Bool
 ### enum ButtonType
 
 ```cangjie
-public enum ButtonType <: Equatable<ButtonType> {
-    | Normal
-    | Capsule
-    | Circle
-    | RoundedRectangle
-    | ...
-}
+public enum ButtonType <: Equatable<ButtonType>
 ```
 
 **功能：** 按键形状类型。

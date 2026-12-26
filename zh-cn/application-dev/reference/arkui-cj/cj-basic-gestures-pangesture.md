@@ -31,9 +31,7 @@ import kit.ArkUI.*
 ## class PanGesture
 
 ```cangjie
-public class PanGesture <: GestureType {
-    public init(fingers!: ?Int32 = Option<Int32>.None, direction!: ?PanDirection = Option<PanDirection>.None, distance!: ?Float64 = Option<Float64>.None)
-}
+public class PanGesture <: GestureType
 ```
 
 **功能：** 定义滑动手势，当手指在屏幕上滑动的距离达到设定的最小值时，触发滑动手势事件。继承自[GestureType](./cj-common-types.md#class-gesturetype)，可通过[gesture](./cj-universal-attribute-gesture.md)或[parallelGesture](./cj-universal-attribute-gesture.md#func-parallelgesturegesturetype)绑定到组件上。

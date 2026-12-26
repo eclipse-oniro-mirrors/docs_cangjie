@@ -419,16 +419,14 @@ public func onSelect(callback: ?OnSelectCallback): This
 
 | Parameter | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| callback | ?[OnSelectCallback](#type-onselectcallback) | Yes | - | The index and value of the selected item.<br>Initial value: { _, _ => }. |## Basic Type Definitions
+| callback | ?[OnSelectCallback](#type-onselectcallback) | Yes | - | The index and value of the selected item.<br>Initial value: { _, _ => }. |
+
+## Basic Type Definitions
 
 ### class SelectOption
 
 ```cangjie
-public class SelectOption {
-    public var value: ?ResourceStr
-    public var icon: ?ResourceStr
-    public init(value!: ?ResourceStr, icon!: ?ResourceStr = None)
-}
+public class SelectOption
 ```
 
 **Function:** An object for configuring dropdown menu component parameters.

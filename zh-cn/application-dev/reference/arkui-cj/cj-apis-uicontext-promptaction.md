@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class PromptAction
 
 ```cangjie
-public class PromptAction {}
+public class PromptAction
 ```
 
 **功能：** PromptAction类。
@@ -207,18 +207,7 @@ public func showDialog(option: ShowDialogConfig, callback!: ShowDialogCallBack =
 ## class ActionMenuOptions
 
 ```cangjie
-public open class ActionMenuOptions {
-    public var title: ResourceStr
-    public var buttons: Array<ButtonInfo>
-    public var showInSubWindow: Bool
-    public var isModal: Bool
-    public init(
-        title!: ResourceStr = '',
-        buttons!: Array<ButtonInfo>,
-        showInSubWindow!: Bool = false,
-        isModal!: Bool = true
-    )
-}
+public open class ActionMenuOptions
 ```
 
 **功能：** 菜单操作选项。
@@ -320,40 +309,7 @@ public init(
 ## class BaseDialogOptions
 
 ```cangjie
-public open class BaseDialogOptions {
-    public var maskRect: Rectangle
-    public var alignment: DialogAlignment
-    public var offset: Offset
-    public var isModal: Bool
-    public var showInSubWindow: Bool
-    public var autoCancel: Bool
-    public var maskColor: ResourceColor
-    public var transition: TransitionEffect
-    public var onDidAppear: () -> Unit
-    public var onDidDisappear: () -> Unit
-    public var onWillAppear: () -> Unit
-    public var onWillDisappear: () -> Unit
-    public var keyboardAvoidMode: KeyboardAvoidMode
-    public var enableHoverMode: Bool
-    public var hoverModeArea: HoverModeAreaType
-    public init(
-        maskRect!: Rectangle = Rectangle(x: 0.vp, y: 0.vp, width: 100.percent, height: 100.percent),
-        alignment!: DialogAlignment = DialogAlignment.Default,
-        offset!: Offset = Offset(0.vp, 0.vp),
-        isModal!: Bool = true,
-        showInSubWindow!: Bool = false,
-        autoCancel!: Bool = true,
-        maskColor!: ResourceColor = Color(0x33000000),
-        transition!: TransitionEffect = TransitionEffect.OPACITY,
-        onDidAppear!: () -> Unit = {=>},
-        onDidDisappear!: () -> Unit = {=>},
-        onWillAppear!: () -> Unit = {=>},
-        onWillDisappear!: () -> Unit = {=>},
-        keyboardAvoidMode!: KeyboardAvoidMode = KeyboardAvoidMode.Default,
-        enableHoverMode!: Bool = false,
-        hoverModeArea!: HoverModeAreaType = HoverModeAreaType.BottomScreen
-    )
-}
+public open class BaseDialogOptions
 ```
 
 **功能：** 对话框基础选项。
@@ -653,12 +609,7 @@ public init(
 ## class ButtonInfo
 
 ```cangjie
-public class ButtonInfo {
-    public var text: ResourceStr
-    public var color: ResourceColor
-    public var primary: Bool
-    public init(text!: ResourceStr, color!: ResourceColor, primary!: Bool = false)
-}
+public class ButtonInfo
 ```
 
 **功能：** 提供菜单项按钮。
@@ -738,46 +689,7 @@ public init(text!: ResourceStr, color!: ResourceColor, primary!: Bool = false)
 ## class CustomDialogOptions
 
 ```cangjie
-public class CustomDialogOptions <: BaseDialogOptions {
-    public var builder: () -> Unit
-    public var backgroundColor: ResourceColor
-    public var cornerRadius: BorderRadiuses
-    public var borderWidth: EdgeWidths
-    public var borderColor: EdgeColors
-    public var borderStyle: EdgeStyles
-    public var width: Length
-    public var height: Length
-    public var shadow: ?ShadowOptions
-    public var backgroundBlurStyle: BlurStyle
-    public init(
-        builder!: () -> Unit,
-        maskRect!: Rectangle = Rectangle(x: 0.vp, y: 0.vp, width: 100.percent, height: 100.percent),
-        alignment!: DialogAlignment = DialogAlignment.Default,
-        offset!: Offset = Offset(0.vp, 0.vp),
-        isModal!: Bool = true,
-        showInSubWindow!: Bool = false,
-        autoCancel!: Bool = true,
-        maskColor!: ResourceColor = Color(0x33000000),
-        transition!: TransitionEffect = TransitionEffect.OPACITY,
-        onDidAppear!: () -> Unit = {=>},
-        onDidDisappear!: () -> Unit = {=>},
-        onWillAppear!: () -> Unit = {=>},
-        onWillDisappear!: () -> Unit = {=>},
-        keyboardAvoidMode!: KeyboardAvoidMode = KeyboardAvoidMode.Default,
-        enableHoverMode!: Bool = false,
-        hoverModeArea!: HoverModeAreaType = HoverModeAreaType.BottomScreen,
-        backgroundColor!: ResourceColor = Color.Transparent,
-        cornerRadius!: BorderRadiuses = BorderRadiuses(topLeft: 32.vp, topRight: 32.vp, bottomLeft: 32.vp,
-            bottomRight: 32.vp),
-        borderWidth!: EdgeWidths = EdgeWidths(top: 0.vp, right: 0.vp, bottom: 0.vp, left: 0.vp),
-        borderColor!: EdgeColors = EdgeColors(top: Color.Black, right: Color.Black, bottom: Color.Black, left: Color.Black),
-        borderStyle!: EdgeStyles = EdgeStyles(),
-        width!: Length = 400.vp,
-        height!: Length = 100.vp,
-        shadow!: ?ShadowOptions = None,
-        backgroundBlurStyle!: BlurStyle = BlurStyle.ComponentUltraThick
-    )
-}
+public class CustomDialogOptions <: BaseDialogOptions
 ```
 
 **功能：** 对话框自定义内容选项。
@@ -1022,18 +934,7 @@ public init(
 ## class EdgeColors
 
 ```cangjie
-public class EdgeColors {
-    public var top: ResourceColor
-    public var right: ResourceColor
-    public var bottom: ResourceColor
-    public var left: ResourceColor
-    public init(
-        top!: ResourceColor = Color.Black,
-        right!: ResourceColor = Color.Black,
-        bottom!: ResourceColor = Color.Black,
-        left!: ResourceColor = Color.Black
-    )
-}
+public class EdgeColors
 ```
 
 **功能：** 提供边框颜色。
@@ -1135,36 +1036,7 @@ public init(
 ## class ShowDialogOptions
 
 ```cangjie
-public open class ShowDialogOptions {
-    public var title: ResourceStr
-    public var message: ResourceStr
-    public var buttons: Array<ButtonInfo>
-    public var alignment: DialogAlignment
-    public var offset: Offset
-    public var maskRect: Rectangle
-    public var showInSubWindow: Bool
-    public var isModal: Bool
-    public var backgroundColor: ResourceColor
-    public var backgroundBlurStyle: BlurStyle
-    public var shadow: ?ShadowOptions
-    public var enableHoverMode: Bool
-    public var hoverModeArea: HoverModeAreaType
-    public init(
-        title!: ResourceStr = '',
-        message!: ResourceStr = '',
-        buttons!: Array<ButtonInfo> = [],
-        alignment!: DialogAlignment = DialogAlignment.Default,
-        offset!: Offset = Offset(0.vp, 0.vp),
-        maskRect!: Rectangle = Rectangle(x: 0.vp, y: 0.vp, width: 100.percent, height: 100.percent),
-        showInSubWindow!: Bool = false,
-        isModal!: Bool = true,
-        backgroundColor!: Color = Color.Transparent,
-        backgroundBlurStyle!: BlurStyle = BlurStyle.ComponentUltraThick,
-        shadow!: ?ShadowOptions = None,
-        enableHoverMode!: Bool = false,
-        hoverModeArea!: HoverModeAreaType = HoverModeAreaType.BottomScreen
-    )
-}
+public open class ShowDialogOptions
 ```
 
 **功能：** 对话框显示选项。
@@ -1428,34 +1300,7 @@ public init(
 ## class ShowToastOptions
 
 ```cangjie
-public class ShowToastOptions {
-    public var message: ResourceStr
-    public var duration: UInt32
-    public var bottom: Length
-    public var showMode: ToastShowMode
-    public var alignment: Alignment
-    public var offset: Offset
-    public var backgroundColor: ResourceColor
-    public var textColor: ResourceColor
-    public var backgroundBlurStyle: BlurStyle
-    public var shadow: ?ShadowOptions = None
-    public var enableHoverMode: Bool
-    public var hoverModeArea: HoverModeAreaType
-    public init(
-        message!: ResourceStr,
-        duration!: UInt32 = 1500,
-        bottom!: Length = 80.vp,
-        showMode!: ToastShowMode = ToastShowMode.Default,
-        alignment!: Alignment = Alignment.Bottom,
-        offset!: Offset = Offset(0.vp, 0.vp),
-        backgroundColor!: Color = Color.Transparent,
-        textColor!: Color = Color.Black,
-        backgroundBlurStyle!: BlurStyle = BlurStyle.ComponentUltraThick,
-        shadow!: ?ShadowOptions = None,
-        enableHoverMode!: Bool = false,
-        hoverModeArea!: HoverModeAreaType = HoverModeAreaType.BottomScreen
-    )
-}
+public class ShowToastOptions
 ```
 
 **功能：** Toast显示选项。
@@ -1701,26 +1546,7 @@ public init(
 ## class BaseDialogConfig
 
 ```cangjie
-public open class BaseDialogConfig {
-    public init(
-        maskRect!: ?Rectangle = Option.None,
-        alignment!: ?DialogAlignment = Option.None,
-        offset!: ?Offset = Option.None,
-        isModal!: ?Bool = Option.None,
-        showInSubWindow!: ?Bool = Option.None,
-        autoCancel!: ?Bool = Option.None,
-        maskColor!: ?ResourceColor = Option.None,
-        transition!: ?TransitionEffect = Option.None,
-        onDidAppear!: ?() -> Unit = Option.None,
-        onDidDisappear!: ?() -> Unit = Option.None,
-        onWillAppear!: ?() -> Unit = Option.None,
-        onWillDisappear!: ?() -> Unit = Option.None,
-        keyboardAvoidMode!: ?KeyboardAvoidMode = Option.None,
-        enableHoverMode!: ?Bool = Option.None,
-        hoverModeArea!: ?HoverModeAreaType = Option.None,
-        levelMode!: ?LevelMode = Option.None
-    )
-}
+public open class BaseDialogConfig
 ```
 
 **功能：** 弹窗的选项。
@@ -2076,46 +1902,7 @@ public init(
 ## class CustomDialogConfig
 
 ```cangjie
-public class CustomDialogConfig <: BaseDialogConfig {
-    public var builder: () -> Unit
-    public var backgroundColor: ?ResourceColor
-    public var cornerRadius: ?BorderRadiuses
-    public var borderWidth: ?EdgeWidths
-    public var borderColor: ?EdgeColors
-    public var borderStyle: ?EdgeStyles
-    public var width: ?Length
-    public var height: ?Length
-    public var shadow: ?ShadowOptions
-    public var backgroundBlurStyle: ?BlurStyle
-    public init(
-        builder!: () -> Unit,
-        maskRect!: ?Rectangle = Option.None,
-        alignment!: ?DialogAlignment = Option.None,
-        offset!: ?Offset = Option.None,
-        isModal!: ?Bool = Option.None,
-        showInSubWindow!: ?Bool = Option.None,
-        autoCancel!: ?Bool = Option.None,
-        maskColor!: ?ResourceColor = Option.None,
-        transition!: ?TransitionEffect = Option.None,
-        onDidAppear!: ?() -> Unit = Option.None,
-        onDidDisappear!: ?() -> Unit = Option.None,
-        onWillAppear!: ?() -> Unit = Option.None,
-        onWillDisappear!: ?() -> Unit = Option.None,
-        keyboardAvoidMode!: ?KeyboardAvoidMode = Option.None,
-        enableHoverMode!: ?Bool = Option.None,
-        hoverModeArea!: ?HoverModeAreaType = Option.None,
-        levelMode!: ?LevelMode = Option.None,
-        backgroundColor!: ?ResourceColor = Option.None,
-        cornerRadius!: ?BorderRadiuses = Option.None,
-        borderWidth!: ?EdgeWidths = Option.None,
-        borderColor!: ?EdgeColors = Option.None,
-        borderStyle!: ?EdgeStyles = Option.None,
-        width!: ?Length = Option.None,
-        height!: ?Length = Option.None,
-        shadow!: ?ShadowOptions = Option.None,
-        backgroundBlurStyle!: ?BlurStyle = Option.None
-    )
-}
+public class CustomDialogConfig <: BaseDialogConfig
 ```
 
 **功能：** 自定义弹窗的内容，继承自[BaseDialogConfig](#class-basedialogconfig)。
@@ -2384,38 +2171,7 @@ public init(
 ## class ShowDialogConfig
 
 ```cangjie
-public class ShowDialogConfig {
-    public var title: ?ResourceStr
-    public var message: ?ResourceStr
-    public var buttons: ?Array<ButtonInfo>
-    public var alignment: ?DialogAlignment
-    public var offset: ?Offset
-    public var maskRect: ?Rectangle
-    public var showInSubWindow: ?Bool
-    public var isModal: ?Bool
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var shadow: ?ShadowOptions
-    public var enableHoverMode: ?Bool
-    public var hoverModeArea: ?HoverModeAreaType
-    public var levelMode: ?LevelMode
-    public init(
-        title!: ?ResourceStr = Option.None,
-        message!: ?ResourceStr = Option.None,
-        buttons!: ?Array<ButtonInfo> = Option.None,
-        alignment!: ?DialogAlignment = Option.None,
-        offset!: ?Offset = Option.None,
-        maskRect!: ?Rectangle = Option.None,
-        showInSubWindow!: ?Bool = Option.None,
-        isModal!: ?Bool = Option.None,
-        backgroundColor!: ?ResourceColor = Option.None,
-        backgroundBlurStyle!: ?BlurStyle = Option.None,
-        shadow!: ?ShadowOptions = Option.None,
-        enableHoverMode!: ?Bool = Option.None,
-        hoverModeArea!: ?HoverModeAreaType = Option.None,
-        levelMode!: ?LevelMode = Option.None
-    )
-}
+public class ShowDialogConfig
 ```
 
 **功能：** 对话框的选项。
@@ -2720,20 +2476,7 @@ public init(
 ## class ActionMenuConfig
 
 ```cangjie
-public class ActionMenuConfig {
-    public var title: ?ResourceStr
-    public var buttons: ?Array<ButtonInfo>
-    public var showInSubWindow: ?Bool
-    public var isModal: ?Bool
-    public var levelMode: ?LevelMode
-    public init(
-        title!: ?ResourceStr = Option.None,
-        buttons!: ?Array<ButtonInfo> = Option.None,
-        showInSubWindow!: ?Bool = Option.None,
-        isModal!: ?Bool = Option.None,
-        levelMode!: ?LevelMode = Option.None
-    )
-}
+public class ActionMenuConfig
 ```
 
 **功能：** 操作菜单的选项。
@@ -2863,11 +2606,7 @@ public init(
 ## enum HoverModeAreaType
 
 ```cangjie
-public enum HoverModeAreaType <: Equatable<HoverModeAreaType> {
-    | TopScreen
-    | BottomScreen
-    | ...
-}
+public enum HoverModeAreaType <: Equatable<HoverModeAreaType>
 ```
 
 **功能：** 提供悬停模式区域类型。
@@ -2955,11 +2694,7 @@ public operator func ==(other: HoverModeAreaType): Bool
 ## enum KeyboardAvoidMode
 
 ```cangjie
-public enum KeyboardAvoidMode <: Equatable<KeyboardAvoidMode> {
-    | Default
-    | None
-    | ...
-}
+public enum KeyboardAvoidMode <: Equatable<KeyboardAvoidMode>
 ```
 
 **功能：** 提供键盘避免模式。
@@ -3047,11 +2782,7 @@ public operator func ==(other: KeyboardAvoidMode): Bool
 ## enum ToastShowMode
 
 ```cangjie
-public enum ToastShowMode <: Equatable<ToastShowMode> {
-    | Default
-    | TopMost
-    | ...
-}
+public enum ToastShowMode <: Equatable<ToastShowMode>
 ```
 
 **功能：** Toast显示模式枚举。
@@ -3139,11 +2870,7 @@ public operator func ==(other: ToastShowMode): Bool
 ## enum LevelMode
 
 ```cangjie
-public enum LevelMode <: Equatable<LevelMode> {
-    | Overlay
-    | Embedded
-    | ...
-}
+public enum LevelMode <: Equatable<LevelMode>
 ```
 
 **功能：** 弹窗显示层级模式。

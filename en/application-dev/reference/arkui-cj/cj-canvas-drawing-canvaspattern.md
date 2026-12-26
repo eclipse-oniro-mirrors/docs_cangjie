@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class CanvasPattern
 
 ```cangjie
-public class CanvasPattern {}
+public class CanvasPattern
 ```
 
 **Description:** An Object instance created using the createPattern method, which generates an image filling template by specifying an image and repetition method.

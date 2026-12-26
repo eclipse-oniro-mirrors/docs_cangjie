@@ -79,18 +79,7 @@ public init(value!: String, style!: ?BadgeStyle, position!: ?BadgePosition = Non
 ### class BadgeStyle
 
 ```cangjie
-public class BadgeStyle {
-    public var color: ?ResourceColor
-    public var fontSize: ?Length
-    public var badgeSize: ?Length
-    public var badgeColor: ?ResourceColor
-    public var borderColor: ?ResourceColor
-    public var borderWidth: ?Length
-    public var fontWeight: ?FontWeight
-    public init(color!: ?ResourceColor = None, fontSize!: ?Length = None, badgeSize!: ?Length = None,
-        badgeColor!: ?ResourceColor = None, borderColor!: ?ResourceColor = None,
-        borderWidth!: ?Length = None, fontWeight!: ?FontWeight = None)
-}
+public class BadgeStyle
 ```
 
 **功能：** 包含Badge组件的样式参数。
@@ -240,12 +229,7 @@ public init(color!: ?ResourceColor = None, fontSize!: ?Length = None, badgeSize!
 ### enum BadgePosition
 
 ```cangjie
-public enum BadgePosition <: Equatable<BadgePosition> {
-    | RightTop
-    | Right
-    | Left
-    | ...
-}
+public enum BadgePosition <: Equatable<BadgePosition>
 ```
 
 **功能：** 定义badge位置属性。

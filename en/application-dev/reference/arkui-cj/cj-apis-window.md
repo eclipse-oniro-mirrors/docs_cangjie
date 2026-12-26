@@ -157,20 +157,7 @@ public func getLastWindow(ctx: BaseContext): Window
 ## class AvoidArea
 
 ```cangjie
-public class AvoidArea {
-    public var visible: Bool
-    public var leftRect: Rect
-    public var topRect: Rect
-    public var rightRect: Rect
-    public var bottomRect: Rect
-    public init(
-        visible!: Bool,
-        leftRect!: Rect,
-        topRect!: Rect,
-        rightRect!: Rect,
-        bottomRect!: Rect
-    )
-}
+public class AvoidArea
 ```
 
 **Description:** Avoidance area.
@@ -290,20 +277,7 @@ public init(
 ## class Configuration
 
 ```cangjie
-public class Configuration {
-    public var name: String
-    public var windowType: WindowType
-    public var ctx: BaseContext
-    public var displayId: Int64 = -1
-    public var parentId: Int64 = -1
-    public init(
-        name!: String,
-        windowType!: WindowType,
-        ctx!: BaseContext,
-        displayId!: Int64 = -1,
-        parentId!: Int64 = -1
-    )
-}
+public class Configuration
 ```
 
 **Description:** Parameters for creating sub-windows or system windows.
@@ -418,21 +392,12 @@ public init(
 | windowType | [WindowType](#enum-windowtype) | Yes | - | **Named parameter.** Window type. |
 | ctx | [BaseContext](../AbilityKit/cj-apis-app-ability.md#class-basecontext) | Yes | - | **Named parameter.** Current application context information. |
 | displayID | Int64 | No | -1 | **Named parameter.** Current physical screen ID. |
-| parentID | Int64 | No | -1 | **Named parameter.** Parent window ID. |## class Rect
+| parentID | Int64 | No | -1 | **Named parameter.** Parent window ID. |
+
+## class Rect
 
 ```cangjie
-public class Rect {
-    public var left: Int32
-    public var top: Int32
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-        left!: Int32,
-        top!: Int32,
-        width!: UInt32,
-        height!: UInt32
-    )
-}
+public class Rect
 ```
 
 **Function:** Window rectangular area.
@@ -534,14 +499,7 @@ public init(
 ## class Size
 
 ```cangjie
-public class Size {
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-        width!: UInt32,
-        height!: UInt32
-    )
-}
+public class Size
 ```
 
 **Function:** Window size.
@@ -603,26 +561,7 @@ public init(
 ## class SystemBarProperties
 
 ```cangjie
-public class SystemBarProperties {
-    public var statusBarColor: String = "#66000000"
-    public var isStatusBarLightIcon: Bool = false
-    public var statusBarContentColor: String = "#E5FFFFFF"
-    public var navigationBarColor: String = "#66000000"
-    public var isNavigationBarLightIcon: Bool = false
-    public var navigationBarContentColor: String = "#E5FFFFFF"
-    public var enableStatusBarAnimation: Bool = false
-    public var enableNavigationBarAnimation: Bool = false
-    public init(
-        statusBarColor!: String = "#66000000",
-        isStatusBarLightIcon!: Bool = false,
-        statusBarContentColor!: String = "#E5FFFFFF",
-        navigationBarColor!: String = "#66000000",
-        isNavigationBarLightIcon!: Bool = false,
-        navigationBarContentColor!: String = "#E5FFFFFF",
-        enableStatusBarAnimation!: Bool = false,
-        enableNavigationBarAnimation!: Bool = false
-    )
-}
+public class SystemBarProperties
 ```
 
 **Function:** Properties of the status bar and navigation bar, which are not automatically updated.
@@ -808,18 +747,7 @@ public init(
 ## class TitleButtonRect
 
 ```cangjie
-public class TitleButtonRect {
-    public var right: Int32
-    public var top: Int32
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-      right!: Int32,
-      top!: Int32,
-      width!: UInt32,
-      height!: UInt32
-    )
-}
+public class TitleButtonRect
 ```
 
 **Function:** Rectangular area for minimize, maximize, and close buttons on the title bar, with coordinates relative to the top-right corner of the window.
@@ -916,10 +844,12 @@ public init(
 |right|Int32|Yes|-| **Named parameter.** Right boundary of the rectangular area in vp.|
 |top|Int32|Yes|-| **Named parameter.** Top boundary of the rectangular area in vp.|
 |width|UInt32|Yes|-| **Named parameter.** Width of the rectangular area in vp.|
-|height|UInt32|Yes|-| **Named parameter.** Height of the rectangular area in vp.|## class Window
+|height|UInt32|Yes|-| **Named parameter.** Height of the rectangular area in vp.|
+
+## class Window
 
 ```cangjie
-public class Window {}
+public class Window
 ```
 
 **Description:** Window class.
@@ -1667,34 +1597,7 @@ public func snapshot(): PixelMap
 ## class WindowProperties
 
 ```cangjie
-public class WindowProperties {
-    public var windowRect: Rect
-    public var drawableRect: Rect
-    public var windowType: WindowType
-    public var isFullScreen: Bool
-    public var isLayoutFullScreen: Bool
-    public var focusable: Bool
-    public var touchable: Bool
-    public var brightness: Float32
-    public var isKeepScreenOn: Bool
-    public var isPrivacyMode: Bool
-    public var isTransparent: Bool
-    public var id: UInt32
-    public init(
-        windowRect!: Rect,
-        drawableRect!: Rect,
-        windowType!: WindowType,
-        isFullScreen!: Bool,
-        isLayoutFullScreen!: Bool,
-        focusable!: Bool,
-        touchable!: Bool,
-        brightness!: Float32,
-        isKeepScreenOn!: Bool,
-        isPrivacyMode!: Bool,
-        isTransparent!: Bool,
-        id!: UInt32
-    )
-}
+public class WindowProperties
 ```
 
 **Function:** Window properties, which are not automatically updated.
@@ -1914,11 +1817,12 @@ public init(
 )
 ```
 
-**Function:** Constructor for Window```markdown
+**Function:** Constructor for Window.
+
 ## class WindowStage
 
 ```cangjie
-public class WindowStage {}
+public class WindowStage
 ```
 
 **Description:** Window manager. Manages basic window units, i.e., instances of [Window](#class-window).
@@ -2033,14 +1937,7 @@ If called multiple times, this API will destroy the existing page content (UICon
 ## enum AvoidAreaType
 
 ```cangjie
-public enum AvoidAreaType <: Equatable<AvoidAreaType> {
-    | TypeSystem
-    | TypeCutout
-    | TypeSystemGesture
-    | TypeKeyboard
-    | TypeNavigationIndicator
-    | ...
-}
+public enum AvoidAreaType <: Equatable<AvoidAreaType>
 ```
 
 **Description:** Describes types of avoidable areas.
@@ -2164,11 +2061,7 @@ public operator func ==(other: AvoidAreaType): Bool
 ## enum ColorSpace
 
 ```cangjie
-public enum ColorSpace <: Equatable<ColorSpace> {
-    | Default
-    | WideGamut
-    | ...
-}
+public enum ColorSpace <: Equatable<ColorSpace>
 ```
 
 **Description:** Specifies allowed color space types.
@@ -2256,21 +2149,7 @@ public operator func ==(other: ColorSpace): Bool
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation> {
-    | Unspecified
-    | Portrait
-    | Landscape
-    | PortraitInverted
-    | LandscapeInverted
-    | AutoRotation
-    | AutoRotationPortrait
-    | AutoRotationLandscape
-    | AutoRotationRestricted
-    | AutoRotationPortraitRestricted
-    | AutoRotationLandscapeRestricted
-    | Locked
-    | ...
-}
+public enum Orientation <: Equatable<Orientation>
 ```
 
 **Description:** Display orientation.
@@ -2474,14 +2353,10 @@ public operator func ==(other: Orientation): Bool
 | Type | Description                            |
 |:-----|:---------------------------------------|
 | Bool | Returns `true` if the instances are equal. |
-```## enum SystemBarType
+## enum SystemBarType
 
 ```cangjie
-public enum SystemBarType <: Equatable<SystemBarType> {
-    | Status
-    | Navigation
-    | ...
-}
+public enum SystemBarType <: Equatable<SystemBarType>
 ```
 
 **Description:** Enumeration of system bar types.
@@ -2569,23 +2444,7 @@ public operator func ==(other: SystemBarType): Bool
 ## enum WindowCallbackType
 
 ```cangjie
-public enum WindowCallbackType <: Equatable<WindowCallbackType> {
-    | WindowStageEvent
-    | WindowSizeChange
-    | WindowAvoidAreaChange
-    | KeyboardHeightChange
-    | TouchOutside
-    | WindowVisibilityChange
-    | NoInteractionDetected
-    | Screenshot
-    | DialogTargetTouch
-    | WindowEvent
-    | WindowStatusChange
-    | SubWindowClose
-    | WindowTitleButtonRectChange
-    | WindowRectChange
-    | ...
-}
+public enum WindowCallbackType <: Equatable<WindowCallbackType>
 ```
 
 **Description:** Enumeration of listening events.
@@ -2817,14 +2676,7 @@ public operator func ==(other: WindowCallbackType): Bool
 ## enum WindowEventType
 
 ```cangjie
-public enum WindowEventType <: Equatable<WindowEventType> {
-    | WindowShown
-    | WindowActive
-    | WindowInactive
-    | WindowHidden
-    | WindowDestroyed
-    | ...
-}
+public enum WindowEventType <: Equatable<WindowEventType>
 ```
 
 **Description:** Enumeration of window callback event types.
@@ -2943,18 +2795,12 @@ public operator func ==(other: WindowEventType): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Comparison result, returns true when equal.|## enum WindowStageEventType
+|Bool|Comparison result, returns true when equal.|
+
+## enum WindowStageEventType
 
 ```cangjie
-public enum WindowStageEventType <: Equatable<WindowStageEventType> {
-    | Shown
-    | Active
-    | Inactive
-    | Hidden
-    | Resumed
-    | Paused
-    | ...
-}
+public enum WindowStageEventType <: Equatable<WindowStageEventType>
 ```
 
 **Description:** Window stage callback event types.
@@ -3090,15 +2936,7 @@ public operator func ==(other: WindowStageEventType): Bool
 ## enum WindowStatusType
 
 ```cangjie
-public enum WindowStatusType <: Equatable<WindowStatusType> {
-    | Undefined
-    | FullScreen
-    | Maximize
-    | Minimize
-    | Floating
-    | SplitScreen
-    | ...
-}
+public enum WindowStatusType <: Equatable<WindowStatusType>
 ```
 
 **Description:** Describes the window status of an application.
@@ -3234,13 +3072,7 @@ public operator func ==(other: WindowStatusType): Bool
 ## enum WindowType
 
 ```cangjie
-public enum WindowType <: Equatable<WindowType> {
-    | TypeApp
-    | TypeMain
-    | TypeFloat
-    | TypeDialog
-    | ...
-}
+public enum WindowType <: Equatable<WindowType>
 ```
 
 **Description:** Window types.
@@ -3347,7 +3179,9 @@ public operator func ==(other: WindowType): Bool
 
 |Type|Description|
 |:----|:----|
-|Bool|Comparison result, returns true if equal.|## Sample Code
+|Bool|Comparison result, returns true if equal.|
+
+## Sample Code
 
 ### Example 1 (Setting Main Window as Untouchable)
 

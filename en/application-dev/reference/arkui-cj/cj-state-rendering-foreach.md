@@ -17,10 +17,7 @@ import kit.ArkUI.*
 ## class ForEach\<T>
 
 ```cangjie
-public class ForEach<T> {
-    public init(arr: CollectionEx<T>, itemGenerator!: ItemGeneratorFunc<T>,
-        keyGenerator!: ?KeyGeneratorFunc<T> = None) {}
-}
+public class ForEach<T>
 ```
 
 **Description:** Creates a loop rendering component. The ForEach interface performs loop rendering based on array-type data and must be used in conjunction with container components.

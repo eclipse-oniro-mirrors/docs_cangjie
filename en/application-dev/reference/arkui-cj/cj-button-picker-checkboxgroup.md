@@ -133,14 +133,7 @@ public func onChange(callback: ?OnCheckboxGroupChangeCallback): This
 ### class CheckboxGroupResult
 
 ```cangjie
-public class CheckboxGroupResult {
-    public var name: Array<String>
-    public var status: SelectStatus
-    public init(
-        status: SelectStatus,
-        name: Array<String>
-    )
-}
+public class CheckboxGroupResult
 ```
 
 **Function:** Information about the selected state of a checkbox group.

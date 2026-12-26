@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class Curves
 
 ```cangjie
-public class Curves {}
+public class Curves
 ```
 
 **功能：** 包含插值器函数，如初始化、三阶贝塞尔曲线和弹簧曲线。
@@ -237,7 +237,7 @@ public static func stepsCurve(count: Int32, end: Bool): ICurve
 ## class ICurve
 
 ```cangjie
-public class ICurve {}
+public class ICurve
 ```
 
 **功能：** 曲线对象，支持通过本模块中的[cubicBezierCurve](#static-func-cubicbeziercurvefloat32-float32-float32-float32)、[interpolatingSpring](#static-func-interpolatingspringfloat32-float32-float32-float32)等方法创建不同类型的曲线对象，并可通过曲线对象调用其[interpolate](#func-interpolatefloat32)的成员方法。

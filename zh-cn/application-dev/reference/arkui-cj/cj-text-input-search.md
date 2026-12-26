@@ -262,9 +262,7 @@ public func onPaste(callback: ?(String) -> Unit): This
 ### class SearchController
 
 ```cangjie
-public class SearchController <: TextContentControllerBase {
-    public init()
-}
+public class SearchController <: TextContentControllerBase
 ```
 
 **功能：** Search组件的控制器。

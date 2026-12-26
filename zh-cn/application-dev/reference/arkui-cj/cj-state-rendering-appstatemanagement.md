@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class AppStorage
 
 ```cangjie
-public class AppStorage {}
+public class AppStorage
 ```
 
 **功能：** AppStorage是应用全局的UI状态存储，是和应用的进程绑定的，由UI框架在应用程序启动时创建，为应用程序UI状态属性提供中央存储。与AppStorage中对应的propName建立单向属性绑定。如果给定的propName在AppStorage中存在，则返回与AppStorage中propName对应属性的单向绑定数据。如果AppStorage中不存在propName，则返回None。单向绑定数据的修改不会被同步回AppStorage中。
@@ -303,7 +303,7 @@ public static func size(): Int64
 ## class Environment
 
 ```cangjie
-public class Environment {}
+public class Environment
 ```
 
 **功能：** Environment是和应用的进程绑定的，由UI框架在应用程序启动时创建，为应用程序提供设备环境状态的中心存储。
@@ -358,9 +358,7 @@ public static func keys(): Array<String>
 ## class LocalStorage
 
 ```cangjie
-public class LocalStorage {
-    public init()
-}
+public class LocalStorage
 ```
 
 **功能：** LocalStorage是页面级的UI状态存储，通过装饰器和AppStorage进行交互。
@@ -658,7 +656,7 @@ public func size(): Int64
 ## class PersistentStorage
 
 ```cangjie
-public class PersistentStorage {}
+public class PersistentStorage
 ```
 
 **功能：** PersistentStorage是持久化存储UI状态，通常和AppStorage配合使用，选择AppStorage中的属性持久化到文件中。
@@ -743,11 +741,7 @@ public static func persistProps<T>(props: Array<(String, T)>): Unit
 ## enum ColorMode
 
 ```cangjie
-public enum ColorMode <: Equatable<ColorMode> {
-    | Light
-    | Dark
-    | ...
-}
+public enum ColorMode <: Equatable<ColorMode>
 ```
 
 **功能：** 定义设备的颜色模式。
@@ -835,12 +829,7 @@ public operator func ==(other: ColorMode): Bool
 ## enum LayoutDirection
 
 ```cangjie
-public enum LayoutDirection <: Equatable<LayoutDirection> {
-    | Ltr
-    | Rtl
-    | Auto
-    | ...
-}
+public enum LayoutDirection <: Equatable<LayoutDirection>
 ```
 
 **功能：** 定义设备的布局方向。

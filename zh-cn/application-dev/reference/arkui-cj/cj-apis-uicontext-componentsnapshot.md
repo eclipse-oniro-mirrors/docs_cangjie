@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class ComponentSnapshot
 
 ```cangjie
-public class ComponentSnapshot {}
+public class ComponentSnapshot
 ```
 
 **功能：** 组件截图类，提供获取已加载组件截图的能力。
@@ -126,20 +126,7 @@ class EntryView {
 ## class SnapshotOptions
 
 ```cangjie
-public class SnapshotOptions {
-    public var scale: ?Float64
-    public var waitUntilRenderFinished: ?Bool
-    public var region: ?SnapshotRegionType
-    public var colorMode: ?ColorModeOptions
-    public var dynamicRangeMode: ?DynamicRangeModeOptions
-    public init(
-        scale!: ?Float64 = None,
-        waitUntilRenderFinished!: ?Bool = None,
-        region!: ?SnapshotRegionType = None,
-        colorMode!: ?ColorModeOptions = None,
-        dynamicRangeMode!: ?DynamicRangeModeOptions = None
-    )
-}
+public class SnapshotOptions
 ```
 
 **功能：** 截图选项配置类，用于自定义截图的缩放比例、等待渲染完成策略、截图区域、色彩模式、动态范围模式等配置。
@@ -243,13 +230,7 @@ public init(
 ## class SnapshotRegion
 
 ```cangjie
-public class SnapshotRegion {
-    public var left: Float64
-    public var right: Float64
-    public var top: Float64
-    public var bottom: Float64
-    public init(left!: Float64, right!: Float64, top!: Float64, bottom!: Float64)
-}
+public class SnapshotRegion
 ```
 
 **功能：** 定义组件截图的矩形区域。
@@ -330,13 +311,7 @@ public init(left!: Float64, right!: Float64, top!: Float64, bottom!: Float64)
 ## class LocalizedSnapshotRegion
 
 ```cangjie
-public class LocalizedSnapshotRegion {
-    public var start: Float64
-    public var end: Float64
-    public var top: Float64
-    public var bottom: Float64
-    public init(start!: Float64, end!: Float64, top!: Float64, bottom!: Float64)
-}
+public class LocalizedSnapshotRegion
 ```
 
 **功能：** 定义组件截图的矩形区域，start和end的值在布局方向为LTR时指定为left和right，在布局方向为RTL时指定为right和left。
@@ -417,7 +392,7 @@ public init(start!: Float64, end!: Float64, top!: Float64, bottom!: Float64)
 ## interface SnapshotRegionType
 
 ```cangjie
-public interface SnapshotRegionType {}
+public interface SnapshotRegionType
 ```
 
 **功能：** 定义截图区域的类型。SnapshotRegionType是SnapshotRegion和LocalizedSnapshotRegion的联合类型。
@@ -429,7 +404,7 @@ public interface SnapshotRegionType {}
 ### extend SnapshotRegion <: SnapshotRegionType
 
 ```cangjie
-extend SnapshotRegion <: SnapshotRegionType {}
+extend SnapshotRegion <: SnapshotRegionType
 ```
 
 **功能：** 扩展SnapshotRegion为SnapshotRegionType子类。
@@ -437,7 +412,7 @@ extend SnapshotRegion <: SnapshotRegionType {}
 ### extend LocalizedSnapshotRegion <: SnapshotRegionType
 
 ```cangjie
-extend LocalizedSnapshotRegion <: SnapshotRegionType {}
+extend LocalizedSnapshotRegion <: SnapshotRegionType
 ```
 
 **功能：** 扩展LocalizedSnapshotRegion为SnapshotRegionType子类。
@@ -520,14 +495,7 @@ class EntryView {
 ## class ColorModeOptions
 
 ```cangjie
-public class ColorModeOptions {
-    public var colorSpace: ?ColorSpace
-    public var isAuto: ?Bool
-    public init(
-        colorSpace!: ?ColorSpace = None,
-        isAuto!: ?Bool = None
-    )
-}
+public class ColorModeOptions
 ```
 
 **功能：** 定义截图时所使用的色彩空间。
@@ -651,14 +619,7 @@ class EntryView {
 ## class DynamicRangeModeOptions
 
 ```cangjie
-public class DynamicRangeModeOptions {
-    public var dynamicRangeMode: ?DynamicRangeMode
-    public var isAuto: ?Bool
-    public init(
-        dynamicRangeMode!: ?DynamicRangeMode = None,
-        isAuto!: ?Bool = None
-    )
-}
+public class DynamicRangeModeOptions
 ```
 
 **功能：** 定义截图使用的动态范围模式。

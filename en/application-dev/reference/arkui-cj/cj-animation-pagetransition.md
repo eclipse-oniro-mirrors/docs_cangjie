@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class CommonTransition
 
 ```cangjie
-abstract sealed class CommonTransition {}
+abstract sealed class CommonTransition
 ```
 
 **Function:** Common page transition animation effects.
@@ -117,14 +117,7 @@ public func opacity(value: Float64): This
 ## class PageTransitionEnter
 
 ```cangjie
-public class PageTransitionEnter <: CommonTransition {
-    public init(
-        routeType!: ?RouteType = Option.None,
-        duration!: ?Int32 = None,
-        curve!: ?Curve = None,
-        delay!: ?Int32 = None
-    )
-}
+public class PageTransitionEnter <: CommonTransition
 ```
 
 **Function:** The custom entrance animation type for the current page.
@@ -184,14 +177,7 @@ public func onEnter(event: ?PageTransitionCallback)
 ## class PageTransitionExit
 
 ```cangjie
-public class PageTransitionExit <: CommonTransition {
-    public init(
-        routeType!: ?RouteType = Option.None,
-        duration!: ?Int32 = None,
-        curve!: ?Curve = None,
-        delay!: ?Int32 = None
-    )
-}
+public class PageTransitionExit <: CommonTransition
 ```
 
 **Function:** The custom exit animation type for the current page.
@@ -251,12 +237,7 @@ public func onExit(event: ?PageTransitionCallback)
 ## enum RouteType
 
 ```cangjie
-public enum RouteType <: Equatable<RouteType> {
-    | None
-    | Push
-    | Pop
-    | ...
-}
+public enum RouteType <: Equatable<RouteType>
 ```
 
 **Function:** The type of page routing.
@@ -356,13 +337,7 @@ public operator func ==(other: RouteType): Bool
 ## enum SlideEffect
 
 ```cangjie
-public enum SlideEffect <: Equatable<SlideEffect> {
-    | Left
-    | Right
-    | Top
-    | Bottom
-    | ...
-}
+public enum SlideEffect <: Equatable<SlideEffect>
 ```
 
 **Function:** Slide-in and slide-out effect during page transition.

@@ -17,7 +17,7 @@ import kit.ArkUI.*
 ## class BaseShape
 
 ```cangjie
-public abstract class BaseShape {}
+public abstract class BaseShape
 ```
 
 **功能：** 图形基类，提供图形的基本属性和方法。
@@ -121,9 +121,7 @@ public func width(width: ?Length): This
 ## class CircleShape
 
 ```cangjie
-public class CircleShape <: BaseShape {
-    public init(width!: ?Length = None, height!: ?Length = None)
-}
+public class CircleShape <: BaseShape
 ```
 
 **功能：** 用于[clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape)和[maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape)接口的圆形形状。
@@ -158,9 +156,7 @@ public init(width!: ?Length = None, height!: ?Length = None)
 ## class EllipseShape
 
 ```cangjie
-public class EllipseShape <: BaseShape {
-    public init(width!: ?Length = None, height!: ?Length = None)
-}
+public class EllipseShape <: BaseShape
 ```
 
 **功能：** 用于[clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape)和[maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape)接口的椭圆形状。
@@ -195,10 +191,7 @@ public init(width!: ?Length = None, height!: ?Length = None)
 ## class PathShape
 
 ```cangjie
-public class PathShape <: BaseShape {
-    public init(commands!: ?ResourceStr = None)
-    public init(width!: ?Length, height!: ?Length, commands!: ?ResourceStr = None)
-}
+public class PathShape <: BaseShape
 ```
 
 **功能：** 用于[clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape)和[maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape)接口的路径。
@@ -252,9 +245,7 @@ public init(width!: ?Length, height!: ?Length, commands!: ?ResourceStr = None)
 ## class RectShape
 
 ```cangjie
-public class RectShape <: BaseShape {
-    public init(width!: ?Length = None, height!: ?Length = None)
-}
+public class RectShape <: BaseShape
 ```
 
 **功能：** 用于[clipShape](./cj-universal-attribute-shapclip.md#func-clipshapebaseshape)和[maskShape](./cj-universal-attribute-shapclip.md#func-maskshapebaseshape)接口的矩形形状。

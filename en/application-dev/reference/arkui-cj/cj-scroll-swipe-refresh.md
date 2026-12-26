@@ -88,12 +88,7 @@ public func onRefreshing(callback: ?() -> Unit): This
 ### class RefreshOptions
 
 ```cangjie
-public class RefreshOptions {
-    public var refreshing: ?Bool
-    public var changeEvent: ?(Bool) -> Unit
-    public init(refreshing!: ?Bool)
-    public init(refreshing!: ?Bindable<Bool>)
-}
+public class RefreshOptions
 ```
 
 **Function:** Configures parameters for the Refresh component.

@@ -155,11 +155,7 @@ public func title(value: ?ResourceStr, options!: ?NavigationTitleOptions = None)
 ### class NavigationOptions
 
 ```cangjie
-public class NavigationOptions {
-    public var launchMode: ?LaunchMode
-    public var animated: ?Bool
-    public init(launchMode!: ?LaunchMode = None, animated!: ?Bool = None)
-}
+public class NavigationOptions
 ```
 
 **Function:** Represents options for stack operations.
@@ -222,16 +218,7 @@ public init(launchMode!: ?LaunchMode = None, animated!: ?Bool = None)
 ### class NavigationTitleOptions
 
 ```cangjie
-public class NavigationTitleOptions {
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var barStyle: ?BarStyle
-    public var paddingStart: ?Length
-    public var paddingEnd: ?Length
-    public init(backgroundColor!: ?ResourceColor = None, backgroundBlurStyle!: ?BlurStyle = None,
-        barStyle!: ?BarStyle = None, paddingStart!: ?Length = None, paddingEnd!: ?Length = None
-    )
-}
+public class NavigationTitleOptions
 ```
 
 **Function:** Options for the Navigation title bar.
@@ -346,12 +333,7 @@ public init(backgroundColor!: ?ResourceColor = None, backgroundBlurStyle!: ?Blur
 ### class NavPathInfo
 
 ```cangjie
-public class NavPathInfo {
-    public var name: ?String
-    public var param: ?String
-    public var onPop: ?Callback<PopInfo, Unit> = None
-    public init(name!: ?String, param!: ?String, onPop!: ?Callback<PopInfo, Unit> = None)
-}
+public class NavPathInfo
 ```
 
 **Function:** Represents information about NavDestination.
@@ -431,9 +413,7 @@ public init(name!: ?String, param!: ?String, onPop!: ?Callback<PopInfo, Unit> = 
 ### class NavPathStack
 
 ```cangjie
-public class NavPathStack {
-    public init()
-}
+public class NavPathStack
 ```
 
 **Function:** Represents information about NavDestinations. Provides methods to control destination pages in the stack.
@@ -520,10 +500,7 @@ public func pushPathByName(name: ?String, param: ?String, animated!: ?Bool = Non
 ### class PopInfo
 
 ```cangjie
-public class PopInfo {
-    public let info: NavPathInfo
-    public let result: String
-}
+public class PopInfo
 ```
 
 **Function:** Represents information about the popped page.
@@ -567,11 +544,7 @@ public let result: String
 ### enum BarStyle
 
 ```cangjie
-public enum BarStyle <: Equatable<BarStyle> {
-    | Standard
-    | Stack
-    | ...
-}
+public enum BarStyle <: Equatable<BarStyle>
 ```
 
 **Function:** Layout style of the title bar or toolbar.
@@ -659,13 +632,7 @@ public operator func ==(other: BarStyle): Bool
 ### enum LaunchMode
 
 ```cangjie
-public enum LaunchMode <: Equatable<LaunchMode> {
-    | Standard
-    | MoveToTopSingleTon
-    | PopToSingleTon
-    | NewInstance
-    | ...
-}
+public enum LaunchMode <: Equatable<LaunchMode>
 ```
 
 **Function:** Defines the mode of stack operations.

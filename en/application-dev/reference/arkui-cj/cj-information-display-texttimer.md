@@ -220,9 +220,7 @@ public func onTimer(event: ?(Int64, Int64) -> Unit): This
 ### class TextTimerController
 
 ```cangjie
-public class TextTimerController {
-    public init()
-}
+public class TextTimerController
 ```
 
 **Function:** TextTimerController is the controller for the TextTimer component. An object of this type can be defined and bound to the TextTimer component to control it.
@@ -404,7 +402,7 @@ class EntryView {
     @State var format: String = 'mm:ss.SS'
 
     func build() {
-        Column(space: 8) {```markdown
+        Column(space: 8) {
             Scroll().height(20.percent)
             Button("openTextTimer").onClick({
                 evt =>
@@ -427,4 +425,3 @@ class EntryView {
 ```
 
 ![texttimer](figures/texttimer3.gif)
-```

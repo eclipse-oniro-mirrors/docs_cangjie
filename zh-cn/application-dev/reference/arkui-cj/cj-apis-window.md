@@ -157,20 +157,7 @@ public func getLastWindow(ctx: BaseContext): Window
 ## class AvoidArea
 
 ```cangjie
-public class AvoidArea {
-    public var visible: Bool
-    public var leftRect: Rect
-    public var topRect: Rect
-    public var rightRect: Rect
-    public var bottomRect: Rect
-    public init(
-        visible!: Bool,
-        leftRect!: Rect,
-        topRect!: Rect,
-        rightRect!: Rect,
-        bottomRect!: Rect
-    )
-}
+public class AvoidArea
 ```
 
 **功能：** 避免区域。
@@ -290,20 +277,7 @@ public init(
 ## class Configuration
 
 ```cangjie
-public class Configuration {
-    public var name: String
-    public var windowType: WindowType
-    public var ctx: BaseContext
-    public var displayId: Int64 = -1
-    public var parentId: Int64 = -1
-    public init(
-        name!: String,
-        windowType!: WindowType,
-        ctx!: BaseContext,
-        displayId!: Int64 = -1,
-        parentId!: Int64 = -1
-    )
-}
+public class Configuration
 ```
 
 **功能：** 创建子窗口或系统窗口时的参数。
@@ -423,18 +397,7 @@ public init(
 ## class Rect
 
 ```cangjie
-public class Rect {
-    public var left: Int32
-    public var top: Int32
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-        left!: Int32,
-        top!: Int32,
-        width!: UInt32,
-        height!: UInt32
-    )
-}
+public class Rect
 ```
 
 **功能：** 窗口矩形区域。
@@ -536,14 +499,7 @@ public init(
 ## class Size
 
 ```cangjie
-public class Size {
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-        width!: UInt32,
-        height!: UInt32
-    )
-}
+public class Size
 ```
 
 **功能：** 窗口大小。
@@ -609,26 +565,7 @@ public init(
 ## class SystemBarProperties
 
 ```cangjie
-public class SystemBarProperties {
-    public var statusBarColor: String = "#66000000"
-    public var isStatusBarLightIcon: Bool = false
-    public var statusBarContentColor: String = "#E5FFFFFF"
-    public var navigationBarColor: String = "#66000000"
-    public var isNavigationBarLightIcon: Bool = false
-    public var navigationBarContentColor: String = "#E5FFFFFF"
-    public var enableStatusBarAnimation: Bool = false
-    public var enableNavigationBarAnimation: Bool = false
-    public init(
-        statusBarColor!: String = "#66000000",
-        isStatusBarLightIcon!: Bool = false,
-        statusBarContentColor!: String = "#E5FFFFFF",
-        navigationBarColor!: String = "#66000000",
-        isNavigationBarLightIcon!: Bool = false,
-        navigationBarContentColor!: String = "#E5FFFFFF",
-        enableStatusBarAnimation!: Bool = false,
-        enableNavigationBarAnimation!: Bool = false
-    )
-}
+public class SystemBarProperties
 ```
 
 **功能：** 状态栏和导航栏的属性，不会自动更新。
@@ -814,18 +751,7 @@ public init(
 ## class TitleButtonRect
 
 ```cangjie
-public class TitleButtonRect {
-    public var right: Int32
-    public var top: Int32
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-      right!: Int32,
-      top!: Int32,
-      width!: UInt32,
-      height!: UInt32
-    )
-}
+public class TitleButtonRect
 ```
 
 **功能：** 标题栏上的最小化、最大化、关闭按钮矩形区域，该区域位置坐标相对窗口右上角。
@@ -927,7 +853,7 @@ public init(
 ## class Window
 
 ```cangjie
-public class Window {}
+public class Window
 ```
 
 **功能：** 窗口类。
@@ -1649,34 +1575,7 @@ public func snapshot(): PixelMap
 ## class WindowProperties
 
 ```cangjie
-public class WindowProperties {
-    public var windowRect: Rect
-    public var drawableRect: Rect
-    public var windowType: WindowType
-    public var isFullScreen: Bool
-    public var isLayoutFullScreen: Bool
-    public var focusable: Bool
-    public var touchable: Bool
-    public var brightness: Float32
-    public var isKeepScreenOn: Bool
-    public var isPrivacyMode: Bool
-    public var isTransparent: Bool
-    public var id: UInt32
-    public init(
-        windowRect!: Rect,
-        drawableRect!: Rect,
-        windowType!: WindowType,
-        isFullScreen!: Bool,
-        isLayoutFullScreen!: Bool,
-        focusable!: Bool,
-        touchable!: Bool,
-        brightness!: Float32,
-        isKeepScreenOn!: Bool,
-        isPrivacyMode!: Bool,
-        isTransparent!: Bool,
-        id!: UInt32
-    )
-}
+public class WindowProperties
 ```
 
 **功能：** 窗口属性，不会自动更新。
@@ -1922,7 +1821,7 @@ public init(
 ## class WindowStage
 
 ```cangjie
-public class WindowStage {}
+public class WindowStage
 ```
 
 **功能：** 窗口管理器。管理各个基本窗口单元，即[Window](#class-window)实例。
@@ -2037,14 +1936,7 @@ public func loadContent(path: String): Unit
 ## enum AvoidAreaType
 
 ```cangjie
-public enum AvoidAreaType <: Equatable<AvoidAreaType> {
-    | TypeSystem
-    | TypeCutout
-    | TypeSystemGesture
-    | TypeKeyboard
-    | TypeNavigationIndicator
-    | ...
-}
+public enum AvoidAreaType <: Equatable<AvoidAreaType>
 ```
 
 **功能：** 描述避免区域类型。
@@ -2168,11 +2060,7 @@ public operator func ==(other: AvoidAreaType): Bool
 ## enum ColorSpace
 
 ```cangjie
-public enum ColorSpace <: Equatable<ColorSpace> {
-    | Default
-    | WideGamut
-    | ...
-}
+public enum ColorSpace <: Equatable<ColorSpace>
 ```
 
 **功能：** 允许指定的颜色空间类型。
@@ -2260,21 +2148,7 @@ public operator func ==(other: ColorSpace): Bool
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation> {
-    | Unspecified
-    | Portrait
-    | Landscape
-    | PortraitInverted
-    | LandscapeInverted
-    | AutoRotation
-    | AutoRotationPortrait
-    | AutoRotationLandscape
-    | AutoRotationRestricted
-    | AutoRotationPortraitRestricted
-    | AutoRotationLandscapeRestricted
-    | Locked
-    | ...
-}
+public enum Orientation <: Equatable<Orientation>
 ```
 
 **功能：** 显示方向。
@@ -2482,11 +2356,7 @@ public operator func ==(other: Orientation): Bool
 ## enum SystemBarType
 
 ```cangjie
-public enum SystemBarType <: Equatable<SystemBarType> {
-    | Status
-    | Navigation
-    | ...
-}
+public enum SystemBarType <: Equatable<SystemBarType>
 ```
 
 **功能：** 系统栏类型枚举。
@@ -2574,23 +2444,7 @@ public operator func ==(other: SystemBarType): Bool
 ## enum WindowCallbackType
 
 ```cangjie
-public enum WindowCallbackType <: Equatable<WindowCallbackType> {
-    | WindowStageEvent
-    | WindowSizeChange
-    | WindowAvoidAreaChange
-    | KeyboardHeightChange
-    | TouchOutside
-    | WindowVisibilityChange
-    | NoInteractionDetected
-    | Screenshot
-    | DialogTargetTouch
-    | WindowEvent
-    | WindowStatusChange
-    | SubWindowClose
-    | WindowTitleButtonRectChange
-    | WindowRectChange
-    | ...
-}
+public enum WindowCallbackType <: Equatable<WindowCallbackType>
 ```
 
 **功能：** 监听事件枚举。
@@ -2822,14 +2676,7 @@ public operator func ==(other: WindowCallbackType): Bool
 ## enum WindowEventType
 
 ```cangjie
-public enum WindowEventType <: Equatable<WindowEventType> {
-    | WindowShown
-    | WindowActive
-    | WindowInactive
-    | WindowHidden
-    | WindowDestroyed
-    | ...
-}
+public enum WindowEventType <: Equatable<WindowEventType>
 ```
 
 **功能：** 窗口回调事件类型枚举。
@@ -2953,15 +2800,7 @@ public operator func ==(other: WindowEventType): Bool
 ## enum WindowStageEventType
 
 ```cangjie
-public enum WindowStageEventType <: Equatable<WindowStageEventType> {
-    | Shown
-    | Active
-    | Inactive
-    | Hidden
-    | Resumed
-    | Paused
-    | ...
-}
+public enum WindowStageEventType <: Equatable<WindowStageEventType>
 ```
 
 **功能：** 窗口阶段回调事件类型。
@@ -3097,15 +2936,7 @@ public operator func ==(other: WindowStageEventType): Bool
 ## enum WindowStatusType
 
 ```cangjie
-public enum WindowStatusType <: Equatable<WindowStatusType> {
-    | Undefined
-    | FullScreen
-    | Maximize
-    | Minimize
-    | Floating
-    | SplitScreen
-    | ...
-}
+public enum WindowStatusType <: Equatable<WindowStatusType>
 ```
 
 **功能：** 描述应用程序的窗口状态。
@@ -3241,13 +3072,7 @@ public operator func ==(other: WindowStatusType): Bool
 ## enum WindowType
 
 ```cangjie
-public enum WindowType <: Equatable<WindowType> {
-    | TypeApp
-    | TypeMain
-    | TypeFloat
-    | TypeDialog
-    | ...
-}
+public enum WindowType <: Equatable<WindowType>
 ```
 
 **功能：** 窗口类型。

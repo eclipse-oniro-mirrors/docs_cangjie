@@ -22,7 +22,7 @@ import kit.ArkUI.*
 ## interface FillStyle
 
 ```cangjie
-public interface FillStyle {}
+public interface FillStyle
 ```
 
 **功能：** 填充样式接口。
@@ -34,7 +34,7 @@ public interface FillStyle {}
 ### extend Int64 <: FillStyle
 
 ```cangjie
-extend Int64 <: FillStyle {}
+extend Int64 <: FillStyle
 ```
 
 **功能：** 扩展Int64为FillStyle子类。
@@ -42,7 +42,7 @@ extend Int64 <: FillStyle {}
 ### extend UInt32 <: FillStyle
 
 ```cangjie
-extend UInt32 <: FillStyle {}
+extend UInt32 <: FillStyle
 ```
 
 **功能：** 扩展UInt32为FillStyle子类。
@@ -50,7 +50,7 @@ extend UInt32 <: FillStyle {}
 ### extend Color <: FillStyle
 
 ```cangjie
-extend Color <: FillStyle {}
+extend Color <: FillStyle
 ```
 
 **功能：** 扩展Color为FillStyle子类。
@@ -58,7 +58,7 @@ extend Color <: FillStyle {}
 ### extend CanvasGradient <: FillStyle
 
 ```cangjie
-extend CanvasGradient <: FillStyle {}
+extend CanvasGradient <: FillStyle
 ```
 
 **功能：** 扩展CanvasGradient为FillStyle子类。
@@ -66,7 +66,7 @@ extend CanvasGradient <: FillStyle {}
 ### extend CanvasPattern <: FillStyle
 
 ```cangjie
-extend CanvasPattern <: FillStyle {}
+extend CanvasPattern <: FillStyle
 ```
 
 **功能：** 扩展CanvasPattern为FillStyle子类。
@@ -74,7 +74,7 @@ extend CanvasPattern <: FillStyle {}
 ## interface StrokeStyle
 
 ```cangjie
-public interface StrokeStyle {}
+public interface StrokeStyle
 ```
 
 **功能：** 描边样式接口。
@@ -86,7 +86,7 @@ public interface StrokeStyle {}
 ### extend Int64 <: StrokeStyle
 
 ```cangjie
-extend Int64 <: StrokeStyle {}
+extend Int64 <: StrokeStyle
 ```
 
 **功能：** 扩展Int64为StrokeStyle子类。
@@ -94,7 +94,7 @@ extend Int64 <: StrokeStyle {}
 ### extend UInt32 <: StrokeStyle
 
 ```cangjie
-extend UInt32 <: StrokeStyle {}
+extend UInt32 <: StrokeStyle
 ```
 
 **功能：** 扩展UInt32为StrokeStyle子类。
@@ -102,7 +102,7 @@ extend UInt32 <: StrokeStyle {}
 ### extend Color <: StrokeStyle
 
 ```cangjie
-extend Color <: StrokeStyle {}
+extend Color <: StrokeStyle
 ```
 
 **功能：** 扩展Color为StrokeStyle子类。
@@ -110,7 +110,7 @@ extend Color <: StrokeStyle {}
 ### extend CanvasGradient <: StrokeStyle
 
 ```cangjie
-extend CanvasGradient <: StrokeStyle {}
+extend CanvasGradient <: StrokeStyle
 ```
 
 **功能：** 扩展CanvasGradient为StrokeStyle子类。
@@ -118,7 +118,7 @@ extend CanvasGradient <: StrokeStyle {}
 ### extend CanvasPattern <: StrokeStyle
 
 ```cangjie
-extend CanvasPattern <: StrokeStyle {}
+extend CanvasPattern <: StrokeStyle
 ```
 
 **功能：** 扩展CanvasPattern为StrokeStyle子类。
@@ -126,9 +126,7 @@ extend CanvasPattern <: StrokeStyle {}
 ## class CanvasRenderingContext2D
 
 ```cangjie
-public class CanvasRenderingContext2D {
-    public init(settings: ?RenderingContextSettings)
-}
+public class CanvasRenderingContext2D
 ```
 
 **功能：** Canvas组件的绘制上下文对象。

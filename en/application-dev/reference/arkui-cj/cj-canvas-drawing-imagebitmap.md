@@ -17,9 +17,7 @@ import kit.ArkUI.*
 ## class ImageBitmap
 
 ```cangjie
-public class ImageBitmap {
-    public init(src: ?String)
-}
+public class ImageBitmap
 ```
 
 **Description:** The ImageBitmap object can store pixel data rendered by a canvas.

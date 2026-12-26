@@ -95,11 +95,7 @@ public init(direction!: ?FlexDirection = None, wrap!: ?FlexWrap = None,
 ### class FlexSpaceOptions
 
 ```cangjie
-public class FlexSpaceOptions {
-    public var mainSpacing: ?LengthMetrics
-    public var crossSpacing: ?LengthMetrics
-    public init(mainSpacing!: ?LengthMetrics = None, crossSpacing!: ?LengthMetrics = None)
-}
+public class FlexSpaceOptions
 ```
 
 **功能：** 设置Flex容器的子组件在主轴或交叉轴的间距。

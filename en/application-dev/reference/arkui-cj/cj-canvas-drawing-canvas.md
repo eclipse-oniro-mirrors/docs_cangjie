@@ -75,10 +75,7 @@ public func onReady(callback: ?() -> Unit): This
 ### class RenderingContextSettings
 
 ```cangjie
-public class RenderingContextSettings {
-    public var antialias: ?Bool
-    public init(antialias!: ?Bool = None)
-}
+public class RenderingContextSettings
 ```
 
 **Function:** An object used to set related properties when creating a rendering context.
@@ -124,10 +121,7 @@ public init(antialias!: ?Bool = None)
 ### class TextMetrics
 
 ```cangjie
-public class TextMetrics {
-    public let width: Float64
-    public let height: Float64
-}
+public class TextMetrics
 ```
 
 **Function:** Dimensions information of text.
@@ -171,9 +165,7 @@ public let height: Float64
 ### class CanvasGradient
 
 ```cangjie
-public class CanvasGradient {
-    public func addColorStop(offset: Float64, color: ?ResourceColor): Unit
-}
+public class CanvasGradient
 ```
 
 **Function:** An opaque object describing a gradient, created by createLinearGradient() or createRadialGradient().

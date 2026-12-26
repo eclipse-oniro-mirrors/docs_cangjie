@@ -341,9 +341,7 @@ public func onScrollIndex(event: ?(Int32, Int32, Int32) -> Unit): This
 Scroll controller of the **List** component, used to control the scrolling of the **List** component. Only one-to-one binding to a **List** component is supported.
 
 ```cangjie
-public class ListScroller <: Scroller {
-    public init()
-}
+public class ListScroller <: Scroller
 ```
 
 **Function:** Controller of the List component. It inherits from [Scroller](cj-scroll-swipe-scroll.md#class-scroller) and, based on Scroller capabilities, provides scrolling and layout information query for list items in groups.
@@ -513,10 +511,7 @@ public func getVisibleListContentInfo(x: Float64, y: Float64): VisibleListConten
 ### class OnScrollFrameBeginHandlerResult
 
 ```cangjie
-public class OnScrollFrameBeginHandlerResult {
-    public var offsetRemain: ?Float64
-    public init(offsetRemain!: ?Float64)
-}
+public class OnScrollFrameBeginHandlerResult
 ```
 
 **Function:** Result of scroll frame start handling.
@@ -562,13 +557,7 @@ public init(offsetRemain!: ?Float64)
 ### class VisibleListContentInfo
 
 ```cangjie
-public class VisibleListContentInfo {
-    public var index: Int32
-    public var itemGroupArea: ?ListItemGroupArea
-    public var itemIndexInGroup: ?Int32
-    public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGroupArea>.None,
-        itemIndexInGroup!: ?Int32 = None)
-}
+public class VisibleListContentInfo
 ```
 
 **Function:** Describes the details of the child components in the visible area of a list.
@@ -649,13 +638,7 @@ public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGr
 ### enum ListItemGroupArea
 
 ```cangjie
-public enum ListItemGroupArea <: Equatable<ListItemGroupArea> {
-    | None
-    | InListItemArea
-    | InHeaderArea
-    | InFooterArea
-    | ...
-}
+public enum ListItemGroupArea <: Equatable<ListItemGroupArea>
 ```
 
 Enumerates the areas of **ListItemGroup**.
@@ -767,13 +750,7 @@ public operator func !=(other: ListItemGroupArea): Bool
 ### enum ScrollSnapAlign
 
 ```cangjie
-public enum ScrollSnapAlign <: Equatable<ScrollSnapAlign> {
-    | None
-    | Start
-    | Center
-    | End
-    | ...
-}
+public enum ScrollSnapAlign <: Equatable<ScrollSnapAlign>
 ```
 
 Sets the scroll snap alignment effect for list items when scrolling ends.

@@ -188,23 +188,7 @@ public func span(value: ?GridColOptions): This
 ### class GridColOptions
 
 ```cangjie
-public class GridColOptions {
-    public var xs: ?Int32
-    public var sm: ?Int32
-    public var md: ?Int32
-    public var lg: ?Int32
-    public var xl: ?Int32
-    public var xxl: ?Int32
-    public init(
-        xs!: ?Int32 = None,
-        sm!: ?Int32 = None,
-        md!: ?Int32 = None,
-        lg!: ?Int32 = None,
-        xl!: ?Int32 = None,
-        xxl!: ?Int32 = None
-    )
-    public init(value: ?Int32)
-}
+public class GridColOptions
 ```
 
 **Function:** Used to customize the number of grid units occupied by the grid sub-component on devices of different widths.
@@ -457,7 +441,9 @@ class EntryView {
 }
 ```
 
-![grid_col](./figures/grid_col.png)### Example of Combined Usage with GridRow
+![grid_col](./figures/grid_col.png)
+
+### Example of Combined Usage with GridRow
 
 Please refer to the grid container example code ([GridRow](./cj-grid-layout-gridrow.md#example-code))
 

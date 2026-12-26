@@ -17,9 +17,7 @@ import kit.ArkUI.*
 ## class ImageBitmap
 
 ```cangjie
-public class ImageBitmap {
-    public init(src: ?String)
-}
+public class ImageBitmap
 ```
 
 **功能：** ImageBitmap对象可以存储canvas渲染的像素数据。

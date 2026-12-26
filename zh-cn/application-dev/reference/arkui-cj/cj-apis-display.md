@@ -471,14 +471,7 @@ func test() {
 ## class CutoutInfo
 
 ```cangjie
-public class CutoutInfo {
-    public let boundingRects: Array<Rect>
-    public let waterfallDisplayAreaRects: WaterfallDisplayAreaRects
-    public init(
-    boundingRects!: Array<Rect>,
-    waterfallDisplayAreaRects!: WaterfallDisplayAreaRects
-    )
-}
+public class CutoutInfo
 ```
 
 **功能：** 显示屏的刘海信息。
@@ -544,7 +537,7 @@ public init(
 ## class Display
 
 ```cangjie
-public class Display {}
+public class Display
 ```
 
 **功能：** 定义显示屏的属性。它们不会自动更新。
@@ -830,14 +823,7 @@ func getCutoutInfoExample() {
 ## class FoldCreaseRegion
 
 ```cangjie
-public class FoldCreaseRegion {
-    public let displayId: UInt32
-    public let creaseRects: Array<Rect>
-    public init(
-        displayId!: UInt32,
-        creaseRects!: Array<Rect>
-    )
-}
+public class FoldCreaseRegion
 ```
 
 **功能：** 构造一个FoldCreaseRegion类型的对象。
@@ -903,18 +889,7 @@ public init(
 ## class Rect
 
 ```cangjie
-public class Rect {
-    public var left: Int32
-    public var top: Int32
-    public var width: UInt32
-    public var height: UInt32
-    public init(
-    left!: Int32,
-    top!: Int32,
-    width!: UInt32,
-    height!: UInt32
-    )
-}
+public class Rect
 ```
 
 **功能：** 矩形。
@@ -1016,18 +991,7 @@ public init(
 ## class WaterfallDisplayAreaRects
 
 ```cangjie
-public class WaterfallDisplayAreaRects {
-    public let left: Rect
-    public let top: Rect
-    public let right: Rect
-    public let bottom: Rect
-    public init(
-    left!: Rect,
-    top!: Rect,
-    right!: Rect,
-    bottom!: Rect
-    )
-}
+public class WaterfallDisplayAreaRects
 ```
 
 **功能：** 瀑布屏的弯曲区域矩形。
@@ -1129,16 +1093,7 @@ public init(
 ## enum DisplayState
 
 ```cangjie
-public enum DisplayState <: Equatable<DisplayState> {
-    | StateUnknown
-    | StateOff
-    | StateOn
-    | StateDoze
-    | StateDozeSuspend
-    | StateVr
-    | StateOnSuspend
-    | ...
-}
+public enum DisplayState <: Equatable<DisplayState>
 ```
 
 **功能：** 枚举显示状态。
@@ -1286,14 +1241,7 @@ public operator func ==(other: DisplayState): Bool
 ## enum FoldDisplayMode
 
 ```cangjie
-public enum FoldDisplayMode <: Equatable<FoldDisplayMode> {
-    | FoldDisplayModeUnknown
-    | FoldDisplayModeFull
-    | FoldDisplayModeMain
-    | FoldDisplayModeSub
-    | FoldDisplayModeCoordination
-    | ...
-}
+public enum FoldDisplayMode <: Equatable<FoldDisplayMode>
 ```
 
 **功能：** 枚举折叠显示模式。
@@ -1417,13 +1365,7 @@ public operator func ==(other: FoldDisplayMode): Bool
 ## enum FoldStatus
 
 ```cangjie
-public enum FoldStatus <: Equatable<FoldStatus> {
-    | FoldStatusUnknown
-    | FoldStatusExpanded
-    | FoldStatusFolded
-    | FoldStatusHalfFolded
-    | ...
-}
+public enum FoldStatus <: Equatable<FoldStatus>
 ```
 
 **功能：** 枚举折叠状态。
@@ -1535,17 +1477,7 @@ public operator func ==(other: FoldStatus): Bool
 ## enum ListenerType
 
 ```cangjie
-public enum ListenerType <: Equatable<ListenerType> {
-    | ListenerTypeAdd
-    | ListenerTypeRemove
-    | ListenerTypeChange
-    | ListenerTypeFoldStatusChange
-    | ListenerTypeFoldAngleChange
-    | ListenerTypeCaptureStatusChange
-    | ListenerTypeFoldDisplayModeChange
-    | ListenerTypeAvailableAreaChange
-    | ...
-}
+public enum ListenerType <: Equatable<ListenerType>
 ```
 
 **功能：** 监听事件枚举。
@@ -1705,13 +1637,7 @@ public operator func ==(other: ListenerType): Bool
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation> {
-    | Portrait
-    | Landscape
-    | PortraitInverted
-    | LandscapeInverted
-    | ...
-}
+public enum Orientation <: Equatable<Orientation>
 ```
 
 **功能：** 枚举屏幕方向。

@@ -17,24 +17,7 @@ import kit.ArkUI.*
 ## class AlertDialogButtonBaseOptions
 
 ```cangjie
-public open class AlertDialogButtonBaseOptions {
-    public var enabled: ?Bool
-    public var defaultFocus: ?Bool
-    public var style: ?DialogButtonStyle
-    public var value: ?ResourceStr
-    public var fontColor: ?ResourceColor
-    public var backgroundColor: ?ResourceColor
-    public var action: ?VoidCallback
-    public init(
-        enabled!: ?Bool = None,
-        defaultFocus!: ?Bool = None,
-        style!: ?DialogButtonStyle = None,
-        value!: ?ResourceStr,
-        fontColor!: ?ResourceColor = None,
-        backgroundColor!: ?ResourceColor = None,
-        action!: ?VoidCallback
-    )
-}
+public open class AlertDialogButtonBaseOptions
 ```
 
 **功能：** 定义警告弹窗中的按钮。
@@ -190,19 +173,7 @@ public init(
 ## class AlertDialogButtonOptions
 
 ```cangjie
-public class AlertDialogButtonOptions <: AlertDialogButtonBaseOptions {
-    public var primary: ?Bool
-    public init(
-        enabled!: ?Bool = None,
-        defaultFocus!: ?Bool = None,
-        style!: ?DialogButtonStyle = None,
-        value!: ?ResourceStr,
-        fontColor!: ?ResourceColor = None,
-        backgroundColor!: ?ResourceColor = None,
-        action!: ?VoidCallback,
-        primary!: ?Bool = None
-    )
-}
+public class AlertDialogButtonOptions <: AlertDialogButtonBaseOptions
 ```
 
 **功能：** 定义警告弹窗中的按钮。
@@ -268,56 +239,7 @@ public init(
 ## class AlertDialogParam
 
 ```cangjie
-public open class AlertDialogParam {
-    public var title: ?ResourceStr
-    public var subtitle: ?ResourceStr
-    public var message: ?ResourceStr
-    public var autoCancel: ?Bool
-    public var cancel: ?VoidCallback
-    public var alignment: ?DialogAlignment
-    public var offset: ?Offset
-    public var gridCount: ?UInt32
-    public var maskRect: ?Rectangle
-    public var showInSubWindow: ?Bool
-    public var isModal: ?Bool
-    public var backgroundColor: ?ResourceColor
-    public var backgroundBlurStyle: ?BlurStyle
-    public var onWillDismiss: ?Callback<DismissDialogAction, Unit>
-    public var transition: ?TransitionEffect
-    public var cornerRadius: ?BorderRadiuses
-    public var width: ?Length
-    public var height: ?Length
-    public var borderWidth: ?Length
-    public var borderColor: ?BorderColor
-    public var borderStyle: ?EdgeStyles
-    public var shadow: ?ShadowOptions
-    public var textStyle: ?WordBreak
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        transition!: ?TransitionEffect = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None
-    )
-}
+public open class AlertDialogParam
 ```
 
 **功能：** 定义告警弹窗。
@@ -761,37 +683,7 @@ public init(
 ## class AlertDialogParamWithButtons
 
 ```cangjie
-public class AlertDialogParamWithButtons <: AlertDialogParam {
-    public var primaryButton: ?AlertDialogButtonBaseOptions
-    public var secondaryButton: ?AlertDialogButtonBaseOptions
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        transition!: ?TransitionEffect = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None,
-        primaryButton!: ?AlertDialogButtonBaseOptions,
-        secondaryButton!: ?AlertDialogButtonBaseOptions
-    )
-}
+public class AlertDialogParamWithButtons <: AlertDialogParam
 ```
 
 **功能：** 定义带有两个确认按钮的警告弹窗。
@@ -907,35 +799,7 @@ public init(
 ## class AlertDialogParamWithConfirm
 
 ```cangjie
-public class AlertDialogParamWithConfirm <: AlertDialogParam {
-    public var confirm: ?AlertDialogButtonBaseOptions
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        transition!: ?TransitionEffect = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None,
-        confirm!: ?AlertDialogButtonBaseOptions = None
-    )
-}
+public class AlertDialogParamWithConfirm <: AlertDialogParam
 ```
 
 **功能：** 定义带有确认按钮的警告弹窗。
@@ -1033,37 +897,7 @@ public init(
 ## class AlertDialogParamWithOptions
 
 ```cangjie
-public class AlertDialogParamWithOptions <: AlertDialogParam {
-    public var buttons: ?Array<AlertDialogButtonOptions>
-    public var buttonDirection: ?DialogButtonDirection
-    public init(
-        title!: ?ResourceStr = None,
-        subtitle!: ?ResourceStr = None,
-        message!: ?ResourceStr,
-        autoCancel!: ?Bool = None,
-        cancel!: ?VoidCallback = None,
-        alignment!: ?DialogAlignment = None,
-        offset!: ?Offset = None,
-        gridCount!: ?UInt32 = None,
-        maskRect!: ?Rectangle = None,
-        showInSubWindow!: ?Bool = None,
-        isModal!: ?Bool = None,
-        backgroundColor!: ?ResourceColor = None,
-        backgroundBlurStyle!: ?BlurStyle = None,
-        onWillDismiss!: ?Callback<DismissDialogAction, Unit> = None,
-        cornerRadius!: ?BorderRadiuses = None,
-        transition!: ?TransitionEffect = None,
-        width!: ?Length = None,
-        height!: ?Length = None,
-        borderWidth!: ?Length = None,
-        borderColor!: ?BorderColor = None,
-        borderStyle!: ?EdgeStyles = None,
-        shadow!: ?ShadowOptions = None,
-        textStyle!: ?WordBreak = None,
-        buttons!: ?Array<AlertDialogButtonOptions>,
-        buttonDirection!: ?DialogButtonDirection = None
-    )
-}
+public class AlertDialogParamWithOptions <: AlertDialogParam
 ```
 
 **功能：** 定义了包含多个按钮的警告弹窗。
@@ -1179,10 +1013,7 @@ public init(
 ## class BorderColor
 
 ```cangjie
-public class BorderColor {
-    public var resourceColor: ResourceColor
-    public init(color!: ?ResourceColor = Color.Black)
-}
+public class BorderColor
 ```
 
 **功能：** 定义对话框组件的边框颜色。
@@ -1228,12 +1059,7 @@ public init(color!: ?ResourceColor = Color.Black)
 ## enum DialogButtonDirection
 
 ```cangjie
-public enum DialogButtonDirection <: Equatable<DialogButtonDirection> {
-    | Auto
-    | Horizontal
-    | Vertical
-    | ...
-}
+public enum DialogButtonDirection <: Equatable<DialogButtonDirection>
 ```
 
 **功能：** 警告弹窗中按钮排列方式。

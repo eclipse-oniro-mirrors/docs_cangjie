@@ -151,11 +151,7 @@ public func valueColors(value: ?Array<LinearGradient>): This
 ### class ColorStop
 
 ```cangjie
-public class ColorStop {
-    public var color: ResourceColor
-    public var offset: Length
-    public init(color: ResourceColor, offset: Length)
-}
+public class ColorStop
 ```
 
 **功能：** 颜色断点类型，用于描述渐进色颜色断点。
@@ -218,10 +214,7 @@ public init(color: ResourceColor, offset: Length)
 ### class DataPanelShadowOptions
 
 ```cangjie
-public class DataPanelShadowOptions <: MultiShadowOptions {
-    public var colors: ?Array<LinearGradient>
-    public init(radius!: ?Length = None, colors!: ?Array<LinearGradient> = None, offsetX!: ?Length = None, offsetY!: ?Length = None)
-}
+public class DataPanelShadowOptions <: MultiShadowOptions
 ```
 
 **功能：** 投影样式。
@@ -279,10 +272,7 @@ public init(radius!: ?Length = None, colors!: ?Array<LinearGradient> = None, off
 ### class LinearGradient
 
 ```cangjie
-public class LinearGradient {
-    public init(colorStops: Array<ColorStop>)
-    public init(color: ResourceColor)
-}
+public class LinearGradient
 ```
 
 **功能：** 线性渐变颜色描述。

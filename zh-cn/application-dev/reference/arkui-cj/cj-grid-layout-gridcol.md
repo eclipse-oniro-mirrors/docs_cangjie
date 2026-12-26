@@ -188,23 +188,7 @@ public func span(value: ?GridColOptions): This
 ### class GridColOptions
 
 ```cangjie
-public class GridColOptions {
-    public var xs: ?Int32
-    public var sm: ?Int32
-    public var md: ?Int32
-    public var lg: ?Int32
-    public var xl: ?Int32
-    public var xxl: ?Int32
-    public init(
-        xs!: ?Int32 = None,
-        sm!: ?Int32 = None,
-        md!: ?Int32 = None,
-        lg!: ?Int32 = None,
-        xl!: ?Int32 = None,
-        xxl!: ?Int32 = None
-    )
-    public init(value: ?Int32)
-}
+public class GridColOptions
 ```
 
 **功能：** 用于自定义指定在不同宽度设备类型上，栅格子组件占据的栅格数量单位。

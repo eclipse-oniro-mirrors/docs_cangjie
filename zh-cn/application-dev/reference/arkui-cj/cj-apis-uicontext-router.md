@@ -21,7 +21,7 @@ import kit.ArkUI.*
 ## class Router
 
 ```cangjie
-public class Router {}
+public class Router
 ```
 
 **功能：** 路由类，提供跳转到应用内的指定页面、返回上一页面或指定的页面等功能。
@@ -108,18 +108,7 @@ public func getParams(): Option<String>
 ## class RouterState
 
 ```cangjie
-public class RouterState {
-    public var index: Int32
-    public var name: String
-    public var path: String
-    public var params: String
-    public init(
-        index!: Int32,
-        name!: String,
-        path!: String,
-        params!: String
-    )
-}
+public class RouterState
 ```
 
 **功能：** 页面状态信息。
@@ -221,11 +210,7 @@ public init(
 ## enum RouterMode
 
 ```cangjie
-public enum RouterMode <: Equatable<RouterMode> {
-    | Standard
-    | Single
-    | ...
-}
+public enum RouterMode <: Equatable<RouterMode>
 ```
 
 **功能：** 路由跳转模式。

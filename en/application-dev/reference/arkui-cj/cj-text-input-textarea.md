@@ -59,7 +59,7 @@ Common Events: All supported.
 public func caretColor(value: ?ResourceColor): This
 ```
 
-**Function:** Sets the color of the cursor.
+**Function:** Sets the color of the caret.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -69,7 +69,7 @@ public func caretColor(value: ?ResourceColor): This
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| value | ?[ResourceColor](./cj-common-types.md#interface-resourcecolor) | Yes | - | Color of the cursor.<br>Initial value: 0xFF007DFF. |
+| value | ?[ResourceColor](./cj-common-types.md#interface-resourcecolor) | Yes | - | Color of the caret.<br>Initial value: 0xFF007DFF. |
 
 ### func enterKeyType(?EnterKeyType)
 
@@ -389,9 +389,7 @@ public func onSubmit(callback: ?(EnterKeyType) -> Unit): This
 ### class TextAreaController
 
 ```cangjie
-public class TextAreaController {
-    public init()
-}
+public class TextAreaController
 ```
 
 **Function:** TextAreaController is the controller for the TextArea component. Objects of this type can be defined and bound to the TextArea component to control it.
@@ -418,7 +416,7 @@ public init()
 public func caretPosition(value: ?Int32): Unit
 ```
 
-**Function:** Sets the position of the insertion cursor.
+**Function:** Sets the position of the caret.
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -428,7 +426,9 @@ public func caretPosition(value: ?Int32): Unit
 
 | Parameter Name | Type | Required | Default Value | Description |
 |:---|:---|:---|:---|:---|
-| value | ?Int32 | Yes | - | Length from the start of the string to the cursor position. |## Sample Code
+| value | ?Int32 | Yes | - | Length from the start of the string to the caret position. |
+
+## Sample Code
 
 <!--run-->
 

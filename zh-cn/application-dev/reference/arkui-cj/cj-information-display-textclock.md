@@ -218,33 +218,7 @@ public func onDateChange(callback: ?(Int64) -> Unit): This
 ### class DateTimeOptions
 
 ```cangjie
-public class DateTimeOptions {
-    public var locale: ?String
-    public var dateStyle: ?String
-    public var timeStyle: ?String
-    public var hourCycle: ?String
-    public var timeZone: ?String
-    public var numberingSystem: ?String
-    public var hour12: ?Bool
-    public var weekday: ?String
-    public var era: ?String
-    public var year: ?String
-    public var month: ?String
-    public var day: ?String
-    public var hour: ?String
-    public var minute: ?String
-    public var second: ?String
-    public var timeZoneName: ?String
-    public var dayPeriod: ?String
-    public var localeMatcher: ?String
-    public var formatMatcher: ?String
-    public init(locale!: ?String = None, dateStyle!: ?String = None, timeStyle!: ?String = None,
-    hourCycle!: ?String = None, timeZone!: ?String = None, numberingSystem!: ?String = None, hour12!: ?Bool = None,
-    weekday!: ?String = None, era!: ?String = None, year!: ?String = None, month!: ?String = None,
-    day!: ?String = None, hour!: ?String = None, minute!: ?String = None, second!: ?String = None,
-    timeZoneName!: ?String = None, dayPeriod!: ?String = None, localeMatcher!: ?String = None,
-    formatMatcher!: ?String = None)
-}
+public class DateTimeOptions
 ```
 
 **功能：** 定义DateTimeOptions对象的选项。
@@ -601,9 +575,7 @@ public init(locale!: ?String = None, dateStyle!: ?String = None, timeStyle!: ?St
 ### class TextClockController
 
 ```cangjie
-public class TextClockController  {
-    public init()
-}
+public class TextClockController
 ```
 
 **功能：** TextClockController是TextClock组件的控制器，可以定义该类型的对象并绑定至TextClock组件，实现对TextClock组件的控制。

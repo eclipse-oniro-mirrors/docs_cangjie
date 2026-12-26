@@ -109,12 +109,7 @@ public func guideLine(value: ?Array<GuideLineStyle>): This
 ### class BarrierStyle
 
 ```cangjie
-public class BarrierStyle {
-    public var id: ?String
-    public var direction: ?BarrierDirection
-    public var referencedId: ?Array<String>
-    public init(id: ?String, direction: ?BarrierDirection, referencedId: ?Array<String>)
-}
+public class BarrierStyle
 ```
 
 **Function:** Barrier parameter, used to define a barrier's ID, direction, and the components it depends on.
@@ -194,11 +189,7 @@ public init(id: ?String, direction: ?BarrierDirection, referencedId: ?Array<Stri
 ### class GuideLinePosition
 
 ```cangjie
-public class GuideLinePosition {
-    public var start: ?Length
-    public var end: ?Length
-    public init(start!: ?Length = None, end!: ?Length = None)
-}
+public class GuideLinePosition
 ```
 
 **Function:** Guideline position parameter, used to define a guideline's position.
@@ -261,12 +252,7 @@ public init(start!: ?Length = None, end!: ?Length = None)
 ### class GuideLineStyle
 
 ```cangjie
-public class GuideLineStyle {
-    public var id: ?String
-    public var direction: ?Axis
-    public var position: ?GuideLinePosition
-    public init(id: ?String, direction: ?Axis, position: ?GuideLinePosition)
-}
+public class GuideLineStyle
 ```
 
 **Function:** Guideline parameter, used to define a guideline's ID, direction, and position.
@@ -346,13 +332,7 @@ public init(id: ?String, direction: ?Axis, position: ?GuideLinePosition)
 ### class LocalizedBarrierStyle
 
 ```cangjie
-public class LocalizedBarrierStyle {
-    public var id: String
-    public var localizedDirection: LocalizedBarrierDirection
-    public var referencedId: Array<String>
-    public init(id: String, localizedDirection: LocalizedBarrierDirection,
-        referencedId: Array<String>)
-}
+public class LocalizedBarrierStyle
 ```
 
 **Function:** Barrier parameter, used to define the ID, direction, and referenced components of a barrier with mirror mode support. A child component can reference the barrier by its ID and use the barrier as an anchor for aligned positioning.
@@ -433,13 +413,7 @@ public init(id: String, localizedDirection: LocalizedBarrierDirection,
 ### enum LocalizedBarrierDirection
 
 ```cangjie
-public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection> {
-    | Start
-    | End
-    | Top
-    | Bottom
-    | ...
-}
+public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
 ```
 
 Enumerates the directions of barriers with mirror mode support.

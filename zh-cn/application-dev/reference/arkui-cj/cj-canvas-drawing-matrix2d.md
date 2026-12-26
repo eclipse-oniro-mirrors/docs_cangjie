@@ -17,9 +17,7 @@ import kit.ArkUI.*
 ## class Matrix2D
 
 ```cangjie
-public class Matrix2D {
-    public init(unit!: ?LengthMetricsUnit = None)
-}
+public class Matrix2D
 ```
 
 **功能：** 2D变换矩阵，支持对X轴和Y轴进行旋转、平移和缩放

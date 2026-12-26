@@ -390,9 +390,7 @@ Swiper组件结合LazyForEach使用时，不能在onChange事件里触发子页�
 ### class DigitIndicator
 
 ```cangjie
-public class DigitIndicator <: Indicator {
-    public init()
-}
+public class DigitIndicator <: Indicator
 ```
 
 **功能：** 构造数字指示器的样式。
@@ -496,9 +494,7 @@ public func selectedFontColor(value: ?ResourceColor): This
 ### class DotIndicator
 
 ```cangjie
-public class DotIndicator <: Indicator {
-    public init()
-}
+public class DotIndicator <: Indicator
 ```
 
 **功能：** DotIndicator的构造函数。
@@ -676,7 +672,7 @@ public func selectedItemWidth(value: ?Length): This
 ### class Indicator
 
 ```cangjie
-public open class Indicator {}
+public open class Indicator
 ```
 
 **功能：** 设置导航点距离Swiper组件距离。由于导航点有默认交互区域，交互区域高度为32.vp，所以无法让显示部分完全贴底。
@@ -833,9 +829,7 @@ public func top(value: ?Length): This
 ### class SwiperController
 
 ```cangjie
-public class SwiperController {
-    public init()
-}
+public class SwiperController
 ```
 
 **功能：** SwiperController是Swiper容器组件的控制器，可以定义该类型的对象并绑定至Swiper组件，实现控制子组件的翻页。
