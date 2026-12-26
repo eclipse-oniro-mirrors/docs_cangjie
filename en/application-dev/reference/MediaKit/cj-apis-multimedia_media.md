@@ -3314,7 +3314,6 @@ public func play(callback: AsyncCallback<Unit>): Unit
 
   | Error Code ID | Error Message |
   | :---- | :---- |
-  | 801 | Capability not supported. Return by callback. |
   | 5400102 | Operation not allowed. Return by callback. |
 
 **Example:**
