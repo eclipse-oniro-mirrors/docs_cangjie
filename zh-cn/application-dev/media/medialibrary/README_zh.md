@@ -2,4 +2,4 @@
 
 - 受限开放能力
     - [系统相册资源使用指导](cj-photoAccessHelper-systemAlbum-guidelines.md)（Beta特性）
-    - [图片选择器使用指导](cj-photoViewPicker-guidelines.md)（Beta特性）
+    - [图片选择器使用指导（PhotoViewPicker）](cj-photoViewPicker-guidelines.md)（Beta特性）

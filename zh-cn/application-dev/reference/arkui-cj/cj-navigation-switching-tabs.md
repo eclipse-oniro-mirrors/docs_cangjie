@@ -727,7 +727,7 @@ class EntryView {
 
 ![tab](figures/tabsExample13.gif)
 
-# 示例4（分割线基本属性）
+### 示例4（分割线基本属性）
 
 本示例通过[divider](#func-dividerlength-resourcecolor-length-length)实现了分割线各种属性的展示。
 
@@ -913,7 +913,7 @@ class EntryView {
 
 ![tabs_divider](figures/tabs_divider.gif)
 
-# 示例5（设置边缘滑动效果）
+### 示例5（设置边缘滑动效果）
 
 该示例通过[edgeEffect](#func-edgeeffectedgeeffect)实现了不同的边缘回弹效果。
 
@@ -1005,7 +1005,7 @@ class EntryView {
 
 ![tabs_edgeeffect](figures/tabs_edgeeffect.gif)
 
-# 示例6（自定义TabBar切换动画）
+### 示例6（自定义TabBar切换动画）
 
 本示例通过[onChange](#func-onchangecallbackint32-unit)、[onAnimationStart](#func-onanimationstartint32-int32-tabsanimationevent---unit)、[onGestureSwipe](#func-ongestureswipeint32-tabsanimationevent---unit)等接口实现了自定义TabBar的切换动画。
 
@@ -1168,7 +1168,7 @@ class EntryView {
 
 ![tabs_tabbaranimation](figures/tabs_tabbaranimation.gif)
 
-# 示例7（页面切换拦截）
+### 示例7（页面切换拦截）
 
 本示例通过[onContentWillChange](#func-oncontentwillchangeint32-int32---bool)实现了自定义页面手势滑动切换拦截。
 

@@ -82,7 +82,7 @@ public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCa
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -135,7 +135,7 @@ public func createAudioRenderer(options: AudioRendererOptions, callback: AsyncCa
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1149,7 +1149,7 @@ public func release(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1198,7 +1198,7 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -1247,7 +1247,7 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2019,7 +2019,7 @@ public func drain(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -2118,7 +2118,7 @@ public func getAudioEffectMode(callback: AsyncCallback<AudioEffectMode>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -3204,7 +3204,7 @@ public func pause(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -3258,7 +3258,7 @@ public func release(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -3607,7 +3607,7 @@ public func setVolume(volume: Float64, callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -3707,7 +3707,7 @@ public func start(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |
@@ -3756,7 +3756,7 @@ public func stop(callback: AsyncCallback<Unit>): Unit
 
 **异常：**
 
-- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio 错误码](./cj-errorcode-multimedia-audio.md)。
+- [BusinessException](../arkinterop/cj-api-business_exception.md#class-businessexception)的错误码如下。详见[Audio错误码](./cj-errorcode-multimedia-audio.md)。
 
   | 错误码ID | 错误信息 |
   | :--- | :--- |

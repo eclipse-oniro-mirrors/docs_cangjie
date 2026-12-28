@@ -1886,6 +1886,7 @@ public var fingerList: Array<FingerInfo>
 **功能：** 手势事件的触点信息列表。输入源为触屏产生的手势，fingerList中会包含触发事件的所有触点信息；由鼠标发起的手势，fingerList中只会有一条记录；触摸板的事件大类与鼠标一致，所以由触摸板发起的手势，fingerList只会携带一条记录。
 
 > **说明：**
+>
 > 1. 对于触屏产生的手势，手指索引编号与位置对应，即fingerList[index]的id为index。先按下且未参与当前手势触发的手指，在fingerList中对应位置为空。
 > 2. 当使用键盘或手柄触发手势时，不存在手指信息，fingerList为空。
 

@@ -69,7 +69,7 @@ Parameter check failed.
 
 **错误信息**
 
-invalid function call. 
+invalid function call.
 
 **错误描述**
 

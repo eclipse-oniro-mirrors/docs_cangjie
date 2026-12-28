@@ -426,7 +426,6 @@ public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
 
 - Equatable\<[LocalizedBarrierDirection](#enum-localizedbarrierdirection)>
 
-
 #### Start
 
 ```cangjie

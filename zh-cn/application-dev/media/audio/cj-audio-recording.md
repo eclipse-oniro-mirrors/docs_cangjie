@@ -6,12 +6,11 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
-
-[AudioCapturer](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiocapturer) 提供PCM音频数据。应用可将数据交给录音存储、编码或实时处理模块。
+[AudioCapturer](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiocapturer)提供PCM音频数据。应用可将数据交给录音存储、编码或实时处理模块。
 
 录音前，在应用的`module.json5`中[声明麦克风权限](../../security/AccessToken/cj-declare-permissions.md)，并[向用户申请授权](../../security/AccessToken/cj-request-user-authorization.md)。获得`ohos.permission.MICROPHONE`后再创建麦克风录音流。
 
-![AudioCapturer 常用状态转换](figures/audiocapturer-status-change.png)
+![AudioCapturer常用状态转换](figures/audiocapturer-status-change.png)
 
 ## 开发步骤
 

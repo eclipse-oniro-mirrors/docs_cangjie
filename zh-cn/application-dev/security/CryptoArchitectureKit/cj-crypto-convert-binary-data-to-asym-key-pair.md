@@ -28,7 +28,7 @@
 
    生成RSA非对称密钥时，默认素数为2，此处省略了参数PRIMES_2。
 
-3. 调用[convertKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertkeyasynccallbackkeypairoptiondatabloboptiondatablob)，传入二进制密钥数据，生成非对称密钥对象（KeyPair）。即将外部或存储的二进制数据转换为算法库的密钥对象，该对象可用于后续的加解密等操作。
+3. 调用[convertKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertkeyasynccallbackkeypair-optiondatablob-optiondatablob)，传入二进制密钥数据，生成非对称密钥对象（KeyPair）。即将外部或存储的二进制数据转换为算法库的密钥对象，该对象可用于后续的加解密等操作。
 
 以转换RSA公钥为例：
 
@@ -73,7 +73,7 @@ func testConvertRSAKey() {
 
 2. 调用[createAsyKeyGenerator](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-createasykeygeneratorstring)，指定字符串参数'ECC256'，创建密钥算法为ECC、密钥长度为256位的非对称密钥生成器（AsyKeyGenerator）。
 
-3. 调用[convertKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertkeyasynccallbackkeypairoptiondatabloboptiondatablob)，传入公钥二进制和私钥二进制，生成非对称密钥对象（KeyPair）。
+3. 调用[convertKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertkeyasynccallbackkeypair-optiondatablob-optiondatablob)，传入公钥二进制和私钥二进制，生成非对称密钥对象（KeyPair）。
 
 以转换ECC密钥对为例：
 
@@ -118,7 +118,7 @@ func testConvertECCKey() {
 
 2. 调用[createAsyKeyGenerator](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-createasykeygeneratorstring)，指定字符串参数'SM2_256'，创建密钥算法为SM2、密钥长度为256位的非对称密钥生成器（AsyKeyGenerator）。
 
-3. 调用[convertKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertkeyasynccallbackkeypairoptiondatabloboptiondatablob)，传入公钥和私钥的二进制数据，生成非对称密钥对象（KeyPair）。
+3. 调用[convertKey](../../reference/CryptoArchitectureKit/cj-apis-crypto.md#func-convertkeyasynccallbackkeypair-optiondatablob-optiondatablob)，传入公钥和私钥的二进制数据，生成非对称密钥对象（KeyPair）。
 
 以转换SM2密钥对为例：
 

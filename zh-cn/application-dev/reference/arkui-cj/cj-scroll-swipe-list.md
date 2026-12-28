@@ -171,7 +171,6 @@ public func edgeEffect(edgeEffect: ?EdgeEffect, options!: ?EdgeEffectOptions): T
 >
 > 当List组件的内容区小于一屏时，默认没有回弹效果。若要启用回弹效果，设置edgeEffect属性的options参数为EdgeEffectOptions(true)即可，例如：.edgeEffect(EdgeEffect.Spring, options: EdgeEffectOptions(true))。
 
-
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
@@ -427,7 +426,6 @@ public func scrollToItemInGroup(
 |indexInGroup|Int32|是|-|要滑动到的目标元素在index指定的ListItemGroup中的索引值。<br>**说明：** indexInGroup值设置成负值或者大于index指定的ListItemGroup容器子组件的最大索引值，视为异常值，本次跳转不生效。|
 |smooth|?Bool|否|None| **命名参数。** 设置本次滑动是否有动效，true表示有动效，false表示没有动效。<br>初始值：false。<br>**说明：** 开启动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。|
 |align|?[ScrollAlign](./cj-scroll-swipe-scroll.md#enum-scrollalign)|否|None| **命名参数。** 指定滑动到的元素与当前容器的对齐方式。初始值：ScrollAlign.Start。|
-
 
 **异常：**
 
@@ -1113,7 +1111,6 @@ class EntryView {
 
 ![list4](figures/list4.gif)
 
-
 ### 示例5（跳转准确）
 
 该示例展示了List组件调用scrollTo接口跳转到指定位置。
@@ -1319,7 +1316,6 @@ class EntryView {
     }
 }
 ```
-
 
 ![edgeEffect_list](figures/edgeEffect_list.png)
 

@@ -6,10 +6,9 @@
 > 当前为Beta阶段。
 <!--DelEnd-->
 
+[AudioRenderer](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiorenderer)用于播放应用提供的PCM音频数据。应用可以在送入音频流前自行解码或混音。
 
-[AudioRenderer](../../reference/AudioKit/cj-apis-multimedia-audio.md#class-audiorenderer) 用于播放应用提供的PCM音频数据。应用可以在送入音频流前自行解码或混音。
-
-![AudioRenderer 常用状态转换](figures/audiorenderer-status-change.png)
+![AudioRenderer常用状态转换](figures/audiorenderer-status-change.png)
 
 ## 开发步骤
 

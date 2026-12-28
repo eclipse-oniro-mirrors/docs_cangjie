@@ -29,6 +29,7 @@ The specified bundle name is not found.
 
 1. 检查bundleName拼写是否正确。
 2. 可以使用[查询应用信息命令（dump）](../../tools/cj-bm-tool.md#查询应用信息命令dump)查看应用是否安装。查看输出的打印信息，应用未安装时，该命令执行会报错。
+
     ```shell
     # 需要将com.xxx.demo替换为实际查询的bundleName
     hdc shell bm dump -n com.xxx.demo
@@ -53,6 +54,7 @@ The specified module name is not found.
 
 1. 检查moduleName拼写是否正确。
 2. 可以使用[查询应用信息命令（dump）](../../tools/cj-bm-tool.md#查询应用信息命令dump)查看对应的模块是否安装。查看输出的打印信息中hapModuleNames字段对应的列表是否存在该moduleName，不存在则说明应用未安装该模块。
+
     ```shell
     # 需要将com.xxx.demo替换为实际查询的bundleName
     hdc shell bm dump -n com.xxx.demo
@@ -79,6 +81,7 @@ The specified ability name is not found.
 1. 检查abilityName拼写是否正确。
 2. 可以使用[查询应用信息命令（dump）](../../tools/cj-bm-tool.md#查询应用信息命令dump)查看对应的应用是否存在这个abilityName。查看输出的打印信息中hapModuleInfos字段对应的abilityInfos下是否包含name等于该abilityName，不包含则说明该abilityName不存在。
 3. 可以使用[查询应用信息命令（dump）](../../tools/cj-bm-tool.md#查询应用信息命令dump)查看输出的打印信息中hapModuleNames字段对应的列表是否存在对应的moduleName，不存在则说明应用未安装该模块，对应模块下的ability也不存在。
+
     ```shell
     # 需要将com.xxx.demo替换为实际查询的bundleName
     hdc shell bm dump -n com.xxx.demo
@@ -103,7 +106,6 @@ The specified user ID is not found.
 
 1. 检查用户名拼写是否正确。
 2. 确认系统中存在该用户。
-
 
 ## 17700024 没有相应的配置文件
 
@@ -290,6 +292,7 @@ The specified shortcut id is illegal.
 1. 检查包名或者快捷方式id是否正确。
 
 ## 17700201 abc文件校验失败
+
 **错误信息**
 
 Failed to verify the abc file.
@@ -307,6 +310,7 @@ Failed to verify the abc file.
 请传递可信.abc文件路径。
 
 ## 17700202 abc文件删除失败
+
 **错误信息**
 
 Failed to delete the abc file.

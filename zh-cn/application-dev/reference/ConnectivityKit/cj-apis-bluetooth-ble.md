@@ -79,7 +79,6 @@ try {
 }
 ```
 
-
 ## func createGattClientDevice(String)
 
 ```cangjie
