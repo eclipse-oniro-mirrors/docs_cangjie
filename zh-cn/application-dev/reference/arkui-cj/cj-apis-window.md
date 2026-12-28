@@ -1936,18 +1936,18 @@ public func loadContent(path: String): Unit
 ## enum AvoidAreaType
 
 ```cangjie
-public enum AvoidAreaType <: Equatable<AvoidAreaType>
+public enum AvoidAreaType
 ```
 
 **功能：** 描述避免区域类型。
 
+**扩展：**
+
+- [extend AvoidAreaType <: Equatable\<AvoidAreaType>](#extend-avoidareatype--equatableavoidareatype)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[AvoidAreaType](#enum-avoidareatype)>
 
 ### TypeSystem
 
@@ -2009,69 +2009,21 @@ TypeNavigationIndicator
 
 **起始版本：** 22
 
-### operator func !=(AvoidAreaType)
-
-```cangjie
-public operator func !=(other: AvoidAreaType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AvoidAreaType](#enum-avoidareatype)|是|-|要比较的另一个AvoidAreaType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(AvoidAreaType)
-
-```cangjie
-public operator func ==(other: AvoidAreaType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AvoidAreaType](#enum-avoidareatype)|是|-|要比较的另一个AvoidAreaType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum ColorSpace
 
 ```cangjie
-public enum ColorSpace <: Equatable<ColorSpace>
+public enum ColorSpace
 ```
 
 **功能：** 允许指定的颜色空间类型。
 
+**扩展：**
+
+- [extend ColorSpace <: Equatable\<ColorSpace>](#extend-colorspace--equatablecolorspace)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ColorSpace](#enum-colorspace)>
 
 ### Default
 
@@ -2097,69 +2049,21 @@ WideGamut
 
 **起始版本：** 22
 
-### operator func !=(ColorSpace)
-
-```cangjie
-public operator func !=(other: ColorSpace): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ColorSpace](#enum-colorspace)|是|-|要比较的另一个ColorSpace实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(ColorSpace)
-
-```cangjie
-public operator func ==(other: ColorSpace): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ColorSpace](#enum-colorspace)|是|-|要比较的另一个ColorSpace实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation>
+public enum Orientation
 ```
 
 **功能：** 显示方向。
 
+**扩展：**
+
+- [extend Orientation <: Equatable\<Orientation>](#extend-orientation--equatableorientation)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Orientation](#enum-orientation)>
 
 ### Unspecified
 
@@ -2305,69 +2209,21 @@ Locked
 
 **起始版本：** 22
 
-### operator func !=(Orientation)
-
-```cangjie
-public operator func !=(other: Orientation): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Orientation](#enum-orientation)|是|-|要比较的另一个Orientation实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(Orientation)
-
-```cangjie
-public operator func ==(other: Orientation): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Orientation](#enum-orientation)|是|-|要比较的另一个Orientation实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum SystemBarType
 
 ```cangjie
-public enum SystemBarType <: Equatable<SystemBarType>
+public enum SystemBarType
 ```
 
 **功能：** 系统栏类型枚举。
 
+**扩展：**
+
+- [extend SystemBarType <: Equatable\<SystemBarType>](#extend-systembartype--equatablesystembartype)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SystemBarType](#enum-systembartype)>
 
 ### Status
 
@@ -2393,69 +2249,21 @@ Navigation
 
 **起始版本：** 22
 
-### operator func !=(SystemBarType)
-
-```cangjie
-public operator func !=(other: SystemBarType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SystemBarType](#enum-systembartype)|是|-|要比较的另一个SystemBarType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(SystemBarType)
-
-```cangjie
-public operator func ==(other: SystemBarType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SystemBarType](#enum-systembartype)|是|-|要比较的另一个SystemBarType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum WindowCallbackType
 
 ```cangjie
-public enum WindowCallbackType <: Equatable<WindowCallbackType>
+public enum WindowCallbackType
 ```
 
 **功能：** 监听事件枚举。
 
+**扩展：**
+
+- [extend WindowCallbackType <: Equatable\<WindowCallbackType>](#extend-windowcallbacktype--equatablewindowcallbacktype)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WindowCallbackType](#enum-windowcallbacktype)>
 
 ### WindowStageEvent
 
@@ -2625,69 +2433,21 @@ WindowRectChange
 
 **起始版本：** 22
 
-### operator func !=(WindowCallbackType)
-
-```cangjie
-public operator func !=(other: WindowCallbackType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowCallbackType](#enum-windowcallbacktype)|是|-|要比较的另一个WindowCallbackType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(WindowCallbackType)
-
-```cangjie
-public operator func ==(other: WindowCallbackType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowCallbackType](#enum-windowcallbacktype)|是|-|要比较的另一个WindowCallbackType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum WindowEventType
 
 ```cangjie
-public enum WindowEventType <: Equatable<WindowEventType>
+public enum WindowEventType
 ```
 
 **功能：** 窗口回调事件类型枚举。
 
+**扩展：**
+
+- [extend WindowEventType <: Equatable\<WindowEventType>](#extend-windoweventtype--equatablewindoweventtype)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WindowEventType](#enum-windoweventtype)>
 
 ### WindowShown
 
@@ -2749,69 +2509,21 @@ WindowDestroyed
 
 **起始版本：** 22
 
-### operator func !=(WindowEventType)
-
-```cangjie
-public operator func !=(other: WindowEventType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowEventType](#enum-windoweventtype)|是|-|要比较的另一个WindowEventType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(WindowEventType)
-
-```cangjie
-public operator func ==(other: WindowEventType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowEventType](#enum-windoweventtype)|是|-|要比较的另一个WindowEventType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum WindowStageEventType
 
 ```cangjie
-public enum WindowStageEventType <: Equatable<WindowStageEventType>
+public enum WindowStageEventType
 ```
 
 **功能：** 窗口阶段回调事件类型。
 
+**扩展：**
+
+- [extend WindowStageEventType <: Equatable\<WindowStageEventType>](#extend-windowstageeventtype--equatablewindowstageeventtype)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WindowStageEventType](#enum-windowstageeventtype)>
 
 ### Shown
 
@@ -2885,69 +2597,21 @@ Paused
 
 **起始版本：** 22
 
-### operator func !=(WindowStageEventType)
-
-```cangjie
-public operator func !=(other: WindowStageEventType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowStageEventType](#enum-windowstageeventtype)|是|-|要比较的另一个WindowStageEventType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(WindowStageEventType)
-
-```cangjie
-public operator func ==(other: WindowStageEventType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowStageEventType](#enum-windowstageeventtype)|是|-|要比较的另一个WindowStageEventType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum WindowStatusType
 
 ```cangjie
-public enum WindowStatusType <: Equatable<WindowStatusType>
+public enum WindowStatusType
 ```
 
 **功能：** 描述应用程序的窗口状态。
 
+**扩展：**
+
+- [extend WindowStatusType <: Equatable\<WindowStatusType>](#extend-windowstatustype--equatablewindowstatustype)
+
 **系统能力：** SystemCapability.Window.SessionManager
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WindowStatusType](#enum-windowstatustype)>
 
 ### Undefined
 
@@ -3021,69 +2685,21 @@ SplitScreen
 
 **起始版本：** 22
 
-### operator func !=(WindowStatusType)
-
-```cangjie
-public operator func !=(other: WindowStatusType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowStatusType](#enum-windowstatustype)|是|-|要比较的另一个WindowStatusType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(WindowStatusType)
-
-```cangjie
-public operator func ==(other: WindowStatusType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WindowStatusType](#enum-windowstatustype)|是|-|要比较的另一个WindowStatusType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum WindowType
 
 ```cangjie
-public enum WindowType <: Equatable<WindowType>
+public enum WindowType
 ```
 
 **功能：** 窗口类型。
 
+**扩展：**
+
+- [extend WindowType <: Equatable\<WindowType>](#extend-windowtype--equatablewindowtype)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WindowType](#enum-windowtype)>
 
 ### TypeApp
 
@@ -3132,6 +2748,534 @@ TypeDialog
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
+
+## extend AvoidAreaType <: Equatable\<AvoidAreaType>
+
+```cangjie
+extend AvoidAreaType <: Equatable<AvoidAreaType>
+```
+
+**功能：** 为AvoidAreaType扩展Equatable\<AvoidAreaType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [AvoidAreaType](#enum-avoidareatype)
+
+**扩展接口：**
+
+- Equatable\<[AvoidAreaType](#enum-avoidareatype)>
+
+### operator func !=(AvoidAreaType)
+
+```cangjie
+public operator func !=(other: AvoidAreaType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AvoidAreaType](#enum-avoidareatype)|是|-|要比较的另一个AvoidAreaType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(AvoidAreaType)
+
+```cangjie
+public operator func ==(other: AvoidAreaType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AvoidAreaType](#enum-avoidareatype)|是|-|要比较的另一个AvoidAreaType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend ColorSpace <: Equatable\<ColorSpace>
+
+```cangjie
+extend ColorSpace <: Equatable<ColorSpace>
+```
+
+**功能：** 为ColorSpace扩展Equatable\<ColorSpace>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ColorSpace](#enum-colorspace)
+
+**扩展接口：**
+
+- Equatable\<[ColorSpace](#enum-colorspace)>
+
+### operator func !=(ColorSpace)
+
+```cangjie
+public operator func !=(other: ColorSpace): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ColorSpace](#enum-colorspace)|是|-|要比较的另一个ColorSpace实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(ColorSpace)
+
+```cangjie
+public operator func ==(other: ColorSpace): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ColorSpace](#enum-colorspace)|是|-|要比较的另一个ColorSpace实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend Orientation <: Equatable\<Orientation>
+
+```cangjie
+extend Orientation <: Equatable<Orientation>
+```
+
+**功能：** 为Orientation扩展Equatable\<Orientation>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Orientation](#enum-orientation)
+
+**扩展接口：**
+
+- Equatable\<[Orientation](#enum-orientation)>
+
+### operator func !=(Orientation)
+
+```cangjie
+public operator func !=(other: Orientation): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Orientation](#enum-orientation)|是|-|要比较的另一个Orientation实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(Orientation)
+
+```cangjie
+public operator func ==(other: Orientation): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Orientation](#enum-orientation)|是|-|要比较的另一个Orientation实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend SystemBarType <: Equatable\<SystemBarType>
+
+```cangjie
+extend SystemBarType <: Equatable<SystemBarType>
+```
+
+**功能：** 为SystemBarType扩展Equatable\<SystemBarType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SystemBarType](#enum-systembartype)
+
+**扩展接口：**
+
+- Equatable\<[SystemBarType](#enum-systembartype)>
+
+### operator func !=(SystemBarType)
+
+```cangjie
+public operator func !=(other: SystemBarType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SystemBarType](#enum-systembartype)|是|-|要比较的另一个SystemBarType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(SystemBarType)
+
+```cangjie
+public operator func ==(other: SystemBarType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SystemBarType](#enum-systembartype)|是|-|要比较的另一个SystemBarType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend WindowCallbackType <: Equatable\<WindowCallbackType>
+
+```cangjie
+extend WindowCallbackType <: Equatable<WindowCallbackType>
+```
+
+**功能：** 为WindowCallbackType扩展Equatable\<WindowCallbackType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WindowCallbackType](#enum-windowcallbacktype)
+
+**扩展接口：**
+
+- Equatable\<[WindowCallbackType](#enum-windowcallbacktype)>
+
+### operator func !=(WindowCallbackType)
+
+```cangjie
+public operator func !=(other: WindowCallbackType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowCallbackType](#enum-windowcallbacktype)|是|-|要比较的另一个WindowCallbackType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(WindowCallbackType)
+
+```cangjie
+public operator func ==(other: WindowCallbackType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowCallbackType](#enum-windowcallbacktype)|是|-|要比较的另一个WindowCallbackType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend WindowEventType <: Equatable\<WindowEventType>
+
+```cangjie
+extend WindowEventType <: Equatable<WindowEventType>
+```
+
+**功能：** 为WindowEventType扩展Equatable\<WindowEventType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WindowEventType](#enum-windoweventtype)
+
+**扩展接口：**
+
+- Equatable\<[WindowEventType](#enum-windoweventtype)>
+
+### operator func !=(WindowEventType)
+
+```cangjie
+public operator func !=(other: WindowEventType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowEventType](#enum-windoweventtype)|是|-|要比较的另一个WindowEventType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(WindowEventType)
+
+```cangjie
+public operator func ==(other: WindowEventType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowEventType](#enum-windoweventtype)|是|-|要比较的另一个WindowEventType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend WindowStageEventType <: Equatable\<WindowStageEventType>
+
+```cangjie
+extend WindowStageEventType <: Equatable<WindowStageEventType>
+```
+
+**功能：** 为WindowStageEventType扩展Equatable\<WindowStageEventType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WindowStageEventType](#enum-windowstageeventtype)
+
+**扩展接口：**
+
+- Equatable\<[WindowStageEventType](#enum-windowstageeventtype)>
+
+### operator func !=(WindowStageEventType)
+
+```cangjie
+public operator func !=(other: WindowStageEventType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowStageEventType](#enum-windowstageeventtype)|是|-|要比较的另一个WindowStageEventType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(WindowStageEventType)
+
+```cangjie
+public operator func ==(other: WindowStageEventType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowStageEventType](#enum-windowstageeventtype)|是|-|要比较的另一个WindowStageEventType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend WindowStatusType <: Equatable\<WindowStatusType>
+
+```cangjie
+extend WindowStatusType <: Equatable<WindowStatusType>
+```
+
+**功能：** 为WindowStatusType扩展Equatable\<WindowStatusType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WindowStatusType](#enum-windowstatustype)
+
+**扩展接口：**
+
+- Equatable\<[WindowStatusType](#enum-windowstatustype)>
+
+### operator func !=(WindowStatusType)
+
+```cangjie
+public operator func !=(other: WindowStatusType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowStatusType](#enum-windowstatustype)|是|-|要比较的另一个WindowStatusType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(WindowStatusType)
+
+```cangjie
+public operator func ==(other: WindowStatusType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WindowStatusType](#enum-windowstatustype)|是|-|要比较的另一个WindowStatusType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend WindowType <: Equatable\<WindowType>
+
+```cangjie
+extend WindowType <: Equatable<WindowType>
+```
+
+**功能：** 为WindowType扩展Equatable\<WindowType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WindowType](#enum-windowtype)
+
+**扩展接口：**
+
+- Equatable\<[WindowType](#enum-windowtype)>
 
 ### operator func !=(WindowType)
 

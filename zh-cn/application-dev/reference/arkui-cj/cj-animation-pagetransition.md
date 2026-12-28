@@ -237,18 +237,18 @@ public func onExit(event: ?PageTransitionCallback)
 ## enum RouteType
 
 ```cangjie
-public enum RouteType <: Equatable<RouteType>
+public enum RouteType
 ```
 
 **功能：** 页面转场类型。
 
+**扩展：**
+
+- [extend RouteType <: Equatable\<RouteType>](#extend-routetype--equatableroutetype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[RouteType](#enum-routetype)>
 
 ### None
 
@@ -286,69 +286,21 @@ Pop
 
 **起始版本：** 22
 
-### operator func !=(RouteType)
-
-```cangjie
-public operator func !=(other: RouteType): Bool
-```
-
-**功能：** 比较两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RouteType](#enum-routetype)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值不相等则返回true，否则返回false。|
-
-### operator func ==(RouteType)
-
-```cangjie
-public operator func ==(other: RouteType): Bool
-```
-
-**功能：** 比较两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RouteType](#enum-routetype)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值相等则返回true，否则返回false。|
-
 ## enum SlideEffect
 
 ```cangjie
-public enum SlideEffect <: Equatable<SlideEffect>
+public enum SlideEffect
 ```
 
 **功能：** 页面转场时的滑入滑出效果。
 
+**扩展：**
+
+- [extend SlideEffect <: Equatable\<SlideEffect>](#extend-slideeffect--equatableslideeffect)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SlideEffect](#enum-slideeffect)>
 
 ### Left
 
@@ -398,6 +350,101 @@ Bottom
 
 **起始版本：** 22
 
+## type PageTransitionCallback
+
+```cangjie
+public type PageTransitionCallback = (RouteType, Float64) -> Unit
+```
+
+**功能：** 页面转场事件回调。
+
+**类型：** ([RouteType](#enum-routetype) , Float64) -> Unit
+
+|类型参数|说明|
+|:---|:---|
+|[RouteType](#enum-routetype)|页面转场类型。|
+|Float64|转场进度，从0变化到1。|
+
+## extend RouteType <: Equatable\<RouteType>
+
+```cangjie
+extend RouteType <: Equatable<RouteType>
+```
+
+**功能：** 为RouteType扩展Equatable\<RouteType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RouteType](#enum-routetype)
+
+**扩展接口：**
+
+- Equatable\<[RouteType](#enum-routetype)>
+
+### operator func !=(RouteType)
+
+```cangjie
+public operator func !=(other: RouteType): Bool
+```
+
+**功能：** 比较两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RouteType](#enum-routetype)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值不相等则返回true，否则返回false。|
+
+### operator func ==(RouteType)
+
+```cangjie
+public operator func ==(other: RouteType): Bool
+```
+
+**功能：** 比较两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RouteType](#enum-routetype)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值相等则返回true，否则返回false。|
+
+## extend SlideEffect <: Equatable\<SlideEffect>
+
+```cangjie
+extend SlideEffect <: Equatable<SlideEffect>
+```
+
+**功能：** 为SlideEffect扩展Equatable\<SlideEffect>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SlideEffect](#enum-slideeffect)
+
+**扩展接口：**
+
+- Equatable\<[SlideEffect](#enum-slideeffect)>
+
 ### operator func !=(SlideEffect)
 
 ```cangjie
@@ -445,21 +492,6 @@ public operator func ==(other: SlideEffect): Bool
 |类型|说明|
 |:----|:----|
 |Bool|如果两个枚举值相等则返回true，否则返回false。|
-
-## type PageTransitionCallback
-
-```cangjie
-public type PageTransitionCallback = (RouteType, Float64) -> Unit
-```
-
-**功能：** 页面转场事件回调。
-
-**类型：** ([RouteType](#enum-routetype) , Float64) -> Unit
-
-|类型参数|说明|
-|:---|:---|
-|[RouteType](#enum-routetype)|页面转场类型。|
-|Float64|转场进度，从0变化到1。|
 
 ## 示例代码
 

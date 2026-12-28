@@ -413,18 +413,18 @@ public init(id: String, localizedDirection: LocalizedBarrierDirection,
 ### enum LocalizedBarrierDirection
 
 ```cangjie
-public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
+public enum LocalizedBarrierDirection
 ```
 
-Enumerates the directions of barriers with mirror mode support.
+**Function:** Enumerates the directions of barriers with mirror mode support.
+
+**Extensions:**
+
+- [extend LocalizedBarrierDirection <: Equatable\<LocalizedBarrierDirection>](#extend-localizedbarrierdirection--equatablelocalizedbarrierdirection)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[LocalizedBarrierDirection](#enum-localizedbarrierdirection)>
 
 #### Start
 
@@ -473,6 +473,22 @@ Bottom
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
+
+### extend LocalizedBarrierDirection <: Equatable\<LocalizedBarrierDirection>
+
+```cangjie
+extend LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
+```
+
+**Function:** Extends LocalizedBarrierDirection to implement the Equatable\<LocalizedBarrierDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [LocalizedBarrierDirection](#enum-localizedbarrierdirection)
+
+**Extended Interface:**
+
+- Equatable\<[LocalizedBarrierDirection](#enum-localizedbarrierdirection)>
 
 #### operator func ==(LocalizedBarrierDirection)
 

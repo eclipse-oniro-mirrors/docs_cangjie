@@ -27,6 +27,14 @@ public interface FillStyle
 
 **Function:** Interface for fill styles.
 
+**Extensions:**
+
+- [extend CanvasGradient <: FillStyle](#extend-canvasgradient--fillstyle)
+- [extend CanvasPattern <: FillStyle](#extend-canvaspattern--fillstyle)
+- [extend Color <: FillStyle](#extend-color--fillstyle)
+- [extend Int64 <: FillStyle](#extend-int64--fillstyle)
+- [extend UInt32 <: FillStyle](#extend-uint32--fillstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
@@ -35,61 +43,21 @@ public interface FillStyle
 
 **Function:** Description of Int64 type definition
 
-### extend Int64 <: FillStyle
-
-```cangjie
-extend Int64 <: FillStyle
-```
-
-**Function:** Extends Int64 as a subclass of FillStyle.
-
 ## UInt32
 
 **Function:** Description of UInt32 type definition
-
-### extend UInt32 <: FillStyle
-
-```cangjie
-extend UInt32 <: FillStyle
-```
-
-**Function:** Extends UInt32 as a subclass of FillStyle.
 
 ## Color
 
 **Function:** Description of Color type definition
 
-### extend Color <: FillStyle
-
-```cangjie
-extend Color <: FillStyle
-```
-
-**Function:** Extends Color as a subclass of FillStyle.
-
 ## CanvasGradient
 
 **Function:** Description of CanvasGradient type definition
 
-### extend CanvasGradient <: FillStyle
-
-```cangjie
-extend CanvasGradient <: FillStyle
-```
-
-**Function:** Extends CanvasGradient as a subclass of FillStyle.
-
 ## CanvasPattern
 
 **Function:** Description of CanvasPattern type definition
-
-### extend CanvasPattern <: FillStyle
-
-```cangjie
-extend CanvasPattern <: FillStyle
-```
-
-**Function:** Extends CanvasPattern as a subclass of FillStyle.
 
 ## interface StrokeStyle
 
@@ -99,6 +67,14 @@ public interface StrokeStyle
 
 **Function:** Interface for stroke styles.
 
+**Extensions:**
+
+- [extend CanvasGradient <: StrokeStyle](#extend-canvasgradient--strokestyle)
+- [extend CanvasPattern <: StrokeStyle](#extend-canvaspattern--strokestyle)
+- [extend Color <: StrokeStyle](#extend-color--strokestyle)
+- [extend Int64 <: StrokeStyle](#extend-int64--strokestyle)
+- [extend UInt32 <: StrokeStyle](#extend-uint32--strokestyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
@@ -107,61 +83,21 @@ public interface StrokeStyle
 
 **Function:** Description of Int64 type definition
 
-### extend Int64 <: StrokeStyle
-
-```cangjie
-extend Int64 <: StrokeStyle
-```
-
-**Function:** Extends Int64 as a subclass of StrokeStyle.
-
 ## UInt32
 
 **Function:** Description of UInt32 type definition
-
-### extend UInt32 <: StrokeStyle
-
-```cangjie
-extend UInt32 <: StrokeStyle
-```
-
-**Function:** Extends UInt32 as a subclass of StrokeStyle.
 
 ## Color
 
 **Function:** Description of Color type definition
 
-### extend Color <: StrokeStyle
-
-```cangjie
-extend Color <: StrokeStyle
-```
-
-**Function:** Extends Color as a subclass of StrokeStyle.
-
 ## CanvasGradient
 
 **Function:** Description of CanvasGradient type definition
 
-### extend CanvasGradient <: StrokeStyle
-
-```cangjie
-extend CanvasGradient <: StrokeStyle
-```
-
-**Function:** Extends CanvasGradient as a subclass of StrokeStyle.
-
 ## CanvasPattern
 
 **Function:** Description of CanvasPattern type definition
-
-### extend CanvasPattern <: StrokeStyle
-
-```cangjie
-extend CanvasPattern <: StrokeStyle
-```
-
-**Function:** Extends CanvasPattern as a subclass of StrokeStyle.
 
 ## class CanvasRenderingContext2D
 
@@ -1729,6 +1665,166 @@ public func putImageData(
 | dirtyY | ?[Length](./cj-common-types.md#interface-length) | Yes | - | The y-axis offset of the top-left corner of the rectangular cropping area of the source image data relative to the top-left corner of the source image.<br>Default unit: vp. |
 | dirtyWidth | ?[Length](./cj-common-types.md#interface-length) | Yes | - | The width of the rectangular cropping area of the source image data.<br>Default unit: vp. |
 | dirtyHeight | ?[Length](./cj-common-types.md#interface-length) | Yes | - | The height of the rectangular cropping area of the source image data.<br>Default unit: vp. |
+
+## extend CanvasGradient <: FillStyle
+
+```cangjie
+extend CanvasGradient <: FillStyle
+```
+
+**Function:** Extends CanvasGradient as a subclass of FillStyle.
+
+**Extended Type:**
+
+- [CanvasGradient](cj-canvas-drawing-canvas.md#class-canvasgradient)
+
+**Extended Interface:**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend CanvasGradient <: StrokeStyle
+
+```cangjie
+extend CanvasGradient <: StrokeStyle
+```
+
+**Function:** Extends CanvasGradient as a subclass of StrokeStyle.
+
+**Extended Type:**
+
+- [CanvasGradient](cj-canvas-drawing-canvas.md#class-canvasgradient)
+
+**Extended Interface:**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend CanvasPattern <: FillStyle
+
+```cangjie
+extend CanvasPattern <: FillStyle
+```
+
+**Function:** Extends CanvasPattern as a subclass of FillStyle.
+
+**Extended Type:**
+
+- [CanvasPattern](cj-canvas-drawing-canvaspattern.md#class-canvaspattern)
+
+**Extended Interface:**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend CanvasPattern <: StrokeStyle
+
+```cangjie
+extend CanvasPattern <: StrokeStyle
+```
+
+**Function:** Extends CanvasPattern as a subclass of StrokeStyle.
+
+**Extended Type:**
+
+- [CanvasPattern](cj-canvas-drawing-canvaspattern.md#class-canvaspattern)
+
+**Extended Interface:**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend Color <: FillStyle
+
+```cangjie
+extend Color <: FillStyle
+```
+
+**Function:** Extends Color as a subclass of FillStyle.
+
+**Extended Type:**
+
+- [Color](cj-common-types.md#class-color)
+
+**Extended Interface:**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend Color <: StrokeStyle
+
+```cangjie
+extend Color <: StrokeStyle
+```
+
+**Function:** Extends Color as a subclass of StrokeStyle.
+
+**Extended Type:**
+
+- [Color](cj-common-types.md#class-color)
+
+**Extended Interface:**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend Int64 <: FillStyle
+
+```cangjie
+extend Int64 <: FillStyle
+```
+
+**Function:** Extends Int64 as a subclass of FillStyle.
+
+**Extended Type:**
+
+- Int64
+
+**Extended Interface:**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend Int64 <: StrokeStyle
+
+```cangjie
+extend Int64 <: StrokeStyle
+```
+
+**Function:** Extends Int64 as a subclass of StrokeStyle.
+
+**Extended Type:**
+
+- Int64
+
+**Extended Interface:**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend UInt32 <: FillStyle
+
+```cangjie
+extend UInt32 <: FillStyle
+```
+
+**Function:** Extends UInt32 as a subclass of FillStyle.
+
+**Extended Type:**
+
+- UInt32
+
+**Extended Interface:**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend UInt32 <: StrokeStyle
+
+```cangjie
+extend UInt32 <: StrokeStyle
+```
+
+**Function:** Extends UInt32 as a subclass of StrokeStyle.
+
+**Extended Type:**
+
+- UInt32
+
+**Extended Interface:**
+
+- [StrokeStyle](#interface-strokestyle)
 
 ## Sample Code
 

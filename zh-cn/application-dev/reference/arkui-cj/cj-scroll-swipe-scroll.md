@@ -1060,18 +1060,18 @@ public func getItemIndex(x: Float64, y: Float64): Int32
 ### enum ScrollAlign
 
 ```cangjie
-public enum ScrollAlign <: Equatable<ScrollAlign>
+public enum ScrollAlign
 ```
 
 **功能：** 枚举对齐模式。
 
+**扩展：**
+
+- [extend ScrollAlign <: Equatable\<ScrollAlign>](#extend-scrollalign--equatablescrollalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ScrollAlign](#enum-scrollalign)>
 
 #### Start
 
@@ -1121,69 +1121,21 @@ Auto
 
 **起始版本：** 22
 
-#### operator func !=(ScrollAlign)
-
-```cangjie
-public operator func !=(other: ScrollAlign): Bool
-```
-
-**功能：** 比较两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollAlign](#enum-scrollalign)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值不相等则返回true，否则返回false。|
-
-#### operator func ==(ScrollAlign)
-
-```cangjie
-public operator func ==(other: ScrollAlign): Bool
-```
-
-**功能：** 比较两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollAlign](#enum-scrollalign)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值相等则返回true，否则返回false。|
-
 ### enum ContentClipMode
 
 ```cangjie
-public enum ContentClipMode <: Equatable<ContentClipMode>
+public enum ContentClipMode
 ```
 
 **功能：** 枚举内容裁剪模式。
 
+**扩展：**
+
+- [extend ContentClipMode <: Equatable\<ContentClipMode>](#extend-contentclipmode--equatablecontentclipmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ContentClipMode](#enum-contentclipmode)>
 
 #### ContentOnly
 
@@ -1220,54 +1172,6 @@ SafeArea
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-#### operator func !=(ContentClipMode)
-
-```cangjie
-public operator func !=(other: ContentClipMode): Bool
-```
-
-**功能：** 比较两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ContentClipMode](#enum-contentclipmode)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值不相等则返回true，否则返回false。|
-
-#### operator func ==(ContentClipMode)
-
-```cangjie
-public operator func ==(other: ContentClipMode): Bool
-```
-
-**功能：** 比较两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ContentClipMode](#enum-contentclipmode)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值相等则返回true，否则返回false。|
 
 ### type OnWillScrollCallBack
 
@@ -1318,6 +1222,134 @@ public type OnScrollEdgeCallback = (Edge) -> Unit
 **功能：** 定义onScrollEdge回调函数类型。
 
 **类型：** ([Edge](./cj-common-types.md#enum-edge)) -> Unit
+
+### extend ContentClipMode <: Equatable\<ContentClipMode>
+
+```cangjie
+extend ContentClipMode <: Equatable<ContentClipMode>
+```
+
+**功能：** 为ContentClipMode扩展Equatable\<ContentClipMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ContentClipMode](#enum-contentclipmode)
+
+**扩展接口：**
+
+- Equatable\<[ContentClipMode](#enum-contentclipmode)>
+
+#### operator func !=(ContentClipMode)
+
+```cangjie
+public operator func !=(other: ContentClipMode): Bool
+```
+
+**功能：** 比较两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ContentClipMode](#enum-contentclipmode)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值不相等则返回true，否则返回false。|
+
+#### operator func ==(ContentClipMode)
+
+```cangjie
+public operator func ==(other: ContentClipMode): Bool
+```
+
+**功能：** 比较两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ContentClipMode](#enum-contentclipmode)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值相等则返回true，否则返回false。|
+
+### extend ScrollAlign <: Equatable\<ScrollAlign>
+
+```cangjie
+extend ScrollAlign <: Equatable<ScrollAlign>
+```
+
+**功能：** 为ScrollAlign扩展Equatable\<ScrollAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollAlign](#enum-scrollalign)
+
+**扩展接口：**
+
+- Equatable\<[ScrollAlign](#enum-scrollalign)>
+
+#### operator func !=(ScrollAlign)
+
+```cangjie
+public operator func !=(other: ScrollAlign): Bool
+```
+
+**功能：** 比较两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollAlign](#enum-scrollalign)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值不相等则返回true，否则返回false。|
+
+#### operator func ==(ScrollAlign)
+
+```cangjie
+public operator func ==(other: ScrollAlign): Bool
+```
+
+**功能：** 比较两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollAlign](#enum-scrollalign)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值相等则返回true，否则返回false。|
 
 ## 示例代码
 

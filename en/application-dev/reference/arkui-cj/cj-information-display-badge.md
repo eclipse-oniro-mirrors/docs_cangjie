@@ -229,18 +229,18 @@ public init(color!: ?ResourceColor = None, fontSize!: ?Length = None, badgeSize!
 ### enum BadgePosition
 
 ```cangjie
-public enum BadgePosition <: Equatable<BadgePosition>
+public enum BadgePosition
 ```
 
 **Function:** Defines the position attributes of the badge.
 
+**Extensions:**
+
+- [extend BadgePosition <: Equatable\<BadgePosition>](#extend-badgeposition--equatablebadgeposition)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BadgePosition](#enum-badgeposition)>
 
 #### Left
 
@@ -277,6 +277,22 @@ RightTop
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+### extend BadgePosition <: Equatable\<BadgePosition>
+
+```cangjie
+extend BadgePosition <: Equatable<BadgePosition>
+```
+
+**Function:** Extends BadgePosition to implement the Equatable\<BadgePosition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BadgePosition](#enum-badgeposition)
+
+**Extended Interface:**
+
+- Equatable\<[BadgePosition](#enum-badgeposition)>
 
 #### operator func !=(BadgePosition)
 

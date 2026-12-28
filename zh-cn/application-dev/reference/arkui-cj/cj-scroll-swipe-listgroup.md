@@ -194,10 +194,14 @@ public init(
 ### enum ListItemGroupStyle
 
 ```cangjie
-public enum ListItemGroupStyle <: Equatable<ListItemGroupStyle>
+public enum ListItemGroupStyle
 ```
 
 **功能：** 设置List组件卡片样式。
+
+**扩展：**
+
+- [extend ListItemGroupStyle <: Equatable\<ListItemGroupStyle>](#extend-listitemgroupstyle--equatablelistitemgroupstyle)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -228,6 +232,22 @@ None
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+### extend ListItemGroupStyle <: Equatable\<ListItemGroupStyle>
+
+```cangjie
+extend ListItemGroupStyle <: Equatable<ListItemGroupStyle>
+```
+
+**功能：** 为ListItemGroupStyle扩展Equatable\<ListItemGroupStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ListItemGroupStyle](#enum-listitemgroupstyle)
+
+**扩展接口：**
+
+- Equatable\<[ListItemGroupStyle](#enum-listitemgroupstyle)>
 
 #### operator func !=(ListItemGroupStyle)
 

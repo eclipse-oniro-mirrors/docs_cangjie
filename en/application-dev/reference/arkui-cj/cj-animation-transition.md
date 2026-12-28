@@ -737,18 +737,18 @@ public func combine(transitionEffect: TransitionEffect): TransitionEffect
 ## enum TransitionEdge
 
 ```cangjie
-public enum TransitionEdge <: Equatable<TransitionEdge>
+public enum TransitionEdge
 ```
 
 **Function:** Defines edge objects.
 
+**Extensions:**
+
+- [extend TransitionEdge <: Equatable\<TransitionEdge>](#extend-transitionedge--equatabletransitionedge)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TransitionEdge](#enum-transitionedge)>
 
 ### Top
 
@@ -797,6 +797,22 @@ End
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+## extend TransitionEdge <: Equatable\<TransitionEdge>
+
+```cangjie
+extend TransitionEdge <: Equatable<TransitionEdge>
+```
+
+**Function:** Extends TransitionEdge to implement the Equatable\<TransitionEdge> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TransitionEdge](#enum-transitionedge)
+
+**Extended Interface:**
+
+- Equatable\<[TransitionEdge](#enum-transitionedge)>
 
 ### operator func !=(TransitionEdge)
 

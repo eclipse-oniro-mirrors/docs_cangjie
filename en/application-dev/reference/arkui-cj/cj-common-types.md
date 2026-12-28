@@ -22,25 +22,14 @@ public interface CollectionEx<T>
 
 **Functionality:** Collection extension interface.
 
+**Extensions:**
+
+- [extend\<T> Array\<T> <: CollectionEx\<T>](#extendt-arrayt--collectionext)
+- [extend\<T> ArrayList\<T> <: CollectionEx\<T>](#extendt-arraylistt--collectionext)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 22
-
-### extend\<T> Array\<T> <: CollectionEx\<T>
-
-```cangjie
-extend<T> Array<T> <: CollectionEx<T> {}
-```
-
-**Functionality:** Extends generic Array as a subtype of CollectionEx.
-
-### extend\<T> ArrayList\<T> <: CollectionEx\<T>
-
-```cangjie
-extend<T> ArrayList<T> <: CollectionEx<T> {}
-```
-
-**Functionality:** Extends generic ArrayList as a subtype of CollectionEx.
 
 ### prop size
 
@@ -58,49 +47,6 @@ prop size: Int64
 
 **Since Version:** 22
 
-### operator func [](Int64, T)
-
-```cangjie
-operator func [](idx: Int64, value!: T): Unit
-```
-
-**Functionality:** Sets the element value at the specified index position.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default Value | Description |
-|:---------|:-----|:--------|:-------------|:------------|
-| idx | Int64 | Yes | - | Element index. |
-| value | T | Yes | - | **Named parameter.** Element value. |
-
-### operator func [](Int64)
-
-```cangjie
-operator func [](idx: Int64): T
-```
-
-**Functionality:** Gets the element value at the specified index position.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default Value | Description |
-|:---------|:-----|:--------|:-------------|:------------|
-| idx | Int64 | Yes | - | Element index. |
-
-**Return Value:**
-
-| Type | Description |
-|:-----|:-----------|
-| T | Element value at the specified index position. |
-
 ## interface Length
 
 ```cangjie
@@ -108,6 +54,11 @@ public interface Length
 ```
 
 **Functionality:** Float64, Int64, and AppResource all implement the Length interface type.
+
+**Extensions:**
+
+- [extend Float64 <: LengthProp & Length](#extend-float64--lengthprop--length)
+- [extend Int64 <: LengthProp & Length](#extend-int64--lengthprop--length)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -152,6 +103,11 @@ public interface LengthProp
 ```
 
 **Functionality:** Standard interface for length properties.
+
+**Extensions:**
+
+- [extend Float64 <: LengthProp & Length](#extend-float64--lengthprop--length)
+- [extend Int64 <: LengthProp & Length](#extend-int64--lengthprop--length)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -241,249 +197,9 @@ prop lpx: Length
 
 **Functionality:** The description of the Float64 type definition.
 
-### extend Float64 <: LengthProp & Length
-
-```cangjie
-extend Float64 <: LengthProp & Length
-```
-
-**Functionality:** Extend `Float64` as a subclass of `LengthProp` and `Length`.
-
-#### prop px
-
-```cangjie
-public prop px: Length
-```
-
-**Functionality:** Length properties in pixels (px).
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop vp
-
-```cangjie
-public prop vp: Length
-```
-
-**Functionality:** The length attribute in units of vp.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop fp
-
-```cangjie
-public prop fp: Length
-```
-
-**Functionality:** The length attribute in units of fp.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop percent
-
-```cangjie
-public prop percent: Length
-```
-
-**Functionality:** Length attribute in percentage.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop lpx
-
-```cangjie
-public prop lpx: Length
-```
-
-**Functionality:** The length attribute in units of lpx.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop value
-
-```cangjie
-public prop value: Float64
-```
-
-**Functionality:** The value of the length attribute.
-
-**Type:**  Float64
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop unitType
-
-```cangjie
-public prop unitType: LengthUnit
-```
-
-**Functionality:** The unit of the length attribute.
-
-**Type:**  [LengthUnit](#enum-lengthunit)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
 ## Int64
 
 **Functionality:** Description of the Int64 type definition.
-
-### extend Int64 <: LengthProp & Length
-
-```cangjie
-extend Int64 <: LengthProp & Length
-```
-
-**Functionality:** Extend Int64 as a subclass of LengthProp and Length.
-
-#### prop px
-
-```cangjie
-public prop px: Length
-```
-
-**Functionality:** The length attribute in units of px.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop vp
-
-```cangjie
-public prop vp: Length
-```
-
-**Functionality:** The length attribute in units of vp.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop fp
-
-```cangjie
-public prop fp: Length
-```
-
-**Functionality:** The length attribute in units of fp.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop percent
-
-```cangjie
-public prop percent: Length
-```
-
-**Functionality:** Length attribute in percentage.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop lpx
-
-```cangjie
-public prop lpx: Length
-```
-
-**Functionality:** The length attribute in units of lpx.
-
-**Type:**  [Length](#interface-length)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop value
-
-```cangjie
-public prop value: Float64
-```
-
-**Functionality:** The value of the length attribute.
-
-**Type:**  Float64
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-#### prop unitType
-
-```cangjie
-public prop unitType: LengthUnit
-```
-
-**Functionality:** The unit of the length attribute.
-
-**Type:**  [LengthUnit](#enum-lengthunit)
-
-**Read-Write Capability:** Read-only
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
 
 ## interface ResourceColor
 
@@ -493,61 +209,14 @@ public interface ResourceColor
 
 **Functionality:** Color, UInt32, Int64, and AppResource all implement the ResourceColor interface type.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extensions:**
 
-**Since Version:** 22
-
-### extend Int64 <: ResourceColor
-
-```cangjie
-extend Int64 <: ResourceColor
-```
-
-**Functionality:** Extends Int64 as a subtype of ResourceColor.
-
-#### func toUInt32()
-
-```cangjie
-func toUInt32(): UInt32
-```
-
-**Functionality:** Converts to UInt32 color value.
+- [extend Int64 <: ResourceColor](#extend-int64--resourcecolor)
+- [extend UInt32 <: ResourceColor](#extend-uint32--resourcecolor)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 22
-
-**Return Value:**
-
-| Type | Description |
-|:-----|:-----------|
-| UInt32 | UInt32 value of ResourceColor. |
-
-### extend UInt32 <: ResourceColor
-
-```cangjie
-extend UInt32 <: ResourceColor
-```
-
-**Functionality:** Extends UInt32 as a subtype of ResourceColor.
-
-#### func toUInt32()
-
-```cangjie
-func toUInt32(): UInt32
-```
-
-**Functionality:** Converts to UInt32 color value.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 22
-
-**Return Value:**
-
-| Type | Description |
-|:-----|:-----------|
-| UInt32 | UInt32 value of ResourceColor. |
 
 ### func toUInt32()
 
@@ -574,6 +243,10 @@ public interface ResourceStr
 ```
 
 **Functionality:** String type, used to describe the types that can be used for string parameters.
+
+**Extensions:**
+
+- [extend String <: ResourceStr](#extend-string--resourcestr)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -744,6 +417,11 @@ public class Color <: ResourceColor
 ```
 
 **Description:** Color type.
+
+**Extensions:**
+
+- [extend Color <: FillStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-color--fillstyle)
+- [extend Color <: StrokeStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-color--strokestyle)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6170,10 +5848,14 @@ public func dismiss(): Unit
 ## enum LengthUnit
 
 ```cangjie
-public enum LengthUnit <: Equatable<LengthUnit>
+public enum LengthUnit
 ```
 
 **Function:** Length unit.
+
+**Extensions:**
+
+- [extend LengthUnit <: Equatable\<LengthUnit>](#extend-lengthunit--equatablelengthunit)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6241,54 +5923,6 @@ Lpx
 
 **Since:** 22
 
-### operator func !=(LengthUnit)
-
-```cangjie
-public operator func !=(other: LengthUnit): Bool
-```
-
-**Function:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [LengthUnit](#enum-lengthunit) | Yes | - | Another LengthUnit enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if not equal. |
-
-### operator func ==(LengthUnit)
-
-```cangjie
-public operator func ==(other: LengthUnit): Bool
-```
-
-**Function:** Equality comparison operator.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [LengthUnit](#enum-lengthunit) | Yes | - | Another LengthUnit enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if equal. |
-
 ### func getValue()
 
 ```cangjie
@@ -6334,10 +5968,14 @@ public static func parse(value: Int32): LengthUnit
 ## enum ModalTransition
 
 ```cangjie
-public enum ModalTransition <: Equatable<ModalTransition>
+public enum ModalTransition
 ```
 
 **Function:** Full-screen modal transition animation.
+
+**Extensions:**
+
+- [extend ModalTransition <: Equatable\<ModalTransition>](#extend-modaltransition--equatablemodaltransition)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6383,64 +6021,21 @@ Alpha
 
 **Since:** 22
 
-### operator func ==(ModalTransition)
-
-```cangjie
-public operator func ==(other: ModalTransition): Bool
-```
-
-**Function:** Checks if two enum values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ModalTransition](#enum-modaltransition) | Yes | - | Another ModalTransition enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if equal, otherwise false. |
-
-### operator func !=(ModalTransition)
-
-```cangjie
-public operator func !=(other: ModalTransition): Bool
-```
-
-**Function:** Checks if two enum values are not equal.
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ModalTransition](#enum-modaltransition) | Yes | - | Another ModalTransition enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if not equal, otherwise false. |
 ## enum SheetSize
 
 ```cangjie
-public enum SheetSize <: Equatable<SheetSize>
+public enum SheetSize
 ```
 
 **Function:** Sets the height levels for semi-modal page transitions.
 
+**Extensions:**
+
+- [extend SheetSize <: Equatable\<SheetSize>](#extend-sheetsize--equatablesheetsize)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SheetSize](#enum-sheetsize)>
 
 ### Medium
 
@@ -6478,69 +6073,21 @@ FitContent
 
 **Since:** 22
 
-### operator func ==(SheetSize)
-
-```cangjie
-public operator func ==(other: SheetSize): Bool
-```
-
-**Function:** Determines whether two enum values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SheetSize](#enum-sheetsize)|Yes|-|Another SheetSize enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise false.|
-
-### operator func !=(SheetSize)
-
-```cangjie
-public operator func !=(other: SheetSize): Bool
-```
-
-**Function:** Determines whether two enum values are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SheetSize](#enum-sheetsize)|Yes|-|Another SheetSize enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise false.|
-
 ## enum SheetType
 
 ```cangjie
-public enum SheetType <: Equatable<SheetType>
+public enum SheetType
 ```
 
 **Function:** Sets the style of semi-modal dialogs.
 
+**Extensions:**
+
+- [extend SheetType <: Equatable\<SheetType>](#extend-sheettype--equatablesheettype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SheetType](#enum-sheettype)>
 
 ### Bottom
 
@@ -6578,69 +6125,21 @@ Popup
 
 **Since:** 22
 
-### operator func ==(SheetType)
-
-```cangjie
-public operator func ==(other: SheetType): Bool
-```
-
-**Function:** Determines whether two enum values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SheetType](#enum-sheettype)|Yes|-|Another SheetType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise false.|
-
-### operator func !=(SheetType)
-
-```cangjie
-public operator func !=(other: SheetType): Bool
-```
-
-**Function:** Determines whether two enum values are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SheetType](#enum-sheettype)|Yes|-|Another SheetType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise false.|
-
 ## enum SheetMode
 
 ```cangjie
-public enum SheetMode <: Equatable<SheetMode>
+public enum SheetMode
 ```
 
 **Function:** Sets the display hierarchy of semi-modal pages.
 
+**Extensions:**
+
+- [extend SheetMode <: Equatable\<SheetMode>](#extend-sheetmode--equatablesheetmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SheetMode](#enum-sheetmode)>
 
 ### Overlay
 
@@ -6666,69 +6165,21 @@ Embedded
 
 **Since:** 22
 
-### operator func ==(SheetMode)
-
-```cangjie
-public operator func ==(other: SheetMode): Bool
-```
-
-**Function:** Determines whether two SheetMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SheetMode](#enum-sheetmode)|Yes|-|Another SheetMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise false.|
-
-### operator func !=(SheetMode)
-
-```cangjie
-public operator func !=(other: SheetMode): Bool
-```
-
-**Function:** Determines whether two SheetMode enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SheetMode](#enum-sheetmode)|Yes|-|Another SheetMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise false.|
-
 ## enum ScrollSizeMode
 
 ```cangjie
-public enum ScrollSizeMode <: Equatable<ScrollSizeMode>
+public enum ScrollSizeMode
 ```
 
 **Function:** Sets the refresh timing of the content area during semi-modal panel sliding.
 
+**Extensions:**
+
+- [extend ScrollSizeMode <: Equatable\<ScrollSizeMode>](#extend-scrollsizemode--equatablescrollsizemode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ScrollSizeMode](enum-scrollsizemode)>
 
 ### FollowDetent
 
@@ -6754,69 +6205,21 @@ Continuous
 
 **Since:** 22
 
-### operator func ==(ScrollSizeMode)
-
-```cangjie
-public operator func ==(other: ScrollSizeMode): Bool
-```
-
-**Function:** Determines whether two ScrollSizeMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSizeMode](./cj-common-types.md#enum-scrollsizemode)|Yes|-|Another ScrollSizeMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise false.|
-
-### operator func !=(ScrollSizeMode)
-
-```cangjie
-public operator func !=(other: ScrollSizeMode): Bool
-```
-
-**Function:** Determines whether two ScrollSizeMode enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSizeMode](./cj-common-types.md#enum-scrollsizemode)|Yes|-|Another ScrollSizeMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise false.|
-
 ## enum KeySource
 
 ```cangjie
-public enum KeySource <: Equatable<KeySource>
+public enum KeySource
 ```
 
 **Function:** Key source.
 
+**Extensions:**
+
+- [extend KeySource <: Equatable\<KeySource>](#extend-keysource--equatablekeysource)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[KeySource](#enum-keysource)>
 
 ### Unknown
 
@@ -6842,68 +6245,21 @@ Keyboard
 
 **Since:** 22
 
-### operator func ==(KeySource)
-
-```cangjie
-public operator func ==(other: KeySource): Bool
-```
-
-**Function:** Determines whether two KeySource enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[KeySource](#enum-keysource)|Yes|-|Another KeySource enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise false.|
-
-### operator func !=(KeySource)
-
-```cangjie
-public operator func !=(other: KeySource): Bool
-```
-
-**Function:** Determines whether two KeySource enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[KeySource](#enum-keysource)|Yes|-|Another KeySource enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise false.|
 ## enum KeyType
 
 ```cangjie
-public enum KeyType <: Equatable<KeyType>
+public enum KeyType
 ```
 
 **Function:** Type of key event.
 
+**Extensions:**
+
+- [extend KeyType <: Equatable\<KeyType>](#extend-keytype--equatablekeytype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<KeyType>
 
 ### Unknown
 
@@ -6941,69 +6297,21 @@ Up
 
 **Since:** 22
 
-### operator func ==(KeyType)
-
-```cangjie
-public operator func ==(other: KeyType): Bool
-```
-
-**Function:** Determines whether two KeyType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [KeyType](#enum-keytype) | Yes | - | Another KeyType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(KeyType)
-
-```cangjie
-public operator func !=(other: KeyType): Bool
-```
-
-**Function:** Determines whether two KeyType enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [KeyType](#enum-keytype) | Yes | - | Another KeyType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ModifierKey
 
 ```cangjie
-public enum ModifierKey <: Equatable<ModifierKey>
+public enum ModifierKey
 ```
 
 **Function:** Input method modifier key types.
 
+**Extensions:**
+
+- [extend ModifierKey <: Equatable\<ModifierKey>](#extend-modifierkey--equatablemodifierkey)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ModifierKey](#enum-modifierkey)>
 
 ### Ctrl
 
@@ -7041,69 +6349,22 @@ Alt
 
 **Since:** 22
 
-### operator func ==(ModifierKey)
-
-```cangjie
-public operator func ==(other: ModifierKey): Bool
-```
-
-**Function:** Determines whether two ModifierKey enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ModifierKey](#enum-modifierkey) | Yes | - | Another ModifierKey enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ModifierKey)
-
-```cangjie
-public operator func !=(other: ModifierKey): Bool
-```
-
-**Function:** Determines whether two ModifierKey enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ModifierKey](#enum-modifierkey) | Yes | - | Another ModifierKey enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum FunctionKey
 
 ```cangjie
-public enum FunctionKey <: Equatable<FunctionKey>
+public enum FunctionKey
 ```
 
 **Function:** Keyboard function keys.
 
+**Extensions:**
+
+- [extend FunctionKey <: CombinationKeyType](#extend-functionkey--combinationkeytype)
+- [extend FunctionKey <: Equatable\<FunctionKey>](#extend-functionkey--equatablefunctionkey)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FunctionKey](#enum-functionkey)>
 
 ### Esc
 
@@ -7273,65 +6534,21 @@ Tab
 
 **Since:** 22
 
-### operator func ==(FunctionKey)
-
-```cangjie
-public operator func ==(other: FunctionKey): Bool
-```
-
-**Function:** Determines whether two FunctionKey enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FunctionKey](#enum-functionkey) | Yes | - | Another FunctionKey enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(FunctionKey)
-
-```cangjie
-public operator func !=(other: FunctionKey): Bool
-```
-
-**Function:** Determines whether two FunctionKey enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FunctionKey](#enum-functionkey) | Yes | - | Another FunctionKey enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum DataPanelType
 
 ```cangjie
-public enum DataPanelType <: Equatable<DataPanelType>
+public enum DataPanelType
 ```
 
 **Function:** Data panel type.
 
+**Extensions:**
+
+- [extend DataPanelType <: Equatable\<DataPanelType>](#extend-datapaneltype--equatabledatapaneltype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[DataPanelType](#enum-datapaneltype)>
 
 ### Circle
 
@@ -7357,65 +6574,21 @@ Line
 
 **Since:** 22
 
-### operator func ==(DataPanelType)
-
-```cangjie
-public operator func ==(other: DataPanelType): Bool
-```
-
-**Function:** Determines whether two DataPanelType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[DataPanelType](#enum-datapaneltype)|Yes|-|Another DataPanelType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(DataPanelType)
-
-```cangjie
-public operator func !=(other: DataPanelType): Bool
-```
-
-**Function:** Determines whether two DataPanelType enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[DataPanelType](#enum-datapaneltype)|Yes|-|Another DataPanelType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ItemState
 
 ```cangjie
-public enum ItemState <: Equatable<ItemState>
+public enum ItemState
 ```
 
 **Function:** Item state.
 
+**Extensions:**
+
+- [extend ItemState <: Equatable\<ItemState>](#extend-itemstate--equatableitemstate)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ItemState](#enum-itemstate)>
 
 ### Normal
 
@@ -7465,65 +6638,21 @@ Skip
 
 **Since:** 22
 
-### operator func ==(ItemState)
-
-```cangjie
-public operator func ==(other: ItemState): Bool
-```
-
-**Function:** Determines whether two ItemState enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ItemState](#enum-itemstate)|Yes|-|Another ItemState enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ItemState)
-
-```cangjie
-public operator func !=(other: ItemState): Bool
-```
-
-**Function:** Determines whether two ItemState enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ItemState](#enum-itemstate)|Yes|-|Another ItemState enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum RefreshStatus
 
 ```cangjie
-public enum RefreshStatus <: Equatable<RefreshStatus>
+public enum RefreshStatus
 ```
 
 **Function:** Pull-down refresh status.
 
+**Extensions:**
+
+- [extend RefreshStatus <: Equatable\<RefreshStatus>](#extend-refreshstatus--equatablerefreshstatus)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[RefreshStatus](#enum-refreshstatus)>
 
 ### Inactive
 
@@ -7585,65 +6714,21 @@ Done
 
 **Since:** 22
 
-### operator func ==(RefreshStatus)
-
-```cangjie
-public operator func ==(other: RefreshStatus): Bool
-```
-
-**Function:** Determines whether two RefreshStatus enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[RefreshStatus](#enum-refreshstatus)|Yes|-|Another RefreshStatus enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(RefreshStatus)
-
-```cangjie
-public operator func !=(other: RefreshStatus): Bool
-```
-
-**Function:** Determines whether two RefreshStatus enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[RefreshStatus](#enum-refreshstatus)|Yes|-|Another RefreshStatus enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SeekMode
 
 ```cangjie
-public enum SeekMode <: Equatable<SeekMode>
+public enum SeekMode
 ```
 
 **Function:** Seek mode.
 
+**Extensions:**
+
+- [extend SeekMode <: Equatable\<SeekMode>](#extend-seekmode--equatableseekmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SeekMode](#enum-seekmode)>
 
 ### PreviousKeyframe
 
@@ -7693,64 +6778,21 @@ Accurate
 
 **Since:** 22
 
-### operator func ==(SeekMode)
-
-```cangjie
-public operator func ==(other: SeekMode): Bool
-```
-
-**Function:** Determines whether two SeekMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SeekMode](#enum-seekmode)|Yes|-|Another SeekMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SeekMode)
-
-```cangjie
-public operator func !=(other: SeekMode): Bool
-```
-
-**Function:** Determines whether two SeekMode enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SeekMode](#enum-seekmode)|Yes|-|Another SeekMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
 ## enum PlaybackSpeed
 
 ```cangjie
-public enum PlaybackSpeed <: Equatable<PlaybackSpeed>
+public enum PlaybackSpeed
 ```
 
 **Function:** Defines playback speed.
 
+**Extensions:**
+
+- [extend PlaybackSpeed <: Equatable\<PlaybackSpeed>](#extend-playbackspeed--equatableplaybackspeed)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[PlaybackSpeed](#enum-playbackspeed)>
 
 ### SpeedForward075X
 
@@ -7812,65 +6854,21 @@ SpeedForward200X
 
 **Since:** 22
 
-### operator func ==(PlaybackSpeed)
-
-```cangjie
-public operator func ==(other: PlaybackSpeed): Bool
-```
-
-**Function:** Determines whether two PlaybackSpeed enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [PlaybackSpeed](#enum-playbackspeed) | Yes | - | Another PlaybackSpeed enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(PlaybackSpeed)
-
-```cangjie
-public operator func !=(other: PlaybackSpeed): Bool
-```
-
-**Function:** Determines whether two PlaybackSpeed enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [PlaybackSpeed](#enum-playbackspeed) | Yes | - | Another PlaybackSpeed enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum SelectStatus
 
 ```cangjie
-public enum SelectStatus <: Equatable<SelectStatus>
+public enum SelectStatus
 ```
 
 **Function:** Defines the selection status type for checkboxes.
 
+**Extensions:**
+
+- [extend SelectStatus <: Equatable\<SelectStatus>](#extend-selectstatus--equatableselectstatus)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SelectStatus](#enum-selectstatus)>
 
 ### All
 
@@ -7908,65 +6906,21 @@ None
 
 **Since:** 22
 
-### operator func ==(SelectStatus)
-
-```cangjie
-public operator func ==(other: SelectStatus): Bool
-```
-
-**Function:** Determines whether two SelectStatus enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SelectStatus](#enum-selectstatus) | Yes | - | Another SelectStatus enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(SelectStatus)
-
-```cangjie
-public operator func !=(other: SelectStatus): Bool
-```
-
-**Function:** Determines whether two SelectStatus enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SelectStatus](#enum-selectstatus) | Yes | - | Another SelectStatus enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum AnimationStatus
 
 ```cangjie
-public enum AnimationStatus <: Equatable<AnimationStatus>
+public enum AnimationStatus
 ```
 
 **Function:** Defines animation playback status.
 
+**Extensions:**
+
+- [extend AnimationStatus <: Equatable\<AnimationStatus>](#extend-animationstatus--equatableanimationstatus)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[AnimationStatus](#enum-animationstatus)>
 
 ### Initial
 
@@ -8016,65 +6970,21 @@ Stopped
 
 **Since:** 22
 
-### operator func ==(AnimationStatus)
-
-```cangjie
-public operator func ==(other: AnimationStatus): Bool
-```
-
-**Function:** Determines whether two AnimationStatus enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [AnimationStatus](#enum-animationstatus) | Yes | - | Another AnimationStatus enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(AnimationStatus)
-
-```cangjie
-public operator func !=(other: AnimationStatus): Bool
-```
-
-**Function:** Determines whether two AnimationStatus enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [AnimationStatus](#enum-animationstatus) | Yes | - | Another AnimationStatus enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum FillMode
 
 ```cangjie
-public enum FillMode <: Equatable<FillMode>
+public enum FillMode
 ```
 
 **Function:** Defines the state before animation starts and after it ends in the current playback direction.
 
+**Extensions:**
+
+- [extend FillMode <: Equatable\<FillMode>](#extend-fillmode--equatablefillmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FillMode](#enum-fillmode)>
 
 ### None
 
@@ -8124,64 +7034,21 @@ Both
 
 **Since:** 22
 
-### operator func ==(FillMode)
-
-```cangjie
-public operator func ==(other: FillMode): Bool
-```
-
-**Function:** Determines whether two FillMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FillMode](#enum-fillmode) | Yes | - | Another FillMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(FillMode)
-
-```cangjie
-public operator func !=(other: FillMode): Bool
-```
-
-**Function:** Determines whether two FillMode enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FillMode](#enum-fillmode) | Yes | - | Another FillMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
 ## enum SwipeEdgeEffect
 
 ```cangjie
-public enum SwipeEdgeEffect <: Equatable<SwipeEdgeEffect>
+public enum SwipeEdgeEffect
 ```
 
 **Function:** Swipe effect.
 
+**Extensions:**
+
+- [extend SwipeEdgeEffect <: Equatable\<SwipeEdgeEffect>](#extend-swipeedgeeffect--equatableswipeedgeeffect)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SwipeEdgeEffect](#enum-swipeedgeeffect)>
 
 ### Spring
 
@@ -8207,65 +7074,21 @@ None
 
 **Since:** 22
 
-### operator func ==(SwipeEdgeEffect)
-
-```cangjie
-public operator func ==(other: SwipeEdgeEffect): Bool
-```
-
-**Function:** Determines whether two SwipeEdgeEffect enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SwipeEdgeEffect](#enum-swipeedgeeffect) | Yes | - | The other SwipeEdgeEffect enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
-
-### operator func !=(SwipeEdgeEffect)
-
-```cangjie
-public operator func !=(other: SwipeEdgeEffect): Bool
-```
-
-**Function:** Determines whether two SwipeEdgeEffect enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SwipeEdgeEffect](#enum-swipeedgeeffect) | Yes | - | The other SwipeEdgeEffect enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
-
 ## enum SharedTransitionEffectType
 
 ```cangjie
-public enum SharedTransitionEffectType <: Equatable<SharedTransitionEffectType>
+public enum SharedTransitionEffectType
 ```
 
 **Function:** Shared element transition animation type.
 
+**Extensions:**
+
+- [extend SharedTransitionEffectType <: Equatable\<SharedTransitionEffectType>](#extend-sharedtransitioneffecttype--equatablesharedtransitioneffecttype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)>
 
 ### Static
 
@@ -8291,65 +7114,21 @@ Exchange
 
 **Since:** 22
 
-### operator func ==(SharedTransitionEffectType)
-
-```cangjie
-public operator func ==(other: SharedTransitionEffectType): Bool
-```
-
-**Function:** Determines whether two SharedTransitionEffectType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SharedTransitionEffectType](#enum-sharedtransitioneffecttype) | Yes | - | The other SharedTransitionEffectType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
-
-### operator func !=(SharedTransitionEffectType)
-
-```cangjie
-public operator func !=(other: SharedTransitionEffectType): Bool
-```
-
-**Function:** Determines whether two SharedTransitionEffectType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SharedTransitionEffectType](#enum-sharedtransitioneffecttype) | Yes | - | The other SharedTransitionEffectType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
-
 ## enum ScrollState
 
 ```cangjie
-public enum ScrollState <: Equatable<ScrollState>
+public enum ScrollState
 ```
 
 **Function:** Sets the current scroll state.
 
+**Extensions:**
+
+- [extend ScrollState <: Equatable\<ScrollState>](#extend-scrollstate--equatablescrollstate)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ScrollState](#enum-scrollstate)>
 
 ### Idle
 
@@ -8387,65 +7166,21 @@ Fling
 
 **Since:** 22
 
-### operator func ==(ScrollState)
-
-```cangjie
-public operator func ==(other: ScrollState): Bool
-```
-
-**Function:** Determines whether two ScrollState enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollState](#enum-scrollstate) | Yes | - | The other ScrollState enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
-
-### operator func !=(ScrollState)
-
-```cangjie
-public operator func !=(other: ScrollState): Bool
-```
-
-**Function:** Determines whether two ScrollState enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollState](#enum-scrollstate) | Yes | - | The other ScrollState enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
-
 ## enum ImageSmoothingQuality
 
 ```cangjie
-public enum ImageSmoothingQuality <: Equatable<ImageSmoothingQuality>
+public enum ImageSmoothingQuality
 ```
 
 **Function:** Sets the image smoothing quality.
 
+**Extensions:**
+
+- [extend ImageSmoothingQuality <: Equatable\<ImageSmoothingQuality>](#extend-imagesmoothingquality--equatableimagesmoothingquality)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageSmoothingQuality](#enum-imagesmoothingquality)>
 
 ### Low
 
@@ -8483,65 +7218,21 @@ High
 
 **Since:** 22
 
-### operator func ==(ImageSmoothingQuality)
-
-```cangjie
-public operator func ==(other: ImageSmoothingQuality): Bool
-```
-
-**Function:** Determines whether two ImageSmoothingQuality enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageSmoothingQuality](#enum-imagesmoothingquality) | Yes | - | The other ImageSmoothingQuality enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
-
-### operator func !=(ImageSmoothingQuality)
-
-```cangjie
-public operator func !=(other: ImageSmoothingQuality): Bool
-```
-
-**Function:** Determines whether two ImageSmoothingQuality enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageSmoothingQuality](#enum-imagesmoothingquality) | Yes | - | The other ImageSmoothingQuality enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
-
 ## enum GestureMask
 
 ```cangjie
-public enum GestureMask <: Equatable<GestureMask>
+public enum GestureMask
 ```
 
 **Function:** Gesture mask.
 
+**Extensions:**
+
+- [extend GestureMask <: Equatable\<GestureMask>](#extend-gesturemask--equatablegesturemask)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[GestureMask](#enum-gesturemask)>
 
 ### Normal
 
@@ -8567,65 +7258,21 @@ IgnoreInternal
 
 **Since:** 22
 
-### operator func ==(GestureMask)
-
-```cangjie
-public operator func ==(other: GestureMask): Bool
-```
-
-**Function:** Determines whether two GestureMask enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [GestureMask](#enum-gesturemask) | Yes | - | The other GestureMask enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
-
-### operator func !=(GestureMask)
-
-```cangjie
-public operator func !=(other: GestureMask): Bool
-```
-
-**Function:** Determines whether two GestureMask enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [GestureMask](#enum-gesturemask) | Yes | - | The other GestureMask enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
-
 ## enum SwipeDirection
 
 ```cangjie
-public enum SwipeDirection <: Equatable<SwipeDirection>
+public enum SwipeDirection
 ```
 
 **Function:** Specifies the swipe direction for triggering swipe gestures.
 
+**Extensions:**
+
+- [extend SwipeDirection <: Equatable\<SwipeDirection>](#extend-swipedirection--equatableswipedirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SwipeDirection](#enum-swipedirection)>
 
 ### Horizontal
 
@@ -8663,65 +7310,21 @@ All
 
 **Since:** 22
 
-### operator func ==(SwipeDirection)
-
-```cangjie
-public operator func ==(other: SwipeDirection): Bool
-```
-
-**Function:** Determines whether two SwipeDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SwipeDirection](#enum-swipedirection) | Yes | - | The other SwipeDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(SwipeDirection)
-
-```cangjie
-public operator func !=(other: SwipeDirection): Bool
-```
-
-**Function:** Determines whether two SwipeDirection enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SwipeDirection](#enum-swipedirection) | Yes | - | The other SwipeDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum PanDirection
 
 ```cangjie
-public enum PanDirection <: Equatable<PanDirection>
+public enum PanDirection
 ```
 
 **Function:** Specifies the direction for pan gestures.
 
+**Extensions:**
+
+- [extend PanDirection <: Equatable\<PanDirection>](#extend-pandirection--equatablepandirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[PanDirection](#enum-pandirection)>
 
 ### None
 
@@ -8831,50 +7434,6 @@ Computed(UInt32)
 
 **Since:** 22
 
-### operator func ==(PanDirection)
-
-```cangjie
-public operator func ==(other: PanDirection): Bool
-```
-
-**Function:** Determines whether two PanDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [PanDirection](#enum-pandirection) | Yes | - | The other PanDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(PanDirection)
-
-```cangjie
-public operator func !=(other: PanDirection): Bool
-```
-
-**Function:** Determines whether two PanDirection enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [PanDirection](#enum-pandirection) | Yes | - | The other PanDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ### operator func |(PanDirection)
 
 ```cangjie
@@ -8918,18 +7477,18 @@ public operator func &(right: PanDirection): PanDirection
 ## enum GestureMode
 
 ```cangjie
-public enum GestureMode <: Equatable<GestureMode>
+public enum GestureMode
 ```
 
 **Function:** Specifies the recognition mode for combined gestures.
 
+**Extensions:**
+
+- [extend GestureMode <: Equatable\<GestureMode>](#extend-gesturemode--equatablegesturemode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[GestureMode](#enum-gesturemode)>
 
 ### Sequence
 
@@ -8967,65 +7526,21 @@ Exclusive
 
 **Since:** 22
 
-### operator func ==(GestureMode)
-
-```cangjie
-public operator func ==(other: GestureMode): Bool
-```
-
-**Function:** Determines whether two GestureMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [GestureMode](#enum-gesturemode) | Yes | - | The other GestureMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(GestureMode)
-
-```cangjie
-public operator func !=(other: GestureMode): Bool
-```
-
-**Function:** Determines whether two GestureMode enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [GestureMode](#enum-gesturemode) | Yes | - | The other GestureMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum Axis
 
 ```cangjie
-public enum Axis <: Equatable<Axis>
+public enum Axis
 ```
 
 **Function:** Axis direction.
 
+**Extensions:**
+
+- [extend Axis <: Equatable\<Axis>](#extend-axis--equatableaxis)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Axis](#enum-axis)>
 
 ### Vertical
 
@@ -9051,65 +7566,21 @@ Horizontal
 
 **Since:** 22
 
-### operator func ==(Axis)
-
-```cangjie
-public operator func ==(other: Axis): Bool
-```
-
-**Function:** Determines whether two Axis enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [Axis](#enum-axis) | Yes | - | Another Axis enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(Axis)
-
-```cangjie
-public operator func !=(other: Axis): Bool
-```
-
-**Function:** Determines whether two Axis enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [Axis](#enum-axis) | Yes | - | Another Axis enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum InteractionHand
 
 ```cangjie
-public enum InteractionHand <: Equatable<InteractionHand>
+public enum InteractionHand
 ```
 
 **Function:** Enumerates how an input event is triggered.
 
+**Extensions:**
+
+- [extend InteractionHand <: Equatable\<InteractionHand>](#extend-interactionhand--equatableinteractionhand)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[InteractionHand](#enum-interactionhand)>
 
 ### None
 
@@ -9147,69 +7618,21 @@ Right
 
 **Since:** 26.1.0
 
-### operator func ==(InteractionHand)
-
-```cangjie
-public operator func ==(other: InteractionHand): Bool
-```
-
-**Function:** Determines whether two InteractionHand enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [InteractionHand](#enum-interactionhand) | Yes | - | Another InteractionHand enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(InteractionHand)
-
-```cangjie
-public operator func !=(other: InteractionHand): Bool
-```
-
-**Function:** Determines whether two InteractionHand enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [InteractionHand](#enum-interactionhand) | Yes | - | Another InteractionHand enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ResponseType
 
 ```cangjie
-public enum ResponseType <: Equatable<ResponseType>
+public enum ResponseType
 ```
 
 **Function:** Response type.
 
+**Extensions:**
+
+- [extend ResponseType <: Equatable\<ResponseType>](#extend-responsetype--equatableresponsetype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ResponseType](#enum-responsetype)>
 
 ### RightClick
 
@@ -9235,65 +7658,21 @@ LongPress
 
 **Since:** 22
 
-### operator func ==(ResponseType)
-
-```cangjie
-public operator func ==(other: ResponseType): Bool
-```
-
-**Function:** Determines whether two ResponseType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ResponseType](#enum-responsetype) | Yes | - | Another ResponseType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ResponseType)
-
-```cangjie
-public operator func !=(other: ResponseType): Bool
-```
-
-**Function:** Determines whether two ResponseType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ResponseType](#enum-responsetype) | Yes | - | Another ResponseType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum CopyOptions
 
 ```cangjie
-public enum CopyOptions <: Equatable<CopyOptions>
+public enum CopyOptions
 ```
 
 **Function:** Text copy mode for input.
 
+**Extensions:**
+
+- [extend CopyOptions <: Equatable\<CopyOptions>](#extend-copyoptions--equatablecopyoptions)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[CopyOptions](#enum-copyoptions)>
 
 ### None
 
@@ -9331,65 +7710,21 @@ LocalDevice
 
 **Since:** 22
 
-### operator func ==(CopyOptions)
-
-```cangjie
-public operator func ==(other: CopyOptions): Bool
-```
-
-**Function:** Determines whether two CopyOptions enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CopyOptions](#enum-copyoptions) | Yes | - | Another CopyOptions enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(CopyOptions)
-
-```cangjie
-public operator func !=(other: CopyOptions): Bool
-```
-
-**Function:** Determines whether two CopyOptions enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CopyOptions](#enum-copyoptions) | Yes | - | Another CopyOptions enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TouchType
 
 ```cangjie
-public enum TouchType <: Equatable<TouchType>
+public enum TouchType
 ```
 
 **Function:** Touch trigger method.
 
+**Extensions:**
+
+- [extend TouchType <: Equatable\<TouchType>](#extend-touchtype--equatabletouchtype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TouchType](#enum-touchtype)>
 
 ### Down
 
@@ -9451,65 +7786,21 @@ Unknown
 
 **Since:** 22
 
-### operator func ==(TouchType)
-
-```cangjie
-public operator func ==(other: TouchType): Bool
-```
-
-**Function:** Determines whether two TouchType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TouchType](#enum-touchtype) | Yes | - | Another TouchType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TouchType)
-
-```cangjie
-public operator func !=(other: TouchType): Bool
-```
-
-**Function:** Determines whether two TouchType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TouchType](#enum-touchtype) | Yes | - | Another TouchType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum SideBarContainerType
 
 ```cangjie
-public enum SideBarContainerType <: Equatable<SideBarContainerType>
+public enum SideBarContainerType
 ```
 
 **Function:** Enumeration for sidebar container styles.
 
+**Extensions:**
+
+- [extend SideBarContainerType <: Equatable\<SideBarContainerType>](#extend-sidebarcontainertype--equatablesidebarcontainertype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SideBarContainerType](#enum-sidebarcontainertype)>
 
 ### Embed
 
@@ -9547,65 +7838,21 @@ Auto
 
 **Since:** 22
 
-### operator func ==(SideBarContainerType)
-
-```cangjie
-public operator func ==(other: SideBarContainerType): Bool
-```
-
-**Function:** Determines whether two SideBarContainerType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SideBarContainerType](#enum-sidebarcontainertype)|Yes|-|The other SideBarContainerType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SideBarContainerType)
-
-```cangjie
-public operator func !=(other: SideBarContainerType): Bool
-```
-
-**Function:** Determines whether two SideBarContainerType enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SideBarContainerType](#enum-sidebarcontainertype)|Yes|-|The other SideBarContainerType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SideBarPosition
 
 ```cangjie
-public enum SideBarPosition <: Equatable<SideBarPosition>
+public enum SideBarPosition
 ```
 
 **Function:** Sets the display position of the sidebar.
 
+**Extensions:**
+
+- [extend SideBarPosition <: Equatable\<SideBarPosition>](#extend-sidebarposition--equatablesidebarposition)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SideBarPosition](#enum-sidebarposition)>
 
 ### Start
 
@@ -9631,65 +7878,21 @@ End
 
 **Since:** 22
 
-### operator func ==(SideBarPosition)
-
-```cangjie
-public operator func ==(other: SideBarPosition): Bool
-```
-
-**Function:** Determines whether two SideBarPosition enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SideBarPosition](#enum-sidebarposition)|Yes|-|The other SideBarPosition enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SideBarPosition)
-
-```cangjie
-public operator func !=(other: SideBarPosition): Bool
-```
-
-**Function:** Determines whether two SideBarPosition enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SideBarPosition](#enum-sidebarposition)|Yes|-|The other SideBarPosition enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SourceType
 
 ```cangjie
-public enum SourceType <: Equatable<SourceType>
+public enum SourceType
 ```
 
 **Function:** Event input device.
 
+**Extensions:**
+
+- [extend SourceType <: Equatable\<SourceType>](#extend-sourcetype--equatablesourcetype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SourceType](#enum-sourcetype)>
 
 ### Unknown
 
@@ -9727,65 +7930,21 @@ TouchScreen
 
 **Since:** 22
 
-### operator func ==(SourceType)
-
-```cangjie
-public operator func ==(other: SourceType): Bool
-```
-
-**Function:** Determines whether two SourceType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SourceType](#enum-sourcetype)|Yes|-|The other SourceType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SourceType)
-
-```cangjie
-public operator func !=(other: SourceType): Bool
-```
-
-**Function:** Determines whether two SourceType enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[SourceType](#enum-sourcetype)|Yes|-|The other SourceType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum MouseButton
 
 ```cangjie
-public enum MouseButton <: Equatable<MouseButton>
+public enum MouseButton
 ```
 
 **Function:** Mouse buttons.
 
+**Extensions:**
+
+- [extend MouseButton <: Equatable\<MouseButton>](#extend-mousebutton--equatablemousebutton)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[MouseButton](#enum-mousebutton)>
 
 ### None
 
@@ -9859,65 +8018,21 @@ Forward
 
 **Since:** 22
 
-### operator func ==(MouseButton)
-
-```cangjie
-public operator func ==(other: MouseButton): Bool
-```
-
-**Function:** Determines whether two MouseButton enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[MouseButton](#enum-mousebutton)|Yes|-|The other MouseButton enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(MouseButton)
-
-```cangjie
-public operator func !=(other: MouseButton): Bool
-```
-
-**Function:** Determines whether two MouseButton enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[MouseButton](#enum-mousebutton)|Yes|-|The other MouseButton enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum MouseAction
 
 ```cangjie
-public enum MouseAction <: Equatable<MouseAction>
+public enum MouseAction
 ```
 
 **Description:** Mouse actions.
 
+**Extensions:**
+
+- [extend MouseAction <: Equatable\<MouseAction>](#extend-mouseaction--equatablemouseaction)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[MouseAction](#enum-mouseaction)>
 
 ### None
 
@@ -9979,65 +8094,21 @@ Hover
 
 **Since:** 22
 
-### operator func ==(MouseAction)
-
-```cangjie
-public operator func ==(other: MouseAction): Bool
-```
-
-**Description:** Determines whether two MouseAction enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [MouseAction](#enum-mouseaction) | Yes | - | Another MouseAction enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(MouseAction)
-
-```cangjie
-public operator func !=(other: MouseAction): Bool
-```
-
-**Description:** Determines whether two MouseAction enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [MouseAction](#enum-mouseaction) | Yes | - | Another MouseAction enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum SliderStyle
 
 ```cangjie
-public enum SliderStyle <: Equatable<SliderStyle>
+public enum SliderStyle
 ```
 
 **Description:** Display style of the slider and track in Slider.
 
+**Extensions:**
+
+- [extend SliderStyle <: Equatable\<SliderStyle>](#extend-sliderstyle--equatablesliderstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SliderStyle](#enum-sliderstyle)>
 
 ### OutSet
 
@@ -10063,65 +8134,21 @@ InSet
 
 **Since:** 22
 
-### operator func ==(SliderStyle)
-
-```cangjie
-public operator func ==(other: SliderStyle): Bool
-```
-
-**Description:** Determines whether two SliderStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SliderStyle](#enum-sliderstyle) | Yes | - | Another SliderStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(SliderStyle)
-
-```cangjie
-public operator func !=(other: SliderStyle): Bool
-```
-
-**Description:** Determines whether two SliderStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SliderStyle](#enum-sliderstyle) | Yes | - | Another SliderStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ImageInterpolation
 
 ```cangjie
-public enum ImageInterpolation <: Equatable<ImageInterpolation>
+public enum ImageInterpolation
 ```
 
 **Description:** Image interpolation method.
 
+**Extensions:**
+
+- [extend ImageInterpolation <: Equatable\<ImageInterpolation>](#extend-imageinterpolation--equatableimageinterpolation)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageInterpolation](#enum-imageinterpolation)>
 
 ### None
 
@@ -10171,65 +8198,21 @@ Low
 
 **Since:** 22
 
-### operator func ==(ImageInterpolation)
-
-```cangjie
-public operator func ==(other: ImageInterpolation): Bool
-```
-
-**Description:** Determines whether two ImageInterpolation enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageInterpolation](#enum-imageinterpolation) | Yes | - | Another ImageInterpolation enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ImageInterpolation)
-
-```cangjie
-public operator func !=(other: ImageInterpolation): Bool
-```
-
-**Description:** Determines whether two ImageInterpolation enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageInterpolation](#enum-imageinterpolation) | Yes | - | Another ImageInterpolation enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum BarState
 
 ```cangjie
-public enum BarState <: Equatable<BarState>
+public enum BarState
 ```
 
 **Description:** Display mode of the scrollbar.
 
+**Extensions:**
+
+- [extend BarState <: Equatable\<BarState>](#extend-barstate--equatablebarstate)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BarState](#enum-barstate)>
 
 ### Off
 
@@ -10267,65 +8250,21 @@ On
 
 **Since:** 22
 
-### operator func ==(BarState)
-
-```cangjie
-public operator func ==(other: BarState): Bool
-```
-
-**Description:** Determines whether two BarState enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [BarState](#enum-barstate) | Yes | - | Another BarState enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(BarState)
-
-```cangjie
-public operator func !=(other: BarState): Bool
-```
-
-**Description:** Determines whether two BarState enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [BarState](#enum-barstate) | Yes | - | Another BarState enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum Visibility
 
 ```cangjie
-public enum Visibility <: Equatable<Visibility>
+public enum Visibility
 ```
 
 **Function:** Controls the display or hiding of the current component.
 
+**Extensions:**
+
+- [extend Visibility <: Equatable\<Visibility>](#extend-visibility--equatablevisibility)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Visibility](#enum-visibility)>
 
 ### Visible
 
@@ -10363,65 +8302,21 @@ None
 
 **Since:** 22
 
-### operator func ==(Visibility)
-
-```cangjie
-public operator func ==(other: Visibility): Bool
-```
-
-**Function:** Determines whether two Visibility enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[Visibility](#enum-visibility)|Yes|-|The other Visibility enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(Visibility)
-
-```cangjie
-public operator func !=(other: Visibility): Bool
-```
-
-**Function:** Determines whether two Visibility enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[Visibility](#enum-visibility)|Yes|-|The other Visibility enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum HitTestMode
 
 ```cangjie
-public enum HitTestMode <: Equatable<HitTestMode>
+public enum HitTestMode
 ```
 
 **Function:** Sets the touch hit test mode of a component to control the hit and blocking policy of touch events.
 
+**Extensions:**
+
+- [extend HitTestMode <: Equatable\<HitTestMode>](#extend-hittestmode--equatablehittestmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[HitTestMode](#enum-hittestmode)>
 
 ### Default
 
@@ -10495,69 +8390,21 @@ BlockDescendants
 
 **Since:** 26.1.0
 
-### operator func ==(HitTestMode)
-
-```cangjie
-public operator func ==(other: HitTestMode): Bool
-```
-
-**Function:** Determines whether two HitTestMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[HitTestMode](#enum-hittestmode)|Yes|-|The other HitTestMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(HitTestMode)
-
-```cangjie
-public operator func !=(other: HitTestMode): Bool
-```
-
-**Function:** Determines whether two HitTestMode enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[HitTestMode](#enum-hittestmode)|Yes|-|The other HitTestMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum HoverEffect
 
 ```cangjie
-public enum HoverEffect <: Equatable<HoverEffect>
+public enum HoverEffect
 ```
 
 **Function:** Sets the hover effect of a component.
 
+**Extensions:**
+
+- [extend HoverEffect <: Equatable\<HoverEffect>](#extend-hovereffect--equatablehovereffect)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[HoverEffect](#enum-hovereffect)>
 
 ### Auto
 
@@ -10607,69 +8454,21 @@ None
 
 **Since:** 26.1.0
 
-### operator func ==(HoverEffect)
-
-```cangjie
-public operator func ==(other: HoverEffect): Bool
-```
-
-**Function:** Determines whether two HoverEffect enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[HoverEffect](#enum-hovereffect)|Yes|-|The other HoverEffect enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(HoverEffect)
-
-```cangjie
-public operator func !=(other: HoverEffect): Bool
-```
-
-**Function:** Determines whether two HoverEffect enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[HoverEffect](#enum-hovereffect)|Yes|-|The other HoverEffect enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum LineCapStyle
 
 ```cangjie
-public enum LineCapStyle <: Equatable<LineCapStyle>
+public enum LineCapStyle
 ```
 
 **Function:** Line cap style.
 
+**Extensions:**
+
+- [extend LineCapStyle <: Equatable\<LineCapStyle>](#extend-linecapstyle--equatablelinecapstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[LineCapStyle](#enum-linecapstyle)>
 
 ### Butt
 
@@ -10707,65 +8506,21 @@ Square
 
 **Since:** 22
 
-### operator func ==(LineCapStyle)
-
-```cangjie
-public operator func ==(other: LineCapStyle): Bool
-```
-
-**Function:** Determines whether two LineCapStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[LineCapStyle](#enum-linecapstyle)|Yes|-|The other LineCapStyle enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(LineCapStyle)
-
-```cangjie
-public operator func !=(other: LineCapStyle): Bool
-```
-
-**Function:** Determines whether two LineCapStyle enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[LineCapStyle](#enum-linecapstyle)|Yes|-|The other LineCapStyle enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ProgressType
 
 ```cangjie
-public enum ProgressType <: Equatable<ProgressType>
+public enum ProgressType
 ```
 
 **Function:** Style type of the Progress component.
 
+**Extensions:**
+
+- [extend ProgressType <: Equatable\<ProgressType>](#extend-progresstype--equatableprogresstype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ProgressType](#enum-progresstype)>
 
 ### Linear
 
@@ -10827,65 +8582,21 @@ Capsule
 
 **Since:** 22
 
-### operator func ==(ProgressType)
-
-```cangjie
-public operator func ==(other: ProgressType): Bool
-```
-
-**Function:** Determines whether two ProgressType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ProgressType](#enum-progresstype)|Yes|-|The other ProgressType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ProgressType)
-
-```cangjie
-public operator func !=(other: ProgressType): Bool
-```
-
-**Function:** Determines whether two ProgressType enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ProgressType](#enum-progresstype)|Yes|-|The other ProgressType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ImageRenderMode
 
 ```cangjie
-public enum ImageRenderMode <: Equatable<ImageRenderMode>
+public enum ImageRenderMode
 ```
 
 **Function:** Image rendering mode.
 
+**Extensions:**
+
+- [extend ImageRenderMode <: Equatable\<ImageRenderMode>](#extend-imagerendermode--equatableimagerendermode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageRenderMode](#enum-imagerendermode)>
 
 ### Original
 
@@ -10911,65 +8622,21 @@ Template
 
 **Since:** 22
 
-### operator func ==(ImageRenderMode)
-
-```cangjie
-public operator func ==(other: ImageRenderMode): Bool
-```
-
-**Function:** Determines whether two ImageRenderMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ImageRenderMode](#enum-imagerendermode)|Yes|-|The other ImageRenderMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ImageRenderMode)
-
-```cangjie
-public operator func !=(other: ImageRenderMode): Bool
-```
-
-**Function:** Determines whether two ImageRenderMode enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ImageRenderMode](#enum-imagerendermode)|Yes|-|The other ImageRenderMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum NavigationType
 
 ```cangjie
-public enum NavigationType <: Equatable<NavigationType>
+public enum NavigationType
 ```
 
 **Function:** Page navigation method.
 
+**Extensions:**
+
+- [extend NavigationType <: Equatable\<NavigationType>](#extend-navigationtype--equatablenavigationtype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[NavigationType](#enum-navigationtype)>
 
 ### Push
 
@@ -11007,65 +8674,21 @@ Back
 
 **Since:** 22
 
-### operator func ==(NavigationType)
-
-```cangjie
-public operator func ==(other: NavigationType): Bool
-```
-
-**Function:** Determines whether two NavigationType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[NavigationType](#enum-navigationtype)|Yes|-|Another NavigationType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(NavigationType)
-
-```cangjie
-public operator func !=(other: NavigationType): Bool
-```
-
-**Function:** Determines whether two NavigationType enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[NavigationType](#enum-navigationtype)|Yes|-|Another NavigationType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SwiperDisplayMode
 
 ```cangjie
-public enum SwiperDisplayMode <: Equatable<SwiperDisplayMode>
+public enum SwiperDisplayMode
 ```
 
 **Function:** Enumeration for Swiper's size mode on the main axis.
 
+**Extensions:**
+
+- [extend SwiperDisplayMode <: Equatable\<SwiperDisplayMode>](#extend-swiperdisplaymode--equatableswiperdisplaymode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SwiperDisplayMode](#enum-swiperdisplaymode)>
 
 ### Stretch
 
@@ -11079,65 +8702,21 @@ Stretch
 
 **Since:** 22
 
-### operator func ==(SwiperDisplayMode)
-
-```cangjie
-public operator func ==(other: SwiperDisplayMode): Bool
-```
-
-**Function:** Determines whether two SwiperDisplayMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|Yes|-|Another SwiperDisplayMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SwiperDisplayMode)
-
-```cangjie
-public operator func !=(other: SwiperDisplayMode): Bool
-```
-
-**Function:** Determines whether two SwiperDisplayMode enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|Yes|-|Another SwiperDisplayMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum Curve
 
 ```cangjie
-public enum Curve <: Equatable<Curve>
+public enum Curve
 ```
 
 **Function:** Animation curves.
 
+**Extensions:**
+
+- [extend Curve <: Equatable\<Curve>](#extend-curve--equatablecurve)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Curve](#enum-curve)>
 
 ### Linear
 
@@ -11295,65 +8874,21 @@ Friction
 
 **Since:** 22
 
-### operator func ==(Curve)
-
-```cangjie
-public operator func ==(other: Curve): Bool
-```
-
-**Function:** Determines whether two Curve enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[Curve](#enum-curve)|Yes|-|Another Curve enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(Curve)
-
-```cangjie
-public operator func !=(other: Curve): Bool
-```
-
-**Function:** Determines whether two Curve enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[Curve](#enum-curve)|Yes|-|Another Curve enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum EdgeEffect
 
 ```cangjie
-public enum EdgeEffect <: Equatable<EdgeEffect>
+public enum EdgeEffect
 ```
 
 **Function:** Edge scrolling effect.
 
+**Extensions:**
+
+- [extend EdgeEffect <: Equatable\<EdgeEffect>](#extend-edgeeffect--equatableedgeeffect)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[EdgeEffect](#enum-edgeeffect)>
 
 ### Spring
 
@@ -11391,65 +8926,21 @@ None
 
 **Since:** 22
 
-### operator func ==(EdgeEffect)
-
-```cangjie
-public operator func ==(other: EdgeEffect): Bool
-```
-
-**Function:** Determines whether two EdgeEffect enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Mandatory|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[EdgeEffect](#enum-edgeeffect)|Yes|-|Another EdgeEffect enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(EdgeEffect)
-
-```cangjie
-public operator func !=(other: EdgeEffect): Bool
-```
-
-**Function:** Determines whether two EdgeEffect enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Mandatory|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[EdgeEffect](#enum-edgeeffect)|Yes|-|Another EdgeEffect enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum Edge
 
 ```cangjie
-public enum Edge <: Equatable<Edge>
+public enum Edge
 ```
 
 **Function:** Scrolling to container edges.
 
+**Extensions:**
+
+- [extend Edge <: Equatable\<Edge>](#extend-edge--equatableedge)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Edge](#enum-edge)>
 
 ### Top
 
@@ -11499,65 +8990,21 @@ End
 
 **Since:** 22
 
-### operator func ==(Edge)
-
-```cangjie
-public operator func ==(other: Edge): Bool
-```
-
-**Function:** Determines whether two Edge enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Mandatory|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[Edge](#enum-edge)|Yes|-|Another Edge enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(Edge)
-
-```cangjie
-public operator func !=(other: Edge): Bool
-```
-
-**Function:** Determines whether two Edge enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Mandatory|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[Edge](#enum-edge)|Yes|-|Another Edge enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum Placement
 
 ```cangjie
-public enum Placement <: Equatable<Placement>
+public enum Placement
 ```
 
 **Function:** Bubble prompt position setting.
 
+**Extensions:**
+
+- [extend Placement <: Equatable\<Placement>](#extend-placement--equatableplacement)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Placement](#enum-placement)>
 
 ### Left
 
@@ -11703,65 +9150,21 @@ RightBottom
 
 **Since:** 22
 
-### operator func ==(Placement)
-
-```cangjie
-public operator func ==(other: Placement): Bool
-```
-
-**Function:** Determines whether two Placement enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Mandatory|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[Placement](#enum-placement)|Yes|-|Another Placement enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(Placement)
-
-```cangjie
-public operator func !=(other: Placement): Bool
-```
-
-**Function:** Determines whether two Placement enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Mandatory|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[Placement](#enum-placement)|Yes|-|Another Placement enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum LineJoinStyle
 
 ```cangjie
-public enum LineJoinStyle <: Equatable<LineJoinStyle>
+public enum LineJoinStyle
 ```
 
 **Description:** Path segment joining style.
 
+**Extensions:**
+
+- [extend LineJoinStyle <: Equatable\<LineJoinStyle>](#extend-linejoinstyle--equatablelinejoinstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[LineJoinStyle](#enum-linejoinstyle)>
 
 ### Miter
 
@@ -11799,65 +9202,21 @@ Bevel
 
 **Since:** 22
 
-### operator func ==(LineJoinStyle)
-
-```cangjie
-public operator func ==(other: LineJoinStyle): Bool
-```
-
-**Description:** Determines whether two LineJoinStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[LineJoinStyle](#enum-linejoinstyle)|Yes|-|Another LineJoinStyle enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(LineJoinStyle)
-
-```cangjie
-public operator func !=(other: LineJoinStyle): Bool
-```
-
-**Description:** Determines whether two LineJoinStyle enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[LineJoinStyle](#enum-linejoinstyle)|Yes|-|Another LineJoinStyle enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum BarPosition
 
 ```cangjie
-public enum BarPosition <: Equatable<BarPosition>
+public enum BarPosition
 ```
 
 **Description:** Sets the layout position of TabBar.
 
+**Extensions:**
+
+- [extend BarPosition <: Equatable\<BarPosition>](#extend-barposition--equatablebarposition)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BarPosition](#enum-barposition)>
 
 ### Start
 
@@ -11883,65 +9242,21 @@ End
 
 **Since:** 22
 
-### operator func ==(BarPosition)
-
-```cangjie
-public operator func ==(other: BarPosition): Bool
-```
-
-**Description:** Determines whether two BarPosition enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[BarPosition](#enum-barposition)|Yes|-|Another BarPosition enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(BarPosition)
-
-```cangjie
-public operator func !=(other: BarPosition): Bool
-```
-
-**Description:** Determines whether two BarPosition enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[BarPosition](#enum-barposition)|Yes|-|Another BarPosition enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum BarMode
 
 ```cangjie
-public enum BarMode <: Equatable<BarMode>
+public enum BarMode
 ```
 
 **Description:** TabBar layout mode enumeration.
 
+**Extensions:**
+
+- [extend BarMode <: Equatable\<BarMode>](#extend-barmode--equatablebarmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BarMode](#enum-barmode)>
 
 ### Fixed
 
@@ -11967,65 +9282,21 @@ Scrollable
 
 **Since:** 22
 
-### operator func ==(BarMode)
-
-```cangjie
-public operator func ==(other: BarMode): Bool
-```
-
-**Description:** Determines whether two BarMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[BarMode](#enum-barmode)|Yes|-|Another BarMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(BarMode)
-
-```cangjie
-public operator func !=(other: BarMode): Bool
-```
-
-**Description:** Determines whether two BarMode enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[BarMode](#enum-barmode)|Yes|-|Another BarMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ShadowType
 
 ```cangjie
-public enum ShadowType <: Equatable<ShadowType>
+public enum ShadowType
 ```
 
 **Description:** Shadow type.
 
+**Extensions:**
+
+- [extend ShadowType <: Equatable\<ShadowType>](#extend-shadowtype--equatableshadowtype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ShadowType](#enum-shadowtype)>
 
 ### Color
 
@@ -12051,65 +9322,21 @@ Blur
 
 **Since:** 22
 
-### operator func ==(ShadowType)
-
-```cangjie
-public operator func ==(other: ShadowType): Bool
-```
-
-**Description:** Determines whether two ShadowType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ShadowType](#enum-shadowtype)|Yes|-|Another ShadowType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ShadowType)
-
-```cangjie
-public operator func !=(other: ShadowType): Bool
-```
-
-**Description:** Determines whether two ShadowType enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ShadowType](#enum-shadowtype)|Yes|-|Another ShadowType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum TextDecorationType
 
 ```cangjie
-public enum TextDecorationType <: Equatable<TextDecorationType>
+public enum TextDecorationType
 ```
 
 **Description:** Text decoration line type enumeration.
 
+**Extensions:**
+
+- [extend TextDecorationType <: Equatable\<TextDecorationType>](#extend-textdecorationtype--equatabletextdecorationtype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextDecorationType](#enum-textdecorationtype)>
 
 ### None
 
@@ -12159,65 +9386,21 @@ LineThrough
 
 **Since:** 22
 
-### operator func ==(TextDecorationType)
-
-```cangjie
-public operator func ==(other: TextDecorationType): Bool
-```
-
-**Description:** Determines whether two TextDecorationType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[TextDecorationType](#enum-textdecorationtype)|Yes|-|Another TextDecorationType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(TextDecorationType)
-
-```cangjie
-public operator func !=(other: TextDecorationType): Bool
-```
-
-**Description:** Determines whether two TextDecorationType enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[TextDecorationType](#enum-textdecorationtype)|Yes|-|Another TextDecorationType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum TextAlign
 
 ```cangjie
-public enum TextAlign <: Equatable<TextAlign>
+public enum TextAlign
 ```
 
 **Description:** Text alignment mode.
 
+**Extensions:**
+
+- [extend TextAlign <: Equatable\<TextAlign>](#extend-textalign--equatabletextalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextAlign](#enum-textalign)>
 
 ### Start
 
@@ -12255,65 +9438,21 @@ End
 
 **Since:** 22
 
-### operator func ==(TextAlign)
-
-```cangjie
-public operator func ==(other: TextAlign): Bool
-```
-
-**Description:** Determines whether two TextAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextAlign](#enum-textalign) | Yes | - | Another TextAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TextAlign)
-
-```cangjie
-public operator func !=(other: TextAlign): Bool
-```
-
-**Description:** Determines whether two TextAlign enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextAlign](#enum-textalign) | Yes | - | Another TextAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TextOverflow
 
 ```cangjie
-public enum TextOverflow <: Equatable<TextOverflow>
+public enum TextOverflow
 ```
 
 **Description:** Display mode when text overflows.
 
+**Extensions:**
+
+- [extend TextOverflow <: Equatable\<TextOverflow>](#extend-textoverflow--equatabletextoverflow)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextOverflow](#enum-textoverflow)>
 
 ### Clip
 
@@ -12351,65 +9490,21 @@ None
 
 **Since:** 22
 
-### operator func ==(TextOverflow)
-
-```cangjie
-public operator func ==(other: TextOverflow): Bool
-```
-
-**Description:** Determines whether two TextOverflow enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextOverflow](#enum-textoverflow) | Yes | - | Another TextOverflow enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TextOverflow)
-
-```cangjie
-public operator func !=(other: TextOverflow): Bool
-```
-
-**Description:** Determines whether two TextOverflow enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextOverflow](#enum-textoverflow) | Yes | - | Another TextOverflow enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum WordBreak
 
 ```cangjie
-public enum WordBreak <: Equatable<WordBreak>
+public enum WordBreak
 ```
 
 **Description:** Sets text line-breaking rules.
 
+**Extensions:**
+
+- [extend WordBreak <: Equatable\<WordBreak>](#extend-wordbreak--equatablewordbreak)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WordBreak](#enum-wordbreak)>
 
 ### Normal
 
@@ -12447,65 +9542,21 @@ BreakWord
 
 **Since:** 22
 
-### operator func ==(WordBreak)
-
-```cangjie
-public operator func ==(other: WordBreak): Bool
-```
-
-**Description:** Determines whether two WordBreak enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [WordBreak](#enum-wordbreak) | Yes | - | Another WordBreak enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(WordBreak)
-
-```cangjie
-public operator func !=(other: WordBreak): Bool
-```
-
-**Description:** Determines whether two WordBreak enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [WordBreak](#enum-wordbreak) | Yes | - | Another WordBreak enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ImageRepeat
 
 ```cangjie
-public enum ImageRepeat <: Equatable<ImageRepeat>
+public enum ImageRepeat
 ```
 
 **Description:** Image repetition mode.
 
+**Extensions:**
+
+- [extend ImageRepeat <: Equatable\<ImageRepeat>](#extend-imagerepeat--equatableimagerepeat)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageRepeat](#enum-imagerepeat)>
 
 ### NoRepeat
 
@@ -12555,65 +9606,21 @@ XY
 
 **Since:** 22
 
-### operator func ==(ImageRepeat)
-
-```cangjie
-public operator func ==(other: ImageRepeat): Bool
-```
-
-**Description:** Determines whether two ImageRepeat enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageRepeat](#enum-imagerepeat) | Yes | - | Another ImageRepeat enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ImageRepeat)
-
-```cangjie
-public operator func !=(other: ImageRepeat): Bool
-```
-
-**Description:** Determines whether two ImageRepeat enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageRepeat](#enum-imagerepeat) | Yes | - | Another ImageRepeat enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ImageSize
 
 ```cangjie
-public enum ImageSize <: Equatable<ImageSize>
+public enum ImageSize
 ```
 
 **Function:** Image display size settings.
 
+**Extensions:**
+
+- [extend ImageSize <: Equatable\<ImageSize>](#extend-imagesize--equatableimagesize)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageSize](#enum-imagesize)>
 
 ### Contain
 
@@ -12651,65 +9658,21 @@ Auto
 
 **Since:** 22
 
-### operator func ==(ImageSize)
-
-```cangjie
-public operator func ==(other: ImageSize): Bool
-```
-
-**Function:** Determines whether two ImageSize enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageSize](#enum-imagesize) | Yes | - | Another ImageSize enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ImageSize)
-
-```cangjie
-public operator func !=(other: ImageSize): Bool
-```
-
-**Function:** Determines whether two ImageSize enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageSize](#enum-imagesize) | Yes | - | Another ImageSize enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ShadowStyle
 
 ```cangjie
-public enum ShadowStyle <: Equatable<ShadowStyle>
+public enum ShadowStyle
 ```
 
 **Function:** Shadow style settings.
 
+**Extensions:**
+
+- [extend ShadowStyle <: Equatable\<ShadowStyle>](#extend-shadowstyle--equatableshadowstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ShadowStyle](#enum-shadowstyle)>
 
 ### OuterDefaultXS
 
@@ -12783,65 +9746,21 @@ OuterFloatingMD
 
 **Since:** 22
 
-### operator func ==(ShadowStyle)
-
-```cangjie
-public operator func ==(other: ShadowStyle): Bool
-```
-
-**Function:** Determines whether two ShadowStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ShadowStyle](#enum-shadowstyle) | Yes | - | Another ShadowStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ShadowStyle)
-
-```cangjie
-public operator func !=(other: ShadowStyle): Bool
-```
-
-**Function:** Determines whether two ShadowStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ShadowStyle](#enum-shadowstyle) | Yes | - | Another ShadowStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TextCase
 
 ```cangjie
-public enum TextCase <: Equatable<TextCase>
+public enum TextCase
 ```
 
 **Function:** Text case formatting.
 
+**Extensions:**
+
+- [extend TextCase <: Equatable\<TextCase>](#extend-textcase--equatabletextcase)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextCase](#enum-textcase)>
 
 ### Normal
 
@@ -12879,65 +9798,21 @@ UpperCase
 
 **Since:** 22
 
-### operator func ==(TextCase)
-
-```cangjie
-public operator func ==(other: TextCase): Bool
-```
-
-**Function:** Determines whether two TextCase enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextCase](#enum-textcase) | Yes | - | Another TextCase enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TextCase)
-
-```cangjie
-public operator func !=(other: TextCase): Bool
-```
-
-**Function:** Determines whether two TextCase enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextCase](#enum-textcase) | Yes | - | Another TextCase enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum BorderStyle
 
 ```cangjie
-public enum BorderStyle <: Equatable<BorderStyle>
+public enum BorderStyle
 ```
 
 **Function:** Border style settings, used to describe the style of all four borders of a component.
 
+**Extensions:**
+
+- [extend BorderStyle <: Equatable\<BorderStyle>](#extend-borderstyle--equatableborderstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BorderStyle](#enum-borderstyle)>
 
 ### Solid
 
@@ -12975,65 +9850,21 @@ Dotted
 
 **Since:** 22
 
-### operator func ==(BorderStyle)
-
-```cangjie
-public operator func ==(other: BorderStyle): Bool
-```
-
-**Function:** Determines whether two BorderStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [BorderStyle](#enum-borderstyle) | Yes | - | Another BorderStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(BorderStyle)
-
-```cangjie
-public operator func !=(other: BorderStyle): Bool
-```
-
-**Function:** Determines whether two BorderStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [BorderStyle](#enum-borderstyle) | Yes | - | Another BorderStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ImageFit
 
 ```cangjie
-public enum ImageFit <: Equatable<ImageFit>
+public enum ImageFit
 ```
 
 **Description:** Image display adaptation modes.
 
+**Extensions:**
+
+- [extend ImageFit <: Equatable\<ImageFit>](#extend-imagefit--equatableimagefit)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageFit](#enum-imagefit)>
 
 ### Fill
 
@@ -13107,65 +9938,21 @@ ScaleDown
 
 **Since:** 22
 
-### operator func ==(ImageFit)
-
-```cangjie
-public operator func ==(other: ImageFit): Bool
-```
-
-**Description:** Determines whether two ImageFit enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageFit](#enum-imagefit) | Yes | - | The other ImageFit enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are equal, otherwise false. |
-
-### operator func !=(ImageFit)
-
-```cangjie
-public operator func !=(other: ImageFit): Bool
-```
-
-**Description:** Determines whether two ImageFit enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageFit](#enum-imagefit) | Yes | - | The other ImageFit enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are not equal, otherwise false. |
-
 ## enum Direction
 
 ```cangjie
-public enum Direction <: Equatable<Direction>
+public enum Direction
 ```
 
 **Description:** Element layout direction.
 
+**Extensions:**
+
+- [extend Direction <: Equatable\<Direction>](#extend-direction--equatabledirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Direction](#enum-direction)>
 
 ### Ltr
 
@@ -13203,65 +9990,21 @@ Auto
 
 **Since:** 22
 
-### operator func ==(Direction)
-
-```cangjie
-public operator func ==(other: Direction): Bool
-```
-
-**Description:** Determines whether two Direction enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [Direction](#enum-direction) | Yes | - | The other Direction enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are equal, otherwise false. |
-
-### operator func !=(Direction)
-
-```cangjie
-public operator func !=(other: Direction): Bool
-```
-
-**Description:** Determines whether two Direction enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [Direction](#enum-direction) | Yes | - | The other Direction enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are not equal, otherwise false. |
-
 ## enum ScrollDirection
 
 ```cangjie
-public enum ScrollDirection <: Equatable<ScrollDirection>
+public enum ScrollDirection
 ```
 
 **Description:** Scroll direction enumeration.
 
+**Extensions:**
+
+- [extend ScrollDirection <: Equatable\<ScrollDirection>](#extend-scrolldirection--equatablescrolldirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ScrollDirection](#enum-scrolldirection)>
 
 ### Vertical
 
@@ -13299,65 +10042,21 @@ None
 
 **Since:** 26.1.0
 
-### operator func ==(ScrollDirection)
-
-```cangjie
-public operator func ==(other: ScrollDirection): Bool
-```
-
-**Description:** Determines whether two ScrollDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollDirection](#enum-scrolldirection) | Yes | - | The other ScrollDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are equal, otherwise false. |
-
-### operator func !=(ScrollDirection)
-
-```cangjie
-public operator func !=(other: ScrollDirection): Bool
-```
-
-**Description:** Determines whether two ScrollDirection enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollDirection](#enum-scrolldirection) | Yes | - | The other ScrollDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are not equal, otherwise false. |
-
 ## enum ScrollBarDirection
 
 ```cangjie
-public enum ScrollBarDirection <: Equatable<ScrollBarDirection>
+public enum ScrollBarDirection
 ```
 
 **Description:** Sets the scrollbar direction.
 
+**Extensions:**
+
+- [extend ScrollBarDirection <: Equatable\<ScrollBarDirection>](#extend-scrollbardirection--equatablescrollbardirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ScrollBarDirection](#enum-scrollbardirection)>
 
 ### Vertical
 
@@ -13383,65 +10082,21 @@ Horizontal
 
 **Since:** 22
 
-### operator func ==(ScrollBarDirection)
-
-```cangjie
-public operator func ==(other: ScrollBarDirection): Bool
-```
-
-**Description:** Determines whether two ScrollBarDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollBarDirection](#enum-scrollbardirection) | Yes | - | The other ScrollBarDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are equal, otherwise false. |
-
-### operator func !=(ScrollBarDirection)
-
-```cangjie
-public operator func !=(other: ScrollBarDirection): Bool
-```
-
-**Description:** Determines whether two ScrollBarDirection enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollBarDirection](#enum-scrollbardirection) | Yes | - | The other ScrollBarDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the enums are not equal, otherwise false. |
-
 ## enum SliderChangeMode
 
 ```cangjie
-public enum SliderChangeMode <: Equatable<SliderChangeMode>
+public enum SliderChangeMode
 ```
 
 **Function:** State values triggered when the Slider is dragged or clicked.
 
+**Extensions:**
+
+- [extend SliderChangeMode <: Equatable\<SliderChangeMode>](#extend-sliderchangemode--equatablesliderchangemode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SliderChangeMode](#enum-sliderchangemode)>
 
 ### Begin
 
@@ -13491,65 +10146,21 @@ Click
 
 **Since:** 22
 
-### operator func ==(SliderChangeMode)
-
-```cangjie
-public operator func ==(other: SliderChangeMode): Bool
-```
-
-**Function:** Determines whether two SliderChangeMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SliderChangeMode](#enum-sliderchangemode) | Yes | - | Another SliderChangeMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(SliderChangeMode)
-
-```cangjie
-public operator func !=(other: SliderChangeMode): Bool
-```
-
-**Function:** Determines whether two SliderChangeMode enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [SliderChangeMode](#enum-sliderchangemode) | Yes | - | Another SliderChangeMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum IndexerAlign
 
 ```cangjie
-public enum IndexerAlign <: Equatable<IndexerAlign>
+public enum IndexerAlign
 ```
 
 **Function:** Indexer alignment mode.
 
+**Extensions:**
+
+- [extend IndexerAlign <: Equatable\<IndexerAlign>](#extend-indexeralign--equatableindexeralign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[IndexerAlign](#enum-indexeralign)>
 
 ### Left
 
@@ -13575,65 +10186,21 @@ Right
 
 **Since:** 22
 
-### operator func ==(IndexerAlign)
-
-```cangjie
-public operator func ==(other: IndexerAlign): Bool
-```
-
-**Function:** Determines whether two IndexerAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [IndexerAlign](#enum-indexeralign) | Yes | - | Another IndexerAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(IndexerAlign)
-
-```cangjie
-public operator func !=(other: IndexerAlign): Bool
-```
-
-**Function:** Determines whether two IndexerAlign enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [IndexerAlign](#enum-indexeralign) | Yes | - | Another IndexerAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum InputType
 
 ```cangjie
-public enum InputType <: Equatable<InputType>
+public enum InputType
 ```
 
 **Function:** Represents the type of input box.
 
+**Extensions:**
+
+- [extend InputType <: Equatable\<InputType>](#extend-inputtype--equatableinputtype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[InputType](#enum-inputtype)>
 
 ### Normal
 
@@ -13695,65 +10262,21 @@ PhoneNumber
 
 **Since:** 22
 
-### operator func ==(InputType)
-
-```cangjie
-public operator func ==(other: InputType): Bool
-```
-
-**Function:** Determines whether two InputType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [InputType](#enum-inputtype) | Yes | - | Another InputType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(InputType)
-
-```cangjie
-public operator func !=(other: InputType): Bool
-```
-
-**Function:** Determines whether two InputType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [InputType](#enum-inputtype) | Yes | - | Another InputType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum EnterKeyType
 
 ```cangjie
-public enum EnterKeyType <: Equatable<EnterKeyType>
+public enum EnterKeyType
 ```
 
 **Function:** Represents the type of keyboard action button.
 
+**Extensions:**
+
+- [extend EnterKeyType <: Equatable\<EnterKeyType>](#extend-enterkeytype--equatableenterkeytype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[EnterKeyType](#enum-enterkeytype)>
 
 ### Go
 
@@ -13839,65 +10362,21 @@ NewLine
 
 **Since:** 22
 
-### operator func ==(EnterKeyType)
-
-```cangjie
-public operator func ==(other: EnterKeyType): Bool
-```
-
-**Function:** Determines whether two EnterKeyType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [EnterKeyType](#enum-enterkeytype) | Yes | - | Another EnterKeyType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(EnterKeyType)
-
-```cangjie
-public operator func !=(other: EnterKeyType): Bool
-```
-
-**Function:** Determines whether two EnterKeyType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [EnterKeyType](#enum-enterkeytype) | Yes | - | Another EnterKeyType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum FlexDirection
 
 ```cangjie
-public enum FlexDirection <: Equatable<FlexDirection>
+public enum FlexDirection
 ```
 
 **Function:** Flex container direction.
 
+**Extensions:**
+
+- [extend FlexDirection <: Equatable\<FlexDirection>](#extend-flexdirection--equatableflexdirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FlexDirection](#enum-flexdirection)>
 
 ### Row
 
@@ -13947,65 +10426,21 @@ ColumnReverse
 
 **Since:** 22
 
-### operator func ==(FlexDirection)
-
-```cangjie
-public operator func ==(other: FlexDirection): Bool
-```
-
-**Function:** Determines whether two FlexDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[FlexDirection](#enum-flexdirection)|Yes|-|Another FlexDirection enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(FlexDirection)
-
-```cangjie
-public operator func !=(other: FlexDirection): Bool
-```
-
-**Function:** Determines whether two FlexDirection enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[FlexDirection](#enum-flexdirection)|Yes|-|Another FlexDirection enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum FlexWrap
 
 ```cangjie
-public enum FlexWrap <: Equatable<FlexWrap>
+public enum FlexWrap
 ```
 
 **Function:** Description of FlexWrap enum.
 
+**Extensions:**
+
+- [extend FlexWrap <: Equatable\<FlexWrap>](#extend-flexwrap--equatableflexwrap)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FlexWrap](#enum-flexwrap)>
 
 ### NoWrap
 
@@ -14043,65 +10478,21 @@ WrapReverse
 
 **Since:** 22
 
-### operator func ==(FlexWrap)
-
-```cangjie
-public operator func ==(other: FlexWrap): Bool
-```
-
-**Function:** Determines whether two FlexWrap enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[FlexWrap](#enum-flexwrap)|Yes|-|Another FlexWrap enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(FlexWrap)
-
-```cangjie
-public operator func !=(other: FlexWrap): Bool
-```
-
-**Function:** Determines whether two FlexWrap enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[FlexWrap](#enum-flexwrap)|Yes|-|Another FlexWrap enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum FlexAlign
 
 ```cangjie
-public enum FlexAlign <: Equatable<FlexAlign>
+public enum FlexAlign
 ```
 
 **Function:** Flex container alignment method.
 
+**Extensions:**
+
+- [extend FlexAlign <: Equatable\<FlexAlign>](#extend-flexalign--equatableflexalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FlexAlign](#enum-flexalign)>
 
 ### Start
 
@@ -14175,65 +10566,21 @@ SpaceEvenly
 
 **Since:** 22
 
-### operator func ==(FlexAlign)
-
-```cangjie
-public operator func ==(other: FlexAlign): Bool
-```
-
-**Function:** Determines whether two FlexAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[FlexAlign](#enum-flexalign)|Yes|-|Another FlexAlign enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(FlexAlign)
-
-```cangjie
-public operator func !=(other: FlexAlign): Bool
-```
-
-**Function:** Determines whether two FlexAlign enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[FlexAlign](#enum-flexalign)|Yes|-|Another FlexAlign enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ItemAlign
 
 ```cangjie
-public enum ItemAlign <: Equatable<ItemAlign>
+public enum ItemAlign
 ```
 
 **Function:** Element alignment method.
 
+**Extensions:**
+
+- [extend ItemAlign <: Equatable\<ItemAlign>](#extend-itemalign--equatableitemalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ItemAlign](#enum-itemalign)>
 
 ### Auto
 
@@ -14307,65 +10654,21 @@ Baseline
 
 **Since:** 22
 
-### operator func ==(ItemAlign)
-
-```cangjie
-public operator func ==(other: ItemAlign): Bool
-```
-
-**Function:** Determines whether two ItemAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[ItemAlign](#enum-itemalign)|Yes|-|Another ItemAlign enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ItemAlign)
-
-```cangjie
-public operator func !=(other: ItemAlign): Bool
-```
-
-**Function:** Determines whether two ItemAlign enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[ItemAlign](#enum-itemalign)|Yes|-|Another ItemAlign enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ToggleType
 
 ```cangjie
-public enum ToggleType <: Equatable<ToggleType>
+public enum ToggleType
 ```
 
 **Function:** Toggle component types.
 
+**Extensions:**
+
+- [extend ToggleType <: Equatable\<ToggleType>](#extend-toggletype--equatabletoggletype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ToggleType](#enum-toggletype)>
 
 ### Checkbox
 
@@ -14409,65 +10712,21 @@ Initial dimensions: height 28.vp, width has no initial value.
 
 **Since:** 22
 
-### operator func ==(ToggleType)
-
-```cangjie
-public operator func ==(other: ToggleType): Bool
-```
-
-**Function:** Determines whether two ToggleType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ToggleType](#enum-toggletype) | Yes | - | Another ToggleType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ToggleType)
-
-```cangjie
-public operator func !=(other: ToggleType): Bool
-```
-
-**Function:** Determines whether two ToggleType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ToggleType](#enum-toggletype) | Yes | - | Another ToggleType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum FontStyle
 
 ```cangjie
-public enum FontStyle <: Equatable<FontStyle>
+public enum FontStyle
 ```
 
 **Function:** Font styles.
 
+**Extensions:**
+
+- [extend FontStyle <: Equatable\<FontStyle>](#extend-fontstyle--equatablefontstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FontStyle](#enum-fontstyle)>
 
 ### Normal
 
@@ -14493,65 +10752,21 @@ Italic
 
 **Since:** 22
 
-### operator func ==(FontStyle)
-
-```cangjie
-public operator func ==(other: FontStyle): Bool
-```
-
-**Function:** Determines whether two FontStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FontStyle](#enum-fontstyle) | Yes | - | Another FontStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(FontStyle)
-
-```cangjie
-public operator func !=(other: FontStyle): Bool
-```
-
-**Function:** Determines whether two FontStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FontStyle](#enum-fontstyle) | Yes | - | Another FontStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum Alignment
 
 ```cangjie
-public enum Alignment <: Equatable<Alignment>
+public enum Alignment
 ```
 
 **Function:** Alignment methods.
 
+**Extensions:**
+
+- [extend Alignment <: Equatable\<Alignment>](#extend-alignment--equatablealignment)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Alignment](#enum-alignment)>
 
 ### TopStart
 
@@ -14661,65 +10876,21 @@ BottomEnd
 
 **Since:** 22
 
-### operator func ==(Alignment)
-
-```cangjie
-public operator func ==(other: Alignment): Bool
-```
-
-**Function:** Determines whether two Alignment enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [Alignment](#enum-alignment) | Yes | - | Another Alignment enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(Alignment)
-
-```cangjie
-public operator func !=(other: Alignment): Bool
-```
-
-**Function:** Determines whether two Alignment enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [Alignment](#enum-alignment) | Yes | - | Another Alignment enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum HorizontalAlign
 
 ```cangjie
-public enum HorizontalAlign <: Equatable<HorizontalAlign>
+public enum HorizontalAlign
 ```
 
 **Function:** Horizontal alignment methods.
 
+**Extensions:**
+
+- [extend HorizontalAlign <: Equatable\<HorizontalAlign>](#extend-horizontalalign--equatablehorizontalalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[HorizontalAlign](#enum-horizontalalign)>
 
 ### Start
 
@@ -14757,65 +10928,21 @@ End
 
 **Since:** 22
 
-### operator func ==(HorizontalAlign)
-
-```cangjie
-public operator func ==(other: HorizontalAlign): Bool
-```
-
-**Function:** Determines whether two HorizontalAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [HorizontalAlign](#enum-horizontalalign) | Yes | - | Another HorizontalAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(HorizontalAlign)
-
-```cangjie
-public operator func !=(other: HorizontalAlign): Bool
-```
-
-**Function:** Determines whether two HorizontalAlign enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [HorizontalAlign](#enum-horizontalalign) | Yes | - | Another HorizontalAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum VerticalAlign
 
 ```cangjie
-public enum VerticalAlign <: Equatable<VerticalAlign>
+public enum VerticalAlign
 ```
 
 **Function:** Vertical alignment method.
 
+**Extensions:**
+
+- [extend VerticalAlign <: Equatable\<VerticalAlign>](#extend-verticalalign--equatableverticalalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[VerticalAlign](#enum-verticalalign)>
 
 ### Top
 
@@ -14853,65 +10980,21 @@ Bottom
 
 **Since:** 22
 
-### operator func ==(VerticalAlign)
-
-```cangjie
-public operator func ==(other: VerticalAlign): Bool
-```
-
-**Function:** Determines whether two VerticalAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [VerticalAlign](#enum-verticalalign) | Yes | - | Another VerticalAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(VerticalAlign)
-
-```cangjie
-public operator func !=(other: VerticalAlign): Bool
-```
-
-**Function:** Determines whether two VerticalAlign enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [VerticalAlign](#enum-verticalalign) | Yes | - | Another VerticalAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum FontWeight
 
 ```cangjie
-public enum FontWeight <: Equatable<FontWeight>
+public enum FontWeight
 ```
 
 **Function:** Sets the font weight of text. Setting too large may result in truncation with different fonts.
 
+**Extensions:**
+
+- [extend FontWeight <: Equatable\<FontWeight>](#extend-fontweight--equatablefontweight)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FontWeight](#enum-fontweight)>
 
 ### Normal
 
@@ -15093,65 +11176,21 @@ W900
 
 **Since:** 22
 
-### operator func ==(FontWeight)
-
-```cangjie
-public operator func ==(other: FontWeight): Bool
-```
-
-**Function:** Determines whether two FontWeight enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FontWeight](#enum-fontweight) | Yes | - | Another FontWeight enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(FontWeight)
-
-```cangjie
-public operator func !=(other: FontWeight): Bool
-```
-
-**Function:** Determines whether two FontWeight enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FontWeight](#enum-fontweight) | Yes | - | Another FontWeight enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ListItemAlign
 
 ```cangjie
-public enum ListItemAlign <: Equatable<ListItemAlign>
+public enum ListItemAlign
 ```
 
 **Function:** Alignment method of ListItem along the cross axis in a List.
 
+**Extensions:**
+
+- [extend ListItemAlign <: Equatable\<ListItemAlign>](#extend-listitemalign--equatablelistitemalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ListItemAlign](#enum-listitemalign)>
 
 ### Start
 
@@ -15189,65 +11228,21 @@ End
 
 **Since:** 22
 
-### operator func ==(ListItemAlign)
-
-```cangjie
-public operator func ==(other: ListItemAlign): Bool
-```
-
-**Function:** Determines whether two ListItemAlign enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ListItemAlign](#enum-listitemalign) | Yes | - | Another ListItemAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ListItemAlign)
-
-```cangjie
-public operator func !=(other: ListItemAlign): Bool
-```
-
-**Function:** Determines whether two ListItemAlign enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ListItemAlign](#enum-listitemalign) | Yes | - | Another ListItemAlign enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum StickyStyle
 
 ```cangjie
-public enum StickyStyle <: Equatable<StickyStyle>
+public enum StickyStyle
 ```
 
 **Function:** Sets whether the header and footer in ListItemGroup should stick to the top or bottom.
 
+**Extensions:**
+
+- [extend StickyStyle <: Equatable\<StickyStyle>](#extend-stickystyle--equatablestickystyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[StickyStyle](#enum-stickystyle)>
 
 ### None
 
@@ -15285,65 +11280,21 @@ Footer
 
 **Since:** 22
 
-### operator func ==(StickyStyle)
-
-```cangjie
-public operator func ==(other: StickyStyle): Bool
-```
-
-**Function:** Determines whether two StickyStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [StickyStyle](#enum-stickystyle) | Yes | - | Another StickyStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(StickyStyle)
-
-```cangjie
-public operator func !=(other: StickyStyle): Bool
-```
-
-**Function:** Determines whether two StickyStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [StickyStyle](#enum-stickystyle) | Yes | - | Another StickyStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum RichEditorSpanType
 
 ```cangjie
-public enum RichEditorSpanType <: Equatable<RichEditorSpanType>
+public enum RichEditorSpanType
 ```
 
 **Function:** Represents the type information of a Span.
 
+**Extensions:**
+
+- [extend RichEditorSpanType <: Equatable\<RichEditorSpanType>](#extend-richeditorspantype--equatablericheditorspantype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[RichEditorSpanType](#enum-richeditorspantype)>
 
 ### Text
 
@@ -15381,65 +11332,21 @@ Mixed
 
 **Since:** 22
 
-### operator func ==(RichEditorSpanType)
-
-```cangjie
-public operator func ==(other: RichEditorSpanType): Bool
-```
-
-**Function:** Determines whether two RichEditorSpanType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [RichEditorSpanType](#enum-richeditorspantype) | Yes | - | Another RichEditorSpanType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(RichEditorSpanType)
-
-```cangjie
-public operator func !=(other: RichEditorSpanType): Bool
-```
-
-**Function:** Determines whether two RichEditorSpanType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [RichEditorSpanType](#enum-richeditorspantype) | Yes | - | Another RichEditorSpanType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ImageSpanAlignment
 
 ```cangjie
-public enum ImageSpanAlignment <: Equatable<ImageSpanAlignment>
+public enum ImageSpanAlignment
 ```
 
 **Function:** The alignment of an image relative to the line height.
 
+**Extensions:**
+
+- [extend ImageSpanAlignment <: Equatable\<ImageSpanAlignment>](#extend-imagespanalignment--equatableimagespanalignment)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ImageSpanAlignment](#enum-imagespanalignment)>
 
 ### Top
 
@@ -15489,65 +11396,21 @@ Baseline
 
 **Since:** 22
 
-### operator func ==(ImageSpanAlignment)
-
-```cangjie
-public operator func ==(other: ImageSpanAlignment): Bool
-```
-
-**Function:** Determines whether two ImageSpanAlignment enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageSpanAlignment](#enum-imagespanalignment) | Yes | - | Another ImageSpanAlignment enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ImageSpanAlignment)
-
-```cangjie
-public operator func !=(other: ImageSpanAlignment): Bool
-```
-
-**Function:** Determines whether two ImageSpanAlignment enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ImageSpanAlignment](#enum-imagespanalignment) | Yes | - | Another ImageSpanAlignment enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum RichEditorDeleteDirection
 
 ```cangjie
-public enum RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection>
+public enum RichEditorDeleteDirection
 ```
 
 **Function:** Represents the direction of a delete operation.
 
+**Extensions:**
+
+- [extend RichEditorDeleteDirection <: Equatable\<RichEditorDeleteDirection>](#extend-richeditordeletedirection--equatablericheditordeletedirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[RichEditorDeleteDirection](#enum-richeditordeletedirection)>
 
 ### Backward
 
@@ -15573,65 +11436,21 @@ Forward
 
 **Since:** 22
 
-### operator func ==(RichEditorDeleteDirection)
-
-```cangjie
-public operator func ==(other: RichEditorDeleteDirection): Bool
-```
-
-**Function:** Determines whether two RichEditorDeleteDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [RichEditorDeleteDirection](#enum-richeditordeletedirection) | Yes | - | Another RichEditorDeleteDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(RichEditorDeleteDirection)
-
-```cangjie
-public operator func !=(other: RichEditorDeleteDirection): Bool
-```
-
-**Function:** Determines whether two RichEditorDeleteDirection enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [RichEditorDeleteDirection](#enum-richeditordeletedirection) | Yes | - | Another RichEditorDeleteDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum MixedMode
 
 ```cangjie
-public enum MixedMode <: Equatable<MixedMode>
+public enum MixedMode
 ```
 
 **Function:** Sets the security loading mode for mixed content.
 
+**Extensions:**
+
+- [extend MixedMode <: Equatable\<MixedMode>](#extend-mixedmode--equatablemixedmode)
+
 **System Capability:** SystemCapability.Web.Webview.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[MixedMode](#enum-mixedmode)>
 
 ### All
 
@@ -15669,65 +11488,21 @@ None
 
 **Since:** 22
 
-### operator func ==(MixedMode)
-
-```cangjie
-public operator func ==(other: MixedMode): Bool
-```
-
-**Function:** Determines whether two MixedMode enums are equal.
-
-**System Capability:** SystemCapability.Web.Webview.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[MixedMode](#enum-mixedmode)|Yes|-|The other MixedMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(MixedMode)
-
-```cangjie
-public operator func !=(other: MixedMode): Bool
-```
-
-**Function:** Determines whether two MixedMode enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[MixedMode](#enum-mixedmode)|Yes|-|The other MixedMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum PlayMode
 
 ```cangjie
-public enum PlayMode <: Equatable<PlayMode>
+public enum PlayMode
 ```
 
 **Function:** Sets the animation playback direction.
 
+**Extensions:**
+
+- [extend PlayMode <: Equatable\<PlayMode>](#extend-playmode--equatableplaymode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[PlayMode](#enum-playmode)>
 
 ### Normal
 
@@ -15777,65 +11552,21 @@ AlternateReverse
 
 **Since:** 22
 
-### operator func ==(PlayMode)
-
-```cangjie
-public operator func ==(other: PlayMode): Bool
-```
-
-**Function:** Determines whether two PlayMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[PlayMode](#enum-playmode)|Yes|-|The other PlayMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(PlayMode)
-
-```cangjie
-public operator func !=(other: PlayMode): Bool
-```
-
-**Function:** Determines whether two PlayMode enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[PlayMode](#enum-playmode)|Yes|-|The other PlayMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum GradientDirection
 
 ```cangjie
-public enum GradientDirection <: Equatable<GradientDirection>
+public enum GradientDirection
 ```
 
 **Function:** Gradient direction.
 
+**Extensions:**
+
+- [extend GradientDirection <: Equatable\<GradientDirection>](#extend-gradientdirection--equatablegradientdirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[GradientDirection](#enum-gradientdirection)>
 
 ### Left
 
@@ -15945,65 +11676,21 @@ None
 
 **Since:** 22
 
-### operator func ==(GradientDirection)
-
-```cangjie
-public operator func ==(other: GradientDirection): Bool
-```
-
-**Function:** Determines whether two GradientDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[GradientDirection](#enum-gradientdirection)|Yes|-|The other GradientDirection enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(GradientDirection)
-
-```cangjie
-public operator func !=(other: GradientDirection): Bool
-```
-
-**Function:** Determines whether two GradientDirection enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[GradientDirection](#enum-gradientdirection)|Yes|-|The other GradientDirection enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum RenderFit
 
 ```cangjie
-public enum RenderFit <: Equatable<RenderFit>
+public enum RenderFit
 ```
 
 **Function:** Component content fill style.
 
+**Extensions:**
+
+- [extend RenderFit <: Equatable\<RenderFit>](#extend-renderfit--equatablerenderfit)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[RenderFit](#enum-renderfit)>
 
 ### Center
 
@@ -16197,65 +11884,21 @@ ResizeCoverBottomRight
 
 **Since:** 22
 
-### operator func ==(RenderFit)
-
-```cangjie
-public operator func ==(other: RenderFit): Bool
-```
-
-**Function:** Determines whether two RenderFit enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[RenderFit](#enum-renderfit)|Yes|-|The other RenderFit enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(RenderFit)
-
-```cangjie
-public operator func !=(other: RenderFit): Bool
-```
-
-**Function:** Determines whether two RenderFit enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[RenderFit](#enum-renderfit)|Yes|-|The other RenderFit enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum DialogAlignment
 
 ```cangjie
-public enum DialogAlignment <: Equatable<DialogAlignment>
+public enum DialogAlignment
 ```
 
 **Description:** Vertical alignment method for dialogs.
 
+**Extensions:**
+
+- [extend DialogAlignment <: Equatable\<DialogAlignment>](#extend-dialogalignment--equatabledialogalignment)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[DialogAlignment](#enum-dialogalignment)>
 
 ### Top
 
@@ -16377,65 +12020,21 @@ BottomEnd
 
 **Since:** 22
 
-### operator func ==(DialogAlignment)
-
-```cangjie
-public operator func ==(other: DialogAlignment): Bool
-```
-
-**Description:** Determines whether two DialogAlignment enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[DialogAlignment](#enum-dialogalignment)|Yes|-|Another DialogAlignment enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(DialogAlignment)
-
-```cangjie
-public operator func !=(other: DialogAlignment): Bool
-```
-
-**Description:** Determines whether two DialogAlignment enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[DialogAlignment](#enum-dialogalignment)|Yes|-|Another DialogAlignment enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum BarrierDirection
 
 ```cangjie
-public enum BarrierDirection <: Equatable<BarrierDirection>
+public enum BarrierDirection
 ```
 
 **Description:** Defines the direction of barrier lines.
 
+**Extensions:**
+
+- [extend BarrierDirection <: Equatable\<BarrierDirection>](#extend-barrierdirection--equatablebarrierdirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BarrierDirection](#enum-barrierdirection)>
 
 ### Left
 
@@ -16485,65 +12084,21 @@ Bottom
 
 **Since:** 22
 
-### operator func ==(BarrierDirection)
-
-```cangjie
-public operator func ==(other: BarrierDirection): Bool
-```
-
-**Description:** Determines whether two BarrierDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[BarrierDirection](#enum-barrierdirection)|Yes|-|Another BarrierDirection enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(BarrierDirection)
-
-```cangjie
-public operator func !=(other: BarrierDirection): Bool
-```
-
-**Description:** Determines whether two BarrierDirection enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[BarrierDirection](#enum-barrierdirection)|Yes|-|Another BarrierDirection enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SafeAreaType
 
 ```cangjie
-public enum SafeAreaType <: Equatable<SafeAreaType>
+public enum SafeAreaType
 ```
 
 **Description:** Enumeration type for extended safe areas.
 
+**Extensions:**
+
+- [extend SafeAreaType <: Equatable\<SafeAreaType>](#extend-safeareatype--equatablesafeareatype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SafeAreaType](#enum-safeareatype)>
 
 ### System
 
@@ -16581,65 +12136,21 @@ Keyboard
 
 **Since:** 22
 
-### operator func ==(SafeAreaType)
-
-```cangjie
-public operator func ==(other: SafeAreaType): Bool
-```
-
-**Description:** Determines whether two SafeAreaType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaType](#enum-safeareatype)|Yes|-|Another SafeAreaType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SafeAreaType)
-
-```cangjie
-public operator func !=(other: SafeAreaType): Bool
-```
-
-**Description:** Determines whether two SafeAreaType enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaType](#enum-safeareatype)|Yes|-|Another SafeAreaType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SafeAreaEdge
 
 ```cangjie
-public enum SafeAreaEdge <: Equatable<SafeAreaEdge>
+public enum SafeAreaEdge
 ```
 
 **Function:** Extends the direction of the safe area.
 
+**Extensions:**
+
+- [extend SafeAreaEdge <: Equatable\<SafeAreaEdge>](#extend-safeareaedge--equatablesafeareaedge)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SafeAreaEdge](#enum-safeareaedge)>
 
 ### Top
 
@@ -16689,65 +12200,21 @@ End
 
 **Since:** 22
 
-### operator func ==(SafeAreaEdge)
-
-```cangjie
-public operator func ==(other: SafeAreaEdge): Bool
-```
-
-**Function:** Determines whether two SafeAreaEdge enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaEdge](#enum-safeareaedge)|Yes|-|Another SafeAreaEdge enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SafeAreaEdge)
-
-```cangjie
-public operator func !=(other: SafeAreaEdge): Bool
-```
-
-**Function:** Determines whether two SafeAreaEdge enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaEdge](#enum-safeareaedge)|Yes|-|Another SafeAreaEdge enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ColoringStrategy
 
 ```cangjie
-public enum ColoringStrategy <: Equatable<ColoringStrategy>
+public enum ColoringStrategy
 ```
 
 **Function:** Smart color selection enum type.
 
+**Extensions:**
+
+- [extend ColoringStrategy <: Equatable\<ColoringStrategy>](#extend-coloringstrategy--equatablecoloringstrategy)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ColoringStrategy](#enum-coloringstrategy)>
 
 ### Invert
 
@@ -16761,65 +12228,21 @@ Invert
 
 **Since:** 22
 
-### operator func ==(ColoringStrategy)
-
-```cangjie
-public operator func ==(other: ColoringStrategy): Bool
-```
-
-**Function:** Determines whether two ColoringStrategy enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ColoringStrategy](#enum-coloringstrategy)|Yes|-|Another ColoringStrategy enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ColoringStrategy)
-
-```cangjie
-public operator func !=(other: ColoringStrategy): Bool
-```
-
-**Function:** Determines whether two ColoringStrategy enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ColoringStrategy](#enum-coloringstrategy)|Yes|-|Another ColoringStrategy enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum NestedScrollMode
 
 ```cangjie
-public enum NestedScrollMode <: Equatable<NestedScrollMode>
+public enum NestedScrollMode
 ```
 
 **Function:** Nested scrolling options when a scrollable component scrolls to the end.
 
+**Extensions:**
+
+- [extend NestedScrollMode <: Equatable\<NestedScrollMode>](#extend-nestedscrollmode--equatablenestedscrollmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[NestedScrollMode](#enum-nestedscrollmode)>
 
 ### SelfOnly
 
@@ -16869,65 +12292,21 @@ Parallel
 
 **Since:** 22
 
-### operator func ==(NestedScrollMode)
-
-```cangjie
-public operator func ==(other: NestedScrollMode): Bool
-```
-
-**Function:** Determines whether two NestedScrollMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[NestedScrollMode](#enum-nestedscrollmode)|Yes|-|Another NestedScrollMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(NestedScrollMode)
-
-```cangjie
-public operator func !=(other: NestedScrollMode): Bool
-```
-
-**Function:** Determines whether two NestedScrollMode enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[NestedScrollMode](#enum-nestedscrollmode)|Yes|-|Another NestedScrollMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ThemeColorMode
 
 ```cangjie
-public enum ThemeColorMode <: Equatable<ThemeColorMode>
+public enum ThemeColorMode
 ```
 
 **Function:** Theme color mode.
 
+**Extensions:**
+
+- [extend ThemeColorMode <: Equatable\<ThemeColorMode>](#extend-themecolormode--equatablethemecolormode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ThemeColorMode](#enum-themecolormode)>
 
 ### System
 
@@ -16965,65 +12344,21 @@ Dark
 
 **Since:** 22
 
-### operator func ==(ThemeColorMode)
-
-```cangjie
-public operator func ==(other: ThemeColorMode): Bool
-```
-
-**Function:** Determines whether two ThemeColorMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ThemeColorMode](#enum-themecolormode)|Yes|-|Another ThemeColorMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ThemeColorMode)
-
-```cangjie
-public operator func !=(other: ThemeColorMode): Bool
-```
-
-**Function:** Determines whether two ThemeColorMode enums are not equal.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ThemeColorMode](#enum-themecolormode)|Yes|-|Another ThemeColorMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum AdaptiveColor
 
 ```cangjie
-public enum AdaptiveColor <: Equatable<AdaptiveColor>
+public enum AdaptiveColor
 ```
 
 **Function:** Color sampling mode.
 
+**Extensions:**
+
+- [extend AdaptiveColor <: Equatable\<AdaptiveColor>](#extend-adaptivecolor--equatableadaptivecolor)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[AdaptiveColor](#enum-adaptivecolor)>
 
 ### Default
 
@@ -17049,65 +12384,21 @@ Average
 
 **Since:** 22
 
-### operator func ==(AdaptiveColor)
-
-```cangjie
-public operator func ==(other: AdaptiveColor): Bool
-```
-
-**Function:** Determines whether two AdaptiveColor enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [AdaptiveColor](#enum-adaptivecolor) | Yes | - | Another AdaptiveColor enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(AdaptiveColor)
-
-```cangjie
-public operator func !=(other: AdaptiveColor): Bool
-```
-
-**Function:** Determines whether two AdaptiveColor enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [AdaptiveColor](#enum-adaptivecolor) | Yes | - | Another AdaptiveColor enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ControlSize
 
 ```cangjie
-public enum ControlSize <: Equatable<ControlSize>
+public enum ControlSize
 ```
 
 **Function:** Control size.
 
+**Extensions:**
+
+- [extend ControlSize <: Equatable\<ControlSize>](#extend-controlsize--equatablecontrolsize)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ControlSize](#enum-controlsize)>
 
 ### Small
 
@@ -17133,65 +12424,21 @@ Normal
 
 **Since:** 22
 
-### operator func ==(ControlSize)
-
-```cangjie
-public operator func ==(other: ControlSize): Bool
-```
-
-**Function:** Determines whether two ControlSize enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ControlSize](#enum-controlsize) | Yes | - | Another ControlSize enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ControlSize)
-
-```cangjie
-public operator func !=(other: ControlSize): Bool
-```
-
-**Function:** Determines whether two ControlSize enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ControlSize](#enum-controlsize) | Yes | - | Another ControlSize enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum OptionWidthMode
 
 ```cangjie
-public enum OptionWidthMode <: Equatable<OptionWidthMode>
+public enum OptionWidthMode
 ```
 
 **Function:** Dropdown menu width setting.
 
+**Extensions:**
+
+- [extend OptionWidthMode <: Equatable\<OptionWidthMode>](#extend-optionwidthmode--equatableoptionwidthmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[OptionWidthMode](#enum-optionwidthmode)>
 
 ### FitContent
 
@@ -17217,65 +12464,21 @@ FitTrigger
 
 **Since:** 22
 
-### operator func ==(OptionWidthMode)
-
-```cangjie
-public operator func ==(other: OptionWidthMode): Bool
-```
-
-**Function:** Determines whether two OptionWidthMode enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [OptionWidthMode](#enum-optionwidthmode) | Yes | - | Another OptionWidthMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(OptionWidthMode)
-
-```cangjie
-public operator func !=(other: OptionWidthMode): Bool
-```
-
-**Function:** Determines whether two OptionWidthMode enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [OptionWidthMode](#enum-optionwidthmode) | Yes | - | Another OptionWidthMode enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ArrowPosition
 
 ```cangjie
-public enum ArrowPosition <: Equatable<ArrowPosition>
+public enum ArrowPosition
 ```
 
 **Function:** Alignment between dropdown menu item text and arrow.
 
+**Extensions:**
+
+- [extend ArrowPosition <: Equatable\<ArrowPosition>](#extend-arrowposition--equatablearrowposition)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ArrowPosition](#enum-arrowposition)>
 
 ### End
 
@@ -17301,65 +12504,21 @@ Start
 
 **Since:** 22
 
-### operator func ==(ArrowPosition)
-
-```cangjie
-public operator func ==(other: ArrowPosition): Bool
-```
-
-**Function:** Determines whether two ArrowPosition enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ArrowPosition](#enum-arrowposition) | Yes | - | Another ArrowPosition enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ArrowPosition)
-
-```cangjie
-public operator func !=(other: ArrowPosition): Bool
-```
-
-**Function:** Determines whether two ArrowPosition enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ArrowPosition](#enum-arrowposition) | Yes | - | Another ArrowPosition enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum MenuAlignType
 
 ```cangjie
-public enum MenuAlignType <: Equatable<MenuAlignType>
+public enum MenuAlignType
 ```
 
 **Function:** Menu alignment type.
 
+**Extensions:**
+
+- [extend MenuAlignType <: Equatable\<MenuAlignType>](#extend-menualigntype--equatablemenualigntype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[MenuAlignType](#enum-menualigntype)>
 
 ### Start
 
@@ -17397,64 +12556,21 @@ End
 
 **Since:** 22
 
-### operator func ==(MenuAlignType)
-
-```cangjie
-public operator func ==(other: MenuAlignType): Bool
-```
-
-**Function:** Determines whether two MenuAlignType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [MenuAlignType](#enum-menualigntype) | Yes | - | Another MenuAlignType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(MenuAlignType)
-
-```cangjie
-public operator func !=(other: MenuAlignType): Bool
-```
-
-**Function:** Determines whether two MenuAlignType enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [MenuAlignType](#enum-menualigntype) | Yes | - | Another MenuAlignType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
 ## enum WebDarkMode
 
 ```cangjie
-public enum WebDarkMode <: Equatable<WebDarkMode>
+public enum WebDarkMode
 ```
 
 **Description:** Web dark mode, disabled by default.
 
+**Extensions:**
+
+- [extend WebDarkMode <: Equatable\<WebDarkMode>](#extend-webdarkmode--equatablewebdarkmode)
+
 **System Capability:** SystemCapability.Web.Webview.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WebDarkMode](#enum-webdarkmode)>
 
 ### Off
 
@@ -17492,65 +12608,21 @@ Auto
 
 **Since:** 22
 
-### operator func ==(WebDarkMode)
-
-```cangjie
-public operator func ==(other: WebDarkMode): Bool
-```
-
-**Description:** Determines whether two WebDarkMode enums are equal.
-
-**System Capability:** SystemCapability.Web.Webview.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WebDarkMode](#enum-webdarkmode)|Yes|-|Another WebDarkMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(WebDarkMode)
-
-```cangjie
-public operator func !=(other: WebDarkMode): Bool
-```
-
-**Description:** Determines whether two WebDarkMode enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WebDarkMode](#enum-webdarkmode)|Yes|-|Another WebDarkMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum SourceTool
 
 ```cangjie
-public enum SourceTool <: Equatable<SourceTool>
+public enum SourceTool
 ```
 
 **Description:** Event input source.
 
+**Extensions:**
+
+- [extend SourceTool <: Equatable\<SourceTool>](#extend-sourcetool--equatablesourcetool)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SourceTool](#enum-sourcetool)>
 
 ### Unknown
 
@@ -17624,65 +12696,21 @@ Joystick
 
 **Since:** 22
 
-### operator func ==(SourceTool)
-
-```cangjie
-public operator func ==(other: SourceTool): Bool
-```
-
-**Description:** Determines whether two SourceTool enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SourceTool](#enum-sourcetool)|Yes|-|Another SourceTool enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(SourceTool)
-
-```cangjie
-public operator func !=(other: SourceTool): Bool
-```
-
-**Description:** Determines whether two SourceTool enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SourceTool](#enum-sourcetool)|Yes|-|Another SourceTool enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum Repetition
 
 ```cangjie
-public enum Repetition <: Equatable<Repetition>
+public enum Repetition
 ```
 
 **Description:** Sets the image repetition method.
 
+**Extensions:**
+
+- [extend Repetition <: Equatable\<Repetition>](#extend-repetition--equatablerepetition)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Repetition](#enum-repetition)>
 
 ### Repeat
 
@@ -17756,65 +12784,21 @@ Mirror
 
 **Since:** 22
 
-### operator func ==(Repetition)
-
-```cangjie
-public operator func ==(other: Repetition): Bool
-```
-
-**Description:** Determines whether two Repetition enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[Repetition](#enum-repetition)|Yes|-|Another Repetition enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(Repetition)
-
-```cangjie
-public operator func !=(other: Repetition): Bool
-```
-
-**Description:** Determines whether two Repetition enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[Repetition](#enum-repetition)|Yes|-|Another Repetition enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
-
 ## enum ScrollSource
 
 ```cangjie
-public enum ScrollSource <: Equatable<ScrollSource>
+public enum ScrollSource
 ```
 
 **Description:** Source of scroll operations.
 
+**Extensions:**
+
+- [extend ScrollSource <: Equatable\<ScrollSource>](#extend-scrollsource--equatablescrollsource)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ScrollSource](#enum-scrollsource)>
 
 ### Drag
 
@@ -17912,64 +12896,21 @@ ScrollerAnimation
 
 **Since:** 22
 
-### operator func ==(ScrollSource)
-
-```cangjie
-public operator func ==(other: ScrollSource): Bool
-```
-
-**Description:** Determines whether two ScrollSource enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSource](#enum-scrollsource)|Yes|-|Another ScrollSource enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are equal, otherwise returns false.|
-
-### operator func !=(ScrollSource)
-
-```cangjie
-public operator func !=(other: ScrollSource): Bool
-```
-
-**Description:** Determines whether two ScrollSource enums are not equal.
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSource](#enum-scrollsource)|Yes|-|Another ScrollSource enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the two enums are not equal, otherwise returns false.|
 ## enum ContentType
 
 ```cangjie
-public enum ContentType <: Equatable<ContentType>
+public enum ContentType
 ```
 
 **Function:** Auto-fill content types.
 
+**Extensions:**
+
+- [extend ContentType <: Equatable\<ContentType>](#extend-contenttype--equatablecontenttype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ContentType](#enum-contenttype)>
 
 ### UserName
 
@@ -18223,65 +13164,21 @@ FormatAddress
 
 **Since:** 22
 
-### operator func ==(ContentType)
-
-```cangjie
-public operator func ==(other: ContentType): Bool
-```
-
-**Function:** Determines whether two ContentType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ContentType](#enum-contenttype) | Yes | - | The other ContentType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ContentType)
-
-```cangjie
-public operator func !=(other: ContentType): Bool
-```
-
-**Function:** Determines whether two ContentType enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ContentType](#enum-contenttype) | Yes | - | The other ContentType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum MenuPolicy
 
 ```cangjie
-public enum MenuPolicy <: Equatable<MenuPolicy>
+public enum MenuPolicy
 ```
 
 **Function:** Menu display policy.
 
+**Extensions:**
+
+- [extend MenuPolicy <: Equatable\<MenuPolicy>](#extend-menupolicy--equatablemenupolicy)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[MenuPolicy](#enum-menupolicy)>
 
 ### Default
 
@@ -18319,65 +13216,21 @@ Show
 
 **Since:** 22
 
-### operator func ==(MenuPolicy)
-
-```cangjie
-public operator func ==(other: MenuPolicy): Bool
-```
-
-**Function:** Determines whether two MenuPolicy enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [MenuPolicy](#enum-menupolicy) | Yes | - | The other MenuPolicy enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(MenuPolicy)
-
-```cangjie
-public operator func !=(other: MenuPolicy): Bool
-```
-
-**Function:** Determines whether two MenuPolicy enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [MenuPolicy](#enum-menupolicy) | Yes | - | The other MenuPolicy enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TextDecorationStyle
 
 ```cangjie
-public enum TextDecorationStyle <: Equatable<TextDecorationStyle>
+public enum TextDecorationStyle
 ```
 
 **Description:** Sets the style of text decoration lines.
 
+**Extensions:**
+
+- [extend TextDecorationStyle <: Equatable\<TextDecorationStyle>](#extend-textdecorationstyle--equatabletextdecorationstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextDecorationStyle](#enum-textdecorationstyle)>
 
 ### Solid
 
@@ -18439,65 +13292,21 @@ Wavy
 
 **Since:** 22
 
-### operator func ==(TextDecorationStyle)
-
-```cangjie
-public operator func ==(other: TextDecorationStyle): Bool
-```
-
-**Description:** Determines whether two TextDecorationStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextDecorationStyle](#enum-textdecorationstyle) | Yes | - | The other TextDecorationStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TextDecorationStyle)
-
-```cangjie
-public operator func !=(other: TextDecorationStyle): Bool
-```
-
-**Description:** Determines whether two TextDecorationStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextDecorationStyle](#enum-textdecorationstyle) | Yes | - | The other TextDecorationStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum LineBreakStrategy
 
 ```cangjie
-public enum LineBreakStrategy <: Equatable<LineBreakStrategy>
+public enum LineBreakStrategy
 ```
 
 **Description:** Text line breaking rules.
 
+**Extensions:**
+
+- [extend LineBreakStrategy <: Equatable\<LineBreakStrategy>](#extend-linebreakstrategy--equatablelinebreakstrategy)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[LineBreakStrategy](#enum-linebreakstrategy)>
 
 ### Greedy
 
@@ -18535,65 +13344,21 @@ Balanced
 
 **Since:** 22
 
-### operator func ==(LineBreakStrategy)
-
-```cangjie
-public operator func ==(other: LineBreakStrategy): Bool
-```
-
-**Description:** Determines whether two LineBreakStrategy enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [LineBreakStrategy](#enum-linebreakstrategy) | Yes | - | The other LineBreakStrategy enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(LineBreakStrategy)
-
-```cangjie
-public operator func !=(other: LineBreakStrategy): Bool
-```
-
-**Description:** Determines whether two LineBreakStrategy enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [LineBreakStrategy](#enum-linebreakstrategy) | Yes | - | The other LineBreakStrategy enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TextContentStyle
 
 ```cangjie
-public enum TextContentStyle <: Equatable<TextContentStyle>
+public enum TextContentStyle
 ```
 
 **Description:** Polymorphic styles for text boxes.
 
+**Extensions:**
+
+- [extend TextContentStyle <: Equatable\<TextContentStyle>](#extend-textcontentstyle--equatabletextcontentstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextContentStyle](#enum-textcontentstyle)>
 
 ### Default
 
@@ -18622,65 +13387,21 @@ Text dragging is not supported in inline mode.
 
 **Since:** 22
 
-### operator func ==(TextContentStyle)
-
-```cangjie
-public operator func ==(other: TextContentStyle): Bool
-```
-
-**Description:** Determines whether two TextContentStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextContentStyle](#enum-textcontentstyle) | Yes | - | The other TextContentStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TextContentStyle)
-
-```cangjie
-public operator func !=(other: TextContentStyle): Bool
-```
-
-**Description:** Determines whether two TextContentStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextContentStyle](#enum-textcontentstyle) | Yes | - | The other TextContentStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum CheckBoxShape
 
 ```cangjie
-public enum CheckBoxShape <: Equatable<CheckBoxShape>
+public enum CheckBoxShape
 ```
 
 **Description:** Checkbox shape types.
 
+**Extensions:**
+
+- [extend CheckBoxShape <: Equatable\<CheckBoxShape>](#extend-checkboxshape--equatablecheckboxshape)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[CheckBoxShape](#enum-checkboxshape)>
 
 ### Circle
 
@@ -18706,65 +13427,21 @@ RoundedSquare
 
 **Since:** 22
 
-### operator func ==(CheckBoxShape)
-
-```cangjie
-public operator func ==(other: CheckBoxShape): Bool
-```
-
-**Description:** Determines whether two CheckBoxShape enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CheckBoxShape](#enum-checkboxshape) | Yes | - | The other CheckBoxShape enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(CheckBoxShape)
-
-```cangjie
-public operator func !=(other: CheckBoxShape): Bool
-```
-
-**Description:** Determines whether two CheckBoxShape enums are not equal.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CheckBoxShape](#enum-checkboxshape) | Yes | - | The other CheckBoxShape enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TextHeightAdaptivePolicy
 
 ```cangjie
-public enum TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy>
+public enum TextHeightAdaptivePolicy
 ```
 
 **Function:** Sets the text height adaptation method.
 
+**Extensions:**
+
+- [extend TextHeightAdaptivePolicy <: Equatable\<TextHeightAdaptivePolicy>](#extend-textheightadaptivepolicy--equatabletextheightadaptivepolicy)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)>
 
 ### MaxLinesFirst
 
@@ -18802,65 +13479,21 @@ LayoutConstraintFirst
 
 **Since:** 22
 
-### operator func ==(TextHeightAdaptivePolicy)
-
-```cangjie
-public operator func ==(other: TextHeightAdaptivePolicy): Bool
-```
-
-**Function:** Determines whether two TextHeightAdaptivePolicy enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy) | Yes | - | The other TextHeightAdaptivePolicy enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TextHeightAdaptivePolicy)
-
-```cangjie
-public operator func !=(other: TextHeightAdaptivePolicy): Bool
-```
-
-**Function:** Determines whether two TextHeightAdaptivePolicy enums are not equal.
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy) | Yes | - | The other TextHeightAdaptivePolicy enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum ArrowPointPosition
 
 ```cangjie
-public enum ArrowPointPosition <: Equatable<ArrowPointPosition>
+public enum ArrowPointPosition
 ```
 
 **Function:** Arrow pointing position.
 
+**Extensions:**
+
+- [extend ArrowPointPosition <: Equatable\<ArrowPointPosition>](#extend-arrowpointposition--equatablearrowpointposition)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ArrowPointPosition](#enum-arrowpointposition)>
 
 ### Start
 
@@ -18898,65 +13531,21 @@ End
 
 **Since:** 22
 
-### operator func ==(ArrowPointPosition)
-
-```cangjie
-public operator func ==(other: ArrowPointPosition): Bool
-```
-
-**Function:** Determines whether two ArrowPointPosition enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ArrowPointPosition](#enum-arrowpointposition) | Yes | - | The other ArrowPointPosition enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(ArrowPointPosition)
-
-```cangjie
-public operator func !=(other: ArrowPointPosition): Bool
-```
-
-**Function:** Determines whether two ArrowPointPosition enums are not equal.
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ArrowPointPosition](#enum-arrowpointposition) | Yes | - | The other ArrowPointPosition enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum TitleHeight
 
 ```cangjie
-public enum TitleHeight <: Equatable<TitleHeight>
+public enum TitleHeight
 ```
 
 **Function:** Sets the title bar height.
 
+**Extensions:**
+
+- [extend TitleHeight <: Equatable\<TitleHeight>](#extend-titleheight--equatabletitleheight)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TitleHeight](#enum-titleheight)>
 
 ### MainOnly
 
@@ -18982,65 +13571,21 @@ MainWithSub
 
 **Since:** 22
 
-### operator func ==(TitleHeight)
-
-```cangjie
-public operator func ==(other: TitleHeight): Bool
-```
-
-**Function:** Determines whether two TitleHeight enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [TitleHeight](#enum-titleheight) | Yes | - | The other TitleHeight enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(TitleHeight)
-
-```cangjie
-public operator func !=(other: TitleHeight): Bool
-```
-
-**Function:** Determines whether two TitleHeight enums are not equal.
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [TitleHeight](#enum-titleheight) | Yes | - | The other TitleHeight enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum DialogButtonStyle
 
 ```cangjie
-public enum DialogButtonStyle <: Equatable<DialogButtonStyle>
+public enum DialogButtonStyle
 ```
 
 **Function:** Dialog button style.
 
+**Extensions:**
+
+- [extend DialogButtonStyle <: Equatable\<DialogButtonStyle>](#extend-dialogbuttonstyle--equatabledialogbuttonstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[DialogButtonStyle](#enum-dialogbuttonstyle)>
 
 ### Default
 
@@ -19066,65 +13611,21 @@ Highlight
 
 **Since:** 22
 
-### operator func ==(DialogButtonStyle)
-
-```cangjie
-public operator func ==(other: DialogButtonStyle): Bool
-```
-
-**Function:** Determines whether two DialogButtonStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [DialogButtonStyle](#enum-dialogbuttonstyle) | Yes | - | The other DialogButtonStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(DialogButtonStyle)
-
-```cangjie
-public operator func !=(other: DialogButtonStyle): Bool
-```
-
-**Function:** Determines whether two DialogButtonStyle enums are not equal.
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [DialogButtonStyle](#enum-dialogbuttonstyle) | Yes | - | The other DialogButtonStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum LengthMetricsUnit
 
 ```cangjie
-public enum LengthMetricsUnit <: Equatable<LengthMetricsUnit>
+public enum LengthMetricsUnit
 ```
 
 **Function:** Length metrics unit enum.
 
+**Extensions:**
+
+- [extend LengthMetricsUnit <: Equatable\<LengthMetricsUnit>](#extend-lengthmetricsunit--equatablelengthmetricsunit)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[LengthMetricsUnit](#enum-lengthmetricsunit)>
 
 ### Default
 
@@ -19150,65 +13651,21 @@ Px
 
 **Since:** 22
 
-### operator func ==(LengthMetricsUnit)
-
-```cangjie
-public operator func ==(other: LengthMetricsUnit): Bool
-```
-
-**Function:** Determines whether two LengthMetricsUnit enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [LengthMetricsUnit](#enum-lengthmetricsunit) | Yes | - | The other LengthMetricsUnit enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(LengthMetricsUnit)
-
-```cangjie
-public operator func !=(other: LengthMetricsUnit): Bool
-```
-
-**Function:** Determines whether two LengthMetricsUnit enums are not equal.
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [LengthMetricsUnit](#enum-lengthmetricsunit) | Yes | - | The other LengthMetricsUnit enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum CanvasDirection
 
 ```cangjie
-public enum CanvasDirection <: Equatable<CanvasDirection>
+public enum CanvasDirection
 ```
 
 **Description:** Sets the text direction for drawing text.
 
+**Extensions:**
+
+- [extend CanvasDirection <: Equatable\<CanvasDirection>](#extend-canvasdirection--equatablecanvasdirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[CanvasDirection](#enum-canvasdirection)>
 
 ### Inherit
 
@@ -19246,65 +13703,21 @@ Rtl
 
 **Since:** 22
 
-### operator func ==(CanvasDirection)
-
-```cangjie
-public operator func ==(other: CanvasDirection): Bool
-```
-
-**Description:** Determines whether two CanvasDirection enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CanvasDirection](#enum-canvasdirection) | Yes | - | The other CanvasDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(CanvasDirection)
-
-```cangjie
-public operator func !=(other: CanvasDirection): Bool
-```
-
-**Description:** Determines whether two CanvasDirection enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CanvasDirection](#enum-canvasdirection) | Yes | - | The other CanvasDirection enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum CanvasFillRule
 
 ```cangjie
-public enum CanvasFillRule <: Equatable<CanvasFillRule>
+public enum CanvasFillRule
 ```
 
 **Description:** Specifies the rule for filling objects.
 
+**Extensions:**
+
+- [extend CanvasFillRule <: Equatable\<CanvasFillRule>](#extend-canvasfillrule--equatablecanvasfillrule)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[CanvasFillRule](#enum-canvasfillrule)>
 
 ### EvenOdd
 
@@ -19330,65 +13743,21 @@ NonZero
 
 **Since:** 22
 
-### operator func ==(CanvasFillRule)
-
-```cangjie
-public operator func ==(other: CanvasFillRule): Bool
-```
-
-**Description:** Determines whether two CanvasFillRule enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CanvasFillRule](#enum-canvasfillrule) | Yes | - | The other CanvasFillRule enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(CanvasFillRule)
-
-```cangjie
-public operator func !=(other: CanvasFillRule): Bool
-```
-
-**Description:** Determines whether two CanvasFillRule enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [CanvasFillRule](#enum-canvasfillrule) | Yes | - | The other CanvasFillRule enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum FinishCallbackType
 
 ```cangjie
-public enum FinishCallbackType <: Equatable<FinishCallbackType>
+public enum FinishCallbackType
 ```
 
 **Description:** Callback type when an animation finishes.
 
+**Extensions:**
+
+- [extend FinishCallbackType <: Equatable\<FinishCallbackType>](#extend-finishcallbacktype--equatablefinishcallbacktype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FinishCallbackType](#enum-finishcallbacktype)>
 
 ### Removed
 
@@ -19414,65 +13783,21 @@ Logically
 
 **Since:** 22
 
-### operator func ==(FinishCallbackType)
-
-```cangjie
-public operator func ==(other: FinishCallbackType): Bool
-```
-
-**Description:** Determines whether two FinishCallbackType enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FinishCallbackType](#enum-finishcallbacktype) | Yes | - | The other FinishCallbackType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(FinishCallbackType)
-
-```cangjie
-public operator func !=(other: FinishCallbackType): Bool
-```
-
-**Description:** Determines whether two FinishCallbackType enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FinishCallbackType](#enum-finishcallbacktype) | Yes | - | The other FinishCallbackType enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum BlurStyle
 
 ```cangjie
-public enum BlurStyle <: Equatable<BlurStyle>
+public enum BlurStyle
 ```
 
 **Description:** Foreground blur style.
 
+**Extensions:**
+
+- [extend BlurStyle <: Equatable\<BlurStyle>](#extend-blurstyle--equatableblurstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BlurStyle](#enum-blurstyle)>
 
 ### Thin
 
@@ -19630,65 +13955,21 @@ ComponentUltraThick
 
 **Since:** 22
 
-### operator func ==(BlurStyle)
-
-```cangjie
-public operator func ==(other: BlurStyle): Bool
-```
-
-**Description:** Determines whether two BlurStyle enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [BlurStyle](#enum-blurstyle) | Yes | - | The other BlurStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal, otherwise returns false. |
-
-### operator func !=(BlurStyle)
-
-```cangjie
-public operator func !=(other: BlurStyle): Bool
-```
-
-**Description:** Determines whether two BlurStyle enums are not equal.
-
-**Parameters:**
-
-| Name | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [BlurStyle](#enum-blurstyle) | Yes | - | The other BlurStyle enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal, otherwise returns false. |
-
 ## enum DismissReason
 
 ```cangjie
-public enum DismissReason <: Equatable<DismissReason>
+public enum DismissReason
 ```
 
 **Function:** Reasons for popup dismissal.
 
+**Extensions:**
+
+- [extend DismissReason <: Equatable\<DismissReason>](#extend-dismissreason--equatabledismissreason)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[DismissReason](#enum-dismissreason)>
 
 ### PressBack
 
@@ -19738,65 +14019,21 @@ SlideDown
 
 **Since:** 22
 
-### operator func ==(DismissReason)
-
-```cangjie
-public operator func ==(other: DismissReason): Bool
-```
-
-**Function:** Compares two DismissReason enums for equality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[DismissReason](#enum-dismissreason)|Yes|-|Another DismissReason enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are equal, otherwise false.|
-
-### operator func !=(DismissReason)
-
-```cangjie
-public operator func !=(other: DismissReason): Bool
-```
-
-**Function:** Compares two DismissReason enums for inequality.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[DismissReason](#enum-dismissreason)|Yes|-|Another DismissReason enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are not equal, otherwise false.|
-
 ## enum TextInputStyle
 
 ```cangjie
-public enum TextInputStyle <: Equatable<TextInputStyle>
+public enum TextInputStyle
 ```
 
 **Function:** Represents text input styles.
 
+**Extensions:**
+
+- [extend TextInputStyle <: Equatable\<TextInputStyle>](#extend-textinputstyle--equatabletextinputstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextInputStyle](#enum-textinputstyle)>
 
 ### Default
 
@@ -19822,65 +14059,21 @@ Inline
 
 **Since:** 22
 
-### operator func ==(TextInputStyle)
-
-```cangjie
-public operator func ==(other: TextInputStyle): Bool
-```
-
-**Function:** Compares two TextInputStyle enums for equality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[TextInputStyle](#enum-textinputstyle)|Yes|-|Another TextInputStyle enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are equal, otherwise false.|
-
-### operator func !=(TextInputStyle)
-
-```cangjie
-public operator func !=(other: TextInputStyle): Bool
-```
-
-**Function:** Compares two TextInputStyle enums for inequality.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[TextInputStyle](#enum-textinputstyle)|Yes|-|Another TextInputStyle enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are not equal, otherwise false.|
-
 ## enum TextAreaType
 
 ```cangjie
-public enum TextAreaType <: Equatable<TextAreaType>
+public enum TextAreaType
 ```
 
 **Function:** Represents input field types.
 
+**Extensions:**
+
+- [extend TextAreaType <: Equatable\<TextAreaType>](#extend-textareatype--equatabletextareatype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[TextAreaType](#enum-textareatype)>
 
 ### Normal
 
@@ -19954,65 +14147,21 @@ Url
 
 **Since:** 22
 
-### operator func ==(TextAreaType)
-
-```cangjie
-public operator func ==(other: TextAreaType): Bool
-```
-
-**Function:** Compares two TextAreaType enums for equality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[TextAreaType](#enum-textareatype)|Yes|-|Another TextAreaType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are equal, otherwise false.|
-
-### operator func !=(TextAreaType)
-
-```cangjie
-public operator func !=(other: TextAreaType): Bool
-```
-
-**Function:** Compares two TextAreaType enums for inequality.
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[TextAreaType](#enum-textareatype)|Yes|-|Another TextAreaType enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are not equal, otherwise false.|
-
 ## enum EllipsisMode
 
 ```cangjie
-public enum EllipsisMode <: Equatable<EllipsisMode>
+public enum EllipsisMode
 ```
 
 **Function:** The position of the ellipsis.
 
+**Extensions:**
+
+- [extend EllipsisMode <: Equatable\<EllipsisMode>](#extend-ellipsismode--equatableellipsismode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[EllipsisMode](#enum-ellipsismode)>
 
 ### Start
 
@@ -20074,69 +14223,21 @@ MultilineCenter
 
 **Since:** 26.1.0
 
-### operator func ==(EllipsisMode)
-
-```cangjie
-public operator func ==(other: EllipsisMode): Bool
-```
-
-**Function:** Compares two EllipsisMode enums for equality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[EllipsisMode](#enum-ellipsismode)|Yes|-|Another EllipsisMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are equal, otherwise false.|
-
-### operator func !=(EllipsisMode)
-
-```cangjie
-public operator func !=(other: EllipsisMode): Bool
-```
-
-**Function:** Compares two EllipsisMode enums for inequality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[EllipsisMode](#enum-ellipsismode)|Yes|-|Another EllipsisMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are not equal, otherwise false.|
-
 ## enum DynamicRangeMode
 
 ```cangjie
-public enum DynamicRangeMode <: Equatable<DynamicRangeMode>
+public enum DynamicRangeMode
 ```
 
 **Function:** Describes the dynamic range of the image that is expected to be displayed.
 
+**Extensions:**
+
+- [extend DynamicRangeMode <: Equatable\<DynamicRangeMode>](#extend-dynamicrangemode--equatabledynamicrangemode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[DynamicRangeMode](#enum-dynamicrangemode)>
 
 ### High
 
@@ -20173,54 +14274,6 @@ Standard
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-### operator func ==(DynamicRangeMode)
-
-```cangjie
-public operator func ==(other: DynamicRangeMode): Bool
-```
-
-**Function:** Compares two DynamicRangeMode enums for equality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[DynamicRangeMode](#enum-dynamicrangemode)|Yes|-|Another DynamicRangeMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are equal, otherwise false.|
-
-### operator func !=(DynamicRangeMode)
-
-```cangjie
-public operator func !=(other: DynamicRangeMode): Bool
-```
-
-**Function:** Compares two DynamicRangeMode enums for inequality.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.1.0
-
-**Parameters:**
-
-|Parameter|Type|Required|Default|Description|
-|:---|:---|:---|:---|:---|
-|other|[DynamicRangeMode](#enum-dynamicrangemode)|Yes|-|Another DynamicRangeMode enum to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Returns true if the enums are not equal, otherwise false.|
 
 ## type VoidCallback
 
@@ -20281,3 +14334,8109 @@ public type KeyGeneratorFunc<T> = (T, Int64) -> String
 **Function:** Defines a key generator function.
 
 **Type:** (T, Int64) -> String
+
+## extend AdaptiveColor <: Equatable\<AdaptiveColor>
+
+```cangjie
+extend AdaptiveColor <: Equatable<AdaptiveColor>
+```
+
+**Function:** Extends AdaptiveColor to implement the Equatable\<AdaptiveColor> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [AdaptiveColor](#enum-adaptivecolor)
+
+**Extended Interface:**
+
+- Equatable\<[AdaptiveColor](#enum-adaptivecolor)>
+
+### operator func ==(AdaptiveColor)
+
+```cangjie
+public operator func ==(other: AdaptiveColor): Bool
+```
+
+**Function:** Determines whether two AdaptiveColor enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AdaptiveColor](#enum-adaptivecolor) | Yes | - | Another AdaptiveColor enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(AdaptiveColor)
+
+```cangjie
+public operator func !=(other: AdaptiveColor): Bool
+```
+
+**Function:** Determines whether two AdaptiveColor enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AdaptiveColor](#enum-adaptivecolor) | Yes | - | Another AdaptiveColor enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Alignment <: Equatable\<Alignment>
+
+```cangjie
+extend Alignment <: Equatable<Alignment>
+```
+
+**Function:** Extends Alignment to implement the Equatable\<Alignment> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Alignment](#enum-alignment)
+
+**Extended Interface:**
+
+- Equatable\<[Alignment](#enum-alignment)>
+
+### operator func ==(Alignment)
+
+```cangjie
+public operator func ==(other: Alignment): Bool
+```
+
+**Function:** Determines whether two Alignment enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Alignment](#enum-alignment) | Yes | - | Another Alignment enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(Alignment)
+
+```cangjie
+public operator func !=(other: Alignment): Bool
+```
+
+**Function:** Determines whether two Alignment enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Alignment](#enum-alignment) | Yes | - | Another Alignment enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend AnimationStatus <: Equatable\<AnimationStatus>
+
+```cangjie
+extend AnimationStatus <: Equatable<AnimationStatus>
+```
+
+**Function:** Extends AnimationStatus to implement the Equatable\<AnimationStatus> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [AnimationStatus](#enum-animationstatus)
+
+**Extended Interface:**
+
+- Equatable\<[AnimationStatus](#enum-animationstatus)>
+
+### operator func ==(AnimationStatus)
+
+```cangjie
+public operator func ==(other: AnimationStatus): Bool
+```
+
+**Function:** Determines whether two AnimationStatus enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AnimationStatus](#enum-animationstatus) | Yes | - | Another AnimationStatus enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(AnimationStatus)
+
+```cangjie
+public operator func !=(other: AnimationStatus): Bool
+```
+
+**Function:** Determines whether two AnimationStatus enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AnimationStatus](#enum-animationstatus) | Yes | - | Another AnimationStatus enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ArrowPointPosition <: Equatable\<ArrowPointPosition>
+
+```cangjie
+extend ArrowPointPosition <: Equatable<ArrowPointPosition>
+```
+
+**Function:** Extends ArrowPointPosition to implement the Equatable\<ArrowPointPosition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ArrowPointPosition](#enum-arrowpointposition)
+
+**Extended Interface:**
+
+- Equatable\<[ArrowPointPosition](#enum-arrowpointposition)>
+
+### operator func ==(ArrowPointPosition)
+
+```cangjie
+public operator func ==(other: ArrowPointPosition): Bool
+```
+
+**Function:** Determines whether two ArrowPointPosition enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ArrowPointPosition](#enum-arrowpointposition) | Yes | - | The other ArrowPointPosition enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ArrowPointPosition)
+
+```cangjie
+public operator func !=(other: ArrowPointPosition): Bool
+```
+
+**Function:** Determines whether two ArrowPointPosition enums are not equal.
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ArrowPointPosition](#enum-arrowpointposition) | Yes | - | The other ArrowPointPosition enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ArrowPosition <: Equatable\<ArrowPosition>
+
+```cangjie
+extend ArrowPosition <: Equatable<ArrowPosition>
+```
+
+**Function:** Extends ArrowPosition to implement the Equatable\<ArrowPosition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ArrowPosition](#enum-arrowposition)
+
+**Extended Interface:**
+
+- Equatable\<[ArrowPosition](#enum-arrowposition)>
+
+### operator func ==(ArrowPosition)
+
+```cangjie
+public operator func ==(other: ArrowPosition): Bool
+```
+
+**Function:** Determines whether two ArrowPosition enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ArrowPosition](#enum-arrowposition) | Yes | - | Another ArrowPosition enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ArrowPosition)
+
+```cangjie
+public operator func !=(other: ArrowPosition): Bool
+```
+
+**Function:** Determines whether two ArrowPosition enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ArrowPosition](#enum-arrowposition) | Yes | - | Another ArrowPosition enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Axis <: Equatable\<Axis>
+
+```cangjie
+extend Axis <: Equatable<Axis>
+```
+
+**Function:** Extends Axis to implement the Equatable\<Axis> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Axis](#enum-axis)
+
+**Extended Interface:**
+
+- Equatable\<[Axis](#enum-axis)>
+
+### operator func ==(Axis)
+
+```cangjie
+public operator func ==(other: Axis): Bool
+```
+
+**Function:** Determines whether two Axis enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Axis](#enum-axis) | Yes | - | Another Axis enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(Axis)
+
+```cangjie
+public operator func !=(other: Axis): Bool
+```
+
+**Function:** Determines whether two Axis enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Axis](#enum-axis) | Yes | - | Another Axis enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend BarMode <: Equatable\<BarMode>
+
+```cangjie
+extend BarMode <: Equatable<BarMode>
+```
+
+**Function:** Extends BarMode to implement the Equatable\<BarMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BarMode](#enum-barmode)
+
+**Extended Interface:**
+
+- Equatable\<[BarMode](#enum-barmode)>
+
+### operator func ==(BarMode)
+
+```cangjie
+public operator func ==(other: BarMode): Bool
+```
+
+**Description:** Determines whether two BarMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[BarMode](#enum-barmode)|Yes|-|Another BarMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(BarMode)
+
+```cangjie
+public operator func !=(other: BarMode): Bool
+```
+
+**Description:** Determines whether two BarMode enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[BarMode](#enum-barmode)|Yes|-|Another BarMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend BarPosition <: Equatable\<BarPosition>
+
+```cangjie
+extend BarPosition <: Equatable<BarPosition>
+```
+
+**Function:** Extends BarPosition to implement the Equatable\<BarPosition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BarPosition](#enum-barposition)
+
+**Extended Interface:**
+
+- Equatable\<[BarPosition](#enum-barposition)>
+
+### operator func ==(BarPosition)
+
+```cangjie
+public operator func ==(other: BarPosition): Bool
+```
+
+**Description:** Determines whether two BarPosition enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[BarPosition](#enum-barposition)|Yes|-|Another BarPosition enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(BarPosition)
+
+```cangjie
+public operator func !=(other: BarPosition): Bool
+```
+
+**Description:** Determines whether two BarPosition enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[BarPosition](#enum-barposition)|Yes|-|Another BarPosition enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend BarrierDirection <: Equatable\<BarrierDirection>
+
+```cangjie
+extend BarrierDirection <: Equatable<BarrierDirection>
+```
+
+**Function:** Extends BarrierDirection to implement the Equatable\<BarrierDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BarrierDirection](#enum-barrierdirection)
+
+**Extended Interface:**
+
+- Equatable\<[BarrierDirection](#enum-barrierdirection)>
+
+### operator func ==(BarrierDirection)
+
+```cangjie
+public operator func ==(other: BarrierDirection): Bool
+```
+
+**Description:** Determines whether two BarrierDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[BarrierDirection](#enum-barrierdirection)|Yes|-|Another BarrierDirection enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(BarrierDirection)
+
+```cangjie
+public operator func !=(other: BarrierDirection): Bool
+```
+
+**Description:** Determines whether two BarrierDirection enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[BarrierDirection](#enum-barrierdirection)|Yes|-|Another BarrierDirection enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend BarState <: Equatable\<BarState>
+
+```cangjie
+extend BarState <: Equatable<BarState>
+```
+
+**Function:** Extends BarState to implement the Equatable\<BarState> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BarState](#enum-barstate)
+
+**Extended Interface:**
+
+- Equatable\<[BarState](#enum-barstate)>
+
+### operator func ==(BarState)
+
+```cangjie
+public operator func ==(other: BarState): Bool
+```
+
+**Description:** Determines whether two BarState enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [BarState](#enum-barstate) | Yes | - | Another BarState enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(BarState)
+
+```cangjie
+public operator func !=(other: BarState): Bool
+```
+
+**Description:** Determines whether two BarState enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [BarState](#enum-barstate) | Yes | - | Another BarState enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend BlurStyle <: Equatable\<BlurStyle>
+
+```cangjie
+extend BlurStyle <: Equatable<BlurStyle>
+```
+
+**Function:** Extends BlurStyle to implement the Equatable\<BlurStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BlurStyle](#enum-blurstyle)
+
+**Extended Interface:**
+
+- Equatable\<[BlurStyle](#enum-blurstyle)>
+
+### operator func ==(BlurStyle)
+
+```cangjie
+public operator func ==(other: BlurStyle): Bool
+```
+
+**Description:** Determines whether two BlurStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [BlurStyle](#enum-blurstyle) | Yes | - | The other BlurStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(BlurStyle)
+
+```cangjie
+public operator func !=(other: BlurStyle): Bool
+```
+
+**Description:** Determines whether two BlurStyle enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [BlurStyle](#enum-blurstyle) | Yes | - | The other BlurStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend BorderStyle <: Equatable\<BorderStyle>
+
+```cangjie
+extend BorderStyle <: Equatable<BorderStyle>
+```
+
+**Function:** Extends BorderStyle to implement the Equatable\<BorderStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BorderStyle](#enum-borderstyle)
+
+**Extended Interface:**
+
+- Equatable\<[BorderStyle](#enum-borderstyle)>
+
+### operator func ==(BorderStyle)
+
+```cangjie
+public operator func ==(other: BorderStyle): Bool
+```
+
+**Function:** Determines whether two BorderStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [BorderStyle](#enum-borderstyle) | Yes | - | Another BorderStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(BorderStyle)
+
+```cangjie
+public operator func !=(other: BorderStyle): Bool
+```
+
+**Function:** Determines whether two BorderStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [BorderStyle](#enum-borderstyle) | Yes | - | Another BorderStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend CanvasDirection <: Equatable\<CanvasDirection>
+
+```cangjie
+extend CanvasDirection <: Equatable<CanvasDirection>
+```
+
+**Function:** Extends CanvasDirection to implement the Equatable\<CanvasDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [CanvasDirection](#enum-canvasdirection)
+
+**Extended Interface:**
+
+- Equatable\<[CanvasDirection](#enum-canvasdirection)>
+
+### operator func ==(CanvasDirection)
+
+```cangjie
+public operator func ==(other: CanvasDirection): Bool
+```
+
+**Description:** Determines whether two CanvasDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CanvasDirection](#enum-canvasdirection) | Yes | - | The other CanvasDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(CanvasDirection)
+
+```cangjie
+public operator func !=(other: CanvasDirection): Bool
+```
+
+**Description:** Determines whether two CanvasDirection enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CanvasDirection](#enum-canvasdirection) | Yes | - | The other CanvasDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend CanvasFillRule <: Equatable\<CanvasFillRule>
+
+```cangjie
+extend CanvasFillRule <: Equatable<CanvasFillRule>
+```
+
+**Function:** Extends CanvasFillRule to implement the Equatable\<CanvasFillRule> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [CanvasFillRule](#enum-canvasfillrule)
+
+**Extended Interface:**
+
+- Equatable\<[CanvasFillRule](#enum-canvasfillrule)>
+
+### operator func ==(CanvasFillRule)
+
+```cangjie
+public operator func ==(other: CanvasFillRule): Bool
+```
+
+**Description:** Determines whether two CanvasFillRule enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CanvasFillRule](#enum-canvasfillrule) | Yes | - | The other CanvasFillRule enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(CanvasFillRule)
+
+```cangjie
+public operator func !=(other: CanvasFillRule): Bool
+```
+
+**Description:** Determines whether two CanvasFillRule enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CanvasFillRule](#enum-canvasfillrule) | Yes | - | The other CanvasFillRule enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend CheckBoxShape <: Equatable\<CheckBoxShape>
+
+```cangjie
+extend CheckBoxShape <: Equatable<CheckBoxShape>
+```
+
+**Function:** Extends CheckBoxShape to implement the Equatable\<CheckBoxShape> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [CheckBoxShape](#enum-checkboxshape)
+
+**Extended Interface:**
+
+- Equatable\<[CheckBoxShape](#enum-checkboxshape)>
+
+### operator func ==(CheckBoxShape)
+
+```cangjie
+public operator func ==(other: CheckBoxShape): Bool
+```
+
+**Description:** Determines whether two CheckBoxShape enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CheckBoxShape](#enum-checkboxshape) | Yes | - | The other CheckBoxShape enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(CheckBoxShape)
+
+```cangjie
+public operator func !=(other: CheckBoxShape): Bool
+```
+
+**Description:** Determines whether two CheckBoxShape enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CheckBoxShape](#enum-checkboxshape) | Yes | - | The other CheckBoxShape enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ColoringStrategy <: Equatable\<ColoringStrategy>
+
+```cangjie
+extend ColoringStrategy <: Equatable<ColoringStrategy>
+```
+
+**Function:** Extends ColoringStrategy to implement the Equatable\<ColoringStrategy> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ColoringStrategy](#enum-coloringstrategy)
+
+**Extended Interface:**
+
+- Equatable\<[ColoringStrategy](#enum-coloringstrategy)>
+
+### operator func ==(ColoringStrategy)
+
+```cangjie
+public operator func ==(other: ColoringStrategy): Bool
+```
+
+**Function:** Determines whether two ColoringStrategy enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ColoringStrategy](#enum-coloringstrategy)|Yes|-|Another ColoringStrategy enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ColoringStrategy)
+
+```cangjie
+public operator func !=(other: ColoringStrategy): Bool
+```
+
+**Function:** Determines whether two ColoringStrategy enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ColoringStrategy](#enum-coloringstrategy)|Yes|-|Another ColoringStrategy enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ContentType <: Equatable\<ContentType>
+
+```cangjie
+extend ContentType <: Equatable<ContentType>
+```
+
+**Function:** Extends ContentType to implement the Equatable\<ContentType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ContentType](#enum-contenttype)
+
+**Extended Interface:**
+
+- Equatable\<[ContentType](#enum-contenttype)>
+
+### operator func ==(ContentType)
+
+```cangjie
+public operator func ==(other: ContentType): Bool
+```
+
+**Function:** Determines whether two ContentType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ContentType](#enum-contenttype) | Yes | - | The other ContentType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ContentType)
+
+```cangjie
+public operator func !=(other: ContentType): Bool
+```
+
+**Function:** Determines whether two ContentType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ContentType](#enum-contenttype) | Yes | - | The other ContentType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ControlSize <: Equatable\<ControlSize>
+
+```cangjie
+extend ControlSize <: Equatable<ControlSize>
+```
+
+**Function:** Extends ControlSize to implement the Equatable\<ControlSize> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ControlSize](#enum-controlsize)
+
+**Extended Interface:**
+
+- Equatable\<[ControlSize](#enum-controlsize)>
+
+### operator func ==(ControlSize)
+
+```cangjie
+public operator func ==(other: ControlSize): Bool
+```
+
+**Function:** Determines whether two ControlSize enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ControlSize](#enum-controlsize) | Yes | - | Another ControlSize enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ControlSize)
+
+```cangjie
+public operator func !=(other: ControlSize): Bool
+```
+
+**Function:** Determines whether two ControlSize enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ControlSize](#enum-controlsize) | Yes | - | Another ControlSize enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend CopyOptions <: Equatable\<CopyOptions>
+
+```cangjie
+extend CopyOptions <: Equatable<CopyOptions>
+```
+
+**Function:** Extends CopyOptions to implement the Equatable\<CopyOptions> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [CopyOptions](#enum-copyoptions)
+
+**Extended Interface:**
+
+- Equatable\<[CopyOptions](#enum-copyoptions)>
+
+### operator func ==(CopyOptions)
+
+```cangjie
+public operator func ==(other: CopyOptions): Bool
+```
+
+**Function:** Determines whether two CopyOptions enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CopyOptions](#enum-copyoptions) | Yes | - | Another CopyOptions enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(CopyOptions)
+
+```cangjie
+public operator func !=(other: CopyOptions): Bool
+```
+
+**Function:** Determines whether two CopyOptions enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [CopyOptions](#enum-copyoptions) | Yes | - | Another CopyOptions enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Curve <: Equatable\<Curve>
+
+```cangjie
+extend Curve <: Equatable<Curve>
+```
+
+**Function:** Extends Curve to implement the Equatable\<Curve> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Curve](#enum-curve)
+
+**Extended Interface:**
+
+- Equatable\<[Curve](#enum-curve)>
+
+### operator func ==(Curve)
+
+```cangjie
+public operator func ==(other: Curve): Bool
+```
+
+**Function:** Determines whether two Curve enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[Curve](#enum-curve)|Yes|-|Another Curve enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(Curve)
+
+```cangjie
+public operator func !=(other: Curve): Bool
+```
+
+**Function:** Determines whether two Curve enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[Curve](#enum-curve)|Yes|-|Another Curve enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend DataPanelType <: Equatable\<DataPanelType>
+
+```cangjie
+extend DataPanelType <: Equatable<DataPanelType>
+```
+
+**Function:** Extends DataPanelType to implement the Equatable\<DataPanelType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [DataPanelType](#enum-datapaneltype)
+
+**Extended Interface:**
+
+- Equatable\<[DataPanelType](#enum-datapaneltype)>
+
+### operator func ==(DataPanelType)
+
+```cangjie
+public operator func ==(other: DataPanelType): Bool
+```
+
+**Function:** Determines whether two DataPanelType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[DataPanelType](#enum-datapaneltype)|Yes|-|Another DataPanelType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(DataPanelType)
+
+```cangjie
+public operator func !=(other: DataPanelType): Bool
+```
+
+**Function:** Determines whether two DataPanelType enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[DataPanelType](#enum-datapaneltype)|Yes|-|Another DataPanelType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend DialogAlignment <: Equatable\<DialogAlignment>
+
+```cangjie
+extend DialogAlignment <: Equatable<DialogAlignment>
+```
+
+**Function:** Extends DialogAlignment to implement the Equatable\<DialogAlignment> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [DialogAlignment](#enum-dialogalignment)
+
+**Extended Interface:**
+
+- Equatable\<[DialogAlignment](#enum-dialogalignment)>
+
+### operator func ==(DialogAlignment)
+
+```cangjie
+public operator func ==(other: DialogAlignment): Bool
+```
+
+**Description:** Determines whether two DialogAlignment enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[DialogAlignment](#enum-dialogalignment)|Yes|-|Another DialogAlignment enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(DialogAlignment)
+
+```cangjie
+public operator func !=(other: DialogAlignment): Bool
+```
+
+**Description:** Determines whether two DialogAlignment enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[DialogAlignment](#enum-dialogalignment)|Yes|-|Another DialogAlignment enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend DialogButtonStyle <: Equatable\<DialogButtonStyle>
+
+```cangjie
+extend DialogButtonStyle <: Equatable<DialogButtonStyle>
+```
+
+**Function:** Extends DialogButtonStyle to implement the Equatable\<DialogButtonStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [DialogButtonStyle](#enum-dialogbuttonstyle)
+
+**Extended Interface:**
+
+- Equatable\<[DialogButtonStyle](#enum-dialogbuttonstyle)>
+
+### operator func ==(DialogButtonStyle)
+
+```cangjie
+public operator func ==(other: DialogButtonStyle): Bool
+```
+
+**Function:** Determines whether two DialogButtonStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [DialogButtonStyle](#enum-dialogbuttonstyle) | Yes | - | The other DialogButtonStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(DialogButtonStyle)
+
+```cangjie
+public operator func !=(other: DialogButtonStyle): Bool
+```
+
+**Function:** Determines whether two DialogButtonStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [DialogButtonStyle](#enum-dialogbuttonstyle) | Yes | - | The other DialogButtonStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Direction <: Equatable\<Direction>
+
+```cangjie
+extend Direction <: Equatable<Direction>
+```
+
+**Function:** Extends Direction to implement the Equatable\<Direction> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Direction](#enum-direction)
+
+**Extended Interface:**
+
+- Equatable\<[Direction](#enum-direction)>
+
+### operator func ==(Direction)
+
+```cangjie
+public operator func ==(other: Direction): Bool
+```
+
+**Description:** Determines whether two Direction enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Direction](#enum-direction) | Yes | - | The other Direction enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are equal, otherwise false. |
+
+### operator func !=(Direction)
+
+```cangjie
+public operator func !=(other: Direction): Bool
+```
+
+**Description:** Determines whether two Direction enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Direction](#enum-direction) | Yes | - | The other Direction enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are not equal, otherwise false. |
+
+## extend DismissReason <: Equatable\<DismissReason>
+
+```cangjie
+extend DismissReason <: Equatable<DismissReason>
+```
+
+**Function:** Extends DismissReason to implement the Equatable\<DismissReason> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [DismissReason](#enum-dismissreason)
+
+**Extended Interface:**
+
+- Equatable\<[DismissReason](#enum-dismissreason)>
+
+### operator func ==(DismissReason)
+
+```cangjie
+public operator func ==(other: DismissReason): Bool
+```
+
+**Function:** Compares two DismissReason enums for equality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[DismissReason](#enum-dismissreason)|Yes|-|Another DismissReason enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are equal, otherwise false.|
+
+### operator func !=(DismissReason)
+
+```cangjie
+public operator func !=(other: DismissReason): Bool
+```
+
+**Function:** Compares two DismissReason enums for inequality.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[DismissReason](#enum-dismissreason)|Yes|-|Another DismissReason enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are not equal, otherwise false.|
+
+## extend DynamicRangeMode <: Equatable\<DynamicRangeMode>
+
+```cangjie
+extend DynamicRangeMode <: Equatable<DynamicRangeMode>
+```
+
+**Function:** Extends DynamicRangeMode to implement the Equatable\<DynamicRangeMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [DynamicRangeMode](#enum-dynamicrangemode)
+
+**Extended Interface:**
+
+- Equatable\<[DynamicRangeMode](#enum-dynamicrangemode)>
+
+### operator func ==(DynamicRangeMode)
+
+```cangjie
+public operator func ==(other: DynamicRangeMode): Bool
+```
+
+**Function:** Compares two DynamicRangeMode enums for equality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[DynamicRangeMode](#enum-dynamicrangemode)|Yes|-|Another DynamicRangeMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are equal, otherwise false.|
+
+### operator func !=(DynamicRangeMode)
+
+```cangjie
+public operator func !=(other: DynamicRangeMode): Bool
+```
+
+**Function:** Compares two DynamicRangeMode enums for inequality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[DynamicRangeMode](#enum-dynamicrangemode)|Yes|-|Another DynamicRangeMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are not equal, otherwise false.|
+
+## extend Edge <: Equatable\<Edge>
+
+```cangjie
+extend Edge <: Equatable<Edge>
+```
+
+**Function:** Extends Edge to implement the Equatable\<Edge> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Edge](#enum-edge)
+
+**Extended Interface:**
+
+- Equatable\<[Edge](#enum-edge)>
+
+### operator func ==(Edge)
+
+```cangjie
+public operator func ==(other: Edge): Bool
+```
+
+**Function:** Determines whether two Edge enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[Edge](#enum-edge)|Yes|-|Another Edge enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(Edge)
+
+```cangjie
+public operator func !=(other: Edge): Bool
+```
+
+**Function:** Determines whether two Edge enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[Edge](#enum-edge)|Yes|-|Another Edge enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend EdgeEffect <: Equatable\<EdgeEffect>
+
+```cangjie
+extend EdgeEffect <: Equatable<EdgeEffect>
+```
+
+**Function:** Extends EdgeEffect to implement the Equatable\<EdgeEffect> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [EdgeEffect](#enum-edgeeffect)
+
+**Extended Interface:**
+
+- Equatable\<[EdgeEffect](#enum-edgeeffect)>
+
+### operator func ==(EdgeEffect)
+
+```cangjie
+public operator func ==(other: EdgeEffect): Bool
+```
+
+**Function:** Determines whether two EdgeEffect enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[EdgeEffect](#enum-edgeeffect)|Yes|-|Another EdgeEffect enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(EdgeEffect)
+
+```cangjie
+public operator func !=(other: EdgeEffect): Bool
+```
+
+**Function:** Determines whether two EdgeEffect enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[EdgeEffect](#enum-edgeeffect)|Yes|-|Another EdgeEffect enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend EllipsisMode <: Equatable\<EllipsisMode>
+
+```cangjie
+extend EllipsisMode <: Equatable<EllipsisMode>
+```
+
+**Function:** Extends EllipsisMode to implement the Equatable\<EllipsisMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [EllipsisMode](#enum-ellipsismode)
+
+**Extended Interface:**
+
+- Equatable\<[EllipsisMode](#enum-ellipsismode)>
+
+### operator func ==(EllipsisMode)
+
+```cangjie
+public operator func ==(other: EllipsisMode): Bool
+```
+
+**Function:** Compares two EllipsisMode enums for equality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[EllipsisMode](#enum-ellipsismode)|Yes|-|Another EllipsisMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are equal, otherwise false.|
+
+### operator func !=(EllipsisMode)
+
+```cangjie
+public operator func !=(other: EllipsisMode): Bool
+```
+
+**Function:** Compares two EllipsisMode enums for inequality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[EllipsisMode](#enum-ellipsismode)|Yes|-|Another EllipsisMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are not equal, otherwise false.|
+
+## extend EnterKeyType <: Equatable\<EnterKeyType>
+
+```cangjie
+extend EnterKeyType <: Equatable<EnterKeyType>
+```
+
+**Function:** Extends EnterKeyType to implement the Equatable\<EnterKeyType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [EnterKeyType](#enum-enterkeytype)
+
+**Extended Interface:**
+
+- Equatable\<[EnterKeyType](#enum-enterkeytype)>
+
+### operator func ==(EnterKeyType)
+
+```cangjie
+public operator func ==(other: EnterKeyType): Bool
+```
+
+**Function:** Determines whether two EnterKeyType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [EnterKeyType](#enum-enterkeytype) | Yes | - | Another EnterKeyType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(EnterKeyType)
+
+```cangjie
+public operator func !=(other: EnterKeyType): Bool
+```
+
+**Function:** Determines whether two EnterKeyType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [EnterKeyType](#enum-enterkeytype) | Yes | - | Another EnterKeyType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend FillMode <: Equatable\<FillMode>
+
+```cangjie
+extend FillMode <: Equatable<FillMode>
+```
+
+**Function:** Extends FillMode to implement the Equatable\<FillMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FillMode](#enum-fillmode)
+
+**Extended Interface:**
+
+- Equatable\<[FillMode](#enum-fillmode)>
+
+### operator func ==(FillMode)
+
+```cangjie
+public operator func ==(other: FillMode): Bool
+```
+
+**Function:** Determines whether two FillMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FillMode](#enum-fillmode) | Yes | - | Another FillMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(FillMode)
+
+```cangjie
+public operator func !=(other: FillMode): Bool
+```
+
+**Function:** Determines whether two FillMode enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FillMode](#enum-fillmode) | Yes | - | Another FillMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend FinishCallbackType <: Equatable\<FinishCallbackType>
+
+```cangjie
+extend FinishCallbackType <: Equatable<FinishCallbackType>
+```
+
+**Function:** Extends FinishCallbackType to implement the Equatable\<FinishCallbackType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FinishCallbackType](#enum-finishcallbacktype)
+
+**Extended Interface:**
+
+- Equatable\<[FinishCallbackType](#enum-finishcallbacktype)>
+
+### operator func ==(FinishCallbackType)
+
+```cangjie
+public operator func ==(other: FinishCallbackType): Bool
+```
+
+**Description:** Determines whether two FinishCallbackType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FinishCallbackType](#enum-finishcallbacktype) | Yes | - | The other FinishCallbackType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(FinishCallbackType)
+
+```cangjie
+public operator func !=(other: FinishCallbackType): Bool
+```
+
+**Description:** Determines whether two FinishCallbackType enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FinishCallbackType](#enum-finishcallbacktype) | Yes | - | The other FinishCallbackType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend FlexAlign <: Equatable\<FlexAlign>
+
+```cangjie
+extend FlexAlign <: Equatable<FlexAlign>
+```
+
+**Function:** Extends FlexAlign to implement the Equatable\<FlexAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FlexAlign](#enum-flexalign)
+
+**Extended Interface:**
+
+- Equatable\<[FlexAlign](#enum-flexalign)>
+
+### operator func ==(FlexAlign)
+
+```cangjie
+public operator func ==(other: FlexAlign): Bool
+```
+
+**Function:** Determines whether two FlexAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[FlexAlign](#enum-flexalign)|Yes|-|Another FlexAlign enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(FlexAlign)
+
+```cangjie
+public operator func !=(other: FlexAlign): Bool
+```
+
+**Function:** Determines whether two FlexAlign enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[FlexAlign](#enum-flexalign)|Yes|-|Another FlexAlign enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend FlexDirection <: Equatable\<FlexDirection>
+
+```cangjie
+extend FlexDirection <: Equatable<FlexDirection>
+```
+
+**Function:** Extends FlexDirection to implement the Equatable\<FlexDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FlexDirection](#enum-flexdirection)
+
+**Extended Interface:**
+
+- Equatable\<[FlexDirection](#enum-flexdirection)>
+
+### operator func ==(FlexDirection)
+
+```cangjie
+public operator func ==(other: FlexDirection): Bool
+```
+
+**Function:** Determines whether two FlexDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[FlexDirection](#enum-flexdirection)|Yes|-|Another FlexDirection enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(FlexDirection)
+
+```cangjie
+public operator func !=(other: FlexDirection): Bool
+```
+
+**Function:** Determines whether two FlexDirection enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[FlexDirection](#enum-flexdirection)|Yes|-|Another FlexDirection enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend FlexWrap <: Equatable\<FlexWrap>
+
+```cangjie
+extend FlexWrap <: Equatable<FlexWrap>
+```
+
+**Function:** Extends FlexWrap to implement the Equatable\<FlexWrap> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FlexWrap](#enum-flexwrap)
+
+**Extended Interface:**
+
+- Equatable\<[FlexWrap](#enum-flexwrap)>
+
+### operator func ==(FlexWrap)
+
+```cangjie
+public operator func ==(other: FlexWrap): Bool
+```
+
+**Function:** Determines whether two FlexWrap enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[FlexWrap](#enum-flexwrap)|Yes|-|Another FlexWrap enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(FlexWrap)
+
+```cangjie
+public operator func !=(other: FlexWrap): Bool
+```
+
+**Function:** Determines whether two FlexWrap enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[FlexWrap](#enum-flexwrap)|Yes|-|Another FlexWrap enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend Float64 <: LengthProp & Length
+
+```cangjie
+extend Float64 <: LengthProp & Length
+```
+
+**Functionality:** Extend `Float64` as a subclass of `LengthProp` and `Length`.
+
+**Extended Type:**
+
+- Float64
+
+**Extended Interface:**
+
+- [LengthProp](#interface-lengthprop)
+- [Length](#interface-length)
+
+### prop px
+
+```cangjie
+public prop px: Length
+```
+
+**Functionality:** Length properties in pixels (px).
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop vp
+
+```cangjie
+public prop vp: Length
+```
+
+**Functionality:** The length attribute in units of vp.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop fp
+
+```cangjie
+public prop fp: Length
+```
+
+**Functionality:** The length attribute in units of fp.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop percent
+
+```cangjie
+public prop percent: Length
+```
+
+**Functionality:** Length attribute in percentage.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop lpx
+
+```cangjie
+public prop lpx: Length
+```
+
+**Functionality:** The length attribute in units of lpx.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop value
+
+```cangjie
+public prop value: Float64
+```
+
+**Functionality:** The value of the length attribute.
+
+**Type:**  Float64
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop unitType
+
+```cangjie
+public prop unitType: LengthUnit
+```
+
+**Functionality:** The unit of the length attribute.
+
+**Type:**  [LengthUnit](#enum-lengthunit)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+## extend FontStyle <: Equatable\<FontStyle>
+
+```cangjie
+extend FontStyle <: Equatable<FontStyle>
+```
+
+**Function:** Extends FontStyle to implement the Equatable\<FontStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FontStyle](#enum-fontstyle)
+
+**Extended Interface:**
+
+- Equatable\<[FontStyle](#enum-fontstyle)>
+
+### operator func ==(FontStyle)
+
+```cangjie
+public operator func ==(other: FontStyle): Bool
+```
+
+**Function:** Determines whether two FontStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FontStyle](#enum-fontstyle) | Yes | - | Another FontStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(FontStyle)
+
+```cangjie
+public operator func !=(other: FontStyle): Bool
+```
+
+**Function:** Determines whether two FontStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FontStyle](#enum-fontstyle) | Yes | - | Another FontStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend FontWeight <: Equatable\<FontWeight>
+
+```cangjie
+extend FontWeight <: Equatable<FontWeight>
+```
+
+**Function:** Extends FontWeight to implement the Equatable\<FontWeight> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FontWeight](#enum-fontweight)
+
+**Extended Interface:**
+
+- Equatable\<[FontWeight](#enum-fontweight)>
+
+### operator func ==(FontWeight)
+
+```cangjie
+public operator func ==(other: FontWeight): Bool
+```
+
+**Function:** Determines whether two FontWeight enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FontWeight](#enum-fontweight) | Yes | - | Another FontWeight enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(FontWeight)
+
+```cangjie
+public operator func !=(other: FontWeight): Bool
+```
+
+**Function:** Determines whether two FontWeight enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FontWeight](#enum-fontweight) | Yes | - | Another FontWeight enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend FunctionKey <: CombinationKeyType
+
+```cangjie
+extend FunctionKey <: CombinationKeyType
+```
+
+**Function:** Extends FunctionKey to implement the CombinationKeyType interface.
+
+**Extended Type:**
+
+- [FunctionKey](#enum-functionkey)
+
+**Extended Interface:**
+
+- CombinationKeyType
+
+## extend FunctionKey <: Equatable\<FunctionKey>
+
+```cangjie
+extend FunctionKey <: Equatable<FunctionKey>
+```
+
+**Function:** Extends FunctionKey to implement the Equatable\<FunctionKey> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FunctionKey](#enum-functionkey)
+
+**Extended Interface:**
+
+- Equatable\<[FunctionKey](#enum-functionkey)>
+
+### operator func ==(FunctionKey)
+
+```cangjie
+public operator func ==(other: FunctionKey): Bool
+```
+
+**Function:** Determines whether two FunctionKey enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FunctionKey](#enum-functionkey) | Yes | - | Another FunctionKey enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(FunctionKey)
+
+```cangjie
+public operator func !=(other: FunctionKey): Bool
+```
+
+**Function:** Determines whether two FunctionKey enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FunctionKey](#enum-functionkey) | Yes | - | Another FunctionKey enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend GestureMask <: Equatable\<GestureMask>
+
+```cangjie
+extend GestureMask <: Equatable<GestureMask>
+```
+
+**Function:** Extends GestureMask to implement the Equatable\<GestureMask> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [GestureMask](#enum-gesturemask)
+
+**Extended Interface:**
+
+- Equatable\<[GestureMask](#enum-gesturemask)>
+
+### operator func ==(GestureMask)
+
+```cangjie
+public operator func ==(other: GestureMask): Bool
+```
+
+**Function:** Determines whether two GestureMask enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [GestureMask](#enum-gesturemask) | Yes | - | The other GestureMask enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
+
+### operator func !=(GestureMask)
+
+```cangjie
+public operator func !=(other: GestureMask): Bool
+```
+
+**Function:** Determines whether two GestureMask enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [GestureMask](#enum-gesturemask) | Yes | - | The other GestureMask enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
+
+## extend GestureMode <: Equatable\<GestureMode>
+
+```cangjie
+extend GestureMode <: Equatable<GestureMode>
+```
+
+**Function:** Extends GestureMode to implement the Equatable\<GestureMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [GestureMode](#enum-gesturemode)
+
+**Extended Interface:**
+
+- Equatable\<[GestureMode](#enum-gesturemode)>
+
+### operator func ==(GestureMode)
+
+```cangjie
+public operator func ==(other: GestureMode): Bool
+```
+
+**Function:** Determines whether two GestureMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [GestureMode](#enum-gesturemode) | Yes | - | The other GestureMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(GestureMode)
+
+```cangjie
+public operator func !=(other: GestureMode): Bool
+```
+
+**Function:** Determines whether two GestureMode enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [GestureMode](#enum-gesturemode) | Yes | - | The other GestureMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend GradientDirection <: Equatable\<GradientDirection>
+
+```cangjie
+extend GradientDirection <: Equatable<GradientDirection>
+```
+
+**Function:** Extends GradientDirection to implement the Equatable\<GradientDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [GradientDirection](#enum-gradientdirection)
+
+**Extended Interface:**
+
+- Equatable\<[GradientDirection](#enum-gradientdirection)>
+
+### operator func ==(GradientDirection)
+
+```cangjie
+public operator func ==(other: GradientDirection): Bool
+```
+
+**Function:** Determines whether two GradientDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[GradientDirection](#enum-gradientdirection)|Yes|-|The other GradientDirection enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(GradientDirection)
+
+```cangjie
+public operator func !=(other: GradientDirection): Bool
+```
+
+**Function:** Determines whether two GradientDirection enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[GradientDirection](#enum-gradientdirection)|Yes|-|The other GradientDirection enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend HitTestMode <: Equatable\<HitTestMode>
+
+```cangjie
+extend HitTestMode <: Equatable<HitTestMode>
+```
+
+**Function:** Extends HitTestMode to implement the Equatable\<HitTestMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [HitTestMode](#enum-hittestmode)
+
+**Extended Interface:**
+
+- Equatable\<[HitTestMode](#enum-hittestmode)>
+
+### operator func ==(HitTestMode)
+
+```cangjie
+public operator func ==(other: HitTestMode): Bool
+```
+
+**Function:** Determines whether two HitTestMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[HitTestMode](#enum-hittestmode)|Yes|-|The other HitTestMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(HitTestMode)
+
+```cangjie
+public operator func !=(other: HitTestMode): Bool
+```
+
+**Function:** Determines whether two HitTestMode enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[HitTestMode](#enum-hittestmode)|Yes|-|The other HitTestMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend HorizontalAlign <: Equatable\<HorizontalAlign>
+
+```cangjie
+extend HorizontalAlign <: Equatable<HorizontalAlign>
+```
+
+**Function:** Extends HorizontalAlign to implement the Equatable\<HorizontalAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [HorizontalAlign](#enum-horizontalalign)
+
+**Extended Interface:**
+
+- Equatable\<[HorizontalAlign](#enum-horizontalalign)>
+
+### operator func ==(HorizontalAlign)
+
+```cangjie
+public operator func ==(other: HorizontalAlign): Bool
+```
+
+**Function:** Determines whether two HorizontalAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [HorizontalAlign](#enum-horizontalalign) | Yes | - | Another HorizontalAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(HorizontalAlign)
+
+```cangjie
+public operator func !=(other: HorizontalAlign): Bool
+```
+
+**Function:** Determines whether two HorizontalAlign enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [HorizontalAlign](#enum-horizontalalign) | Yes | - | Another HorizontalAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend HoverEffect <: Equatable\<HoverEffect>
+
+```cangjie
+extend HoverEffect <: Equatable<HoverEffect>
+```
+
+**Function:** Extends HoverEffect to implement the Equatable\<HoverEffect> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [HoverEffect](#enum-hovereffect)
+
+**Extended Interface:**
+
+- Equatable\<[HoverEffect](#enum-hovereffect)>
+
+### operator func ==(HoverEffect)
+
+```cangjie
+public operator func ==(other: HoverEffect): Bool
+```
+
+**Function:** Determines whether two HoverEffect enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[HoverEffect](#enum-hovereffect)|Yes|-|The other HoverEffect enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(HoverEffect)
+
+```cangjie
+public operator func !=(other: HoverEffect): Bool
+```
+
+**Function:** Determines whether two HoverEffect enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[HoverEffect](#enum-hovereffect)|Yes|-|The other HoverEffect enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ImageFit <: Equatable\<ImageFit>
+
+```cangjie
+extend ImageFit <: Equatable<ImageFit>
+```
+
+**Function:** Extends ImageFit to implement the Equatable\<ImageFit> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageFit](#enum-imagefit)
+
+**Extended Interface:**
+
+- Equatable\<[ImageFit](#enum-imagefit)>
+
+### operator func ==(ImageFit)
+
+```cangjie
+public operator func ==(other: ImageFit): Bool
+```
+
+**Description:** Determines whether two ImageFit enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageFit](#enum-imagefit) | Yes | - | The other ImageFit enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are equal, otherwise false. |
+
+### operator func !=(ImageFit)
+
+```cangjie
+public operator func !=(other: ImageFit): Bool
+```
+
+**Description:** Determines whether two ImageFit enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageFit](#enum-imagefit) | Yes | - | The other ImageFit enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are not equal, otherwise false. |
+
+## extend ImageInterpolation <: Equatable\<ImageInterpolation>
+
+```cangjie
+extend ImageInterpolation <: Equatable<ImageInterpolation>
+```
+
+**Function:** Extends ImageInterpolation to implement the Equatable\<ImageInterpolation> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageInterpolation](#enum-imageinterpolation)
+
+**Extended Interface:**
+
+- Equatable\<[ImageInterpolation](#enum-imageinterpolation)>
+
+### operator func ==(ImageInterpolation)
+
+```cangjie
+public operator func ==(other: ImageInterpolation): Bool
+```
+
+**Description:** Determines whether two ImageInterpolation enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageInterpolation](#enum-imageinterpolation) | Yes | - | Another ImageInterpolation enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ImageInterpolation)
+
+```cangjie
+public operator func !=(other: ImageInterpolation): Bool
+```
+
+**Description:** Determines whether two ImageInterpolation enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageInterpolation](#enum-imageinterpolation) | Yes | - | Another ImageInterpolation enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ImageRenderMode <: Equatable\<ImageRenderMode>
+
+```cangjie
+extend ImageRenderMode <: Equatable<ImageRenderMode>
+```
+
+**Function:** Extends ImageRenderMode to implement the Equatable\<ImageRenderMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageRenderMode](#enum-imagerendermode)
+
+**Extended Interface:**
+
+- Equatable\<[ImageRenderMode](#enum-imagerendermode)>
+
+### operator func ==(ImageRenderMode)
+
+```cangjie
+public operator func ==(other: ImageRenderMode): Bool
+```
+
+**Function:** Determines whether two ImageRenderMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ImageRenderMode](#enum-imagerendermode)|Yes|-|The other ImageRenderMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ImageRenderMode)
+
+```cangjie
+public operator func !=(other: ImageRenderMode): Bool
+```
+
+**Function:** Determines whether two ImageRenderMode enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ImageRenderMode](#enum-imagerendermode)|Yes|-|The other ImageRenderMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ImageRepeat <: Equatable\<ImageRepeat>
+
+```cangjie
+extend ImageRepeat <: Equatable<ImageRepeat>
+```
+
+**Function:** Extends ImageRepeat to implement the Equatable\<ImageRepeat> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageRepeat](#enum-imagerepeat)
+
+**Extended Interface:**
+
+- Equatable\<[ImageRepeat](#enum-imagerepeat)>
+
+### operator func ==(ImageRepeat)
+
+```cangjie
+public operator func ==(other: ImageRepeat): Bool
+```
+
+**Description:** Determines whether two ImageRepeat enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageRepeat](#enum-imagerepeat) | Yes | - | Another ImageRepeat enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ImageRepeat)
+
+```cangjie
+public operator func !=(other: ImageRepeat): Bool
+```
+
+**Description:** Determines whether two ImageRepeat enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageRepeat](#enum-imagerepeat) | Yes | - | Another ImageRepeat enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ImageSize <: Equatable\<ImageSize>
+
+```cangjie
+extend ImageSize <: Equatable<ImageSize>
+```
+
+**Function:** Extends ImageSize to implement the Equatable\<ImageSize> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageSize](#enum-imagesize)
+
+**Extended Interface:**
+
+- Equatable\<[ImageSize](#enum-imagesize)>
+
+### operator func ==(ImageSize)
+
+```cangjie
+public operator func ==(other: ImageSize): Bool
+```
+
+**Function:** Determines whether two ImageSize enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageSize](#enum-imagesize) | Yes | - | Another ImageSize enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ImageSize)
+
+```cangjie
+public operator func !=(other: ImageSize): Bool
+```
+
+**Function:** Determines whether two ImageSize enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageSize](#enum-imagesize) | Yes | - | Another ImageSize enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ImageSmoothingQuality <: Equatable\<ImageSmoothingQuality>
+
+```cangjie
+extend ImageSmoothingQuality <: Equatable<ImageSmoothingQuality>
+```
+
+**Function:** Extends ImageSmoothingQuality to implement the Equatable\<ImageSmoothingQuality> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageSmoothingQuality](#enum-imagesmoothingquality)
+
+**Extended Interface:**
+
+- Equatable\<[ImageSmoothingQuality](#enum-imagesmoothingquality)>
+
+### operator func ==(ImageSmoothingQuality)
+
+```cangjie
+public operator func ==(other: ImageSmoothingQuality): Bool
+```
+
+**Function:** Determines whether two ImageSmoothingQuality enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageSmoothingQuality](#enum-imagesmoothingquality) | Yes | - | The other ImageSmoothingQuality enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
+
+### operator func !=(ImageSmoothingQuality)
+
+```cangjie
+public operator func !=(other: ImageSmoothingQuality): Bool
+```
+
+**Function:** Determines whether two ImageSmoothingQuality enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageSmoothingQuality](#enum-imagesmoothingquality) | Yes | - | The other ImageSmoothingQuality enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
+
+## extend ImageSpanAlignment <: Equatable\<ImageSpanAlignment>
+
+```cangjie
+extend ImageSpanAlignment <: Equatable<ImageSpanAlignment>
+```
+
+**Function:** Extends ImageSpanAlignment to implement the Equatable\<ImageSpanAlignment> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ImageSpanAlignment](#enum-imagespanalignment)
+
+**Extended Interface:**
+
+- Equatable\<[ImageSpanAlignment](#enum-imagespanalignment)>
+
+### operator func ==(ImageSpanAlignment)
+
+```cangjie
+public operator func ==(other: ImageSpanAlignment): Bool
+```
+
+**Function:** Determines whether two ImageSpanAlignment enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageSpanAlignment](#enum-imagespanalignment) | Yes | - | Another ImageSpanAlignment enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ImageSpanAlignment)
+
+```cangjie
+public operator func !=(other: ImageSpanAlignment): Bool
+```
+
+**Function:** Determines whether two ImageSpanAlignment enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ImageSpanAlignment](#enum-imagespanalignment) | Yes | - | Another ImageSpanAlignment enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend IndexerAlign <: Equatable\<IndexerAlign>
+
+```cangjie
+extend IndexerAlign <: Equatable<IndexerAlign>
+```
+
+**Function:** Extends IndexerAlign to implement the Equatable\<IndexerAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [IndexerAlign](#enum-indexeralign)
+
+**Extended Interface:**
+
+- Equatable\<[IndexerAlign](#enum-indexeralign)>
+
+### operator func ==(IndexerAlign)
+
+```cangjie
+public operator func ==(other: IndexerAlign): Bool
+```
+
+**Function:** Determines whether two IndexerAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [IndexerAlign](#enum-indexeralign) | Yes | - | Another IndexerAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(IndexerAlign)
+
+```cangjie
+public operator func !=(other: IndexerAlign): Bool
+```
+
+**Function:** Determines whether two IndexerAlign enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [IndexerAlign](#enum-indexeralign) | Yes | - | Another IndexerAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend InputType <: Equatable\<InputType>
+
+```cangjie
+extend InputType <: Equatable<InputType>
+```
+
+**Function:** Extends InputType to implement the Equatable\<InputType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [InputType](#enum-inputtype)
+
+**Extended Interface:**
+
+- Equatable\<[InputType](#enum-inputtype)>
+
+### operator func ==(InputType)
+
+```cangjie
+public operator func ==(other: InputType): Bool
+```
+
+**Function:** Determines whether two InputType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [InputType](#enum-inputtype) | Yes | - | Another InputType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(InputType)
+
+```cangjie
+public operator func !=(other: InputType): Bool
+```
+
+**Function:** Determines whether two InputType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [InputType](#enum-inputtype) | Yes | - | Another InputType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Int64 <: LengthProp & Length
+
+```cangjie
+extend Int64 <: LengthProp & Length
+```
+
+**Functionality:** Extend Int64 as a subclass of LengthProp and Length.
+
+**Extended Type:**
+
+- Int64
+
+**Extended Interface:**
+
+- [LengthProp](#interface-lengthprop)
+- [Length](#interface-length)
+
+### prop px
+
+```cangjie
+public prop px: Length
+```
+
+**Functionality:** The length attribute in units of px.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop vp
+
+```cangjie
+public prop vp: Length
+```
+
+**Functionality:** The length attribute in units of vp.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop fp
+
+```cangjie
+public prop fp: Length
+```
+
+**Functionality:** The length attribute in units of fp.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop percent
+
+```cangjie
+public prop percent: Length
+```
+
+**Functionality:** Length attribute in percentage.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop lpx
+
+```cangjie
+public prop lpx: Length
+```
+
+**Functionality:** The length attribute in units of lpx.
+
+**Type:**  [Length](#interface-length)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop value
+
+```cangjie
+public prop value: Float64
+```
+
+**Functionality:** The value of the length attribute.
+
+**Type:**  Float64
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+### prop unitType
+
+```cangjie
+public prop unitType: LengthUnit
+```
+
+**Functionality:** The unit of the length attribute.
+
+**Type:**  [LengthUnit](#enum-lengthunit)
+
+**Read-Write Capability:** Read-only
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+## extend Int64 <: ResourceColor
+
+```cangjie
+extend Int64 <: ResourceColor
+```
+
+**Functionality:** Extends Int64 as a subtype of ResourceColor.
+
+**Extended Type:**
+
+- Int64
+
+**Extended Interface:**
+
+- [ResourceColor](#interface-resourcecolor)
+
+### func toUInt32()
+
+```cangjie
+func toUInt32(): UInt32
+```
+
+**Functionality:** Converts to UInt32 color value.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+**Return Value:**
+
+| Type | Description |
+|:-----|:-----------|
+| UInt32 | UInt32 value of ResourceColor. |
+
+## extend InteractionHand <: Equatable\<InteractionHand>
+
+```cangjie
+extend InteractionHand <: Equatable<InteractionHand>
+```
+
+**Function:** Extends InteractionHand to implement the Equatable\<InteractionHand> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [InteractionHand](#enum-interactionhand)
+
+**Extended Interface:**
+
+- Equatable\<[InteractionHand](#enum-interactionhand)>
+
+### operator func ==(InteractionHand)
+
+```cangjie
+public operator func ==(other: InteractionHand): Bool
+```
+
+**Function:** Determines whether two InteractionHand enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [InteractionHand](#enum-interactionhand) | Yes | - | Another InteractionHand enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(InteractionHand)
+
+```cangjie
+public operator func !=(other: InteractionHand): Bool
+```
+
+**Function:** Determines whether two InteractionHand enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [InteractionHand](#enum-interactionhand) | Yes | - | Another InteractionHand enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ItemAlign <: Equatable\<ItemAlign>
+
+```cangjie
+extend ItemAlign <: Equatable<ItemAlign>
+```
+
+**Function:** Extends ItemAlign to implement the Equatable\<ItemAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ItemAlign](#enum-itemalign)
+
+**Extended Interface:**
+
+- Equatable\<[ItemAlign](#enum-itemalign)>
+
+### operator func ==(ItemAlign)
+
+```cangjie
+public operator func ==(other: ItemAlign): Bool
+```
+
+**Function:** Determines whether two ItemAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[ItemAlign](#enum-itemalign)|Yes|-|Another ItemAlign enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ItemAlign)
+
+```cangjie
+public operator func !=(other: ItemAlign): Bool
+```
+
+**Function:** Determines whether two ItemAlign enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[ItemAlign](#enum-itemalign)|Yes|-|Another ItemAlign enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ItemState <: Equatable\<ItemState>
+
+```cangjie
+extend ItemState <: Equatable<ItemState>
+```
+
+**Function:** Extends ItemState to implement the Equatable\<ItemState> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ItemState](#enum-itemstate)
+
+**Extended Interface:**
+
+- Equatable\<[ItemState](#enum-itemstate)>
+
+### operator func ==(ItemState)
+
+```cangjie
+public operator func ==(other: ItemState): Bool
+```
+
+**Function:** Determines whether two ItemState enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ItemState](#enum-itemstate)|Yes|-|Another ItemState enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ItemState)
+
+```cangjie
+public operator func !=(other: ItemState): Bool
+```
+
+**Function:** Determines whether two ItemState enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ItemState](#enum-itemstate)|Yes|-|Another ItemState enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend KeySource <: Equatable\<KeySource>
+
+```cangjie
+extend KeySource <: Equatable<KeySource>
+```
+
+**Function:** Extends KeySource to implement the Equatable\<KeySource> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [KeySource](#enum-keysource)
+
+**Extended Interface:**
+
+- Equatable\<[KeySource](#enum-keysource)>
+
+### operator func ==(KeySource)
+
+```cangjie
+public operator func ==(other: KeySource): Bool
+```
+
+**Function:** Determines whether two KeySource enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[KeySource](#enum-keysource)|Yes|-|Another KeySource enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise false.|
+
+### operator func !=(KeySource)
+
+```cangjie
+public operator func !=(other: KeySource): Bool
+```
+
+**Function:** Determines whether two KeySource enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[KeySource](#enum-keysource)|Yes|-|Another KeySource enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise false.|
+
+## extend KeyType <: Equatable\<KeyType>
+
+```cangjie
+extend KeyType <: Equatable<KeyType>
+```
+
+**Function:** Extends KeyType to implement the Equatable\<KeyType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [KeyType](#enum-keytype)
+
+**Extended Interface:**
+
+- Equatable\<[KeyType](#enum-keytype)>
+
+### operator func ==(KeyType)
+
+```cangjie
+public operator func ==(other: KeyType): Bool
+```
+
+**Function:** Determines whether two KeyType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [KeyType](#enum-keytype) | Yes | - | Another KeyType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(KeyType)
+
+```cangjie
+public operator func !=(other: KeyType): Bool
+```
+
+**Function:** Determines whether two KeyType enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [KeyType](#enum-keytype) | Yes | - | Another KeyType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend LengthMetricsUnit <: Equatable\<LengthMetricsUnit>
+
+```cangjie
+extend LengthMetricsUnit <: Equatable<LengthMetricsUnit>
+```
+
+**Function:** Extends LengthMetricsUnit to implement the Equatable\<LengthMetricsUnit> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [LengthMetricsUnit](#enum-lengthmetricsunit)
+
+**Extended Interface:**
+
+- Equatable\<[LengthMetricsUnit](#enum-lengthmetricsunit)>
+
+### operator func ==(LengthMetricsUnit)
+
+```cangjie
+public operator func ==(other: LengthMetricsUnit): Bool
+```
+
+**Function:** Determines whether two LengthMetricsUnit enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [LengthMetricsUnit](#enum-lengthmetricsunit) | Yes | - | The other LengthMetricsUnit enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(LengthMetricsUnit)
+
+```cangjie
+public operator func !=(other: LengthMetricsUnit): Bool
+```
+
+**Function:** Determines whether two LengthMetricsUnit enums are not equal.
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [LengthMetricsUnit](#enum-lengthmetricsunit) | Yes | - | The other LengthMetricsUnit enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend LengthUnit <: Equatable\<LengthUnit>
+
+```cangjie
+extend LengthUnit <: Equatable<LengthUnit>
+```
+
+**Function:** Extends LengthUnit to implement the Equatable\<LengthUnit> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [LengthUnit](#enum-lengthunit)
+
+**Extended Interface:**
+
+- Equatable\<[LengthUnit](#enum-lengthunit)>
+
+### operator func !=(LengthUnit)
+
+```cangjie
+public operator func !=(other: LengthUnit): Bool
+```
+
+**Function:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [LengthUnit](#enum-lengthunit) | Yes | - | Another LengthUnit enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if not equal. |
+
+### operator func ==(LengthUnit)
+
+```cangjie
+public operator func ==(other: LengthUnit): Bool
+```
+
+**Function:** Equality comparison operator.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [LengthUnit](#enum-lengthunit) | Yes | - | Another LengthUnit enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if equal. |
+
+## extend LineBreakStrategy <: Equatable\<LineBreakStrategy>
+
+```cangjie
+extend LineBreakStrategy <: Equatable<LineBreakStrategy>
+```
+
+**Function:** Extends LineBreakStrategy to implement the Equatable\<LineBreakStrategy> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [LineBreakStrategy](#enum-linebreakstrategy)
+
+**Extended Interface:**
+
+- Equatable\<[LineBreakStrategy](#enum-linebreakstrategy)>
+
+### operator func ==(LineBreakStrategy)
+
+```cangjie
+public operator func ==(other: LineBreakStrategy): Bool
+```
+
+**Description:** Determines whether two LineBreakStrategy enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [LineBreakStrategy](#enum-linebreakstrategy) | Yes | - | The other LineBreakStrategy enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(LineBreakStrategy)
+
+```cangjie
+public operator func !=(other: LineBreakStrategy): Bool
+```
+
+**Description:** Determines whether two LineBreakStrategy enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [LineBreakStrategy](#enum-linebreakstrategy) | Yes | - | The other LineBreakStrategy enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend LineCapStyle <: Equatable\<LineCapStyle>
+
+```cangjie
+extend LineCapStyle <: Equatable<LineCapStyle>
+```
+
+**Function:** Extends LineCapStyle to implement the Equatable\<LineCapStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [LineCapStyle](#enum-linecapstyle)
+
+**Extended Interface:**
+
+- Equatable\<[LineCapStyle](#enum-linecapstyle)>
+
+### operator func ==(LineCapStyle)
+
+```cangjie
+public operator func ==(other: LineCapStyle): Bool
+```
+
+**Function:** Determines whether two LineCapStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[LineCapStyle](#enum-linecapstyle)|Yes|-|The other LineCapStyle enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(LineCapStyle)
+
+```cangjie
+public operator func !=(other: LineCapStyle): Bool
+```
+
+**Function:** Determines whether two LineCapStyle enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[LineCapStyle](#enum-linecapstyle)|Yes|-|The other LineCapStyle enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend LineJoinStyle <: Equatable\<LineJoinStyle>
+
+```cangjie
+extend LineJoinStyle <: Equatable<LineJoinStyle>
+```
+
+**Function:** Extends LineJoinStyle to implement the Equatable\<LineJoinStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [LineJoinStyle](#enum-linejoinstyle)
+
+**Extended Interface:**
+
+- Equatable\<[LineJoinStyle](#enum-linejoinstyle)>
+
+### operator func ==(LineJoinStyle)
+
+```cangjie
+public operator func ==(other: LineJoinStyle): Bool
+```
+
+**Description:** Determines whether two LineJoinStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[LineJoinStyle](#enum-linejoinstyle)|Yes|-|Another LineJoinStyle enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(LineJoinStyle)
+
+```cangjie
+public operator func !=(other: LineJoinStyle): Bool
+```
+
+**Description:** Determines whether two LineJoinStyle enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[LineJoinStyle](#enum-linejoinstyle)|Yes|-|Another LineJoinStyle enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ListItemAlign <: Equatable\<ListItemAlign>
+
+```cangjie
+extend ListItemAlign <: Equatable<ListItemAlign>
+```
+
+**Function:** Extends ListItemAlign to implement the Equatable\<ListItemAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ListItemAlign](#enum-listitemalign)
+
+**Extended Interface:**
+
+- Equatable\<[ListItemAlign](#enum-listitemalign)>
+
+### operator func ==(ListItemAlign)
+
+```cangjie
+public operator func ==(other: ListItemAlign): Bool
+```
+
+**Function:** Determines whether two ListItemAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ListItemAlign](#enum-listitemalign) | Yes | - | Another ListItemAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ListItemAlign)
+
+```cangjie
+public operator func !=(other: ListItemAlign): Bool
+```
+
+**Function:** Determines whether two ListItemAlign enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ListItemAlign](#enum-listitemalign) | Yes | - | Another ListItemAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend MenuAlignType <: Equatable\<MenuAlignType>
+
+```cangjie
+extend MenuAlignType <: Equatable<MenuAlignType>
+```
+
+**Function:** Extends MenuAlignType to implement the Equatable\<MenuAlignType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [MenuAlignType](#enum-menualigntype)
+
+**Extended Interface:**
+
+- Equatable\<[MenuAlignType](#enum-menualigntype)>
+
+### operator func ==(MenuAlignType)
+
+```cangjie
+public operator func ==(other: MenuAlignType): Bool
+```
+
+**Function:** Determines whether two MenuAlignType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [MenuAlignType](#enum-menualigntype) | Yes | - | Another MenuAlignType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(MenuAlignType)
+
+```cangjie
+public operator func !=(other: MenuAlignType): Bool
+```
+
+**Function:** Determines whether two MenuAlignType enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [MenuAlignType](#enum-menualigntype) | Yes | - | Another MenuAlignType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend MenuPolicy <: Equatable\<MenuPolicy>
+
+```cangjie
+extend MenuPolicy <: Equatable<MenuPolicy>
+```
+
+**Function:** Extends MenuPolicy to implement the Equatable\<MenuPolicy> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [MenuPolicy](#enum-menupolicy)
+
+**Extended Interface:**
+
+- Equatable\<[MenuPolicy](#enum-menupolicy)>
+
+### operator func ==(MenuPolicy)
+
+```cangjie
+public operator func ==(other: MenuPolicy): Bool
+```
+
+**Function:** Determines whether two MenuPolicy enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [MenuPolicy](#enum-menupolicy) | Yes | - | The other MenuPolicy enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(MenuPolicy)
+
+```cangjie
+public operator func !=(other: MenuPolicy): Bool
+```
+
+**Function:** Determines whether two MenuPolicy enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [MenuPolicy](#enum-menupolicy) | Yes | - | The other MenuPolicy enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend MixedMode <: Equatable\<MixedMode>
+
+```cangjie
+extend MixedMode <: Equatable<MixedMode>
+```
+
+**Function:** Extends MixedMode to implement the Equatable\<MixedMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [MixedMode](#enum-mixedmode)
+
+**Extended Interface:**
+
+- Equatable\<[MixedMode](#enum-mixedmode)>
+
+### operator func ==(MixedMode)
+
+```cangjie
+public operator func ==(other: MixedMode): Bool
+```
+
+**Function:** Determines whether two MixedMode enums are equal.
+
+**System Capability:** SystemCapability.Web.Webview.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[MixedMode](#enum-mixedmode)|Yes|-|The other MixedMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(MixedMode)
+
+```cangjie
+public operator func !=(other: MixedMode): Bool
+```
+
+**Function:** Determines whether two MixedMode enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[MixedMode](#enum-mixedmode)|Yes|-|The other MixedMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ModalTransition <: Equatable\<ModalTransition>
+
+```cangjie
+extend ModalTransition <: Equatable<ModalTransition>
+```
+
+**Function:** Extends ModalTransition to implement the Equatable\<ModalTransition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ModalTransition](#enum-modaltransition)
+
+**Extended Interface:**
+
+- Equatable\<[ModalTransition](#enum-modaltransition)>
+
+### operator func ==(ModalTransition)
+
+```cangjie
+public operator func ==(other: ModalTransition): Bool
+```
+
+**Function:** Checks if two enum values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ModalTransition](#enum-modaltransition) | Yes | - | Another ModalTransition enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if equal, otherwise false. |
+
+### operator func !=(ModalTransition)
+
+```cangjie
+public operator func !=(other: ModalTransition): Bool
+```
+
+**Function:** Checks if two enum values are not equal.
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ModalTransition](#enum-modaltransition) | Yes | - | Another ModalTransition enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if not equal, otherwise false. |
+
+## extend ModifierKey <: Equatable\<ModifierKey>
+
+```cangjie
+extend ModifierKey <: Equatable<ModifierKey>
+```
+
+**Function:** Extends ModifierKey to implement the Equatable\<ModifierKey> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ModifierKey](#enum-modifierkey)
+
+**Extended Interface:**
+
+- Equatable\<[ModifierKey](#enum-modifierkey)>
+
+### operator func ==(ModifierKey)
+
+```cangjie
+public operator func ==(other: ModifierKey): Bool
+```
+
+**Function:** Determines whether two ModifierKey enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ModifierKey](#enum-modifierkey) | Yes | - | Another ModifierKey enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ModifierKey)
+
+```cangjie
+public operator func !=(other: ModifierKey): Bool
+```
+
+**Function:** Determines whether two ModifierKey enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ModifierKey](#enum-modifierkey) | Yes | - | Another ModifierKey enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend MouseAction <: Equatable\<MouseAction>
+
+```cangjie
+extend MouseAction <: Equatable<MouseAction>
+```
+
+**Function:** Extends MouseAction to implement the Equatable\<MouseAction> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [MouseAction](#enum-mouseaction)
+
+**Extended Interface:**
+
+- Equatable\<[MouseAction](#enum-mouseaction)>
+
+### operator func ==(MouseAction)
+
+```cangjie
+public operator func ==(other: MouseAction): Bool
+```
+
+**Description:** Determines whether two MouseAction enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [MouseAction](#enum-mouseaction) | Yes | - | Another MouseAction enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(MouseAction)
+
+```cangjie
+public operator func !=(other: MouseAction): Bool
+```
+
+**Description:** Determines whether two MouseAction enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [MouseAction](#enum-mouseaction) | Yes | - | Another MouseAction enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend MouseButton <: Equatable\<MouseButton>
+
+```cangjie
+extend MouseButton <: Equatable<MouseButton>
+```
+
+**Function:** Extends MouseButton to implement the Equatable\<MouseButton> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [MouseButton](#enum-mousebutton)
+
+**Extended Interface:**
+
+- Equatable\<[MouseButton](#enum-mousebutton)>
+
+### operator func ==(MouseButton)
+
+```cangjie
+public operator func ==(other: MouseButton): Bool
+```
+
+**Function:** Determines whether two MouseButton enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[MouseButton](#enum-mousebutton)|Yes|-|The other MouseButton enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(MouseButton)
+
+```cangjie
+public operator func !=(other: MouseButton): Bool
+```
+
+**Function:** Determines whether two MouseButton enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[MouseButton](#enum-mousebutton)|Yes|-|The other MouseButton enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend NavigationType <: Equatable\<NavigationType>
+
+```cangjie
+extend NavigationType <: Equatable<NavigationType>
+```
+
+**Function:** Extends NavigationType to implement the Equatable\<NavigationType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [NavigationType](#enum-navigationtype)
+
+**Extended Interface:**
+
+- Equatable\<[NavigationType](#enum-navigationtype)>
+
+### operator func ==(NavigationType)
+
+```cangjie
+public operator func ==(other: NavigationType): Bool
+```
+
+**Function:** Determines whether two NavigationType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[NavigationType](#enum-navigationtype)|Yes|-|Another NavigationType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(NavigationType)
+
+```cangjie
+public operator func !=(other: NavigationType): Bool
+```
+
+**Function:** Determines whether two NavigationType enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[NavigationType](#enum-navigationtype)|Yes|-|Another NavigationType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend NestedScrollMode <: Equatable\<NestedScrollMode>
+
+```cangjie
+extend NestedScrollMode <: Equatable<NestedScrollMode>
+```
+
+**Function:** Extends NestedScrollMode to implement the Equatable\<NestedScrollMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [NestedScrollMode](#enum-nestedscrollmode)
+
+**Extended Interface:**
+
+- Equatable\<[NestedScrollMode](#enum-nestedscrollmode)>
+
+### operator func ==(NestedScrollMode)
+
+```cangjie
+public operator func ==(other: NestedScrollMode): Bool
+```
+
+**Function:** Determines whether two NestedScrollMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[NestedScrollMode](#enum-nestedscrollmode)|Yes|-|Another NestedScrollMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(NestedScrollMode)
+
+```cangjie
+public operator func !=(other: NestedScrollMode): Bool
+```
+
+**Function:** Determines whether two NestedScrollMode enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[NestedScrollMode](#enum-nestedscrollmode)|Yes|-|Another NestedScrollMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend OptionWidthMode <: Equatable\<OptionWidthMode>
+
+```cangjie
+extend OptionWidthMode <: Equatable<OptionWidthMode>
+```
+
+**Function:** Extends OptionWidthMode to implement the Equatable\<OptionWidthMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [OptionWidthMode](#enum-optionwidthmode)
+
+**Extended Interface:**
+
+- Equatable\<[OptionWidthMode](#enum-optionwidthmode)>
+
+### operator func ==(OptionWidthMode)
+
+```cangjie
+public operator func ==(other: OptionWidthMode): Bool
+```
+
+**Function:** Determines whether two OptionWidthMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [OptionWidthMode](#enum-optionwidthmode) | Yes | - | Another OptionWidthMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(OptionWidthMode)
+
+```cangjie
+public operator func !=(other: OptionWidthMode): Bool
+```
+
+**Function:** Determines whether two OptionWidthMode enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [OptionWidthMode](#enum-optionwidthmode) | Yes | - | Another OptionWidthMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend PanDirection <: Equatable\<PanDirection>
+
+```cangjie
+extend PanDirection <: Equatable<PanDirection>
+```
+
+**Function:** Extends PanDirection to implement the Equatable\<PanDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [PanDirection](#enum-pandirection)
+
+**Extended Interface:**
+
+- Equatable\<[PanDirection](#enum-pandirection)>
+
+### operator func ==(PanDirection)
+
+```cangjie
+public operator func ==(other: PanDirection): Bool
+```
+
+**Function:** Determines whether two PanDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [PanDirection](#enum-pandirection) | Yes | - | The other PanDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(PanDirection)
+
+```cangjie
+public operator func !=(other: PanDirection): Bool
+```
+
+**Function:** Determines whether two PanDirection enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [PanDirection](#enum-pandirection) | Yes | - | The other PanDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Placement <: Equatable\<Placement>
+
+```cangjie
+extend Placement <: Equatable<Placement>
+```
+
+**Function:** Extends Placement to implement the Equatable\<Placement> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Placement](#enum-placement)
+
+**Extended Interface:**
+
+- Equatable\<[Placement](#enum-placement)>
+
+### operator func ==(Placement)
+
+```cangjie
+public operator func ==(other: Placement): Bool
+```
+
+**Function:** Determines whether two Placement enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[Placement](#enum-placement)|Yes|-|Another Placement enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(Placement)
+
+```cangjie
+public operator func !=(other: Placement): Bool
+```
+
+**Function:** Determines whether two Placement enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Mandatory|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[Placement](#enum-placement)|Yes|-|Another Placement enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend PlaybackSpeed <: Equatable\<PlaybackSpeed>
+
+```cangjie
+extend PlaybackSpeed <: Equatable<PlaybackSpeed>
+```
+
+**Function:** Extends PlaybackSpeed to implement the Equatable\<PlaybackSpeed> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [PlaybackSpeed](#enum-playbackspeed)
+
+**Extended Interface:**
+
+- Equatable\<[PlaybackSpeed](#enum-playbackspeed)>
+
+### operator func ==(PlaybackSpeed)
+
+```cangjie
+public operator func ==(other: PlaybackSpeed): Bool
+```
+
+**Function:** Determines whether two PlaybackSpeed enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [PlaybackSpeed](#enum-playbackspeed) | Yes | - | Another PlaybackSpeed enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(PlaybackSpeed)
+
+```cangjie
+public operator func !=(other: PlaybackSpeed): Bool
+```
+
+**Function:** Determines whether two PlaybackSpeed enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [PlaybackSpeed](#enum-playbackspeed) | Yes | - | Another PlaybackSpeed enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend PlayMode <: Equatable\<PlayMode>
+
+```cangjie
+extend PlayMode <: Equatable<PlayMode>
+```
+
+**Function:** Extends PlayMode to implement the Equatable\<PlayMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [PlayMode](#enum-playmode)
+
+**Extended Interface:**
+
+- Equatable\<[PlayMode](#enum-playmode)>
+
+### operator func ==(PlayMode)
+
+```cangjie
+public operator func ==(other: PlayMode): Bool
+```
+
+**Function:** Determines whether two PlayMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[PlayMode](#enum-playmode)|Yes|-|The other PlayMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(PlayMode)
+
+```cangjie
+public operator func !=(other: PlayMode): Bool
+```
+
+**Function:** Determines whether two PlayMode enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[PlayMode](#enum-playmode)|Yes|-|The other PlayMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ProgressType <: Equatable\<ProgressType>
+
+```cangjie
+extend ProgressType <: Equatable<ProgressType>
+```
+
+**Function:** Extends ProgressType to implement the Equatable\<ProgressType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ProgressType](#enum-progresstype)
+
+**Extended Interface:**
+
+- Equatable\<[ProgressType](#enum-progresstype)>
+
+### operator func ==(ProgressType)
+
+```cangjie
+public operator func ==(other: ProgressType): Bool
+```
+
+**Function:** Determines whether two ProgressType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ProgressType](#enum-progresstype)|Yes|-|The other ProgressType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ProgressType)
+
+```cangjie
+public operator func !=(other: ProgressType): Bool
+```
+
+**Function:** Determines whether two ProgressType enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ProgressType](#enum-progresstype)|Yes|-|The other ProgressType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend RefreshStatus <: Equatable\<RefreshStatus>
+
+```cangjie
+extend RefreshStatus <: Equatable<RefreshStatus>
+```
+
+**Function:** Extends RefreshStatus to implement the Equatable\<RefreshStatus> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RefreshStatus](#enum-refreshstatus)
+
+**Extended Interface:**
+
+- Equatable\<[RefreshStatus](#enum-refreshstatus)>
+
+### operator func ==(RefreshStatus)
+
+```cangjie
+public operator func ==(other: RefreshStatus): Bool
+```
+
+**Function:** Determines whether two RefreshStatus enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[RefreshStatus](#enum-refreshstatus)|Yes|-|Another RefreshStatus enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(RefreshStatus)
+
+```cangjie
+public operator func !=(other: RefreshStatus): Bool
+```
+
+**Function:** Determines whether two RefreshStatus enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[RefreshStatus](#enum-refreshstatus)|Yes|-|Another RefreshStatus enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend RenderFit <: Equatable\<RenderFit>
+
+```cangjie
+extend RenderFit <: Equatable<RenderFit>
+```
+
+**Function:** Extends RenderFit to implement the Equatable\<RenderFit> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RenderFit](#enum-renderfit)
+
+**Extended Interface:**
+
+- Equatable\<[RenderFit](#enum-renderfit)>
+
+### operator func ==(RenderFit)
+
+```cangjie
+public operator func ==(other: RenderFit): Bool
+```
+
+**Function:** Determines whether two RenderFit enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[RenderFit](#enum-renderfit)|Yes|-|The other RenderFit enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(RenderFit)
+
+```cangjie
+public operator func !=(other: RenderFit): Bool
+```
+
+**Function:** Determines whether two RenderFit enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[RenderFit](#enum-renderfit)|Yes|-|The other RenderFit enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend Repetition <: Equatable\<Repetition>
+
+```cangjie
+extend Repetition <: Equatable<Repetition>
+```
+
+**Function:** Extends Repetition to implement the Equatable\<Repetition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Repetition](#enum-repetition)
+
+**Extended Interface:**
+
+- Equatable\<[Repetition](#enum-repetition)>
+
+### operator func ==(Repetition)
+
+```cangjie
+public operator func ==(other: Repetition): Bool
+```
+
+**Description:** Determines whether two Repetition enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[Repetition](#enum-repetition)|Yes|-|Another Repetition enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(Repetition)
+
+```cangjie
+public operator func !=(other: Repetition): Bool
+```
+
+**Description:** Determines whether two Repetition enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[Repetition](#enum-repetition)|Yes|-|Another Repetition enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ResponseType <: Equatable\<ResponseType>
+
+```cangjie
+extend ResponseType <: Equatable<ResponseType>
+```
+
+**Function:** Extends ResponseType to implement the Equatable\<ResponseType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ResponseType](#enum-responsetype)
+
+**Extended Interface:**
+
+- Equatable\<[ResponseType](#enum-responsetype)>
+
+### operator func ==(ResponseType)
+
+```cangjie
+public operator func ==(other: ResponseType): Bool
+```
+
+**Function:** Determines whether two ResponseType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ResponseType](#enum-responsetype) | Yes | - | Another ResponseType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ResponseType)
+
+```cangjie
+public operator func !=(other: ResponseType): Bool
+```
+
+**Function:** Determines whether two ResponseType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ResponseType](#enum-responsetype) | Yes | - | Another ResponseType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend RichEditorDeleteDirection <: Equatable\<RichEditorDeleteDirection>
+
+```cangjie
+extend RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection>
+```
+
+**Function:** Extends RichEditorDeleteDirection to implement the Equatable\<RichEditorDeleteDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RichEditorDeleteDirection](#enum-richeditordeletedirection)
+
+**Extended Interface:**
+
+- Equatable\<[RichEditorDeleteDirection](#enum-richeditordeletedirection)>
+
+### operator func ==(RichEditorDeleteDirection)
+
+```cangjie
+public operator func ==(other: RichEditorDeleteDirection): Bool
+```
+
+**Function:** Determines whether two RichEditorDeleteDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [RichEditorDeleteDirection](#enum-richeditordeletedirection) | Yes | - | Another RichEditorDeleteDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(RichEditorDeleteDirection)
+
+```cangjie
+public operator func !=(other: RichEditorDeleteDirection): Bool
+```
+
+**Function:** Determines whether two RichEditorDeleteDirection enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [RichEditorDeleteDirection](#enum-richeditordeletedirection) | Yes | - | Another RichEditorDeleteDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend RichEditorSpanType <: Equatable\<RichEditorSpanType>
+
+```cangjie
+extend RichEditorSpanType <: Equatable<RichEditorSpanType>
+```
+
+**Function:** Extends RichEditorSpanType to implement the Equatable\<RichEditorSpanType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RichEditorSpanType](#enum-richeditorspantype)
+
+**Extended Interface:**
+
+- Equatable\<[RichEditorSpanType](#enum-richeditorspantype)>
+
+### operator func ==(RichEditorSpanType)
+
+```cangjie
+public operator func ==(other: RichEditorSpanType): Bool
+```
+
+**Function:** Determines whether two RichEditorSpanType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [RichEditorSpanType](#enum-richeditorspantype) | Yes | - | Another RichEditorSpanType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(RichEditorSpanType)
+
+```cangjie
+public operator func !=(other: RichEditorSpanType): Bool
+```
+
+**Function:** Determines whether two RichEditorSpanType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [RichEditorSpanType](#enum-richeditorspantype) | Yes | - | Another RichEditorSpanType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend SafeAreaEdge <: Equatable\<SafeAreaEdge>
+
+```cangjie
+extend SafeAreaEdge <: Equatable<SafeAreaEdge>
+```
+
+**Function:** Extends SafeAreaEdge to implement the Equatable\<SafeAreaEdge> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SafeAreaEdge](#enum-safeareaedge)
+
+**Extended Interface:**
+
+- Equatable\<[SafeAreaEdge](#enum-safeareaedge)>
+
+### operator func ==(SafeAreaEdge)
+
+```cangjie
+public operator func ==(other: SafeAreaEdge): Bool
+```
+
+**Function:** Determines whether two SafeAreaEdge enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaEdge](#enum-safeareaedge)|Yes|-|Another SafeAreaEdge enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SafeAreaEdge)
+
+```cangjie
+public operator func !=(other: SafeAreaEdge): Bool
+```
+
+**Function:** Determines whether two SafeAreaEdge enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaEdge](#enum-safeareaedge)|Yes|-|Another SafeAreaEdge enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend SafeAreaType <: Equatable\<SafeAreaType>
+
+```cangjie
+extend SafeAreaType <: Equatable<SafeAreaType>
+```
+
+**Function:** Extends SafeAreaType to implement the Equatable\<SafeAreaType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SafeAreaType](#enum-safeareatype)
+
+**Extended Interface:**
+
+- Equatable\<[SafeAreaType](#enum-safeareatype)>
+
+### operator func ==(SafeAreaType)
+
+```cangjie
+public operator func ==(other: SafeAreaType): Bool
+```
+
+**Description:** Determines whether two SafeAreaType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaType](#enum-safeareatype)|Yes|-|Another SafeAreaType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SafeAreaType)
+
+```cangjie
+public operator func !=(other: SafeAreaType): Bool
+```
+
+**Description:** Determines whether two SafeAreaType enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaType](#enum-safeareatype)|Yes|-|Another SafeAreaType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ScrollBarDirection <: Equatable\<ScrollBarDirection>
+
+```cangjie
+extend ScrollBarDirection <: Equatable<ScrollBarDirection>
+```
+
+**Function:** Extends ScrollBarDirection to implement the Equatable\<ScrollBarDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollBarDirection](#enum-scrollbardirection)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollBarDirection](#enum-scrollbardirection)>
+
+### operator func ==(ScrollBarDirection)
+
+```cangjie
+public operator func ==(other: ScrollBarDirection): Bool
+```
+
+**Description:** Determines whether two ScrollBarDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollBarDirection](#enum-scrollbardirection) | Yes | - | The other ScrollBarDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are equal, otherwise false. |
+
+### operator func !=(ScrollBarDirection)
+
+```cangjie
+public operator func !=(other: ScrollBarDirection): Bool
+```
+
+**Description:** Determines whether two ScrollBarDirection enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollBarDirection](#enum-scrollbardirection) | Yes | - | The other ScrollBarDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are not equal, otherwise false. |
+
+## extend ScrollDirection <: Equatable\<ScrollDirection>
+
+```cangjie
+extend ScrollDirection <: Equatable<ScrollDirection>
+```
+
+**Function:** Extends ScrollDirection to implement the Equatable\<ScrollDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollDirection](#enum-scrolldirection)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollDirection](#enum-scrolldirection)>
+
+### operator func ==(ScrollDirection)
+
+```cangjie
+public operator func ==(other: ScrollDirection): Bool
+```
+
+**Description:** Determines whether two ScrollDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollDirection](#enum-scrolldirection) | Yes | - | The other ScrollDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are equal, otherwise false. |
+
+### operator func !=(ScrollDirection)
+
+```cangjie
+public operator func !=(other: ScrollDirection): Bool
+```
+
+**Description:** Determines whether two ScrollDirection enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollDirection](#enum-scrolldirection) | Yes | - | The other ScrollDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the enums are not equal, otherwise false. |
+
+## extend ScrollSizeMode <: Equatable\<ScrollSizeMode>
+
+```cangjie
+extend ScrollSizeMode <: Equatable<ScrollSizeMode>
+```
+
+**Function:** Extends ScrollSizeMode to implement the Equatable\<ScrollSizeMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollSizeMode](#enum-scrollsizemode)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollSizeMode](#enum-scrollsizemode)>
+
+### operator func ==(ScrollSizeMode)
+
+```cangjie
+public operator func ==(other: ScrollSizeMode): Bool
+```
+
+**Function:** Determines whether two ScrollSizeMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSizeMode](./cj-common-types.md#enum-scrollsizemode)|Yes|-|Another ScrollSizeMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise false.|
+
+### operator func !=(ScrollSizeMode)
+
+```cangjie
+public operator func !=(other: ScrollSizeMode): Bool
+```
+
+**Function:** Determines whether two ScrollSizeMode enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSizeMode](./cj-common-types.md#enum-scrollsizemode)|Yes|-|Another ScrollSizeMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise false.|
+
+## extend ScrollSource <: Equatable\<ScrollSource>
+
+```cangjie
+extend ScrollSource <: Equatable<ScrollSource>
+```
+
+**Function:** Extends ScrollSource to implement the Equatable\<ScrollSource> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollSource](#enum-scrollsource)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollSource](#enum-scrollsource)>
+
+### operator func ==(ScrollSource)
+
+```cangjie
+public operator func ==(other: ScrollSource): Bool
+```
+
+**Description:** Determines whether two ScrollSource enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSource](#enum-scrollsource)|Yes|-|Another ScrollSource enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ScrollSource)
+
+```cangjie
+public operator func !=(other: ScrollSource): Bool
+```
+
+**Description:** Determines whether two ScrollSource enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSource](#enum-scrollsource)|Yes|-|Another ScrollSource enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend ScrollState <: Equatable\<ScrollState>
+
+```cangjie
+extend ScrollState <: Equatable<ScrollState>
+```
+
+**Function:** Extends ScrollState to implement the Equatable\<ScrollState> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollState](#enum-scrollstate)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollState](#enum-scrollstate)>
+
+### operator func ==(ScrollState)
+
+```cangjie
+public operator func ==(other: ScrollState): Bool
+```
+
+**Function:** Determines whether two ScrollState enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollState](#enum-scrollstate) | Yes | - | The other ScrollState enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
+
+### operator func !=(ScrollState)
+
+```cangjie
+public operator func !=(other: ScrollState): Bool
+```
+
+**Function:** Determines whether two ScrollState enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollState](#enum-scrollstate) | Yes | - | The other ScrollState enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
+
+## extend SeekMode <: Equatable\<SeekMode>
+
+```cangjie
+extend SeekMode <: Equatable<SeekMode>
+```
+
+**Function:** Extends SeekMode to implement the Equatable\<SeekMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SeekMode](#enum-seekmode)
+
+**Extended Interface:**
+
+- Equatable\<[SeekMode](#enum-seekmode)>
+
+### operator func ==(SeekMode)
+
+```cangjie
+public operator func ==(other: SeekMode): Bool
+```
+
+**Function:** Determines whether two SeekMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SeekMode](#enum-seekmode)|Yes|-|Another SeekMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SeekMode)
+
+```cangjie
+public operator func !=(other: SeekMode): Bool
+```
+
+**Function:** Determines whether two SeekMode enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SeekMode](#enum-seekmode)|Yes|-|Another SeekMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend SelectStatus <: Equatable\<SelectStatus>
+
+```cangjie
+extend SelectStatus <: Equatable<SelectStatus>
+```
+
+**Function:** Extends SelectStatus to implement the Equatable\<SelectStatus> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SelectStatus](#enum-selectstatus)
+
+**Extended Interface:**
+
+- Equatable\<[SelectStatus](#enum-selectstatus)>
+
+### operator func ==(SelectStatus)
+
+```cangjie
+public operator func ==(other: SelectStatus): Bool
+```
+
+**Function:** Determines whether two SelectStatus enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SelectStatus](#enum-selectstatus) | Yes | - | Another SelectStatus enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(SelectStatus)
+
+```cangjie
+public operator func !=(other: SelectStatus): Bool
+```
+
+**Function:** Determines whether two SelectStatus enums are not equal.
+
+**Parameters:**
+
+| Name | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SelectStatus](#enum-selectstatus) | Yes | - | Another SelectStatus enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ShadowStyle <: Equatable\<ShadowStyle>
+
+```cangjie
+extend ShadowStyle <: Equatable<ShadowStyle>
+```
+
+**Function:** Extends ShadowStyle to implement the Equatable\<ShadowStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ShadowStyle](#enum-shadowstyle)
+
+**Extended Interface:**
+
+- Equatable\<[ShadowStyle](#enum-shadowstyle)>
+
+### operator func ==(ShadowStyle)
+
+```cangjie
+public operator func ==(other: ShadowStyle): Bool
+```
+
+**Function:** Determines whether two ShadowStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ShadowStyle](#enum-shadowstyle) | Yes | - | Another ShadowStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ShadowStyle)
+
+```cangjie
+public operator func !=(other: ShadowStyle): Bool
+```
+
+**Function:** Determines whether two ShadowStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ShadowStyle](#enum-shadowstyle) | Yes | - | Another ShadowStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ShadowType <: Equatable\<ShadowType>
+
+```cangjie
+extend ShadowType <: Equatable<ShadowType>
+```
+
+**Function:** Extends ShadowType to implement the Equatable\<ShadowType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ShadowType](#enum-shadowtype)
+
+**Extended Interface:**
+
+- Equatable\<[ShadowType](#enum-shadowtype)>
+
+### operator func ==(ShadowType)
+
+```cangjie
+public operator func ==(other: ShadowType): Bool
+```
+
+**Description:** Determines whether two ShadowType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ShadowType](#enum-shadowtype)|Yes|-|Another ShadowType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ShadowType)
+
+```cangjie
+public operator func !=(other: ShadowType): Bool
+```
+
+**Description:** Determines whether two ShadowType enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ShadowType](#enum-shadowtype)|Yes|-|Another ShadowType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend SharedTransitionEffectType <: Equatable\<SharedTransitionEffectType>
+
+```cangjie
+extend SharedTransitionEffectType <: Equatable<SharedTransitionEffectType>
+```
+
+**Function:** Extends SharedTransitionEffectType to implement the Equatable\<SharedTransitionEffectType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SharedTransitionEffectType](#enum-sharedtransitioneffecttype)
+
+**Extended Interface:**
+
+- Equatable\<[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)>
+
+### operator func ==(SharedTransitionEffectType)
+
+```cangjie
+public operator func ==(other: SharedTransitionEffectType): Bool
+```
+
+**Function:** Determines whether two SharedTransitionEffectType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SharedTransitionEffectType](#enum-sharedtransitioneffecttype) | Yes | - | The other SharedTransitionEffectType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
+
+### operator func !=(SharedTransitionEffectType)
+
+```cangjie
+public operator func !=(other: SharedTransitionEffectType): Bool
+```
+
+**Function:** Determines whether two SharedTransitionEffectType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SharedTransitionEffectType](#enum-sharedtransitioneffecttype) | Yes | - | The other SharedTransitionEffectType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
+
+## extend SheetMode <: Equatable\<SheetMode>
+
+```cangjie
+extend SheetMode <: Equatable<SheetMode>
+```
+
+**Function:** Extends SheetMode to implement the Equatable\<SheetMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SheetMode](#enum-sheetmode)
+
+**Extended Interface:**
+
+- Equatable\<[SheetMode](#enum-sheetmode)>
+
+### operator func ==(SheetMode)
+
+```cangjie
+public operator func ==(other: SheetMode): Bool
+```
+
+**Function:** Determines whether two SheetMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SheetMode](#enum-sheetmode)|Yes|-|Another SheetMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise false.|
+
+### operator func !=(SheetMode)
+
+```cangjie
+public operator func !=(other: SheetMode): Bool
+```
+
+**Function:** Determines whether two SheetMode enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SheetMode](#enum-sheetmode)|Yes|-|Another SheetMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise false.|
+
+## extend SheetSize <: Equatable\<SheetSize>
+
+```cangjie
+extend SheetSize <: Equatable<SheetSize>
+```
+
+**Function:** Extends SheetSize to implement the Equatable\<SheetSize> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SheetSize](#enum-sheetsize)
+
+**Extended Interface:**
+
+- Equatable\<[SheetSize](#enum-sheetsize)>
+
+### operator func ==(SheetSize)
+
+```cangjie
+public operator func ==(other: SheetSize): Bool
+```
+
+**Function:** Determines whether two enum values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SheetSize](#enum-sheetsize)|Yes|-|Another SheetSize enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise false.|
+
+### operator func !=(SheetSize)
+
+```cangjie
+public operator func !=(other: SheetSize): Bool
+```
+
+**Function:** Determines whether two enum values are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SheetSize](#enum-sheetsize)|Yes|-|Another SheetSize enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise false.|
+
+## extend SheetType <: Equatable\<SheetType>
+
+```cangjie
+extend SheetType <: Equatable<SheetType>
+```
+
+**Function:** Extends SheetType to implement the Equatable\<SheetType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SheetType](#enum-sheettype)
+
+**Extended Interface:**
+
+- Equatable\<[SheetType](#enum-sheettype)>
+
+### operator func ==(SheetType)
+
+```cangjie
+public operator func ==(other: SheetType): Bool
+```
+
+**Function:** Determines whether two enum values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SheetType](#enum-sheettype)|Yes|-|Another SheetType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise false.|
+
+### operator func !=(SheetType)
+
+```cangjie
+public operator func !=(other: SheetType): Bool
+```
+
+**Function:** Determines whether two enum values are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SheetType](#enum-sheettype)|Yes|-|Another SheetType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise false.|
+
+## extend SideBarContainerType <: Equatable\<SideBarContainerType>
+
+```cangjie
+extend SideBarContainerType <: Equatable<SideBarContainerType>
+```
+
+**Function:** Extends SideBarContainerType to implement the Equatable\<SideBarContainerType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SideBarContainerType](#enum-sidebarcontainertype)
+
+**Extended Interface:**
+
+- Equatable\<[SideBarContainerType](#enum-sidebarcontainertype)>
+
+### operator func ==(SideBarContainerType)
+
+```cangjie
+public operator func ==(other: SideBarContainerType): Bool
+```
+
+**Function:** Determines whether two SideBarContainerType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SideBarContainerType](#enum-sidebarcontainertype)|Yes|-|The other SideBarContainerType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SideBarContainerType)
+
+```cangjie
+public operator func !=(other: SideBarContainerType): Bool
+```
+
+**Function:** Determines whether two SideBarContainerType enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SideBarContainerType](#enum-sidebarcontainertype)|Yes|-|The other SideBarContainerType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend SideBarPosition <: Equatable\<SideBarPosition>
+
+```cangjie
+extend SideBarPosition <: Equatable<SideBarPosition>
+```
+
+**Function:** Extends SideBarPosition to implement the Equatable\<SideBarPosition> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SideBarPosition](#enum-sidebarposition)
+
+**Extended Interface:**
+
+- Equatable\<[SideBarPosition](#enum-sidebarposition)>
+
+### operator func ==(SideBarPosition)
+
+```cangjie
+public operator func ==(other: SideBarPosition): Bool
+```
+
+**Function:** Determines whether two SideBarPosition enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SideBarPosition](#enum-sidebarposition)|Yes|-|The other SideBarPosition enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SideBarPosition)
+
+```cangjie
+public operator func !=(other: SideBarPosition): Bool
+```
+
+**Function:** Determines whether two SideBarPosition enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SideBarPosition](#enum-sidebarposition)|Yes|-|The other SideBarPosition enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend SliderChangeMode <: Equatable\<SliderChangeMode>
+
+```cangjie
+extend SliderChangeMode <: Equatable<SliderChangeMode>
+```
+
+**Function:** Extends SliderChangeMode to implement the Equatable\<SliderChangeMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SliderChangeMode](#enum-sliderchangemode)
+
+**Extended Interface:**
+
+- Equatable\<[SliderChangeMode](#enum-sliderchangemode)>
+
+### operator func ==(SliderChangeMode)
+
+```cangjie
+public operator func ==(other: SliderChangeMode): Bool
+```
+
+**Function:** Determines whether two SliderChangeMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SliderChangeMode](#enum-sliderchangemode) | Yes | - | Another SliderChangeMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(SliderChangeMode)
+
+```cangjie
+public operator func !=(other: SliderChangeMode): Bool
+```
+
+**Function:** Determines whether two SliderChangeMode enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SliderChangeMode](#enum-sliderchangemode) | Yes | - | Another SliderChangeMode enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend SliderStyle <: Equatable\<SliderStyle>
+
+```cangjie
+extend SliderStyle <: Equatable<SliderStyle>
+```
+
+**Function:** Extends SliderStyle to implement the Equatable\<SliderStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SliderStyle](#enum-sliderstyle)
+
+**Extended Interface:**
+
+- Equatable\<[SliderStyle](#enum-sliderstyle)>
+
+### operator func ==(SliderStyle)
+
+```cangjie
+public operator func ==(other: SliderStyle): Bool
+```
+
+**Description:** Determines whether two SliderStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SliderStyle](#enum-sliderstyle) | Yes | - | Another SliderStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(SliderStyle)
+
+```cangjie
+public operator func !=(other: SliderStyle): Bool
+```
+
+**Description:** Determines whether two SliderStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SliderStyle](#enum-sliderstyle) | Yes | - | Another SliderStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend SourceTool <: Equatable\<SourceTool>
+
+```cangjie
+extend SourceTool <: Equatable<SourceTool>
+```
+
+**Function:** Extends SourceTool to implement the Equatable\<SourceTool> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SourceTool](#enum-sourcetool)
+
+**Extended Interface:**
+
+- Equatable\<[SourceTool](#enum-sourcetool)>
+
+### operator func ==(SourceTool)
+
+```cangjie
+public operator func ==(other: SourceTool): Bool
+```
+
+**Description:** Determines whether two SourceTool enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SourceTool](#enum-sourcetool)|Yes|-|Another SourceTool enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SourceTool)
+
+```cangjie
+public operator func !=(other: SourceTool): Bool
+```
+
+**Description:** Determines whether two SourceTool enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SourceTool](#enum-sourcetool)|Yes|-|Another SourceTool enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend SourceType <: Equatable\<SourceType>
+
+```cangjie
+extend SourceType <: Equatable<SourceType>
+```
+
+**Function:** Extends SourceType to implement the Equatable\<SourceType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SourceType](#enum-sourcetype)
+
+**Extended Interface:**
+
+- Equatable\<[SourceType](#enum-sourcetype)>
+
+### operator func ==(SourceType)
+
+```cangjie
+public operator func ==(other: SourceType): Bool
+```
+
+**Function:** Determines whether two SourceType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SourceType](#enum-sourcetype)|Yes|-|The other SourceType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SourceType)
+
+```cangjie
+public operator func !=(other: SourceType): Bool
+```
+
+**Function:** Determines whether two SourceType enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[SourceType](#enum-sourcetype)|Yes|-|The other SourceType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend StickyStyle <: Equatable\<StickyStyle>
+
+```cangjie
+extend StickyStyle <: Equatable<StickyStyle>
+```
+
+**Function:** Extends StickyStyle to implement the Equatable\<StickyStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [StickyStyle](#enum-stickystyle)
+
+**Extended Interface:**
+
+- Equatable\<[StickyStyle](#enum-stickystyle)>
+
+### operator func ==(StickyStyle)
+
+```cangjie
+public operator func ==(other: StickyStyle): Bool
+```
+
+**Function:** Determines whether two StickyStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [StickyStyle](#enum-stickystyle) | Yes | - | Another StickyStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(StickyStyle)
+
+```cangjie
+public operator func !=(other: StickyStyle): Bool
+```
+
+**Function:** Determines whether two StickyStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [StickyStyle](#enum-stickystyle) | Yes | - | Another StickyStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend String <: ResourceStr
+
+```cangjie
+extend String <: ResourceStr
+```
+
+**Function:** Extends String to implement the ResourceStr interface.
+
+**Extended Type:**
+
+- String
+
+**Extended Interface:**
+
+- [ResourceStr](#interface-resourcestr)
+
+## extend SwipeDirection <: Equatable\<SwipeDirection>
+
+```cangjie
+extend SwipeDirection <: Equatable<SwipeDirection>
+```
+
+**Function:** Extends SwipeDirection to implement the Equatable\<SwipeDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SwipeDirection](#enum-swipedirection)
+
+**Extended Interface:**
+
+- Equatable\<[SwipeDirection](#enum-swipedirection)>
+
+### operator func ==(SwipeDirection)
+
+```cangjie
+public operator func ==(other: SwipeDirection): Bool
+```
+
+**Function:** Determines whether two SwipeDirection enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SwipeDirection](#enum-swipedirection) | Yes | - | The other SwipeDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(SwipeDirection)
+
+```cangjie
+public operator func !=(other: SwipeDirection): Bool
+```
+
+**Function:** Determines whether two SwipeDirection enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SwipeDirection](#enum-swipedirection) | Yes | - | The other SwipeDirection enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend SwipeEdgeEffect <: Equatable\<SwipeEdgeEffect>
+
+```cangjie
+extend SwipeEdgeEffect <: Equatable<SwipeEdgeEffect>
+```
+
+**Function:** Extends SwipeEdgeEffect to implement the Equatable\<SwipeEdgeEffect> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SwipeEdgeEffect](#enum-swipeedgeeffect)
+
+**Extended Interface:**
+
+- Equatable\<[SwipeEdgeEffect](#enum-swipeedgeeffect)>
+
+### operator func ==(SwipeEdgeEffect)
+
+```cangjie
+public operator func ==(other: SwipeEdgeEffect): Bool
+```
+
+**Function:** Determines whether two SwipeEdgeEffect enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SwipeEdgeEffect](#enum-swipeedgeeffect) | Yes | - | The other SwipeEdgeEffect enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are equal; otherwise, returns `false`. |
+
+### operator func !=(SwipeEdgeEffect)
+
+```cangjie
+public operator func !=(other: SwipeEdgeEffect): Bool
+```
+
+**Function:** Determines whether two SwipeEdgeEffect enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [SwipeEdgeEffect](#enum-swipeedgeeffect) | Yes | - | The other SwipeEdgeEffect enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns `true` if the two enums are not equal; otherwise, returns `false`. |
+
+## extend SwiperDisplayMode <: Equatable\<SwiperDisplayMode>
+
+```cangjie
+extend SwiperDisplayMode <: Equatable<SwiperDisplayMode>
+```
+
+**Function:** Extends SwiperDisplayMode to implement the Equatable\<SwiperDisplayMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SwiperDisplayMode](#enum-swiperdisplaymode)
+
+**Extended Interface:**
+
+- Equatable\<[SwiperDisplayMode](#enum-swiperdisplaymode)>
+
+### operator func ==(SwiperDisplayMode)
+
+```cangjie
+public operator func ==(other: SwiperDisplayMode): Bool
+```
+
+**Function:** Determines whether two SwiperDisplayMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|Yes|-|Another SwiperDisplayMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(SwiperDisplayMode)
+
+```cangjie
+public operator func !=(other: SwiperDisplayMode): Bool
+```
+
+**Function:** Determines whether two SwiperDisplayMode enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|Yes|-|Another SwiperDisplayMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend TextAlign <: Equatable\<TextAlign>
+
+```cangjie
+extend TextAlign <: Equatable<TextAlign>
+```
+
+**Function:** Extends TextAlign to implement the Equatable\<TextAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextAlign](#enum-textalign)
+
+**Extended Interface:**
+
+- Equatable\<[TextAlign](#enum-textalign)>
+
+### operator func ==(TextAlign)
+
+```cangjie
+public operator func ==(other: TextAlign): Bool
+```
+
+**Description:** Determines whether two TextAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextAlign](#enum-textalign) | Yes | - | Another TextAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TextAlign)
+
+```cangjie
+public operator func !=(other: TextAlign): Bool
+```
+
+**Description:** Determines whether two TextAlign enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextAlign](#enum-textalign) | Yes | - | Another TextAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend TextAreaType <: Equatable\<TextAreaType>
+
+```cangjie
+extend TextAreaType <: Equatable<TextAreaType>
+```
+
+**Function:** Extends TextAreaType to implement the Equatable\<TextAreaType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextAreaType](#enum-textareatype)
+
+**Extended Interface:**
+
+- Equatable\<[TextAreaType](#enum-textareatype)>
+
+### operator func ==(TextAreaType)
+
+```cangjie
+public operator func ==(other: TextAreaType): Bool
+```
+
+**Function:** Compares two TextAreaType enums for equality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[TextAreaType](#enum-textareatype)|Yes|-|Another TextAreaType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are equal, otherwise false.|
+
+### operator func !=(TextAreaType)
+
+```cangjie
+public operator func !=(other: TextAreaType): Bool
+```
+
+**Function:** Compares two TextAreaType enums for inequality.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[TextAreaType](#enum-textareatype)|Yes|-|Another TextAreaType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are not equal, otherwise false.|
+
+## extend TextCase <: Equatable\<TextCase>
+
+```cangjie
+extend TextCase <: Equatable<TextCase>
+```
+
+**Function:** Extends TextCase to implement the Equatable\<TextCase> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextCase](#enum-textcase)
+
+**Extended Interface:**
+
+- Equatable\<[TextCase](#enum-textcase)>
+
+### operator func ==(TextCase)
+
+```cangjie
+public operator func ==(other: TextCase): Bool
+```
+
+**Function:** Determines whether two TextCase enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextCase](#enum-textcase) | Yes | - | Another TextCase enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TextCase)
+
+```cangjie
+public operator func !=(other: TextCase): Bool
+```
+
+**Function:** Determines whether two TextCase enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextCase](#enum-textcase) | Yes | - | Another TextCase enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend TextContentStyle <: Equatable\<TextContentStyle>
+
+```cangjie
+extend TextContentStyle <: Equatable<TextContentStyle>
+```
+
+**Function:** Extends TextContentStyle to implement the Equatable\<TextContentStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextContentStyle](#enum-textcontentstyle)
+
+**Extended Interface:**
+
+- Equatable\<[TextContentStyle](#enum-textcontentstyle)>
+
+### operator func ==(TextContentStyle)
+
+```cangjie
+public operator func ==(other: TextContentStyle): Bool
+```
+
+**Description:** Determines whether two TextContentStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextContentStyle](#enum-textcontentstyle) | Yes | - | The other TextContentStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TextContentStyle)
+
+```cangjie
+public operator func !=(other: TextContentStyle): Bool
+```
+
+**Description:** Determines whether two TextContentStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextContentStyle](#enum-textcontentstyle) | Yes | - | The other TextContentStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend TextDecorationStyle <: Equatable\<TextDecorationStyle>
+
+```cangjie
+extend TextDecorationStyle <: Equatable<TextDecorationStyle>
+```
+
+**Function:** Extends TextDecorationStyle to implement the Equatable\<TextDecorationStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextDecorationStyle](#enum-textdecorationstyle)
+
+**Extended Interface:**
+
+- Equatable\<[TextDecorationStyle](#enum-textdecorationstyle)>
+
+### operator func ==(TextDecorationStyle)
+
+```cangjie
+public operator func ==(other: TextDecorationStyle): Bool
+```
+
+**Description:** Determines whether two TextDecorationStyle enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextDecorationStyle](#enum-textdecorationstyle) | Yes | - | The other TextDecorationStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TextDecorationStyle)
+
+```cangjie
+public operator func !=(other: TextDecorationStyle): Bool
+```
+
+**Description:** Determines whether two TextDecorationStyle enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextDecorationStyle](#enum-textdecorationstyle) | Yes | - | The other TextDecorationStyle enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend TextDecorationType <: Equatable\<TextDecorationType>
+
+```cangjie
+extend TextDecorationType <: Equatable<TextDecorationType>
+```
+
+**Function:** Extends TextDecorationType to implement the Equatable\<TextDecorationType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextDecorationType](#enum-textdecorationtype)
+
+**Extended Interface:**
+
+- Equatable\<[TextDecorationType](#enum-textdecorationtype)>
+
+### operator func ==(TextDecorationType)
+
+```cangjie
+public operator func ==(other: TextDecorationType): Bool
+```
+
+**Description:** Determines whether two TextDecorationType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[TextDecorationType](#enum-textdecorationtype)|Yes|-|Another TextDecorationType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(TextDecorationType)
+
+```cangjie
+public operator func !=(other: TextDecorationType): Bool
+```
+
+**Description:** Determines whether two TextDecorationType enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[TextDecorationType](#enum-textdecorationtype)|Yes|-|Another TextDecorationType enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend TextHeightAdaptivePolicy <: Equatable\<TextHeightAdaptivePolicy>
+
+```cangjie
+extend TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy>
+```
+
+**Function:** Extends TextHeightAdaptivePolicy to implement the Equatable\<TextHeightAdaptivePolicy> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)
+
+**Extended Interface:**
+
+- Equatable\<[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)>
+
+### operator func ==(TextHeightAdaptivePolicy)
+
+```cangjie
+public operator func ==(other: TextHeightAdaptivePolicy): Bool
+```
+
+**Function:** Determines whether two TextHeightAdaptivePolicy enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy) | Yes | - | The other TextHeightAdaptivePolicy enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TextHeightAdaptivePolicy)
+
+```cangjie
+public operator func !=(other: TextHeightAdaptivePolicy): Bool
+```
+
+**Function:** Determines whether two TextHeightAdaptivePolicy enums are not equal.
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy) | Yes | - | The other TextHeightAdaptivePolicy enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend TextInputStyle <: Equatable\<TextInputStyle>
+
+```cangjie
+extend TextInputStyle <: Equatable<TextInputStyle>
+```
+
+**Function:** Extends TextInputStyle to implement the Equatable\<TextInputStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextInputStyle](#enum-textinputstyle)
+
+**Extended Interface:**
+
+- Equatable\<[TextInputStyle](#enum-textinputstyle)>
+
+### operator func ==(TextInputStyle)
+
+```cangjie
+public operator func ==(other: TextInputStyle): Bool
+```
+
+**Function:** Compares two TextInputStyle enums for equality.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[TextInputStyle](#enum-textinputstyle)|Yes|-|Another TextInputStyle enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are equal, otherwise false.|
+
+### operator func !=(TextInputStyle)
+
+```cangjie
+public operator func !=(other: TextInputStyle): Bool
+```
+
+**Function:** Compares two TextInputStyle enums for inequality.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default|Description|
+|:---|:---|:---|:---|:---|
+|other|[TextInputStyle](#enum-textinputstyle)|Yes|-|Another TextInputStyle enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the enums are not equal, otherwise false.|
+
+## extend TextOverflow <: Equatable\<TextOverflow>
+
+```cangjie
+extend TextOverflow <: Equatable<TextOverflow>
+```
+
+**Function:** Extends TextOverflow to implement the Equatable\<TextOverflow> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TextOverflow](#enum-textoverflow)
+
+**Extended Interface:**
+
+- Equatable\<[TextOverflow](#enum-textoverflow)>
+
+### operator func ==(TextOverflow)
+
+```cangjie
+public operator func ==(other: TextOverflow): Bool
+```
+
+**Description:** Determines whether two TextOverflow enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextOverflow](#enum-textoverflow) | Yes | - | Another TextOverflow enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TextOverflow)
+
+```cangjie
+public operator func !=(other: TextOverflow): Bool
+```
+
+**Description:** Determines whether two TextOverflow enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TextOverflow](#enum-textoverflow) | Yes | - | Another TextOverflow enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ThemeColorMode <: Equatable\<ThemeColorMode>
+
+```cangjie
+extend ThemeColorMode <: Equatable<ThemeColorMode>
+```
+
+**Function:** Extends ThemeColorMode to implement the Equatable\<ThemeColorMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ThemeColorMode](#enum-themecolormode)
+
+**Extended Interface:**
+
+- Equatable\<[ThemeColorMode](#enum-themecolormode)>
+
+### operator func ==(ThemeColorMode)
+
+```cangjie
+public operator func ==(other: ThemeColorMode): Bool
+```
+
+**Function:** Determines whether two ThemeColorMode enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ThemeColorMode](#enum-themecolormode)|Yes|-|Another ThemeColorMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(ThemeColorMode)
+
+```cangjie
+public operator func !=(other: ThemeColorMode): Bool
+```
+
+**Function:** Determines whether two ThemeColorMode enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[ThemeColorMode](#enum-themecolormode)|Yes|-|Another ThemeColorMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend TitleHeight <: Equatable\<TitleHeight>
+
+```cangjie
+extend TitleHeight <: Equatable<TitleHeight>
+```
+
+**Function:** Extends TitleHeight to implement the Equatable\<TitleHeight> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TitleHeight](#enum-titleheight)
+
+**Extended Interface:**
+
+- Equatable\<[TitleHeight](#enum-titleheight)>
+
+### operator func ==(TitleHeight)
+
+```cangjie
+public operator func ==(other: TitleHeight): Bool
+```
+
+**Function:** Determines whether two TitleHeight enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [TitleHeight](#enum-titleheight) | Yes | - | The other TitleHeight enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TitleHeight)
+
+```cangjie
+public operator func !=(other: TitleHeight): Bool
+```
+
+**Function:** Determines whether two TitleHeight enums are not equal.
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [TitleHeight](#enum-titleheight) | Yes | - | The other TitleHeight enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend ToggleType <: Equatable\<ToggleType>
+
+```cangjie
+extend ToggleType <: Equatable<ToggleType>
+```
+
+**Function:** Extends ToggleType to implement the Equatable\<ToggleType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ToggleType](#enum-toggletype)
+
+**Extended Interface:**
+
+- Equatable\<[ToggleType](#enum-toggletype)>
+
+### operator func ==(ToggleType)
+
+```cangjie
+public operator func ==(other: ToggleType): Bool
+```
+
+**Function:** Determines whether two ToggleType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ToggleType](#enum-toggletype) | Yes | - | Another ToggleType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(ToggleType)
+
+```cangjie
+public operator func !=(other: ToggleType): Bool
+```
+
+**Function:** Determines whether two ToggleType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ToggleType](#enum-toggletype) | Yes | - | Another ToggleType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend TouchType <: Equatable\<TouchType>
+
+```cangjie
+extend TouchType <: Equatable<TouchType>
+```
+
+**Function:** Extends TouchType to implement the Equatable\<TouchType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TouchType](#enum-touchtype)
+
+**Extended Interface:**
+
+- Equatable\<[TouchType](#enum-touchtype)>
+
+### operator func ==(TouchType)
+
+```cangjie
+public operator func ==(other: TouchType): Bool
+```
+
+**Function:** Determines whether two TouchType enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TouchType](#enum-touchtype) | Yes | - | Another TouchType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(TouchType)
+
+```cangjie
+public operator func !=(other: TouchType): Bool
+```
+
+**Function:** Determines whether two TouchType enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [TouchType](#enum-touchtype) | Yes | - | Another TouchType enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend UInt32 <: ResourceColor
+
+```cangjie
+extend UInt32 <: ResourceColor
+```
+
+**Functionality:** Extends UInt32 as a subtype of ResourceColor.
+
+**Extended Type:**
+
+- UInt32
+
+**Extended Interface:**
+
+- [ResourceColor](#interface-resourcecolor)
+
+### func toUInt32()
+
+```cangjie
+func toUInt32(): UInt32
+```
+
+**Functionality:** Converts to UInt32 color value.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+**Return Value:**
+
+| Type | Description |
+|:-----|:-----------|
+| UInt32 | UInt32 value of ResourceColor. |
+
+## extend VerticalAlign <: Equatable\<VerticalAlign>
+
+```cangjie
+extend VerticalAlign <: Equatable<VerticalAlign>
+```
+
+**Function:** Extends VerticalAlign to implement the Equatable\<VerticalAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [VerticalAlign](#enum-verticalalign)
+
+**Extended Interface:**
+
+- Equatable\<[VerticalAlign](#enum-verticalalign)>
+
+### operator func ==(VerticalAlign)
+
+```cangjie
+public operator func ==(other: VerticalAlign): Bool
+```
+
+**Function:** Determines whether two VerticalAlign enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [VerticalAlign](#enum-verticalalign) | Yes | - | Another VerticalAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(VerticalAlign)
+
+```cangjie
+public operator func !=(other: VerticalAlign): Bool
+```
+
+**Function:** Determines whether two VerticalAlign enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [VerticalAlign](#enum-verticalalign) | Yes | - | Another VerticalAlign enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend Visibility <: Equatable\<Visibility>
+
+```cangjie
+extend Visibility <: Equatable<Visibility>
+```
+
+**Function:** Extends Visibility to implement the Equatable\<Visibility> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Visibility](#enum-visibility)
+
+**Extended Interface:**
+
+- Equatable\<[Visibility](#enum-visibility)>
+
+### operator func ==(Visibility)
+
+```cangjie
+public operator func ==(other: Visibility): Bool
+```
+
+**Function:** Determines whether two Visibility enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[Visibility](#enum-visibility)|Yes|-|The other Visibility enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(Visibility)
+
+```cangjie
+public operator func !=(other: Visibility): Bool
+```
+
+**Function:** Determines whether two Visibility enums are not equal.
+
+**Parameters:**
+
+|Parameter|Type|Required|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[Visibility](#enum-visibility)|Yes|-|The other Visibility enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend WebDarkMode <: Equatable\<WebDarkMode>
+
+```cangjie
+extend WebDarkMode <: Equatable<WebDarkMode>
+```
+
+**Function:** Extends WebDarkMode to implement the Equatable\<WebDarkMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WebDarkMode](#enum-webdarkmode)
+
+**Extended Interface:**
+
+- Equatable\<[WebDarkMode](#enum-webdarkmode)>
+
+### operator func ==(WebDarkMode)
+
+```cangjie
+public operator func ==(other: WebDarkMode): Bool
+```
+
+**Description:** Determines whether two WebDarkMode enums are equal.
+
+**System Capability:** SystemCapability.Web.Webview.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WebDarkMode](#enum-webdarkmode)|Yes|-|Another WebDarkMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are equal, otherwise returns false.|
+
+### operator func !=(WebDarkMode)
+
+```cangjie
+public operator func !=(other: WebDarkMode): Bool
+```
+
+**Description:** Determines whether two WebDarkMode enums are not equal.
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WebDarkMode](#enum-webdarkmode)|Yes|-|Another WebDarkMode enum to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Returns true if the two enums are not equal, otherwise returns false.|
+
+## extend WordBreak <: Equatable\<WordBreak>
+
+```cangjie
+extend WordBreak <: Equatable<WordBreak>
+```
+
+**Function:** Extends WordBreak to implement the Equatable\<WordBreak> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WordBreak](#enum-wordbreak)
+
+**Extended Interface:**
+
+- Equatable\<[WordBreak](#enum-wordbreak)>
+
+### operator func ==(WordBreak)
+
+```cangjie
+public operator func ==(other: WordBreak): Bool
+```
+
+**Description:** Determines whether two WordBreak enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [WordBreak](#enum-wordbreak) | Yes | - | Another WordBreak enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal, otherwise returns false. |
+
+### operator func !=(WordBreak)
+
+```cangjie
+public operator func !=(other: WordBreak): Bool
+```
+
+**Description:** Determines whether two WordBreak enums are not equal.
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [WordBreak](#enum-wordbreak) | Yes | - | Another WordBreak enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal, otherwise returns false. |
+
+## extend\<T> Array\<T> <: CollectionEx\<T>
+
+```cangjie
+extend<T> Array<T> <: CollectionEx<T>
+```
+
+**Functionality:** Extends generic Array as a subtype of CollectionEx.
+
+**Extended Type:**
+
+- Array\<T>
+
+**Extended Interface:**
+
+- [CollectionEx\<T>](#interface-collectionext)
+
+## extend\<T> ArrayList\<T> <: CollectionEx\<T>
+
+```cangjie
+extend<T> ArrayList<T> <: CollectionEx<T>
+```
+
+**Functionality:** Extends generic ArrayList as a subtype of CollectionEx.
+
+**Extended Type:**
+
+- ArrayList\<T>
+
+**Extended Interface:**
+
+- [CollectionEx\<T>](#interface-collectionext)
+
+### operator func \[](Int64, T)
+
+```cangjie
+operator func [](idx: Int64, value!: T): Unit
+```
+
+**Functionality:** Sets the element value at the specified index position.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default Value | Description |
+|:---------|:-----|:--------|:-------------|:------------|
+| idx | Int64 | Yes | - | Element index. |
+| value | T | Yes | - | **Named parameter.** Element value. |
+
+### operator func \[](Int64)
+
+```cangjie
+operator func [](idx: Int64): T
+```
+
+**Functionality:** Gets the element value at the specified index position.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default Value | Description |
+|:---------|:-----|:--------|:-------------|:------------|
+| idx | Int64 | Yes | - | Element index. |
+
+**Return Value:**
+
+| Type | Description |
+|:-----|:-----------|
+| T | Element value at the specified index position. |
+

@@ -1560,18 +1560,18 @@ public init(
 ## enum HoverModeAreaType
 
 ```cangjie
-public enum HoverModeAreaType <: Equatable<HoverModeAreaType>
+public enum HoverModeAreaType
 ```
 
 **Function:** Provides hover mode area types.
 
+**Extensions:**
+
+- [extend HoverModeAreaType <: Equatable\<HoverModeAreaType>](#extend-hovermodeareatype--equatablehovermodeareatype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[HoverModeAreaType](#enum-hovermodeareatype)>
 
 ### TopScreen
 
@@ -1596,54 +1596,6 @@ BottomScreen
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-### operator func !=(HoverModeAreaType)
-
-```cangjie
-public operator func !=(other: HoverModeAreaType): Bool
-```
-
-**Function:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [HoverModeAreaType](#enum-hovermodeareatype) | Yes | - | Another HoverModeAreaType instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true when not equal. |
-
-### operator func ==(HoverModeAreaType)
-
-```cangjie
-public operator func ==(other: HoverModeAreaType): Bool
-```
-
-**Function:** Equality comparison operator.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [HoverModeAreaType](#enum-hovermodeareatype) | Yes | - | Another HoverModeAreaType instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true when equal. |
 
 ## class BaseDialogConfig
 
@@ -2614,18 +2566,18 @@ public init(
 ## enum KeyboardAvoidMode
 
 ```cangjie
-public enum KeyboardAvoidMode <: Equatable<KeyboardAvoidMode>
+public enum KeyboardAvoidMode
 ```
 
 **Function:** Provides keyboard avoidance modes.
 
+**Extensions:**
+
+- [extend KeyboardAvoidMode <: Equatable\<KeyboardAvoidMode>](#extend-keyboardavoidmode--equatablekeyboardavoidmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[KeyboardAvoidMode](#enum-keyboardavoidmode)>
 
 ### Default
 
@@ -2650,6 +2602,194 @@ None
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+## enum ToastShowMode
+
+```cangjie
+public enum ToastShowMode
+```
+
+**Function:** Toast display mode enumeration.
+
+**Extensions:**
+
+- [extend ToastShowMode <: Equatable\<ToastShowMode>](#extend-toastshowmode--equatabletoastshowmode)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### Default
+
+```cangjie
+Default
+```
+
+**Function:** Toast displays within the application.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### TopMost
+
+```cangjie
+TopMost
+```
+
+**Function:** Toast displays at the top.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+## enum LevelMode
+
+```cangjie
+public enum LevelMode
+```
+
+**Function:** Popup display level mode.
+
+**Extensions:**
+
+- [extend LevelMode <: Equatable\<LevelMode>](#extend-levelmode--equatablelevelmode)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.0.0
+
+### Overlay
+
+```cangjie
+Overlay
+```
+
+**Function:** The popup level is at the application window root node, and the popup does not hide when navigating within the application.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.0.0
+
+### Embedded
+
+```cangjie
+Embedded
+```
+
+**Function:** The popup node is under the page routing/navigation node, and the popup hides with the page when navigation changes.
+
+**Note:**
+
+1. Currently only supports mounting on Page or NavDestination nodes, with priority mounting on Page nodes, only supports top-level display within these two types of pages.
+
+2. In this mode, new pages can cover the popup, and when returning from the page, the popup still exists and its content is not lost.
+
+3. In this mode, ensure that the target page node (such as Page node) is mounted before showing the popup, otherwise the popup cannot be mounted to the corresponding page node.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 26.0.0
+
+## type ShowDialogCallBack
+
+```cangjie
+public type ShowDialogCallBack = AsyncCallback<Int32>
+```
+
+**Function:** ShowDialogCallBack callback function.
+
+**Type:** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallback)
+
+## type ShowActionMenuCallBack
+
+```cangjie
+public type ShowActionMenuCallBack = AsyncCallback<Int32>
+```
+
+**Function:** ShowActionMenuCallBack callback function.
+
+**Type:** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallback)
+
+## extend HoverModeAreaType <: Equatable\<HoverModeAreaType>
+
+```cangjie
+extend HoverModeAreaType <: Equatable<HoverModeAreaType>
+```
+
+**Function:** Extends HoverModeAreaType to implement the Equatable\<HoverModeAreaType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [HoverModeAreaType](#enum-hovermodeareatype)
+
+**Extended Interface:**
+
+- Equatable\<[HoverModeAreaType](#enum-hovermodeareatype)>
+
+### operator func !=(HoverModeAreaType)
+
+```cangjie
+public operator func !=(other: HoverModeAreaType): Bool
+```
+
+**Function:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [HoverModeAreaType](#enum-hovermodeareatype) | Yes | - | Another HoverModeAreaType instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true when not equal. |
+
+### operator func ==(HoverModeAreaType)
+
+```cangjie
+public operator func ==(other: HoverModeAreaType): Bool
+```
+
+**Function:** Equality comparison operator.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [HoverModeAreaType](#enum-hovermodeareatype) | Yes | - | Another HoverModeAreaType instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true when equal. |
+
+## extend KeyboardAvoidMode <: Equatable\<KeyboardAvoidMode>
+
+```cangjie
+extend KeyboardAvoidMode <: Equatable<KeyboardAvoidMode>
+```
+
+**Function:** Extends KeyboardAvoidMode to implement the Equatable\<KeyboardAvoidMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [KeyboardAvoidMode](#enum-keyboardavoidmode)
+
+**Extended Interface:**
+
+- Equatable\<[KeyboardAvoidMode](#enum-keyboardavoidmode)>
 
 ### operator func !=(KeyboardAvoidMode)
 
@@ -2699,141 +2839,21 @@ public operator func ==(other: KeyboardAvoidMode): Bool
 |:----|:----|
 | Bool | Comparison result, returns true when equal. |
 
-## enum ToastShowMode
+## extend LevelMode <: Equatable\<LevelMode>
 
 ```cangjie
-public enum ToastShowMode <: Equatable<ToastShowMode>
+extend LevelMode <: Equatable<LevelMode>
 ```
 
-**Function:** Toast display mode enumeration.
+**Function:** Extends LevelMode to implement the Equatable\<LevelMode> interface, providing equality and inequality comparison.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extended Type:**
 
-**Since:** 22
+- [LevelMode](#enum-levelmode)
 
-**Parent Type:**
-
-- Equatable\<[ToastShowMode](#enum-toastshowmode)>
-
-### Default
-
-```cangjie
-Default
-```
-
-**Function:** Toast displays within the application.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-### TopMost
-
-```cangjie
-TopMost
-```
-
-**Function:** Toast displays at the top.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-### operator func !=(ToastShowMode)
-
-```cangjie
-public operator func !=(other: ToastShowMode): Bool
-```
-
-**Function:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ToastShowMode](#enum-toastshowmode) | Yes | - | Another ToastShowMode instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true when not equal. |
-
-### operator func ==(ToastShowMode)
-
-```cangjie
-public operator func ==(other: ToastShowMode): Bool
-```
-
-**Function:** Equality comparison operator.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [ToastShowMode](#enum-toastshowmode) | Yes | - | Another ToastShowMode instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true when equal. |
-
-## enum LevelMode
-
-```cangjie
-public enum LevelMode <: Equatable<LevelMode>
-```
-
-**Function:** Popup display level mode.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.0.0
-
-**Parent Type:**
+**Extended Interface:**
 
 - Equatable\<[LevelMode](#enum-levelmode)>
-
-### Overlay
-
-```cangjie
-Overlay
-```
-
-**Function:** The popup level is at the application window root node, and the popup does not hide when navigating within the application.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.0.0
-
-### Embedded
-
-```cangjie
-Embedded
-```
-
-**Function:** The popup node is under the page routing/navigation node, and the popup hides with the page when navigation changes.
-
-**Note:**
-
-1. Currently only supports mounting on Page or NavDestination nodes, with priority mounting on Page nodes, only supports top-level display within these two types of pages.
-
-2. In this mode, new pages can cover the popup, and when returning from the page, the popup still exists and its content is not lost.
-
-3. In this mode, ensure that the target page node (such as Page node) is mounted before showing the popup, otherwise the popup cannot be mounted to the corresponding page node.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 26.0.0
 
 ### operator func !=(LevelMode)
 
@@ -2883,22 +2903,67 @@ public operator func ==(other: LevelMode): Bool
 |:----|:----|
 | Bool | Comparison result, returns true when equal. |
 
-## type ShowDialogCallBack
+## extend ToastShowMode <: Equatable\<ToastShowMode>
 
 ```cangjie
-public type ShowDialogCallBack = AsyncCallback<Int32>
+extend ToastShowMode <: Equatable<ToastShowMode>
 ```
 
-**Function:** ShowDialogCallBack callback function.
+**Function:** Extends ToastShowMode to implement the Equatable\<ToastShowMode> interface, providing equality and inequality comparison.
 
-**Type:** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallback)
+**Extended Type:**
 
-## type ShowActionMenuCallBack
+- [ToastShowMode](#enum-toastshowmode)
+
+**Extended Interface:**
+
+- Equatable\<[ToastShowMode](#enum-toastshowmode)>
+
+### operator func !=(ToastShowMode)
 
 ```cangjie
-public type ShowActionMenuCallBack = AsyncCallback<Int32>
+public operator func !=(other: ToastShowMode): Bool
 ```
 
-**Function:** ShowActionMenuCallBack callback function.
+**Function:** Inequality comparison operator.
 
-**Type:** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallback)
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ToastShowMode](#enum-toastshowmode) | Yes | - | Another ToastShowMode instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true when not equal. |
+
+### operator func ==(ToastShowMode)
+
+```cangjie
+public operator func ==(other: ToastShowMode): Bool
+```
+
+**Function:** Equality comparison operator.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [ToastShowMode](#enum-toastshowmode) | Yes | - | Another ToastShowMode instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true when equal. |
+

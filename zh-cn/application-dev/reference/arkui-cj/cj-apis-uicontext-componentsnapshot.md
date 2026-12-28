@@ -67,6 +67,7 @@ public func get(id: String, callback: AsyncCallback<PixelMap>, options!: ?Snapsh
 **示例：**
 
 <!-- run -->
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -235,6 +236,10 @@ public class SnapshotRegion
 
 **功能：** 定义组件截图的矩形区域。
 
+**扩展：**
+
+- [extend SnapshotRegion <: SnapshotRegionType](#extend-snapshotregion--snapshotregiontype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
@@ -315,6 +320,10 @@ public class LocalizedSnapshotRegion
 ```
 
 **功能：** 定义组件截图的矩形区域，start和end的值在布局方向为LTR时指定为left和right，在布局方向为RTL时指定为right和left。
+
+**扩展：**
+
+- [extend LocalizedSnapshotRegion <: SnapshotRegionType](#extend-localizedsnapshotregion--snapshotregiontype)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -397,100 +406,14 @@ public interface SnapshotRegionType
 
 **功能：** 定义截图区域的类型。SnapshotRegionType是SnapshotRegion和LocalizedSnapshotRegion的联合类型。
 
+**扩展：**
+
+- [extend LocalizedSnapshotRegion <: SnapshotRegionType](#extend-localizedsnapshotregion--snapshotregiontype)
+- [extend SnapshotRegion <: SnapshotRegionType](#extend-snapshotregion--snapshotregiontype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-### extend SnapshotRegion <: SnapshotRegionType
-
-```cangjie
-extend SnapshotRegion <: SnapshotRegionType
-```
-
-**功能：** 扩展SnapshotRegion为SnapshotRegionType子类。
-
-### extend LocalizedSnapshotRegion <: SnapshotRegionType
-
-```cangjie
-extend LocalizedSnapshotRegion <: SnapshotRegionType
-```
-
-**功能：** 扩展LocalizedSnapshotRegion为SnapshotRegionType子类。
-
-**示例：**
-
-<!-- run -->
-```cangjie
-package ohos_app_cangjie_entry
-
-import kit.ArkUI.*
-import ohos.arkui.state_macro_manage.*
-import kit.ImageKit.PixelMap
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-@Entry
-@Component
-class EntryView {
-    @State
-    var pixmap: ?PixelMap = Option<PixelMap>.None
-
-    func build() {
-        Column() {
-            Row() {
-                Column() {
-                    TextClock()
-                    Button("Button ABCDE")
-                        .shape(ButtonType.Normal)
-                    Row() {
-                        Checkbox()
-                        Text("√")
-                        Text(" | ")
-                        Checkbox()
-                        Text("×")
-                    }
-                    .align(Alignment.Start)
-
-                    TextInput()
-                }
-                .align(Alignment.Start)
-                .id("component1")
-                .width(600.px)
-                .height(600.px)
-                .borderRadius(6)
-                .borderWidth(2)
-                .borderColor(Color.Green)
-            }
-
-            Button("get capture")
-                .onClick({
-                    evt =>
-                        this.getUIContext().getComponentSnapshot().get("component1", {
-                            err: ?BusinessException, data: ?PixelMap =>
-                                if (let Some(e) <- err) {
-                                    Hilog.info(1, "Cangjie", "get error:${e.code}")
-                                    return
-                                }
-                                this.pixmap = data
-                        }, options: SnapshotOptions(
-                            scale: 2.0,
-                            waitUntilRenderFinished: true,
-                            region: LocalizedSnapshotRegion(start: 20.0, top: 20.0, end: 200.0, bottom: 240.0)
-                        )
-                        )
-                })
-                .margin(10)
-            Image(this.pixmap)
-                .border(color: Color.Black, width: 2)
-                .width(600.px)
-        }
-        .width(100.percent)
-        .align(Alignment.Center)
-    }
-}
-```
-
-![localized_snapshot](figures/localized_snapshot.gif)
 
 ## class ColorModeOptions
 
@@ -553,6 +476,7 @@ public init(
 **示例：**
 
 <!-- run -->
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -695,6 +619,7 @@ public init(
 **示例：**
 
 <!-- run -->
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -756,3 +681,111 @@ class EntryView {
 ```
 
 ![dynamicrangemode](figures/dynamicrangemode.gif)
+
+## extend LocalizedSnapshotRegion <: SnapshotRegionType
+
+```cangjie
+extend LocalizedSnapshotRegion <: SnapshotRegionType
+```
+
+**功能：** 为LocalizedSnapshotRegion扩展SnapshotRegionType接口。
+
+**被扩展类型：**
+
+- [LocalizedSnapshotRegion](#class-localizedsnapshotregion)
+
+**扩展接口：**
+
+- [SnapshotRegionType](#interface-snapshotregiontype)
+
+**示例：**
+
+<!-- run -->
+
+```cangjie
+package ohos_app_cangjie_entry
+
+import kit.ArkUI.*
+import ohos.arkui.state_macro_manage.*
+import kit.ImageKit.PixelMap
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+@Entry
+@Component
+class EntryView {
+    @State
+    var pixmap: ?PixelMap = Option<PixelMap>.None
+
+    func build() {
+        Column() {
+            Row() {
+                Column() {
+                    TextClock()
+                    Button("Button ABCDE")
+                        .shape(ButtonType.Normal)
+                    Row() {
+                        Checkbox()
+                        Text("√")
+                        Text(" | ")
+                        Checkbox()
+                        Text("×")
+                    }
+                    .align(Alignment.Start)
+
+                    TextInput()
+                }
+                .align(Alignment.Start)
+                .id("component1")
+                .width(600.px)
+                .height(600.px)
+                .borderRadius(6)
+                .borderWidth(2)
+                .borderColor(Color.Green)
+            }
+
+            Button("get capture")
+                .onClick({
+                    evt =>
+                        this.getUIContext().getComponentSnapshot().get("component1", {
+                            err: ?BusinessException, data: ?PixelMap =>
+                                if (let Some(e) <- err) {
+                                    Hilog.info(1, "Cangjie", "get error:${e.code}")
+                                    return
+                                }
+                                this.pixmap = data
+                        }, options: SnapshotOptions(
+                            scale: 2.0,
+                            waitUntilRenderFinished: true,
+                            region: LocalizedSnapshotRegion(start: 20.0, top: 20.0, end: 200.0, bottom: 240.0)
+                        )
+                        )
+                })
+                .margin(10)
+            Image(this.pixmap)
+                .border(color: Color.Black, width: 2)
+                .width(600.px)
+        }
+        .width(100.percent)
+        .align(Alignment.Center)
+    }
+}
+```
+
+![localized_snapshot](figures/localized_snapshot.gif)
+
+## extend SnapshotRegion <: SnapshotRegionType
+
+```cangjie
+extend SnapshotRegion <: SnapshotRegionType
+```
+
+**功能：** 为SnapshotRegion扩展SnapshotRegionType接口。
+
+**被扩展类型：**
+
+- [SnapshotRegion](#class-snapshotregion)
+
+**扩展接口：**
+
+- [SnapshotRegionType](#interface-snapshotregiontype)

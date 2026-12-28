@@ -637,18 +637,18 @@ public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGr
 ### enum ListItemGroupArea
 
 ```cangjie
-public enum ListItemGroupArea <: Equatable<ListItemGroupArea>
+public enum ListItemGroupArea
 ```
 
-枚举了ListItemGroup各个区域。
+**功能：** 枚举了ListItemGroup各个区域。
+
+**扩展：**
+
+- [extend ListItemGroupArea <: Equatable\<ListItemGroupArea>](#extend-listitemgrouparea--equatablelistitemgrouparea)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[ScrollSnapAlign](#enum-scrollsnapalign)>
 
 #### None
 
@@ -698,69 +698,21 @@ InFooterArea
 
 **起始版本：** 26.1.0
 
-#### operator func ==(ListItemGroupArea)
-
-```cangjie
-public operator func ==(other: ListItemGroupArea): Bool
-```
-
-**功能：** 判断两个ListItemGroupArea枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ListItemGroupArea](#enum-listitemgrouparea)|是|-|要比较的另一个ListItemGroupArea枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-#### operator func !=(ListItemGroupArea)
-
-```cangjie
-public operator func !=(other: ListItemGroupArea): Bool
-```
-
-**功能：** 判断两个ListItemGroupArea枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ListItemGroupArea](#enum-listitemgrouparea)|是|-|要比较的另一个ListItemGroupArea枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ### enum ScrollSnapAlign
 
 ```cangjie
-public enum ScrollSnapAlign <: Equatable<ScrollSnapAlign>
+public enum ScrollSnapAlign
 ```
 
-设置列表项滚动结束对齐效果。
+**功能：** 设置列表项滚动结束对齐效果。
+
+**扩展：**
+
+- [extend ScrollSnapAlign <: Equatable\<ScrollSnapAlign>](#extend-scrollsnapalign--equatablescrollsnapalign)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[ListItemGroupArea](#enum-listitemgrouparea)>
 
 #### None
 
@@ -809,6 +761,86 @@ End
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
+
+### extend ListItemGroupArea <: Equatable\<ListItemGroupArea>
+
+```cangjie
+extend ListItemGroupArea <: Equatable<ListItemGroupArea>
+```
+
+**功能：** 为ListItemGroupArea扩展Equatable\<ListItemGroupArea>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ListItemGroupArea](#enum-listitemgrouparea)
+
+**扩展接口：**
+
+- Equatable\<[ListItemGroupArea](#enum-listitemgrouparea)>
+
+#### operator func ==(ListItemGroupArea)
+
+```cangjie
+public operator func ==(other: ListItemGroupArea): Bool
+```
+
+**功能：** 判断两个ListItemGroupArea枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ListItemGroupArea](#enum-listitemgrouparea)|是|-|要比较的另一个ListItemGroupArea枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+#### operator func !=(ListItemGroupArea)
+
+```cangjie
+public operator func !=(other: ListItemGroupArea): Bool
+```
+
+**功能：** 判断两个ListItemGroupArea枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ListItemGroupArea](#enum-listitemgrouparea)|是|-|要比较的另一个ListItemGroupArea枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+### extend ScrollSnapAlign <: Equatable\<ScrollSnapAlign>
+
+```cangjie
+extend ScrollSnapAlign <: Equatable<ScrollSnapAlign>
+```
+
+**功能：** 为ScrollSnapAlign扩展Equatable\<ScrollSnapAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollSnapAlign](#enum-scrollsnapalign)
+
+**扩展接口：**
+
+- Equatable\<[ScrollSnapAlign](#enum-scrollsnapalign)>
 
 #### operator func ==(ScrollSnapAlign)
 

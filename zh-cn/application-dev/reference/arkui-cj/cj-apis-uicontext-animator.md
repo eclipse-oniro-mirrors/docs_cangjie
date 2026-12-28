@@ -455,18 +455,18 @@ public init(
 ## enum AnimatorFill
 
 ```cangjie
-public enum AnimatorFill <: Equatable<AnimatorFill>
+public enum AnimatorFill
 ```
 
 **功能：** 动画执行后的状态。
 
+**扩展：**
+
+- [extend AnimatorFill <: Equatable\<AnimatorFill>](#extend-animatorfill--equatableanimatorfill)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[AnimatorFill](#enum-animatorfill)>
 
 ### None
 
@@ -516,69 +516,21 @@ Both
 
 **起始版本：** 22
 
-### operator func !=(AnimatorFill)
-
-```cangjie
-public operator func !=(other: AnimatorFill): Bool
-```
-
-**功能：** 比较两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AnimatorFill](#enum-animatorfill)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值不相等则返回true，否则返回false。|
-
-### operator func ==(AnimatorFill)
-
-```cangjie
-public operator func ==(other: AnimatorFill): Bool
-```
-
-**功能：** 比较两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AnimatorFill](#enum-animatorfill)|是|-|待比较的另一个枚举值。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举值相等则返回true，否则返回false。|
-
 ## enum AnimatorDirection
 
 ```cangjie
-public enum AnimatorDirection <: Equatable<AnimatorDirection>
+public enum AnimatorDirection
 ```
 
 **功能：** 动画播放模式。
 
+**扩展：**
+
+- [extend AnimatorDirection <: Equatable\<AnimatorDirection>](#extend-animatordirection--equatableanimatordirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[AnimatorDirection](#enum-animatordirection)>
 
 ### Normal
 
@@ -628,6 +580,22 @@ AlternateReverse
 
 **起始版本：** 22
 
+## extend AnimatorDirection <: Equatable\<AnimatorDirection>
+
+```cangjie
+extend AnimatorDirection <: Equatable<AnimatorDirection>
+```
+
+**功能：** 为AnimatorDirection扩展Equatable\<AnimatorDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [AnimatorDirection](#enum-animatordirection)
+
+**扩展接口：**
+
+- Equatable\<[AnimatorDirection](#enum-animatordirection)>
+
 ### operator func !=(AnimatorDirection)
 
 ```cangjie
@@ -669,6 +637,70 @@ public operator func ==(other: AnimatorDirection): Bool
 |参数名|类型|必填|默认值|说明|
 |:---|:---|:---|:---|:---|
 |other|[AnimatorDirection](#enum-animatordirection)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值相等则返回true，否则返回false。|
+
+## extend AnimatorFill <: Equatable\<AnimatorFill>
+
+```cangjie
+extend AnimatorFill <: Equatable<AnimatorFill>
+```
+
+**功能：** 为AnimatorFill扩展Equatable\<AnimatorFill>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [AnimatorFill](#enum-animatorfill)
+
+**扩展接口：**
+
+- Equatable\<[AnimatorFill](#enum-animatorfill)>
+
+### operator func !=(AnimatorFill)
+
+```cangjie
+public operator func !=(other: AnimatorFill): Bool
+```
+
+**功能：** 比较两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AnimatorFill](#enum-animatorfill)|是|-|待比较的另一个枚举值。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举值不相等则返回true，否则返回false。|
+
+### operator func ==(AnimatorFill)
+
+```cangjie
+public operator func ==(other: AnimatorFill): Bool
+```
+
+**功能：** 比较两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AnimatorFill](#enum-animatorfill)|是|-|待比较的另一个枚举值。|
 
 **返回值：**
 

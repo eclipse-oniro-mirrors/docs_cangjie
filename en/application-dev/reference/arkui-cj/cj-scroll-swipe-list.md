@@ -335,7 +335,6 @@ public func onScrollIndex(event: ?(Int32, Int32, Int32) -> Unit): This
 
 ## Basic Type Definitions
 
-
 ### class ListScroller
 
 Scroll controller of the **List** component, used to control the scrolling of the **List** component. Only one-to-one binding to a **List** component is supported.
@@ -638,18 +637,18 @@ public init(index: Int32, itemGroupArea!: ?ListItemGroupArea = Option<ListItemGr
 ### enum ListItemGroupArea
 
 ```cangjie
-public enum ListItemGroupArea <: Equatable<ListItemGroupArea>
+public enum ListItemGroupArea
 ```
 
-Enumerates the areas of **ListItemGroup**.
+**Function:** Enumerates the areas of **ListItemGroup**.
+
+**Extensions:**
+
+- [extend ListItemGroupArea <: Equatable\<ListItemGroupArea>](#extend-listitemgrouparea--equatablelistitemgrouparea)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[ListItemGroupArea](#enum-listitemgrouparea)>
 
 #### None
 
@@ -699,69 +698,21 @@ InFooterArea
 
 **Since:** 26.1.0
 
-#### operator func ==(ListItemGroupArea)
-
-```cangjie
-public operator func ==(other: ListItemGroupArea): Bool
-```
-
-**Function:** Checks whether two **ListItemGroupArea** enums are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:----|:----|:----|:----|:----|
-| other | [ListItemGroupArea](#enum-listitemgrouparea) | Yes | - | The other **ListItemGroupArea** enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are equal; otherwise, returns false. |
-
-#### operator func !=(ListItemGroupArea)
-
-```cangjie
-public operator func !=(other: ListItemGroupArea): Bool
-```
-
-**Function:** Checks whether two **ListItemGroupArea** enums are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since Version:** 26.1.0
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:----|:----|:----|:----|:----|
-| other | [ListItemGroupArea](#enum-listitemgrouparea) | Yes | - | The other **ListItemGroupArea** enum to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enums are not equal; otherwise, returns false. |
-
 ### enum ScrollSnapAlign
 
 ```cangjie
-public enum ScrollSnapAlign <: Equatable<ScrollSnapAlign>
+public enum ScrollSnapAlign
 ```
 
-Sets the scroll snap alignment effect for list items when scrolling ends.
+**Function:** Sets the scroll snap alignment effect for list items when scrolling ends.
+
+**Extensions:**
+
+- [extend ScrollSnapAlign <: Equatable\<ScrollSnapAlign>](#extend-scrollsnapalign--equatablescrollsnapalign)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[ScrollSnapAlign](#enum-scrollsnapalign)>
 
 #### None
 
@@ -810,6 +761,86 @@ End
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
+
+### extend ListItemGroupArea <: Equatable\<ListItemGroupArea>
+
+```cangjie
+extend ListItemGroupArea <: Equatable<ListItemGroupArea>
+```
+
+**Function:** Extends ListItemGroupArea to implement the Equatable\<ListItemGroupArea> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ListItemGroupArea](#enum-listitemgrouparea)
+
+**Extended Interface:**
+
+- Equatable\<[ListItemGroupArea](#enum-listitemgrouparea)>
+
+#### operator func ==(ListItemGroupArea)
+
+```cangjie
+public operator func ==(other: ListItemGroupArea): Bool
+```
+
+**Function:** Checks whether two **ListItemGroupArea** enums are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:----|:----|:----|:----|:----|
+| other | [ListItemGroupArea](#enum-listitemgrouparea) | Yes | - | The other **ListItemGroupArea** enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are equal; otherwise, returns false. |
+
+#### operator func !=(ListItemGroupArea)
+
+```cangjie
+public operator func !=(other: ListItemGroupArea): Bool
+```
+
+**Function:** Checks whether two **ListItemGroupArea** enums are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since Version:** 26.1.0
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:----|:----|:----|:----|:----|
+| other | [ListItemGroupArea](#enum-listitemgrouparea) | Yes | - | The other **ListItemGroupArea** enum to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enums are not equal; otherwise, returns false. |
+
+### extend ScrollSnapAlign <: Equatable\<ScrollSnapAlign>
+
+```cangjie
+extend ScrollSnapAlign <: Equatable<ScrollSnapAlign>
+```
+
+**Function:** Extends ScrollSnapAlign to implement the Equatable\<ScrollSnapAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollSnapAlign](#enum-scrollsnapalign)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollSnapAlign](#enum-scrollsnapalign)>
 
 #### operator func ==(ScrollSnapAlign)
 
@@ -1093,7 +1124,6 @@ class EntryView {
 
 ![list4](figures/list4.gif)
 
-
 ### Example 5 (Accurate Jump)
 
 This example shows that the **List** component jumps to a specified position when the scrollTo API is called.
@@ -1299,7 +1329,6 @@ class EntryView {
     }
 }
 ```
-
 
 ![edgeEffect_list](figures/edgeEffect_list.png)
 

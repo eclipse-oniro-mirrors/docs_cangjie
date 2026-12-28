@@ -67,6 +67,7 @@ public func get(id: String, callback: AsyncCallback<PixelMap>, options!: ?Snapsh
 **Example:**
 
 <!-- run -->
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -235,6 +236,10 @@ public class SnapshotRegion
 
 **Description:** Defines the rectangular region for component snapshotting.
 
+**Extensions:**
+
+- [extend SnapshotRegion <: SnapshotRegionType](#extend-snapshotregion--snapshotregiontype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
@@ -315,6 +320,10 @@ public class LocalizedSnapshotRegion
 ```
 
 **Description:** Defines the rectangular region for component snapshotting. The values of start and end are specified as left and right when the layout direction is LTR, and as right and left when the layout direction is RTL.
+
+**Extensions:**
+
+- [extend LocalizedSnapshotRegion <: SnapshotRegionType](#extend-localizedsnapshotregion--snapshotregiontype)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -397,100 +406,14 @@ public interface SnapshotRegionType
 
 **Description:** Defines the type of the snapshot region. SnapshotRegionType is the union type of SnapshotRegion and LocalizedSnapshotRegion.
 
+**Extensions:**
+
+- [extend LocalizedSnapshotRegion <: SnapshotRegionType](#extend-localizedsnapshotregion--snapshotregiontype)
+- [extend SnapshotRegion <: SnapshotRegionType](#extend-snapshotregion--snapshotregiontype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-### extend SnapshotRegion <: SnapshotRegionType
-
-```cangjie
-extend SnapshotRegion <: SnapshotRegionType
-```
-
-**Description:** Extends SnapshotRegion as a subclass of SnapshotRegionType.
-
-### extend LocalizedSnapshotRegion <: SnapshotRegionType
-
-```cangjie
-extend LocalizedSnapshotRegion <: SnapshotRegionType
-```
-
-**Description:** Extends LocalizedSnapshotRegion as a subclass of SnapshotRegionType.
-
-**Example:**
-
-<!-- run -->
-```cangjie
-package ohos_app_cangjie_entry
-
-import kit.ArkUI.*
-import ohos.arkui.state_macro_manage.*
-import kit.ImageKit.PixelMap
-import kit.CangjieKit.BusinessException
-import kit.PerformanceAnalysisKit.Hilog
-
-@Entry
-@Component
-class EntryView {
-    @State
-    var pixmap: ?PixelMap = Option<PixelMap>.None
-
-    func build() {
-        Column() {
-            Row() {
-                Column() {
-                    TextClock()
-                    Button("Button ABCDE")
-                        .shape(ButtonType.Normal)
-                    Row() {
-                        Checkbox()
-                        Text("√")
-                        Text(" | ")
-                        Checkbox()
-                        Text("×")
-                    }
-                    .align(Alignment.Start)
-
-                    TextInput()
-                }
-                .align(Alignment.Start)
-                .id("component1")
-                .width(600.px)
-                .height(600.px)
-                .borderRadius(6)
-                .borderWidth(2)
-                .borderColor(Color.Green)
-            }
-
-            Button("get capture")
-                .onClick({
-                    evt =>
-                        this.getUIContext().getComponentSnapshot().get("component1", {
-                            err: ?BusinessException, data: ?PixelMap =>
-                                if (let Some(e) <- err) {
-                                    Hilog.info(1, "Cangjie", "get error:${e.code}")
-                                    return
-                                }
-                                this.pixmap = data
-                        }, options: SnapshotOptions(
-                            scale: 2.0,
-                            waitUntilRenderFinished: true,
-                            region: LocalizedSnapshotRegion(start: 20.0, top: 20.0, end: 200.0, bottom: 240.0)
-                        )
-                        )
-                })
-                .margin(10)
-            Image(this.pixmap)
-                .border(color: Color.Black, width: 2)
-                .width(600.px)
-        }
-        .width(100.percent)
-        .align(Alignment.Center)
-    }
-}
-```
-
-![localized_snapshot](figures/localized_snapshot.gif)
 
 ## class ColorModeOptions
 
@@ -553,6 +476,7 @@ public init(
 **Example:**
 
 <!-- run -->
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -694,6 +618,7 @@ public init(
 **Example:**
 
 <!-- run -->
+
 ```cangjie
 package ohos_app_cangjie_entry
 
@@ -755,3 +680,112 @@ class EntryView {
 ```
 
 ![dynamicrangemode](figures/dynamicrangemode.gif)
+
+## extend LocalizedSnapshotRegion <: SnapshotRegionType
+
+```cangjie
+extend LocalizedSnapshotRegion <: SnapshotRegionType
+```
+
+**Function:** Extends LocalizedSnapshotRegion as a subclass of SnapshotRegionType.
+
+**Extended Type:**
+
+- [LocalizedSnapshotRegion](#class-localizedsnapshotregion)
+
+**Extended Interface:**
+
+- [SnapshotRegionType](#interface-snapshotregiontype)
+
+**Example:**
+
+<!-- run -->
+
+```cangjie
+package ohos_app_cangjie_entry
+
+import kit.ArkUI.*
+import ohos.arkui.state_macro_manage.*
+import kit.ImageKit.PixelMap
+import kit.CangjieKit.BusinessException
+import kit.PerformanceAnalysisKit.Hilog
+
+@Entry
+@Component
+class EntryView {
+    @State
+    var pixmap: ?PixelMap = Option<PixelMap>.None
+
+    func build() {
+        Column() {
+            Row() {
+                Column() {
+                    TextClock()
+                    Button("Button ABCDE")
+                        .shape(ButtonType.Normal)
+                    Row() {
+                        Checkbox()
+                        Text("√")
+                        Text(" | ")
+                        Checkbox()
+                        Text("×")
+                    }
+                    .align(Alignment.Start)
+
+                    TextInput()
+                }
+                .align(Alignment.Start)
+                .id("component1")
+                .width(600.px)
+                .height(600.px)
+                .borderRadius(6)
+                .borderWidth(2)
+                .borderColor(Color.Green)
+            }
+
+            Button("get capture")
+                .onClick({
+                    evt =>
+                        this.getUIContext().getComponentSnapshot().get("component1", {
+                            err: ?BusinessException, data: ?PixelMap =>
+                                if (let Some(e) <- err) {
+                                    Hilog.info(1, "Cangjie", "get error:${e.code}")
+                                    return
+                                }
+                                this.pixmap = data
+                        }, options: SnapshotOptions(
+                            scale: 2.0,
+                            waitUntilRenderFinished: true,
+                            region: LocalizedSnapshotRegion(start: 20.0, top: 20.0, end: 200.0, bottom: 240.0)
+                        )
+                        )
+                })
+                .margin(10)
+            Image(this.pixmap)
+                .border(color: Color.Black, width: 2)
+                .width(600.px)
+        }
+        .width(100.percent)
+        .align(Alignment.Center)
+    }
+}
+```
+
+![localized_snapshot](figures/localized_snapshot.gif)
+
+## extend SnapshotRegion <: SnapshotRegionType
+
+```cangjie
+extend SnapshotRegion <: SnapshotRegionType
+```
+
+**Function:** Extends SnapshotRegion as a subclass of SnapshotRegionType.
+
+**Extended Type:**
+
+- [SnapshotRegion](#class-snapshotregion)
+
+**Extended Interface:**
+
+- [SnapshotRegionType](#interface-snapshotregiontype)
+

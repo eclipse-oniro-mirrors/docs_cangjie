@@ -1049,18 +1049,18 @@ public init(
 ## enum DisplayState
 
 ```cangjie
-public enum DisplayState <: Equatable<DisplayState>
+public enum DisplayState
 ```
 
 **Function:** Enumeration of display states.
 
+**Extensions:**
+
+- [extend DisplayState <: Equatable\<DisplayState>](#extend-displaystate--equatabledisplaystate)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[DisplayState](#enum-displaystate)>
 
 ### StateUnknown
 
@@ -1146,69 +1146,21 @@ StateOnSuspend
 
 **Since:** 22
 
-### operator func !=(DisplayState)
-
-```cangjie
-public operator func !=(other: DisplayState): Bool
-```
-
-**Function:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [DisplayState](#enum-displaystate) | Yes | - | Another DisplayState instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true if not equal. |
-
-### operator func ==(DisplayState)
-
-```cangjie
-public operator func ==(other: DisplayState): Bool
-```
-
-**Function:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [DisplayState](#enum-displaystate) | Yes | - | Another DisplayState instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true if equal. |
-
 ## enum FoldDisplayMode
 
 ```cangjie
-public enum FoldDisplayMode <: Equatable<FoldDisplayMode>
+public enum FoldDisplayMode
 ```
 
 **Function:** Enumeration of foldable display modes.
 
+**Extensions:**
+
+- [extend FoldDisplayMode <: Equatable\<FoldDisplayMode>](#extend-folddisplaymode--equatablefolddisplaymode)
+
 **System Capability:** SystemCapability.Window.SessionManager
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[FoldDisplayMode](#enum-folddisplaymode)>
 
 ### FoldDisplayModeUnknown
 
@@ -1270,71 +1222,21 @@ FoldDisplayModeCoordination
 
 **Since:** 22
 
-### operator func !=(FoldDisplayMode)
-
-```cangjie
-public operator func !=(other: FoldDisplayMode): Bool
-```
-
-**Function:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.Window.SessionManager
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FoldDisplayMode](#enum-folddisplaymode) | Yes | - | Another FoldDisplayMode instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true if not equal. |
-
-### operator func ==(FoldDisplayMode)
-
-```cangjie
-public operator func ==(other: FoldDisplayMode): Bool
-```
-
-**Function:** Equality comparison operator.
-
-**System Capability:** SystemCapability.Window.SessionManager
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [FoldDisplayMode](#enum-folddisplaymode) | Yes | - | Another FoldDisplayMode instance to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Comparison result, returns true if equal. ||类型|说明|
-|:----|:----|
-|Bool|Comparison result, returns true when equal.|
-
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation>
+public enum Orientation
 ```
 
 **Description:** Enumerates screen orientations.
 
+**Extensions:**
+
+- [extend Orientation <: Equatable\<Orientation>](#extend-orientation--equatableorientation)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Orientation](#enum-orientation)>
 
 ### Portrait
 
@@ -1384,6 +1286,150 @@ LandscapeInverted
 
 **Since:** 22
 
+## extend DisplayState <: Equatable\<DisplayState>
+
+```cangjie
+extend DisplayState <: Equatable<DisplayState>
+```
+
+**Function:** Extends DisplayState to implement the Equatable\<DisplayState> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [DisplayState](#enum-displaystate)
+
+**Extended Interface:**
+
+- Equatable\<[DisplayState](#enum-displaystate)>
+
+### operator func !=(DisplayState)
+
+```cangjie
+public operator func !=(other: DisplayState): Bool
+```
+
+**Function:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [DisplayState](#enum-displaystate) | Yes | - | Another DisplayState instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true if not equal. |
+
+### operator func ==(DisplayState)
+
+```cangjie
+public operator func ==(other: DisplayState): Bool
+```
+
+**Function:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [DisplayState](#enum-displaystate) | Yes | - | Another DisplayState instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true if equal. |
+
+## extend FoldDisplayMode <: Equatable\<FoldDisplayMode>
+
+```cangjie
+extend FoldDisplayMode <: Equatable<FoldDisplayMode>
+```
+
+**Function:** Extends FoldDisplayMode to implement the Equatable\<FoldDisplayMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [FoldDisplayMode](#enum-folddisplaymode)
+
+**Extended Interface:**
+
+- Equatable\<[FoldDisplayMode](#enum-folddisplaymode)>
+
+### operator func !=(FoldDisplayMode)
+
+```cangjie
+public operator func !=(other: FoldDisplayMode): Bool
+```
+
+**Function:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.Window.SessionManager
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FoldDisplayMode](#enum-folddisplaymode) | Yes | - | Another FoldDisplayMode instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true if not equal. |
+
+### operator func ==(FoldDisplayMode)
+
+```cangjie
+public operator func ==(other: FoldDisplayMode): Bool
+```
+
+**Function:** Equality comparison operator.
+
+**System Capability:** SystemCapability.Window.SessionManager
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [FoldDisplayMode](#enum-folddisplaymode) | Yes | - | Another FoldDisplayMode instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true if equal. |
+
+## extend Orientation <: Equatable\<Orientation>
+
+```cangjie
+extend Orientation <: Equatable<Orientation>
+```
+
+**Function:** Extends Orientation to implement the Equatable\<Orientation> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Orientation](#enum-orientation)
+
+**Extended Interface:**
+
+- Equatable\<[Orientation](#enum-orientation)>
+
 ### operator func !=(Orientation)
 
 ```cangjie
@@ -1430,6 +1476,4 @@ public operator func ==(other: Orientation): Bool
 
 | Type | Description |
 |:----|:----|
-| Bool | Comparison result, returns true when equal. || Type       | Description                          |
-|:-----------|:------------------------------------|
-| Bool       | Comparison result, returns true when equal. |
+| Bool | Comparison result, returns true when equal. |

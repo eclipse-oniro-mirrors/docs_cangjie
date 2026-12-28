@@ -1093,18 +1093,18 @@ public init(
 ## enum DisplayState
 
 ```cangjie
-public enum DisplayState <: Equatable<DisplayState>
+public enum DisplayState
 ```
 
 **功能：** 枚举显示状态。
 
+**扩展：**
+
+- [extend DisplayState <: Equatable\<DisplayState>](#extend-displaystate--equatabledisplaystate)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[DisplayState](#enum-displaystate)>
 
 ### StateUnknown
 
@@ -1190,69 +1190,21 @@ StateOnSuspend
 
 **起始版本：** 22
 
-### operator func !=(DisplayState)
-
-```cangjie
-public operator func !=(other: DisplayState): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DisplayState](#enum-displaystate)|是|-|要比较的另一个DisplayState实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(DisplayState)
-
-```cangjie
-public operator func ==(other: DisplayState): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.WindowManager.WindowManager.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DisplayState](#enum-displaystate)|是|-|要比较的另一个DisplayState实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum FoldDisplayMode
 
 ```cangjie
-public enum FoldDisplayMode <: Equatable<FoldDisplayMode>
+public enum FoldDisplayMode
 ```
 
 **功能：** 枚举折叠显示模式。
 
+**扩展：**
+
+- [extend FoldDisplayMode <: Equatable\<FoldDisplayMode>](#extend-folddisplaymode--equatablefolddisplaymode)
+
 **系统能力：** SystemCapability.Window.SessionManager
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FoldDisplayMode](#enum-folddisplaymode)>
 
 ### FoldDisplayModeUnknown
 
@@ -1314,69 +1266,21 @@ FoldDisplayModeCoordination
 
 **起始版本：** 22
 
-### operator func !=(FoldDisplayMode)
-
-```cangjie
-public operator func !=(other: FoldDisplayMode): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FoldDisplayMode](#enum-folddisplaymode)|是|-|要比较的另一个FoldDisplayMode实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(FoldDisplayMode)
-
-```cangjie
-public operator func ==(other: FoldDisplayMode): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FoldDisplayMode](#enum-folddisplaymode)|是|-|要比较的另一个FoldDisplayMode实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum FoldStatus
 
 ```cangjie
-public enum FoldStatus <: Equatable<FoldStatus>
+public enum FoldStatus
 ```
 
 **功能：** 枚举折叠状态。
 
+**扩展：**
+
+- [extend FoldStatus <: Equatable\<FoldStatus>](#extend-foldstatus--equatablefoldstatus)
+
 **系统能力：** SystemCapability.Window.SessionManager
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FoldStatus](#enum-foldstatus)>
 
 ### FoldStatusUnknown
 
@@ -1426,69 +1330,21 @@ FoldStatusHalfFolded
 
 **起始版本：** 22
 
-### operator func !=(FoldStatus)
-
-```cangjie
-public operator func !=(other: FoldStatus): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FoldStatus](#enum-foldstatus)|是|-|要比较的另一个FoldStatus实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(FoldStatus)
-
-```cangjie
-public operator func ==(other: FoldStatus): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FoldStatus](#enum-foldstatus)|是|-|要比较的另一个FoldStatus实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum ListenerType
 
 ```cangjie
-public enum ListenerType <: Equatable<ListenerType>
+public enum ListenerType
 ```
 
 **功能：** 监听事件枚举。
 
+**扩展：**
+
+- [extend ListenerType <: Equatable\<ListenerType>](#extend-listenertype--equatablelistenertype)
+
 **系统能力：** SystemCapability.Window.SessionManager
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ListenerType](#enum-listenertype)>
 
 ### ListenerTypeAdd
 
@@ -1586,69 +1442,21 @@ ListenerTypeAvailableAreaChange
 
 **起始版本：** 22
 
-### operator func !=(ListenerType)
-
-```cangjie
-public operator func !=(other: ListenerType): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ListenerType](#enum-listenertype)|是|-|要比较的另一个ListenerType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(ListenerType)
-
-```cangjie
-public operator func ==(other: ListenerType): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.Window.SessionManager
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ListenerType](#enum-listenertype)|是|-|要比较的另一个ListenerType实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation>
+public enum Orientation
 ```
 
 **功能：** 枚举屏幕方向。
 
+**扩展：**
+
+- [extend Orientation <: Equatable\<Orientation>](#extend-orientation--equatableorientation)
+
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Orientation](#enum-orientation)>
 
 ### Portrait
 
@@ -1697,6 +1505,278 @@ LandscapeInverted
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
 **起始版本：** 22
+
+## extend DisplayState <: Equatable\<DisplayState>
+
+```cangjie
+extend DisplayState <: Equatable<DisplayState>
+```
+
+**功能：** 为DisplayState扩展Equatable\<DisplayState>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DisplayState](#enum-displaystate)
+
+**扩展接口：**
+
+- Equatable\<[DisplayState](#enum-displaystate)>
+
+### operator func !=(DisplayState)
+
+```cangjie
+public operator func !=(other: DisplayState): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DisplayState](#enum-displaystate)|是|-|要比较的另一个DisplayState实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(DisplayState)
+
+```cangjie
+public operator func ==(other: DisplayState): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.WindowManager.WindowManager.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DisplayState](#enum-displaystate)|是|-|要比较的另一个DisplayState实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend FoldDisplayMode <: Equatable\<FoldDisplayMode>
+
+```cangjie
+extend FoldDisplayMode <: Equatable<FoldDisplayMode>
+```
+
+**功能：** 为FoldDisplayMode扩展Equatable\<FoldDisplayMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FoldDisplayMode](#enum-folddisplaymode)
+
+**扩展接口：**
+
+- Equatable\<[FoldDisplayMode](#enum-folddisplaymode)>
+
+### operator func !=(FoldDisplayMode)
+
+```cangjie
+public operator func !=(other: FoldDisplayMode): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FoldDisplayMode](#enum-folddisplaymode)|是|-|要比较的另一个FoldDisplayMode实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(FoldDisplayMode)
+
+```cangjie
+public operator func ==(other: FoldDisplayMode): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FoldDisplayMode](#enum-folddisplaymode)|是|-|要比较的另一个FoldDisplayMode实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend FoldStatus <: Equatable\<FoldStatus>
+
+```cangjie
+extend FoldStatus <: Equatable<FoldStatus>
+```
+
+**功能：** 为FoldStatus扩展Equatable\<FoldStatus>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FoldStatus](#enum-foldstatus)
+
+**扩展接口：**
+
+- Equatable\<[FoldStatus](#enum-foldstatus)>
+
+### operator func !=(FoldStatus)
+
+```cangjie
+public operator func !=(other: FoldStatus): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FoldStatus](#enum-foldstatus)|是|-|要比较的另一个FoldStatus实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(FoldStatus)
+
+```cangjie
+public operator func ==(other: FoldStatus): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FoldStatus](#enum-foldstatus)|是|-|要比较的另一个FoldStatus实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend ListenerType <: Equatable\<ListenerType>
+
+```cangjie
+extend ListenerType <: Equatable<ListenerType>
+```
+
+**功能：** 为ListenerType扩展Equatable\<ListenerType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ListenerType](#enum-listenertype)
+
+**扩展接口：**
+
+- Equatable\<[ListenerType](#enum-listenertype)>
+
+### operator func !=(ListenerType)
+
+```cangjie
+public operator func !=(other: ListenerType): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ListenerType](#enum-listenertype)|是|-|要比较的另一个ListenerType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(ListenerType)
+
+```cangjie
+public operator func ==(other: ListenerType): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ListenerType](#enum-listenertype)|是|-|要比较的另一个ListenerType实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend Orientation <: Equatable\<Orientation>
+
+```cangjie
+extend Orientation <: Equatable<Orientation>
+```
+
+**功能：** 为Orientation扩展Equatable\<Orientation>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Orientation](#enum-orientation)
+
+**扩展接口：**
+
+- Equatable\<[Orientation](#enum-orientation)>
 
 ### operator func !=(Orientation)
 

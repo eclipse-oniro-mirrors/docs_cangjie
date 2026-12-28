@@ -136,18 +136,18 @@ public func onChange(callback: ?(Bool) -> Unit): This
 ### enum RadioIndicatorType
 
 ```cangjie
-public enum RadioIndicatorType <: Equatable<RadioIndicatorType>
+public enum RadioIndicatorType
 ```
 
 **功能：** 单选框选中状态指示器的图标样式枚举。
 
+**扩展：**
+
+- [extend RadioIndicatorType <: Equatable\<RadioIndicatorType>](#extend-radioindicatortype--equatableradioindicatortype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[RadioIndicatorType](#enum-radioindicatortype)>
 
 #### Tick
 
@@ -184,6 +184,22 @@ Custom
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
+
+### extend RadioIndicatorType <: Equatable\<RadioIndicatorType>
+
+```cangjie
+extend RadioIndicatorType <: Equatable<RadioIndicatorType>
+```
+
+**功能：** 为RadioIndicatorType扩展Equatable\<RadioIndicatorType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RadioIndicatorType](#enum-radioindicatortype)
+
+**扩展接口：**
+
+- Equatable\<[RadioIndicatorType](#enum-radioindicatortype)>
 
 #### operator func ==(RadioIndicatorType)
 

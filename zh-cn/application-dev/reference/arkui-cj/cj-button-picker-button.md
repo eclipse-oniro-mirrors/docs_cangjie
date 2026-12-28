@@ -403,18 +403,18 @@ public init(
 ### enum ButtonRole
 
 ```cangjie
-public enum ButtonRole <: Equatable<ButtonRole>
+public enum ButtonRole
 ```
 
 **功能：** 按钮的角色。
 
+**扩展：**
+
+- [extend ButtonRole <: Equatable\<ButtonRole>](#extend-buttonrole--equatablebuttonrole)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ButtonRole](#enum-buttonrole)>
 
 #### Error
 
@@ -439,6 +439,138 @@ Normal
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+### enum ButtonStyleMode
+
+```cangjie
+public enum ButtonStyleMode
+```
+
+**功能：** 按钮的重要程度。
+
+**扩展：**
+
+- [extend ButtonStyleMode <: Equatable\<ButtonStyleMode>](#extend-buttonstylemode--equatablebuttonstylemode)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Emphasized
+
+```cangjie
+Emphasized
+```
+
+**功能：** 强调按钮（用于强调当前操作）。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Normal
+
+```cangjie
+Normal
+```
+
+**功能：** 普通按钮（一般界面操作）。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Textual
+
+```cangjie
+Textual
+```
+
+**功能：** 文本按钮（纯文本，无背景颜色）。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### enum ButtonType
+
+```cangjie
+public enum ButtonType
+```
+
+**功能：** 按键形状类型。
+
+**扩展：**
+
+- [extend ButtonType <: Equatable\<ButtonType>](#extend-buttontype--equatablebuttontype)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Normal
+
+```cangjie
+Normal
+```
+
+**功能：** 普通按钮（默认不带圆角）。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Capsule
+
+```cangjie
+Capsule
+```
+
+**功能：** 胶囊型按钮（圆角默认为高度的一半）。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Circle
+
+```cangjie
+Circle
+```
+
+**功能：** 圆形按钮。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### RoundedRectangle
+
+```cangjie
+RoundedRectangle
+```
+
+**功能：** 圆角矩形按钮。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### extend ButtonRole <: Equatable\<ButtonRole>
+
+```cangjie
+extend ButtonRole <: Equatable<ButtonRole>
+```
+
+**功能：** 为ButtonRole扩展Equatable\<ButtonRole>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ButtonRole](#enum-buttonrole)
+
+**扩展接口：**
+
+- Equatable\<[ButtonRole](#enum-buttonrole)>
 
 #### operator func !=(ButtonRole)
 
@@ -488,57 +620,21 @@ public operator func ==(other: ButtonRole): Bool
 |:----|:----|
 |Bool|如果两个枚举值相等则返回true，否则返回false。|
 
-### enum ButtonStyleMode
+### extend ButtonStyleMode <: Equatable\<ButtonStyleMode>
 
 ```cangjie
-public enum ButtonStyleMode <: Equatable<ButtonStyleMode>
+extend ButtonStyleMode <: Equatable<ButtonStyleMode>
 ```
 
-**功能：** 按钮的重要程度。
+**功能：** 为ButtonStyleMode扩展Equatable\<ButtonStyleMode>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [ButtonStyleMode](#enum-buttonstylemode)
 
-**父类型：**
+**扩展接口：**
 
 - Equatable\<[ButtonStyleMode](#enum-buttonstylemode)>
-
-#### Emphasized
-
-```cangjie
-Emphasized
-```
-
-**功能：** 强调按钮（用于强调当前操作）。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### Normal
-
-```cangjie
-Normal
-```
-
-**功能：** 普通按钮（一般界面操作）。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### Textual
-
-```cangjie
-Textual
-```
-
-**功能：** 文本按钮（纯文本，无背景颜色）。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
 
 #### operator func !=(ButtonStyleMode)
 
@@ -588,69 +684,21 @@ public operator func ==(other: ButtonStyleMode): Bool
 |:----|:----|
 |Bool|如果两个枚举值相等则返回true，否则返回false。|
 
-### enum ButtonType
+### extend ButtonType <: Equatable\<ButtonType>
 
 ```cangjie
-public enum ButtonType <: Equatable<ButtonType>
+extend ButtonType <: Equatable<ButtonType>
 ```
 
-**功能：** 按键形状类型。
+**功能：** 为ButtonType扩展Equatable\<ButtonType>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [ButtonType](#enum-buttontype)
 
-**父类型：**
+**扩展接口：**
 
 - Equatable\<[ButtonType](#enum-buttontype)>
-
-#### Normal
-
-```cangjie
-Normal
-```
-
-**功能：** 普通按钮（默认不带圆角）。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### Capsule
-
-```cangjie
-Capsule
-```
-
-**功能：** 胶囊型按钮（圆角默认为高度的一半）。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### Circle
-
-```cangjie
-Circle
-```
-
-**功能：** 圆形按钮。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### RoundedRectangle
-
-```cangjie
-RoundedRectangle
-```
-
-**功能：** 圆角矩形按钮。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
 
 #### operator func !=(ButtonType)
 

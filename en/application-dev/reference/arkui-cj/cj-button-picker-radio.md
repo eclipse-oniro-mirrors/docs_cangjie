@@ -136,18 +136,18 @@ public func onChange(callback: ?(Bool) -> Unit): This
 ### enum RadioIndicatorType
 
 ```cangjie
-public enum RadioIndicatorType <: Equatable<RadioIndicatorType>
+public enum RadioIndicatorType
 ```
 
 **Function:** Enum of the indicator icon style of a radio button in the selected state.
 
+**Extensions:**
+
+- [extend RadioIndicatorType <: Equatable\<RadioIndicatorType>](#extend-radioindicatortype--equatableradioindicatortype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[RadioIndicatorType](#enum-radioindicatortype)>
 
 #### Tick
 
@@ -184,6 +184,22 @@ Custom
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
+
+### extend RadioIndicatorType <: Equatable\<RadioIndicatorType>
+
+```cangjie
+extend RadioIndicatorType <: Equatable<RadioIndicatorType>
+```
+
+**Function:** Extends RadioIndicatorType to implement the Equatable\<RadioIndicatorType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RadioIndicatorType](#enum-radioindicatortype)
+
+**Extended Interface:**
+
+- Equatable\<[RadioIndicatorType](#enum-radioindicatortype)>
 
 #### operator func ==(RadioIndicatorType)
 

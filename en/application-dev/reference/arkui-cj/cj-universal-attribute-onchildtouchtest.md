@@ -325,18 +325,18 @@ public var id: String
 ## enum TouchTestStrategy
 
 ```cangjie
-public enum TouchTestStrategy <: Equatable<TouchTestStrategy>
+public enum TouchTestStrategy
 ```
 
 **Description:** Event dispatch strategy.
 
+**Extensions:**
+
+- [extend TouchTestStrategy <: Equatable\<TouchTestStrategy>](#extend-touchteststrategy--equatabletouchteststrategy)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
-
-**Parent Type:**
-
-- Equatable\<[TouchTestStrategy](#enum-touchteststrategy)>
 
 ### Default
 
@@ -373,6 +373,22 @@ Forward
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 26.1.0
+
+## extend TouchTestStrategy <: Equatable\<TouchTestStrategy>
+
+```cangjie
+extend TouchTestStrategy <: Equatable<TouchTestStrategy>
+```
+
+**Function:** Extends TouchTestStrategy to implement the Equatable\<TouchTestStrategy> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [TouchTestStrategy](#enum-touchteststrategy)
+
+**Extended Interface:**
+
+- Equatable\<[TouchTestStrategy](#enum-touchteststrategy)>
 
 ### operator func ==(TouchTestStrategy)
 

@@ -261,18 +261,18 @@ public init(strokeWidth!: ?Length = None, shadow!: ?Bool = None, status!: ?Progr
 ### enum ProgressStatus
 
 ```cangjie
-public enum ProgressStatus <: Equatable<ProgressStatus>
+public enum ProgressStatus
 ```
 
 **Function:** The current status of the progress bar.
 
+**Extensions:**
+
+- [extend ProgressStatus <: Equatable\<ProgressStatus>](#extend-progressstatus--equatableprogressstatus)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ProgressStatus](#enum-progressstatus)>
 
 #### Loading
 
@@ -297,6 +297,22 @@ Progressing
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+### extend ProgressStatus <: Equatable\<ProgressStatus>
+
+```cangjie
+extend ProgressStatus <: Equatable<ProgressStatus>
+```
+
+**Function:** Extends ProgressStatus to implement the Equatable\<ProgressStatus> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ProgressStatus](#enum-progressstatus)
+
+**Extended Interface:**
+
+- Equatable\<[ProgressStatus](#enum-progressstatus)>
 
 #### operator func !=(ProgressStatus)
 

@@ -237,18 +237,18 @@ public func onExit(event: ?PageTransitionCallback)
 ## enum RouteType
 
 ```cangjie
-public enum RouteType <: Equatable<RouteType>
+public enum RouteType
 ```
 
 **Function:** The type of page routing.
 
+**Extensions:**
+
+- [extend RouteType <: Equatable\<RouteType>](#extend-routetype--equatableroutetype)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Initial Version:** 22
-
-**Parent Type:**
-
-- Equatable\<[RouteType](#enum-routetype)>
 
 ### None
 
@@ -286,69 +286,21 @@ Pop
 
 **Initial Version:** 22
 
-### operator func !=(RouteType)
-
-```cangjie
-public operator func !=(other: RouteType): Bool
-```
-
-**Function:** Compares whether two enumeration values are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Initial Version:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [RouteType](#enum-routetype) | Yes | - | The other enumeration value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enumeration values are not equal, otherwise returns false. |
-
-### operator func ==(RouteType)
-
-```cangjie
-public operator func ==(other: RouteType): Bool
-```
-
-**Function:** Compares whether two enumeration values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Initial Version:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [RouteType](#enum-routetype) | Yes | - | The other enumeration value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enumeration values are equal, otherwise returns false. |
-
 ## enum SlideEffect
 
 ```cangjie
-public enum SlideEffect <: Equatable<SlideEffect>
+public enum SlideEffect
 ```
 
 **Function:** Slide-in and slide-out effect during page transition.
 
+**Extensions:**
+
+- [extend SlideEffect <: Equatable\<SlideEffect>](#extend-slideeffect--equatableslideeffect)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Initial Version:** 22
-
-**Parent Type:**
-
-- Equatable\<[SlideEffect](#enum-slideeffect)>
 
 ### Left
 
@@ -398,6 +350,101 @@ Bottom
 
 **Initial Version:** 22
 
+## type PageTransitionCallback
+
+```cangjie
+public type PageTransitionCallback = (RouteType, Float64) -> Unit
+```
+
+**Function:** Callback for reporting page transition events.
+
+**Type:** ([RouteType](#enum-routetype), Float64) -> Unit
+
+| Type Parameter | Description |
+|:---|:---|
+| [RouteType](#enum-routetype) | Page transition type. |
+| Float64 | Transition progress, which changes from 0 to 1. |
+
+## extend RouteType <: Equatable\<RouteType>
+
+```cangjie
+extend RouteType <: Equatable<RouteType>
+```
+
+**Function:** Extends RouteType to implement the Equatable\<RouteType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RouteType](#enum-routetype)
+
+**Extended Interface:**
+
+- Equatable\<[RouteType](#enum-routetype)>
+
+### operator func !=(RouteType)
+
+```cangjie
+public operator func !=(other: RouteType): Bool
+```
+
+**Function:** Compares whether two enumeration values are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Initial Version:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [RouteType](#enum-routetype) | Yes | - | The other enumeration value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enumeration values are not equal, otherwise returns false. |
+
+### operator func ==(RouteType)
+
+```cangjie
+public operator func ==(other: RouteType): Bool
+```
+
+**Function:** Compares whether two enumeration values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Initial Version:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [RouteType](#enum-routetype) | Yes | - | The other enumeration value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enumeration values are equal, otherwise returns false. |
+
+## extend SlideEffect <: Equatable\<SlideEffect>
+
+```cangjie
+extend SlideEffect <: Equatable<SlideEffect>
+```
+
+**Function:** Extends SlideEffect to implement the Equatable\<SlideEffect> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SlideEffect](#enum-slideeffect)
+
+**Extended Interface:**
+
+- Equatable\<[SlideEffect](#enum-slideeffect)>
+
 ### operator func !=(SlideEffect)
 
 ```cangjie
@@ -445,21 +492,6 @@ public operator func ==(other: SlideEffect): Bool
 | Type | Description |
 |:----|:----|
 | Bool | Returns true if the two enumeration values are equal, otherwise returns false. |
-
-## type PageTransitionCallback
-
-```cangjie
-public type PageTransitionCallback = (RouteType, Float64) -> Unit
-```
-
-**Function:** Callback for reporting page transition events.
-
-**Type:** ([RouteType](#enum-routetype), Float64) -> Unit
-
-| Type Parameter | Description |
-|:---|:---|
-| [RouteType](#enum-routetype) | Page transition type. |
-| Float64 | Transition progress, which changes from 0 to 1. |
 
 ## Example Code
 

@@ -27,49 +27,17 @@ public interface FillStyle
 
 **功能：** 填充样式接口。
 
+**扩展：**
+
+- [extend CanvasGradient <: FillStyle](#extend-canvasgradient--fillstyle)
+- [extend CanvasPattern <: FillStyle](#extend-canvaspattern--fillstyle)
+- [extend Color <: FillStyle](#extend-color--fillstyle)
+- [extend Int64 <: FillStyle](#extend-int64--fillstyle)
+- [extend UInt32 <: FillStyle](#extend-uint32--fillstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-### extend Int64 <: FillStyle
-
-```cangjie
-extend Int64 <: FillStyle
-```
-
-**功能：** 扩展Int64为FillStyle子类。
-
-### extend UInt32 <: FillStyle
-
-```cangjie
-extend UInt32 <: FillStyle
-```
-
-**功能：** 扩展UInt32为FillStyle子类。
-
-### extend Color <: FillStyle
-
-```cangjie
-extend Color <: FillStyle
-```
-
-**功能：** 扩展Color为FillStyle子类。
-
-### extend CanvasGradient <: FillStyle
-
-```cangjie
-extend CanvasGradient <: FillStyle
-```
-
-**功能：** 扩展CanvasGradient为FillStyle子类。
-
-### extend CanvasPattern <: FillStyle
-
-```cangjie
-extend CanvasPattern <: FillStyle
-```
-
-**功能：** 扩展CanvasPattern为FillStyle子类。
 
 ## interface StrokeStyle
 
@@ -79,49 +47,17 @@ public interface StrokeStyle
 
 **功能：** 描边样式接口。
 
+**扩展：**
+
+- [extend CanvasGradient <: StrokeStyle](#extend-canvasgradient--strokestyle)
+- [extend CanvasPattern <: StrokeStyle](#extend-canvaspattern--strokestyle)
+- [extend Color <: StrokeStyle](#extend-color--strokestyle)
+- [extend Int64 <: StrokeStyle](#extend-int64--strokestyle)
+- [extend UInt32 <: StrokeStyle](#extend-uint32--strokestyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-### extend Int64 <: StrokeStyle
-
-```cangjie
-extend Int64 <: StrokeStyle
-```
-
-**功能：** 扩展Int64为StrokeStyle子类。
-
-### extend UInt32 <: StrokeStyle
-
-```cangjie
-extend UInt32 <: StrokeStyle
-```
-
-**功能：** 扩展UInt32为StrokeStyle子类。
-
-### extend Color <: StrokeStyle
-
-```cangjie
-extend Color <: StrokeStyle
-```
-
-**功能：** 扩展Color为StrokeStyle子类。
-
-### extend CanvasGradient <: StrokeStyle
-
-```cangjie
-extend CanvasGradient <: StrokeStyle
-```
-
-**功能：** 扩展CanvasGradient为StrokeStyle子类。
-
-### extend CanvasPattern <: StrokeStyle
-
-```cangjie
-extend CanvasPattern <: StrokeStyle
-```
-
-**功能：** 扩展CanvasPattern为StrokeStyle子类。
 
 ## class CanvasRenderingContext2D
 
@@ -1688,6 +1624,166 @@ public func putImageData(
 |dirtyY|?[Length](./cj-common-types.md#interface-length)|是|-|源图像数据矩形裁切范围左上角距离源图像左上角的y轴偏移量。<br>默认单位：vp。|
 |dirtyWidth|?[Length](./cj-common-types.md#interface-length)|是|-|源图像数据矩形裁切范围的宽度。<br>默认单位：vp。|
 |dirtyHeight|?[Length](./cj-common-types.md#interface-length)|是|-|源图像数据矩形裁切范围的高度。<br>默认单位：vp。|
+
+## extend CanvasGradient <: FillStyle
+
+```cangjie
+extend CanvasGradient <: FillStyle
+```
+
+**功能：** 为CanvasGradient扩展FillStyle接口。
+
+**被扩展类型：**
+
+- [CanvasGradient](cj-canvas-drawing-canvas.md#class-canvasgradient)
+
+**扩展接口：**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend CanvasGradient <: StrokeStyle
+
+```cangjie
+extend CanvasGradient <: StrokeStyle
+```
+
+**功能：** 为CanvasGradient扩展StrokeStyle接口。
+
+**被扩展类型：**
+
+- [CanvasGradient](cj-canvas-drawing-canvas.md#class-canvasgradient)
+
+**扩展接口：**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend CanvasPattern <: FillStyle
+
+```cangjie
+extend CanvasPattern <: FillStyle
+```
+
+**功能：** 为CanvasPattern扩展FillStyle接口。
+
+**被扩展类型：**
+
+- [CanvasPattern](cj-canvas-drawing-canvaspattern.md#class-canvaspattern)
+
+**扩展接口：**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend CanvasPattern <: StrokeStyle
+
+```cangjie
+extend CanvasPattern <: StrokeStyle
+```
+
+**功能：** 为CanvasPattern扩展StrokeStyle接口。
+
+**被扩展类型：**
+
+- [CanvasPattern](cj-canvas-drawing-canvaspattern.md#class-canvaspattern)
+
+**扩展接口：**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend Color <: FillStyle
+
+```cangjie
+extend Color <: FillStyle
+```
+
+**功能：** 为Color扩展FillStyle接口。
+
+**被扩展类型：**
+
+- [Color](cj-common-types.md#class-color)
+
+**扩展接口：**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend Color <: StrokeStyle
+
+```cangjie
+extend Color <: StrokeStyle
+```
+
+**功能：** 为Color扩展StrokeStyle接口。
+
+**被扩展类型：**
+
+- [Color](cj-common-types.md#class-color)
+
+**扩展接口：**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend Int64 <: FillStyle
+
+```cangjie
+extend Int64 <: FillStyle
+```
+
+**功能：** 为Int64扩展FillStyle接口。
+
+**被扩展类型：**
+
+- Int64
+
+**扩展接口：**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend Int64 <: StrokeStyle
+
+```cangjie
+extend Int64 <: StrokeStyle
+```
+
+**功能：** 为Int64扩展StrokeStyle接口。
+
+**被扩展类型：**
+
+- Int64
+
+**扩展接口：**
+
+- [StrokeStyle](#interface-strokestyle)
+
+## extend UInt32 <: FillStyle
+
+```cangjie
+extend UInt32 <: FillStyle
+```
+
+**功能：** 为UInt32扩展FillStyle接口。
+
+**被扩展类型：**
+
+- UInt32
+
+**扩展接口：**
+
+- [FillStyle](#interface-fillstyle)
+
+## extend UInt32 <: StrokeStyle
+
+```cangjie
+extend UInt32 <: StrokeStyle
+```
+
+**功能：** 为UInt32扩展StrokeStyle接口。
+
+**被扩展类型：**
+
+- UInt32
+
+**扩展接口：**
+
+- [StrokeStyle](#interface-strokestyle)
 
 ## 示例代码
 
