@@ -325,18 +325,18 @@ public var id: String
 ## enum TouchTestStrategy
 
 ```cangjie
-public enum TouchTestStrategy <: Equatable<TouchTestStrategy>
+public enum TouchTestStrategy
 ```
 
 **功能：** 事件派发策略。
 
+**扩展：**
+
+- [extend TouchTestStrategy <: Equatable\<TouchTestStrategy>](#extend-touchteststrategy--equatabletouchteststrategy)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[TouchTestStrategy](#enum-touchteststrategy)>
 
 ### Default
 
@@ -373,6 +373,22 @@ Forward
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
+
+## extend TouchTestStrategy <: Equatable\<TouchTestStrategy>
+
+```cangjie
+extend TouchTestStrategy <: Equatable<TouchTestStrategy>
+```
+
+**功能：** 为TouchTestStrategy扩展Equatable\<TouchTestStrategy>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TouchTestStrategy](#enum-touchteststrategy)
+
+**扩展接口：**
+
+- Equatable\<[TouchTestStrategy](#enum-touchteststrategy)>
 
 ### operator func ==(TouchTestStrategy)
 

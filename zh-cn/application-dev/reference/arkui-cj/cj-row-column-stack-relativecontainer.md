@@ -413,18 +413,18 @@ public init(id: String, localizedDirection: LocalizedBarrierDirection,
 ### enum LocalizedBarrierDirection
 
 ```cangjie
-public enum LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
+public enum LocalizedBarrierDirection
 ```
 
-定义支持镜像模式的屏障线的方向。
+**功能：** 定义支持镜像模式的屏障线的方向。
+
+**扩展：**
+
+- [extend LocalizedBarrierDirection <: Equatable\<LocalizedBarrierDirection>](#extend-localizedbarrierdirection--equatablelocalizedbarrierdirection)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[LocalizedBarrierDirection](#enum-localizedbarrierdirection)>
 
 #### Start
 
@@ -473,6 +473,22 @@ Bottom
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
+
+### extend LocalizedBarrierDirection <: Equatable\<LocalizedBarrierDirection>
+
+```cangjie
+extend LocalizedBarrierDirection <: Equatable<LocalizedBarrierDirection>
+```
+
+**功能：** 为LocalizedBarrierDirection扩展Equatable\<LocalizedBarrierDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [LocalizedBarrierDirection](#enum-localizedbarrierdirection)
+
+**扩展接口：**
+
+- Equatable\<[LocalizedBarrierDirection](#enum-localizedbarrierdirection)>
 
 #### operator func ==(LocalizedBarrierDirection)
 

@@ -1059,18 +1059,18 @@ public init(color!: ?ResourceColor = Color.Black)
 ## enum DialogButtonDirection
 
 ```cangjie
-public enum DialogButtonDirection <: Equatable<DialogButtonDirection>
+public enum DialogButtonDirection
 ```
 
 **功能：** 警告弹窗中按钮排列方式。
 
+**扩展：**
+
+- [extend DialogButtonDirection <: Equatable\<DialogButtonDirection>](#extend-dialogbuttondirection--equatabledialogbuttondirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[DialogButtonDirection](#enum-dialogbuttondirection)>
 
 ### Auto
 
@@ -1107,6 +1107,22 @@ Vertical
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+## extend DialogButtonDirection <: Equatable\<DialogButtonDirection>
+
+```cangjie
+extend DialogButtonDirection <: Equatable<DialogButtonDirection>
+```
+
+**功能：** 为DialogButtonDirection扩展Equatable\<DialogButtonDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DialogButtonDirection](#enum-dialogbuttondirection)
+
+**扩展接口：**
+
+- Equatable\<[DialogButtonDirection](#enum-dialogbuttondirection)>
 
 ### operator func !=(DialogButtonDirection)
 

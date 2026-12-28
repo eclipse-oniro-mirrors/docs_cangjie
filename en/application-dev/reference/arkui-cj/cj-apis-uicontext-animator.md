@@ -455,18 +455,18 @@ public init(
 ## enum AnimatorFill
 
 ```cangjie
-public enum AnimatorFill <: Equatable<AnimatorFill>
+public enum AnimatorFill
 ```
 
 **Function:** The state after animation execution.
 
+**Extensions:**
+
+- [extend AnimatorFill <: Equatable\<AnimatorFill>](#extend-animatorfill--equatableanimatorfill)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[AnimatorFill](#enum-animatorfill)>
 
 ### None
 
@@ -516,69 +516,21 @@ Both
 
 **Since:** 22
 
-### operator func !=(AnimatorFill)
-
-```cangjie
-public operator func !=(other: AnimatorFill): Bool
-```
-
-**Function:** Compares whether two enum values are unequal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [AnimatorFill](#enum-animatorfill) | Yes | - | Another enum value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enum values are unequal, otherwise returns false. |
-
-### operator func ==(AnimatorFill)
-
-```cangjie
-public operator func ==(other: AnimatorFill): Bool
-```
-
-**Function:** Compares whether two enum values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|:---|:---|:---|:---|:---|
-| other | [AnimatorFill](#enum-animatorfill) | Yes | - | Another enum value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enum values are equal, otherwise returns false. |
-
 ## enum AnimatorDirection
 
 ```cangjie
-public enum AnimatorDirection <: Equatable<AnimatorDirection>
+public enum AnimatorDirection
 ```
 
 **Function:** Animation playback mode.
 
+**Extensions:**
+
+- [extend AnimatorDirection <: Equatable\<AnimatorDirection>](#extend-animatordirection--equatableanimatordirection)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[AnimatorDirection](#enum-animatordirection)>
 
 ### Normal
 
@@ -628,6 +580,22 @@ AlternateReverse
 
 **Since:** 22
 
+## extend AnimatorDirection <: Equatable\<AnimatorDirection>
+
+```cangjie
+extend AnimatorDirection <: Equatable<AnimatorDirection>
+```
+
+**Function:** Extends AnimatorDirection to implement the Equatable\<AnimatorDirection> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [AnimatorDirection](#enum-animatordirection)
+
+**Extended Interface:**
+
+- Equatable\<[AnimatorDirection](#enum-animatordirection)>
+
 ### operator func !=(AnimatorDirection)
 
 ```cangjie
@@ -675,3 +643,68 @@ public operator func ==(other: AnimatorDirection): Bool
 | Type | Description |
 |:----|:----|
 | Bool | Returns true if the two enum values are equal, otherwise returns false. |
+
+## extend AnimatorFill <: Equatable\<AnimatorFill>
+
+```cangjie
+extend AnimatorFill <: Equatable<AnimatorFill>
+```
+
+**Function:** Extends AnimatorFill to implement the Equatable\<AnimatorFill> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [AnimatorFill](#enum-animatorfill)
+
+**Extended Interface:**
+
+- Equatable\<[AnimatorFill](#enum-animatorfill)>
+
+### operator func !=(AnimatorFill)
+
+```cangjie
+public operator func !=(other: AnimatorFill): Bool
+```
+
+**Function:** Compares whether two enum values are unequal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AnimatorFill](#enum-animatorfill) | Yes | - | Another enum value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are unequal, otherwise returns false. |
+
+### operator func ==(AnimatorFill)
+
+```cangjie
+public operator func ==(other: AnimatorFill): Bool
+```
+
+**Function:** Compares whether two enum values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [AnimatorFill](#enum-animatorfill) | Yes | - | Another enum value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are equal, otherwise returns false. |
+

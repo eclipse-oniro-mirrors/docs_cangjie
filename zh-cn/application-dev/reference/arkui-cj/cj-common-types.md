@@ -22,25 +22,14 @@ public interface CollectionEx<T>
 
 **功能：** 集合扩展接口。
 
+**扩展：**
+
+- [extend\<T> Array\<T> <: CollectionEx\<T>](#extendt-arrayt--collectionext)
+- [extend\<T> ArrayList\<T> <: CollectionEx\<T>](#extendt-arraylistt--collectionext)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-### extend\<T> Array\<T> <: CollectionEx\<T>
-
-```cangjie
-extend<T> Array<T> <: CollectionEx<T> {}
-```
-
-**功能：** 扩展泛型Array为CollectionEx子类型。
-
-### extend\<T> ArrayList\<T> <: CollectionEx\<T>
-
-```cangjie
-extend<T> ArrayList<T> <: CollectionEx<T> {}
-```
-
-**功能：** 扩展泛型ArrayList为CollectionEx子类型。
 
 ### prop size
 
@@ -58,49 +47,6 @@ prop size: Int64
 
 **起始版本：** 22
 
-### operator func [](Int64, T)
-
-```cangjie
-operator func [](idx: Int64, value!: T): Unit
-```
-
-**功能：** 设置指定索引位置的元素值。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|idx|Int64|是|-|元素索引。|
-|value|T|是|-|**命名参数。** 元素值。|
-
-### operator func [](Int64)
-
-```cangjie
-operator func [](idx: Int64): T
-```
-
-**功能：** 获取指定索引位置的元素值。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|idx|Int64|是|-|元素索引。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|T|指定索引位置的元素值。|
-
 ## interface Length
 
 ```cangjie
@@ -108,6 +54,11 @@ public interface Length
 ```
 
 **功能：** Float64、Int64、AppResource均实现了Length接口类型。
+
+**扩展：**
+
+- [extend Float64 <: LengthProp & Length](#extend-float64--lengthprop--length)
+- [extend Int64 <: LengthProp & Length](#extend-int64--lengthprop--length)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -153,6 +104,11 @@ public interface LengthProp
 ```
 
 **功能：** 长度属性标准接口。
+
+**扩展：**
+
+- [extend Float64 <: LengthProp & Length](#extend-float64--lengthprop--length)
+- [extend Int64 <: LengthProp & Length](#extend-int64--lengthprop--length)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -238,246 +194,6 @@ prop lpx: Length
 
 **起始版本：** 22
 
-### extend Float64 <: LengthProp & Length
-
-```cangjie
-extend Float64 <: LengthProp & Length
-```
-
-**功能：** 扩展Float64为LengthProp和Length的子类。
-
-#### prop px
-
-```cangjie
-public prop px: Length
-```
-
-**功能：** 以px为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop vp
-
-```cangjie
-public prop vp: Length
-```
-
-**功能：** 以vp为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop fp
-
-```cangjie
-public prop fp: Length
-```
-
-**功能：** 以fp为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop percent
-
-```cangjie
-public prop percent: Length
-```
-
-**功能：** 以百分比为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop lpx
-
-```cangjie
-public prop lpx: Length
-```
-
-**功能：** 以lpx为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop value
-
-```cangjie
-public prop value: Float64
-```
-
-**功能：** 长度属性的值。
-
-**类型：** Float64
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop unitType
-
-```cangjie
-public prop unitType: LengthUnit
-```
-
-**功能：** 长度属性的单位。
-
-**类型：** [LengthUnit](#enum-lengthunit)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-### extend Int64 <: LengthProp & Length
-
-```cangjie
-extend Int64 <: LengthProp & Length
-```
-
-**功能：** 扩展Int64为LengthProp和Length的子类。
-
-#### prop px
-
-```cangjie
-public prop px: Length
-```
-
-**功能：** 以px为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop vp
-
-```cangjie
-public prop vp: Length
-```
-
-**功能：** 以vp为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop fp
-
-```cangjie
-public prop fp: Length
-```
-
-**功能：** 以fp为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop percent
-
-```cangjie
-public prop percent: Length
-```
-
-**功能：** 以百分比为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop lpx
-
-```cangjie
-public prop lpx: Length
-```
-
-**功能：** 以lpx为单位的长度属性。
-
-**类型：** [Length](#interface-length)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop value
-
-```cangjie
-public prop value: Float64
-```
-
-**功能：** 长度属性的值。
-
-**类型：** Float64
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### prop unitType
-
-```cangjie
-public prop unitType: LengthUnit
-```
-
-**功能：** 长度属性的单位。
-
-**类型：** [LengthUnit](#enum-lengthunit)
-
-**读写能力：** 只读
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
 ## interface ResourceColor
 
 ```cangjie
@@ -486,61 +202,14 @@ public interface ResourceColor
 
 **功能：** Color、UInt32、Int64、AppResource均实现了ResourceColor接口类型。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**扩展：**
 
-**起始版本：** 22
-
-### extend Int64 <: ResourceColor
-
-```cangjie
-extend Int64 <: ResourceColor
-```
-
-**功能：** 扩展Int64为ResourceColor子类型。
-
-#### func toUInt32()
-
-```cangjie
-public func toUInt32(): UInt32
-```
-
-**功能：** 转为UInt32颜色取值。
+- [extend Int64 <: ResourceColor](#extend-int64--resourcecolor)
+- [extend UInt32 <: ResourceColor](#extend-uint32--resourcecolor)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|UInt32|ResourceColor的UInt32值。|
-
-### extend UInt32 <: ResourceColor
-
-```cangjie
-extend UInt32 <: ResourceColor
-```
-
-**功能：** 扩展UInt32为ResourceColor子类型。
-
-#### func toUInt32()
-
-```cangjie
-public func toUInt32(): UInt32
-```
-
-**功能：** 转为UInt32颜色取值。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|UInt32|ResourceColor的UInt32值。|
 
 ### func toUInt32()
 
@@ -568,17 +237,13 @@ public interface ResourceStr
 
 **功能：** 字符串类型，用于描述字符串入参可以使用的类型。
 
+**扩展：**
+
+- [extend String <: ResourceStr](#extend-string--resourcestr)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-### extend String <: ResourceStr
-
-```cangjie
-extend String <: ResourceStr
-```
-
-**功能：** 扩展String为ResourceStr子类。
 
 ## interface TextContentControllerBase
 
@@ -745,6 +410,11 @@ public class Color <: ResourceColor
 ```
 
 **功能：** 颜色类型。
+
+**扩展：**
+
+- [extend Color <: FillStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-color--fillstyle)
+- [extend Color <: StrokeStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-color--strokestyle)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6462,10 +6132,14 @@ public func dismiss(): Unit
 ## enum LengthUnit
 
 ```cangjie
-public enum LengthUnit <: Equatable<LengthUnit>
+public enum LengthUnit
 ```
 
 **功能：** 长度单位。
+
+**扩展：**
+
+- [extend LengthUnit <: Equatable\<LengthUnit>](#extend-lengthunit--equatablelengthunit)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6533,54 +6207,6 @@ Lpx
 
 **起始版本：** 22
 
-### operator func !=(LengthUnit)
-
-```cangjie
-public operator func !=(other: LengthUnit): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LengthUnit](#enum-lengthunit)|是|-|要比较的另一个LengthUnit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(LengthUnit)
-
-```cangjie
-public operator func ==(other: LengthUnit): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LengthUnit](#enum-lengthunit)|是|-|要比较的另一个LengthUnit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
 ### func getValue()
 
 ```cangjie
@@ -6626,18 +6252,18 @@ public static func parse(value: Int32): LengthUnit
 ## enum ModalTransition
 
 ```cangjie
-public enum ModalTransition <: Equatable<ModalTransition>
+public enum ModalTransition
 ```
 
 **功能：** 全屏模态切换动画。
 
+**扩展：**
+
+- [extend ModalTransition <: Equatable\<ModalTransition>](#extend-modaltransition--equatablemodaltransition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ModalTransition](#enum-modaltransition)>
 
 ### Default
 
@@ -6675,69 +6301,21 @@ Alpha
 
 **起始版本：** 22
 
-### operator func ==(ModalTransition)
-
-```cangjie
-public operator func ==(other: ModalTransition): Bool
-```
-
-**功能：** 判断两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ModalTransition](#enum-modaltransition)|是|-|要比较的另一个ModalTransition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ModalTransition)
-
-```cangjie
-public operator func !=(other: ModalTransition): Bool
-```
-
-**功能：** 判断两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ModalTransition](#enum-modaltransition)|是|-|要比较的另一个ModalTransition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SheetSize
 
 ```cangjie
-public enum SheetSize <: Equatable<SheetSize>
+public enum SheetSize
 ```
 
 **功能：** 设置半模态页面的切换高度档位。
 
+**扩展：**
+
+- [extend SheetSize <: Equatable\<SheetSize>](#extend-sheetsize--equatablesheetsize)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SheetSize](#enum-sheetsize)>
 
 ### Medium
 
@@ -6775,69 +6353,21 @@ FitContent
 
 **起始版本：** 22
 
-### operator func ==(SheetSize)
-
-```cangjie
-public operator func ==(other: SheetSize): Bool
-```
-
-**功能：** 判断两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SheetSize](#enum-sheetsize)|是|-|要比较的另一个SheetSize枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SheetSize)
-
-```cangjie
-public operator func !=(other: SheetSize): Bool
-```
-
-**功能：** 判断两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SheetSize](#enum-sheetsize)|是|-|要比较的另一个SheetSize枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SheetType
 
 ```cangjie
-public enum SheetType <: Equatable<SheetType>
+public enum SheetType
 ```
 
 **功能：** 设置半模态弹窗的样式。
 
+**扩展：**
+
+- [extend SheetType <: Equatable\<SheetType>](#extend-sheettype--equatablesheettype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SheetType](#enum-sheettype)>
 
 ### Bottom
 
@@ -6875,69 +6405,21 @@ Popup
 
 **起始版本：** 22
 
-### operator func ==(SheetType)
-
-```cangjie
-public operator func ==(other: SheetType): Bool
-```
-
-**功能：** 判断两个枚举值是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SheetType](#enum-sheettype)|是|-|要比较的另一个SheetType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SheetType)
-
-```cangjie
-public operator func !=(other: SheetType): Bool
-```
-
-**功能：** 判断两个枚举值是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SheetType](#enum-sheettype)|是|-|要比较的另一个SheetType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SheetMode
 
 ```cangjie
-public enum SheetMode <: Equatable<SheetMode>
+public enum SheetMode
 ```
 
 **功能：** 设置半模态页面的显示层级。
 
+**扩展：**
+
+- [extend SheetMode <: Equatable\<SheetMode>](#extend-sheetmode--equatablesheetmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SheetMode](#enum-sheetmode)>
 
 ### Overlay
 
@@ -6963,69 +6445,21 @@ Embedded
 
 **起始版本：** 22
 
-### operator func ==(SheetMode)
-
-```cangjie
-public operator func ==(other: SheetMode): Bool
-```
-
-**功能：** 判断两个SheetMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SheetMode](#enum-sheetmode)|是|-|要比较的另一个SheetMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SheetMode)
-
-```cangjie
-public operator func !=(other: SheetMode): Bool
-```
-
-**功能：** 判断两个SheetMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SheetMode](#enum-sheetmode)|是|-|要比较的另一个SheetMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ScrollSizeMode
 
 ```cangjie
-public enum ScrollSizeMode <: Equatable<ScrollSizeMode>
+public enum ScrollSizeMode
 ```
 
 **功能：** 设置半模态面板滑动时，内容区域刷新时机。
 
+**扩展：**
+
+- [extend ScrollSizeMode <: Equatable\<ScrollSizeMode>](#extend-scrollsizemode--equatablescrollsizemode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ScrollSizeMode](#enum-scrollsizemode)>
 
 ### FollowDetent
 
@@ -7051,69 +6485,21 @@ Continuous
 
 **起始版本：** 22
 
-### operator func ==(ScrollSizeMode)
-
-```cangjie
-public operator func ==(other: ScrollSizeMode): Bool
-```
-
-**功能：** 判断两个ScrollSizeMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSizeMode](#enum-scrollsizemode)|是|-|要比较的另一个ScrollSizeMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ScrollSizeMode)
-
-```cangjie
-public operator func !=(other: ScrollSizeMode): Bool
-```
-
-**功能：** 判断两个ScrollSizeMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSizeMode](#enum-scrollsizemode)|是|-|要比较的另一个ScrollSizeMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum KeySource
 
 ```cangjie
-public enum KeySource <: Equatable<KeySource>
+public enum KeySource
 ```
 
 **功能：** 按键来源。
 
+**扩展：**
+
+- [extend KeySource <: Equatable\<KeySource>](#extend-keysource--equatablekeysource)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[KeySource](#enum-keysource)>
 
 ### Unknown
 
@@ -7139,69 +6525,21 @@ Keyboard
 
 **起始版本：** 22
 
-### operator func ==(KeySource)
-
-```cangjie
-public operator func ==(other: KeySource): Bool
-```
-
-**功能：** 判断两个KeySource枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[KeySource](#enum-keysource)|是|-|要比较的另一个KeySource枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(KeySource)
-
-```cangjie
-public operator func !=(other: KeySource): Bool
-```
-
-**功能：** 判断两个KeySource枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[KeySource](#enum-keysource)|是|-|要比较的另一个KeySource枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum KeyType
 
 ```cangjie
-public enum KeyType <: Equatable<KeyType>
+public enum KeyType
 ```
 
 **功能：** 按键的类型。
 
+**扩展：**
+
+- [extend KeyType <: Equatable\<KeyType>](#extend-keytype--equatablekeytype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[KeyType](#enum-keytype)>
 
 ### Unknown
 
@@ -7239,69 +6577,21 @@ Up
 
 **起始版本：** 22
 
-### operator func ==(KeyType)
-
-```cangjie
-public operator func ==(other: KeyType): Bool
-```
-
-**功能：** 判断两个KeyType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[KeyType](#enum-keytype)|是|-|要比较的另一个KeyType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(KeyType)
-
-```cangjie
-public operator func !=(other: KeyType): Bool
-```
-
-**功能：** 判断两个KeyType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[KeyType](#enum-keytype)|是|-|要比较的另一个KeyType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ModifierKey
 
 ```cangjie
-public enum ModifierKey <: Equatable<ModifierKey>
+public enum ModifierKey
 ```
 
 **功能：** 输入法修饰键类型。
 
+**扩展：**
+
+- [extend ModifierKey <: Equatable\<ModifierKey>](#extend-modifierkey--equatablemodifierkey)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ModifierKey](#enum-modifierkey)>
 
 ### Ctrl
 
@@ -7339,69 +6629,22 @@ Alt
 
 **起始版本：** 22
 
-### operator func ==(ModifierKey)
-
-```cangjie
-public operator func ==(other: ModifierKey): Bool
-```
-
-**功能：** 判断两个ModifierKey枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ModifierKey](#enum-modifierkey)|是|-|要比较的另一个ModifierKey枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ModifierKey)
-
-```cangjie
-public operator func !=(other: ModifierKey): Bool
-```
-
-**功能：** 判断两个ModifierKey枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ModifierKey](#enum-modifierkey)|是|-|要比较的另一个ModifierKey枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FunctionKey
 
 ```cangjie
-public enum FunctionKey <: Equatable<FunctionKey>
+public enum FunctionKey
 ```
 
 **功能：** 键盘功能键。
 
+**扩展：**
+
+- [extend FunctionKey <: CombinationKeyType](#extend-functionkey--combinationkeytype)
+- [extend FunctionKey <: Equatable\<FunctionKey>](#extend-functionkey--equatablefunctionkey)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FunctionKey](#enum-functionkey)>
 
 ### Esc
 
@@ -7571,69 +6814,21 @@ Tab
 
 **起始版本：** 22
 
-### operator func ==(FunctionKey)
-
-```cangjie
-public operator func ==(other: FunctionKey): Bool
-```
-
-**功能：** 判断两个FunctionKey枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FunctionKey](#enum-functionkey)|是|-|要比较的另一个FunctionKey枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FunctionKey)
-
-```cangjie
-public operator func !=(other: FunctionKey): Bool
-```
-
-**功能：** 判断两个FunctionKey枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FunctionKey](#enum-functionkey)|是|-|要比较的另一个FunctionKey枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum DataPanelType
 
 ```cangjie
-public enum DataPanelType <: Equatable<DataPanelType>
+public enum DataPanelType
 ```
 
 **功能：** 数据面板类型。
 
+**扩展：**
+
+- [extend DataPanelType <: Equatable\<DataPanelType>](#extend-datapaneltype--equatabledatapaneltype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[DataPanelType](#enum-datapaneltype)>
 
 ### Circle
 
@@ -7659,69 +6854,21 @@ Line
 
 **起始版本：** 22
 
-### operator func ==(DataPanelType)
-
-```cangjie
-public operator func ==(other: DataPanelType): Bool
-```
-
-**功能：** 判断两个DataPanelType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DataPanelType](#enum-datapaneltype)|是|-|要比较的另一个DataPanelType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(DataPanelType)
-
-```cangjie
-public operator func !=(other: DataPanelType): Bool
-```
-
-**功能：** 判断两个DataPanelType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DataPanelType](#enum-datapaneltype)|是|-|要比较的另一个DataPanelType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ItemState
 
 ```cangjie
-public enum ItemState <: Equatable<ItemState>
+public enum ItemState
 ```
 
 **功能：** 项目状态。
 
+**扩展：**
+
+- [extend ItemState <: Equatable\<ItemState>](#extend-itemstate--equatableitemstate)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ItemState](#enum-itemstate)>
 
 ### Normal
 
@@ -7771,69 +6918,21 @@ Skip
 
 **起始版本：** 22
 
-### operator func ==(ItemState)
-
-```cangjie
-public operator func ==(other: ItemState): Bool
-```
-
-**功能：** 判断两个ItemState枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ItemState](#enum-itemstate)|是|-|要比较的另一个ItemState枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ItemState)
-
-```cangjie
-public operator func !=(other: ItemState): Bool
-```
-
-**功能：** 判断两个ItemState枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ItemState](#enum-itemstate)|是|-|要比较的另一个ItemState枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum RefreshStatus
 
 ```cangjie
-public enum RefreshStatus <: Equatable<RefreshStatus>
+public enum RefreshStatus
 ```
 
 **功能：** 下拉状态。
 
+**扩展：**
+
+- [extend RefreshStatus <: Equatable\<RefreshStatus>](#extend-refreshstatus--equatablerefreshstatus)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[RefreshStatus](#enum-refreshstatus)>
 
 ### Inactive
 
@@ -7895,69 +6994,21 @@ Done
 
 **起始版本：** 22
 
-### operator func ==(RefreshStatus)
-
-```cangjie
-public operator func ==(other: RefreshStatus): Bool
-```
-
-**功能：** 判断两个RefreshStatus枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RefreshStatus](#enum-refreshstatus)|是|-|要比较的另一个RefreshStatus枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(RefreshStatus)
-
-```cangjie
-public operator func !=(other: RefreshStatus): Bool
-```
-
-**功能：** 判断两个RefreshStatus枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RefreshStatus](#enum-refreshstatus)|是|-|要比较的另一个RefreshStatus枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SeekMode
 
 ```cangjie
-public enum SeekMode <: Equatable<SeekMode>
+public enum SeekMode
 ```
 
 **功能：** 跳转模式。
 
+**扩展：**
+
+- [extend SeekMode <: Equatable\<SeekMode>](#extend-seekmode--equatableseekmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SeekMode](#enum-seekmode)>
 
 ### PreviousKeyframe
 
@@ -8007,69 +7058,21 @@ Accurate
 
 **起始版本：** 22
 
-### operator func ==(SeekMode)
-
-```cangjie
-public operator func ==(other: SeekMode): Bool
-```
-
-**功能：** 判断两个SeekMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SeekMode](#enum-seekmode)|是|-|要比较的另一个SeekMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SeekMode)
-
-```cangjie
-public operator func !=(other: SeekMode): Bool
-```
-
-**功能：** 判断两个SeekMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SeekMode](#enum-seekmode)|是|-|要比较的另一个SeekMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum PlaybackSpeed
 
 ```cangjie
-public enum PlaybackSpeed <: Equatable<PlaybackSpeed>
+public enum PlaybackSpeed
 ```
 
 **功能：** 定义播放速度。
 
+**扩展：**
+
+- [extend PlaybackSpeed <: Equatable\<PlaybackSpeed>](#extend-playbackspeed--equatableplaybackspeed)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[PlaybackSpeed](#enum-playbackspeed)>
 
 ### SpeedForward075X
 
@@ -8131,69 +7134,21 @@ SpeedForward200X
 
 **起始版本：** 22
 
-### operator func ==(PlaybackSpeed)
-
-```cangjie
-public operator func ==(other: PlaybackSpeed): Bool
-```
-
-**功能：** 判断两个PlaybackSpeed枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[PlaybackSpeed](#enum-playbackspeed)|是|-|要比较的另一个PlaybackSpeed枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(PlaybackSpeed)
-
-```cangjie
-public operator func !=(other: PlaybackSpeed): Bool
-```
-
-**功能：** 判断两个PlaybackSpeed枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[PlaybackSpeed](#enum-playbackspeed)|是|-|要比较的另一个PlaybackSpeed枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SelectStatus
 
 ```cangjie
-public enum SelectStatus <: Equatable<SelectStatus>
+public enum SelectStatus
 ```
 
 **功能：** 多选框选择状态类型。
 
+**扩展：**
+
+- [extend SelectStatus <: Equatable\<SelectStatus>](#extend-selectstatus--equatableselectstatus)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SelectStatus](#enum-selectstatus)>
 
 ### All
 
@@ -8231,69 +7186,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(SelectStatus)
-
-```cangjie
-public operator func ==(other: SelectStatus): Bool
-```
-
-**功能：** 判断两个SelectStatus枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SelectStatus](#enum-selectstatus)|是|-|要比较的另一个SelectStatus枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SelectStatus)
-
-```cangjie
-public operator func !=(other: SelectStatus): Bool
-```
-
-**功能：** 判断两个SelectStatus枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SelectStatus](#enum-selectstatus)|是|-|要比较的另一个SelectStatus枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum AnimationStatus
 
 ```cangjie
-public enum AnimationStatus <: Equatable<AnimationStatus>
+public enum AnimationStatus
 ```
 
 **功能：** 动画播放状态。
 
+**扩展：**
+
+- [extend AnimationStatus <: Equatable\<AnimationStatus>](#extend-animationstatus--equatableanimationstatus)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[AnimationStatus](#enum-animationstatus)>
 
 ### Initial
 
@@ -8343,69 +7250,21 @@ Stopped
 
 **起始版本：** 22
 
-### operator func ==(AnimationStatus)
-
-```cangjie
-public operator func ==(other: AnimationStatus): Bool
-```
-
-**功能：** 判断两个AnimationStatus枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AnimationStatus](#enum-animationstatus)|是|-|要比较的另一个AnimationStatus枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(AnimationStatus)
-
-```cangjie
-public operator func !=(other: AnimationStatus): Bool
-```
-
-**功能：** 判断两个AnimationStatus枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AnimationStatus](#enum-animationstatus)|是|-|要比较的另一个AnimationStatus枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FillMode
 
 ```cangjie
-public enum FillMode <: Equatable<FillMode>
+public enum FillMode
 ```
 
 **功能：** 当前播放方向下，动画开始前和结束后的状态。
 
+**扩展：**
+
+- [extend FillMode <: Equatable\<FillMode>](#extend-fillmode--equatablefillmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FillMode](#enum-fillmode)>
 
 ### None
 
@@ -8455,69 +7314,21 @@ Both
 
 **起始版本：** 22
 
-### operator func ==(FillMode)
-
-```cangjie
-public operator func ==(other: FillMode): Bool
-```
-
-**功能：** 判断两个FillMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FillMode](#enum-fillmode)|是|-|要比较的另一个FillMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FillMode)
-
-```cangjie
-public operator func !=(other: FillMode): Bool
-```
-
-**功能：** 判断两个FillMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FillMode](#enum-fillmode)|是|-|要比较的另一个FillMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SwipeEdgeEffect
 
 ```cangjie
-public enum SwipeEdgeEffect <: Equatable<SwipeEdgeEffect>
+public enum SwipeEdgeEffect
 ```
 
 **功能：** 滑动效果。
 
+**扩展：**
+
+- [extend SwipeEdgeEffect <: Equatable\<SwipeEdgeEffect>](#extend-swipeedgeeffect--equatableswipeedgeeffect)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SwipeEdgeEffect](#enum-swipeedgeeffect)>
 
 ### Spring
 
@@ -8543,69 +7354,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(SwipeEdgeEffect)
-
-```cangjie
-public operator func ==(other: SwipeEdgeEffect): Bool
-```
-
-**功能：** 判断两个SwipeEdgeEffect枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SwipeEdgeEffect](#enum-swipeedgeeffect)|是|-|要比较的另一个SwipeEdgeEffect枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SwipeEdgeEffect)
-
-```cangjie
-public operator func !=(other: SwipeEdgeEffect): Bool
-```
-
-**功能：** 判断两个SwipeEdgeEffect枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SwipeEdgeEffect](#enum-swipeedgeeffect)|是|-|要比较的另一个SwipeEdgeEffect枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SharedTransitionEffectType
 
 ```cangjie
-public enum SharedTransitionEffectType <: Equatable<SharedTransitionEffectType>
+public enum SharedTransitionEffectType
 ```
 
 **功能：** 共享元素转场动效类型。
 
+**扩展：**
+
+- [extend SharedTransitionEffectType <: Equatable\<SharedTransitionEffectType>](#extend-sharedtransitioneffecttype--equatablesharedtransitioneffecttype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)>
 
 ### Static
 
@@ -8631,69 +7394,21 @@ Exchange
 
 **起始版本：** 22
 
-### operator func ==(SharedTransitionEffectType)
-
-```cangjie
-public operator func ==(other: SharedTransitionEffectType): Bool
-```
-
-**功能：** 判断两个SharedTransitionEffectType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)|是|-|要比较的另一个SharedTransitionEffectType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SharedTransitionEffectType)
-
-```cangjie
-public operator func !=(other: SharedTransitionEffectType): Bool
-```
-
-**功能：** 判断两个SharedTransitionEffectType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)|是|-|要比较的另一个SharedTransitionEffectType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ScrollState
 
 ```cangjie
-public enum ScrollState <: Equatable<ScrollState>
+public enum ScrollState
 ```
 
 **功能：** 设置当前滑动状态
 
+**扩展：**
+
+- [extend ScrollState <: Equatable\<ScrollState>](#extend-scrollstate--equatablescrollstate)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ScrollState](#enum-scrollstate)>
 
 ### Idle
 
@@ -8731,69 +7446,21 @@ Fling
 
 **起始版本：** 22
 
-### operator func ==(ScrollState)
-
-```cangjie
-public operator func ==(other: ScrollState): Bool
-```
-
-**功能：** 判断两个ScrollState枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollState](#enum-scrollstate)|是|-|要比较的另一个ScrollState枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ScrollState)
-
-```cangjie
-public operator func !=(other: ScrollState): Bool
-```
-
-**功能：** 判断两个ScrollState枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollState](#enum-scrollstate)|是|-|要比较的另一个ScrollState枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageSmoothingQuality
 
 ```cangjie
-public enum ImageSmoothingQuality <: Equatable<ImageSmoothingQuality>
+public enum ImageSmoothingQuality
 ```
 
 **功能：** 设置图像平滑度。
 
+**扩展：**
+
+- [extend ImageSmoothingQuality <: Equatable\<ImageSmoothingQuality>](#extend-imagesmoothingquality--equatableimagesmoothingquality)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageSmoothingQuality](#enum-imagesmoothingquality)>
 
 ### Low
 
@@ -8831,69 +7498,21 @@ High
 
 **起始版本：** 22
 
-### operator func ==(ImageSmoothingQuality)
-
-```cangjie
-public operator func ==(other: ImageSmoothingQuality): Bool
-```
-
-**功能：** 判断两个ImageSmoothingQuality枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageSmoothingQuality](#enum-imagesmoothingquality)|是|-|要比较的另一个ImageSmoothingQuality枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageSmoothingQuality)
-
-```cangjie
-public operator func !=(other: ImageSmoothingQuality): Bool
-```
-
-**功能：** 判断两个ImageSmoothingQuality枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageSmoothingQuality](#enum-imagesmoothingquality)|是|-|要比较的另一个ImageSmoothingQuality枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum GestureMask
 
 ```cangjie
-public enum GestureMask <: Equatable<GestureMask>
+public enum GestureMask
 ```
 
 **功能：** 手势掩码。
 
+**扩展：**
+
+- [extend GestureMask <: Equatable\<GestureMask>](#extend-gesturemask--equatablegesturemask)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[GestureMask](#enum-gesturemask)>
 
 ### Normal
 
@@ -8919,69 +7538,21 @@ IgnoreInternal
 
 **起始版本：** 22
 
-### operator func ==(GestureMask)
-
-```cangjie
-public operator func ==(other: GestureMask): Bool
-```
-
-**功能：** 判断两个GestureMask枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[GestureMask](#enum-gesturemask)|是|-|要比较的另一个GestureMask枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(GestureMask)
-
-```cangjie
-public operator func !=(other: GestureMask): Bool
-```
-
-**功能：** 判断两个GestureMask枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[GestureMask](#enum-gesturemask)|是|-|要比较的另一个GestureMask枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SwipeDirection
 
 ```cangjie
-public enum SwipeDirection <: Equatable<SwipeDirection>
+public enum SwipeDirection
 ```
 
 **功能：** 触发滑动手势的滑动方向。
 
+**扩展：**
+
+- [extend SwipeDirection <: Equatable\<SwipeDirection>](#extend-swipedirection--equatableswipedirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SwipeDirection](#enum-swipedirection)>
 
 ### Horizontal
 
@@ -9019,69 +7590,21 @@ All
 
 **起始版本：** 22
 
-### operator func ==(SwipeDirection)
-
-```cangjie
-public operator func ==(other: SwipeDirection): Bool
-```
-
-**功能：** 判断两个SwipeDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SwipeDirection](#enum-swipedirection)|是|-|要比较的另一个SwipeDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SwipeDirection)
-
-```cangjie
-public operator func !=(other: SwipeDirection): Bool
-```
-
-**功能：** 判断两个SwipeDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SwipeDirection](#enum-swipedirection)|是|-|要比较的另一个SwipeDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum PanDirection
 
 ```cangjie
-public enum PanDirection <: Equatable<PanDirection>
+public enum PanDirection
 ```
 
 **功能：** 拖动手势方向。
 
+**扩展：**
+
+- [extend PanDirection <: Equatable\<PanDirection>](#extend-pandirection--equatablepandirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[PanDirection](#enum-pandirection)>
 
 ### None
 
@@ -9191,54 +7714,6 @@ Computed(UInt32)
 
 **起始版本：** 22
 
-### operator func ==(PanDirection)
-
-```cangjie
-public operator func ==(other: PanDirection): Bool
-```
-
-**功能：** 判断两个PanDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[PanDirection](#enum-pandirection)|是|-|要比较的另一个PanDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(PanDirection)
-
-```cangjie
-public operator func !=(other: PanDirection): Bool
-```
-
-**功能：** 判断两个PanDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[PanDirection](#enum-pandirection)|是|-|要比较的另一个PanDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ### operator func |(PanDirection)
 
 ```cangjie
@@ -9290,18 +7765,18 @@ public operator func &(right: PanDirection): PanDirection
 ## enum GestureMode
 
 ```cangjie
-public enum GestureMode <: Equatable<GestureMode>
+public enum GestureMode
 ```
 
 **功能：** 组合手势的识别模式。
 
+**扩展：**
+
+- [extend GestureMode <: Equatable\<GestureMode>](#extend-gesturemode--equatablegesturemode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[GestureMode](#enum-gesturemode)>
 
 ### Sequence
 
@@ -9339,69 +7814,21 @@ Exclusive
 
 **起始版本：** 22
 
-### operator func ==(GestureMode)
-
-```cangjie
-public operator func ==(other: GestureMode): Bool
-```
-
-**功能：** 判断两个GestureMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[GestureMode](#enum-gesturemode)|是|-|要比较的另一个GestureMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(GestureMode)
-
-```cangjie
-public operator func !=(other: GestureMode): Bool
-```
-
-**功能：** 判断两个GestureMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[GestureMode](#enum-gesturemode)|是|-|要比较的另一个GestureMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum InteractionHand
 
 ```cangjie
-public enum InteractionHand <: Equatable<InteractionHand>
+public enum InteractionHand
 ```
 
-**功能：** 输入事件的触发手别。
+**功能：** 定义事件是由左手点击触发还是右手点击触发。
+
+**扩展：**
+
+- [extend InteractionHand <: Equatable\<InteractionHand>](#extend-interactionhand--equatableinteractionhand)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[InteractionHand](#enum-interactionhand)>
 
 ### None
 
@@ -9439,69 +7866,21 @@ Right
 
 **起始版本：** 26.1.0
 
-### operator func ==(InteractionHand)
-
-```cangjie
-public operator func ==(other: InteractionHand): Bool
-```
-
-**功能：** 判断两个InteractionHand枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[InteractionHand](#enum-interactionhand)|是|-|要比较的另一个InteractionHand枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(InteractionHand)
-
-```cangjie
-public operator func !=(other: InteractionHand): Bool
-```
-
-**功能：** 判断两个InteractionHand枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[InteractionHand](#enum-interactionhand)|是|-|要比较的另一个InteractionHand枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Axis
 
 ```cangjie
-public enum Axis <: Equatable<Axis>
+public enum Axis
 ```
 
 **功能：** 轴方向。
 
+**扩展：**
+
+- [extend Axis <: Equatable\<Axis>](#extend-axis--equatableaxis)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Axis](#enum-axis)>
 
 ### Vertical
 
@@ -9527,69 +7906,21 @@ Horizontal
 
 **起始版本：** 22
 
-### operator func ==(Axis)
-
-```cangjie
-public operator func ==(other: Axis): Bool
-```
-
-**功能：** 判断两个Axis枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Axis](#enum-axis)|是|-|要比较的另一个Axis枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Axis)
-
-```cangjie
-public operator func !=(other: Axis): Bool
-```
-
-**功能：** 判断两个Axis枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Axis](#enum-axis)|是|-|要比较的另一个Axis枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ResponseType
 
 ```cangjie
-public enum ResponseType <: Equatable<ResponseType>
+public enum ResponseType
 ```
 
 **功能：** 响应类型。
 
+**扩展：**
+
+- [extend ResponseType <: Equatable\<ResponseType>](#extend-responsetype--equatableresponsetype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ResponseType](#enum-responsetype)>
 
 ### RightClick
 
@@ -9615,69 +7946,21 @@ LongPress
 
 **起始版本：** 22
 
-### operator func ==(ResponseType)
-
-```cangjie
-public operator func ==(other: ResponseType): Bool
-```
-
-**功能：** 判断两个ResponseType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ResponseType](#enum-responsetype)|是|-|要比较的另一个ResponseType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ResponseType)
-
-```cangjie
-public operator func !=(other: ResponseType): Bool
-```
-
-**功能：** 判断两个ResponseType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ResponseType](#enum-responsetype)|是|-|要比较的另一个ResponseType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum CopyOptions
 
 ```cangjie
-public enum CopyOptions <: Equatable<CopyOptions>
+public enum CopyOptions
 ```
 
 **功能：** 输入的文本复制模式。
 
+**扩展：**
+
+- [extend CopyOptions <: Equatable\<CopyOptions>](#extend-copyoptions--equatablecopyoptions)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[CopyOptions](#enum-copyoptions)>
 
 ### None
 
@@ -9715,69 +7998,21 @@ LocalDevice
 
 **起始版本：** 22
 
-### operator func ==(CopyOptions)
-
-```cangjie
-public operator func ==(other: CopyOptions): Bool
-```
-
-**功能：** 判断两个CopyOptions枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CopyOptions](#enum-copyoptions)|是|-|要比较的另一个CopyOptions枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(CopyOptions)
-
-```cangjie
-public operator func !=(other: CopyOptions): Bool
-```
-
-**功能：** 判断两个CopyOptions枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CopyOptions](#enum-copyoptions)|是|-|要比较的另一个CopyOptions枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TouchType
 
 ```cangjie
-public enum TouchType <: Equatable<TouchType>
+public enum TouchType
 ```
 
 **功能：** 触摸触发方式。
 
+**扩展：**
+
+- [extend TouchType <: Equatable\<TouchType>](#extend-touchtype--equatabletouchtype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TouchType](#enum-touchtype)>
 
 ### Down
 
@@ -9839,69 +8074,21 @@ Unknown
 
 **起始版本：** 22
 
-### operator func ==(TouchType)
-
-```cangjie
-public operator func ==(other: TouchType): Bool
-```
-
-**功能：** 判断两个TouchType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TouchType](#enum-touchtype)|是|-|要比较的另一个TouchType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TouchType)
-
-```cangjie
-public operator func !=(other: TouchType): Bool
-```
-
-**功能：** 判断两个TouchType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TouchType](#enum-touchtype)|是|-|要比较的另一个TouchType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SideBarContainerType
 
 ```cangjie
-public enum SideBarContainerType <: Equatable<SideBarContainerType>
+public enum SideBarContainerType
 ```
 
 **功能：** 容器内侧边栏样式枚举。
 
+**扩展：**
+
+- [extend SideBarContainerType <: Equatable\<SideBarContainerType>](#extend-sidebarcontainertype--equatablesidebarcontainertype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SideBarContainerType](#enum-sidebarcontainertype)>
 
 ### Embed
 
@@ -9939,69 +8126,21 @@ Auto
 
 **起始版本：** 22
 
-### operator func ==(SideBarContainerType)
-
-```cangjie
-public operator func ==(other: SideBarContainerType): Bool
-```
-
-**功能：** 判断两个SideBarContainerType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SideBarContainerType](#enum-sidebarcontainertype)|是|-|要比较的另一个SideBarContainerType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SideBarContainerType)
-
-```cangjie
-public operator func !=(other: SideBarContainerType): Bool
-```
-
-**功能：** 判断两个SideBarContainerType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SideBarContainerType](#enum-sidebarcontainertype)|是|-|要比较的另一个SideBarContainerType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SideBarPosition
 
 ```cangjie
-public enum SideBarPosition <: Equatable<SideBarPosition>
+public enum SideBarPosition
 ```
 
 **功能：** 设置侧边栏显示位置。
 
+**扩展：**
+
+- [extend SideBarPosition <: Equatable\<SideBarPosition>](#extend-sidebarposition--equatablesidebarposition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SideBarPosition](#enum-sidebarposition)>
 
 ### Start
 
@@ -10027,69 +8166,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(SideBarPosition)
-
-```cangjie
-public operator func ==(other: SideBarPosition): Bool
-```
-
-**功能：** 判断两个SideBarPosition枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SideBarPosition](#enum-sidebarposition)|是|-|要比较的另一个SideBarPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SideBarPosition)
-
-```cangjie
-public operator func !=(other: SideBarPosition): Bool
-```
-
-**功能：** 判断两个SideBarPosition枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SideBarPosition](#enum-sidebarposition)|是|-|要比较的另一个SideBarPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SourceType
 
 ```cangjie
-public enum SourceType <: Equatable<SourceType>
+public enum SourceType
 ```
 
 **功能：** 事件输入设备。
 
+**扩展：**
+
+- [extend SourceType <: Equatable\<SourceType>](#extend-sourcetype--equatablesourcetype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SourceType](#enum-sourcetype)>
 
 ### Unknown
 
@@ -10127,69 +8218,21 @@ TouchScreen
 
 **起始版本：** 22
 
-### operator func ==(SourceType)
-
-```cangjie
-public operator func ==(other: SourceType): Bool
-```
-
-**功能：** 判断两个SourceType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SourceType](#enum-sourcetype)|是|-|要比较的另一个SourceType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SourceType)
-
-```cangjie
-public operator func !=(other: SourceType): Bool
-```
-
-**功能：** 判断两个SourceType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SourceType](#enum-sourcetype)|是|-|要比较的另一个SourceType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum MouseButton
 
 ```cangjie
-public enum MouseButton <: Equatable<MouseButton>
+public enum MouseButton
 ```
 
 **功能：** 鼠标按键。
 
+**扩展：**
+
+- [extend MouseButton <: Equatable\<MouseButton>](#extend-mousebutton--equatablemousebutton)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[MouseButton](#enum-mousebutton)>
 
 ### None
 
@@ -10263,69 +8306,21 @@ Forward
 
 **起始版本：** 22
 
-### operator func ==(MouseButton)
-
-```cangjie
-public operator func ==(other: MouseButton): Bool
-```
-
-**功能：** 判断两个MouseButton枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MouseButton](#enum-mousebutton)|是|-|要比较的另一个MouseButton枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(MouseButton)
-
-```cangjie
-public operator func !=(other: MouseButton): Bool
-```
-
-**功能：** 判断两个MouseButton枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MouseButton](#enum-mousebutton)|是|-|要比较的另一个MouseButton枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum MouseAction
 
 ```cangjie
-public enum MouseAction <: Equatable<MouseAction>
+public enum MouseAction
 ```
 
 **功能：** 鼠标动作。
 
+**扩展：**
+
+- [extend MouseAction <: Equatable\<MouseAction>](#extend-mouseaction--equatablemouseaction)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[MouseAction](#enum-mouseaction)>
 
 ### None
 
@@ -10387,69 +8382,21 @@ Hover
 
 **起始版本：** 22
 
-### operator func ==(MouseAction)
-
-```cangjie
-public operator func ==(other: MouseAction): Bool
-```
-
-**功能：** 判断两个MouseAction枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MouseAction](#enum-mouseaction)|是|-|要比较的另一个MouseAction枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(MouseAction)
-
-```cangjie
-public operator func !=(other: MouseAction): Bool
-```
-
-**功能：** 判断两个MouseAction枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MouseAction](#enum-mouseaction)|是|-|要比较的另一个MouseAction枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SliderStyle
 
 ```cangjie
-public enum SliderStyle <: Equatable<SliderStyle>
+public enum SliderStyle
 ```
 
 **功能：** Slider的滑块与滑轨显示样式。
 
+**扩展：**
+
+- [extend SliderStyle <: Equatable\<SliderStyle>](#extend-sliderstyle--equatablesliderstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SliderStyle](#enum-sliderstyle)>
 
 ### OutSet
 
@@ -10475,69 +8422,21 @@ InSet
 
 **起始版本：** 22
 
-### operator func ==(SliderStyle)
-
-```cangjie
-public operator func ==(other: SliderStyle): Bool
-```
-
-**功能：** 判断两个SliderStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SliderStyle](#enum-sliderstyle)|是|-|要比较的另一个SliderStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SliderStyle)
-
-```cangjie
-public operator func !=(other: SliderStyle): Bool
-```
-
-**功能：** 判断两个SliderStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SliderStyle](#enum-sliderstyle)|是|-|要比较的另一个SliderStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageInterpolation
 
 ```cangjie
-public enum ImageInterpolation <: Equatable<ImageInterpolation>
+public enum ImageInterpolation
 ```
 
 **功能：** 图像插值方式。
 
+**扩展：**
+
+- [extend ImageInterpolation <: Equatable\<ImageInterpolation>](#extend-imageinterpolation--equatableimageinterpolation)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageInterpolation](#enum-imageinterpolation)>
 
 ### None
 
@@ -10587,69 +8486,21 @@ Low
 
 **起始版本：** 22
 
-### operator func ==(ImageInterpolation)
-
-```cangjie
-public operator func ==(other: ImageInterpolation): Bool
-```
-
-**功能：** 判断两个ImageInterpolation枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageInterpolation](#enum-imageinterpolation)|是|-|要比较的另一个ImageInterpolation枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageInterpolation)
-
-```cangjie
-public operator func !=(other: ImageInterpolation): Bool
-```
-
-**功能：** 判断两个ImageInterpolation枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageInterpolation](#enum-imageinterpolation)|是|-|要比较的另一个ImageInterpolation枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum BarState
 
 ```cangjie
-public enum BarState <: Equatable<BarState>
+public enum BarState
 ```
 
 **功能：** 滚动条的显示模式。
 
+**扩展：**
+
+- [extend BarState <: Equatable\<BarState>](#extend-barstate--equatablebarstate)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BarState](#enum-barstate)>
 
 ### Off
 
@@ -10687,69 +8538,21 @@ On
 
 **起始版本：** 22
 
-### operator func ==(BarState)
-
-```cangjie
-public operator func ==(other: BarState): Bool
-```
-
-**功能：** 判断两个BarState枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarState](#enum-barstate)|是|-|要比较的另一个BarState枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(BarState)
-
-```cangjie
-public operator func !=(other: BarState): Bool
-```
-
-**功能：** 判断两个BarState枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarState](#enum-barstate)|是|-|要比较的另一个BarState枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Visibility
 
 ```cangjie
-public enum Visibility <: Equatable<Visibility>
+public enum Visibility
 ```
 
 **功能：** 当前组件显示或隐藏。
 
+**扩展：**
+
+- [extend Visibility <: Equatable\<Visibility>](#extend-visibility--equatablevisibility)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Visibility](#enum-visibility)>
 
 ### Visible
 
@@ -10787,69 +8590,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(Visibility)
-
-```cangjie
-public operator func ==(other: Visibility): Bool
-```
-
-**功能：** 判断两个Visibility枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Visibility](#enum-visibility)|是|-|要比较的另一个Visibility枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Visibility)
-
-```cangjie
-public operator func !=(other: Visibility): Bool
-```
-
-**功能：** 判断两个Visibility枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Visibility](#enum-visibility)|是|-|要比较的另一个Visibility枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum HitTestMode
 
 ```cangjie
-public enum HitTestMode <: Equatable<HitTestMode>
+public enum HitTestMode
 ```
 
 **功能：** 设置组件的触摸命中测试模式，控制触摸事件的命中与阻断策略。
 
+**扩展：**
+
+- [extend HitTestMode <: Equatable\<HitTestMode>](#extend-hittestmode--equatablehittestmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[HitTestMode](#enum-hittestmode)>
 
 ### Default
 
@@ -10923,69 +8678,21 @@ BlockDescendants
 
 **起始版本：** 26.1.0
 
-### operator func ==(HitTestMode)
-
-```cangjie
-public operator func ==(other: HitTestMode): Bool
-```
-
-**功能：** 判断两个HitTestMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[HitTestMode](#enum-hittestmode)|是|-|要比较的另一个HitTestMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(HitTestMode)
-
-```cangjie
-public operator func !=(other: HitTestMode): Bool
-```
-
-**功能：** 判断两个HitTestMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[HitTestMode](#enum-hittestmode)|是|-|要比较的另一个HitTestMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum HoverEffect
 
 ```cangjie
-public enum HoverEffect <: Equatable<HoverEffect>
+public enum HoverEffect
 ```
 
 **功能：** 设置组件的鼠标悬浮态显示效果。
 
+**扩展：**
+
+- [extend HoverEffect <: Equatable\<HoverEffect>](#extend-hovereffect--equatablehovereffect)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[HoverEffect](#enum-hovereffect)>
 
 ### Auto
 
@@ -11035,69 +8742,21 @@ None
 
 **起始版本：** 26.1.0
 
-### operator func ==(HoverEffect)
-
-```cangjie
-public operator func ==(other: HoverEffect): Bool
-```
-
-**功能：** 判断两个HoverEffect枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[HoverEffect](#enum-hovereffect)|是|-|要比较的另一个HoverEffect枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(HoverEffect)
-
-```cangjie
-public operator func !=(other: HoverEffect): Bool
-```
-
-**功能：** 判断两个HoverEffect枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[HoverEffect](#enum-hovereffect)|是|-|要比较的另一个HoverEffect枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum LineCapStyle
 
 ```cangjie
-public enum LineCapStyle <: Equatable<LineCapStyle>
+public enum LineCapStyle
 ```
 
 **功能：** 线条样式。
 
+**扩展：**
+
+- [extend LineCapStyle <: Equatable\<LineCapStyle>](#extend-linecapstyle--equatablelinecapstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[LineCapStyle](#enum-linecapstyle)>
 
 ### Butt
 
@@ -11135,69 +8794,21 @@ Square
 
 **起始版本：** 22
 
-### operator func ==(LineCapStyle)
-
-```cangjie
-public operator func ==(other: LineCapStyle): Bool
-```
-
-**功能：** 判断两个LineCapStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LineCapStyle](#enum-linecapstyle)|是|-|要比较的另一个LineCapStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(LineCapStyle)
-
-```cangjie
-public operator func !=(other: LineCapStyle): Bool
-```
-
-**功能：** 判断两个LineCapStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LineCapStyle](#enum-linecapstyle)|是|-|要比较的另一个LineCapStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ProgressType
 
 ```cangjie
-public enum ProgressType <: Equatable<ProgressType>
+public enum ProgressType
 ```
 
 **功能：** Progress组件的样式类型。
 
+**扩展：**
+
+- [extend ProgressType <: Equatable\<ProgressType>](#extend-progresstype--equatableprogresstype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ProgressType](#enum-progresstype)>
 
 ### Linear
 
@@ -11259,69 +8870,21 @@ Capsule
 
 **起始版本：** 22
 
-### operator func ==(ProgressType)
-
-```cangjie
-public operator func ==(other: ProgressType): Bool
-```
-
-**功能：** 判断两个ProgressType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ProgressType](#enum-progresstype)|是|-|要比较的另一个ProgressType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ProgressType)
-
-```cangjie
-public operator func !=(other: ProgressType): Bool
-```
-
-**功能：** 判断两个ProgressType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ProgressType](#enum-progresstype)|是|-|要比较的另一个ProgressType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageRenderMode
 
 ```cangjie
-public enum ImageRenderMode <: Equatable<ImageRenderMode>
+public enum ImageRenderMode
 ```
 
 **功能：** 图像渲染模式。
 
+**扩展：**
+
+- [extend ImageRenderMode <: Equatable\<ImageRenderMode>](#extend-imagerendermode--equatableimagerendermode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageRenderMode](#enum-imagerendermode)>
 
 ### Original
 
@@ -11347,69 +8910,21 @@ Template
 
 **起始版本：** 22
 
-### operator func ==(ImageRenderMode)
-
-```cangjie
-public operator func ==(other: ImageRenderMode): Bool
-```
-
-**功能：** 判断两个ImageRenderMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageRenderMode](#enum-imagerendermode)|是|-|要比较的另一个ImageRenderMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageRenderMode)
-
-```cangjie
-public operator func !=(other: ImageRenderMode): Bool
-```
-
-**功能：** 判断两个ImageRenderMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageRenderMode](#enum-imagerendermode)|是|-|要比较的另一个ImageRenderMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum NavigationType
 
 ```cangjie
-public enum NavigationType <: Equatable<NavigationType>
+public enum NavigationType
 ```
 
 **功能：** 页面路由方式。
 
+**扩展：**
+
+- [extend NavigationType <: Equatable\<NavigationType>](#extend-navigationtype--equatablenavigationtype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[NavigationType](#enum-navigationtype)>
 
 ### Push
 
@@ -11447,69 +8962,21 @@ Back
 
 **起始版本：** 22
 
-### operator func ==(NavigationType)
-
-```cangjie
-public operator func ==(other: NavigationType): Bool
-```
-
-**功能：** 判断两个NavigationType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[NavigationType](#enum-navigationtype)|是|-|要比较的另一个NavigationType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(NavigationType)
-
-```cangjie
-public operator func !=(other: NavigationType): Bool
-```
-
-**功能：** 判断两个NavigationType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[NavigationType](#enum-navigationtype)|是|-|要比较的另一个NavigationType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SwiperDisplayMode
 
 ```cangjie
-public enum SwiperDisplayMode <: Equatable<SwiperDisplayMode>
+public enum SwiperDisplayMode
 ```
 
 **功能：** Swiper在主轴上的尺寸大小模式枚举。
 
+**扩展：**
+
+- [extend SwiperDisplayMode <: Equatable\<SwiperDisplayMode>](#extend-swiperdisplaymode--equatableswiperdisplaymode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SwiperDisplayMode](#enum-swiperdisplaymode)>
 
 ### Stretch
 
@@ -11523,69 +8990,21 @@ Stretch
 
 **起始版本：** 22
 
-### operator func ==(SwiperDisplayMode)
-
-```cangjie
-public operator func ==(other: SwiperDisplayMode): Bool
-```
-
-**功能：** 判断两个SwiperDisplayMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|是|-|要比较的另一个SwiperDisplayMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SwiperDisplayMode)
-
-```cangjie
-public operator func !=(other: SwiperDisplayMode): Bool
-```
-
-**功能：** 判断两个SwiperDisplayMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|是|-|要比较的另一个SwiperDisplayMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Curve
 
 ```cangjie
-public enum Curve <: Equatable<Curve>
+public enum Curve
 ```
 
 **功能：** 动画曲线。
 
+**扩展：**
+
+- [extend Curve <: Equatable\<Curve>](#extend-curve--equatablecurve)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Curve](#enum-curve)>
 
 ### Linear
 
@@ -11743,69 +9162,21 @@ Friction
 
 **起始版本：** 22
 
-### operator func ==(Curve)
-
-```cangjie
-public operator func ==(other: Curve): Bool
-```
-
-**功能：** 判断两个Curve枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Curve](#enum-curve)|是|-|要比较的另一个Curve枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Curve)
-
-```cangjie
-public operator func !=(other: Curve): Bool
-```
-
-**功能：** 判断两个Curve枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Curve](#enum-curve)|是|-|要比较的另一个Curve枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum EdgeEffect
 
 ```cangjie
-public enum EdgeEffect <: Equatable<EdgeEffect>
+public enum EdgeEffect
 ```
 
 **功能：** 边缘滑动效果。
 
+**扩展：**
+
+- [extend EdgeEffect <: Equatable\<EdgeEffect>](#extend-edgeeffect--equatableedgeeffect)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[EdgeEffect](#enum-edgeeffect)>
 
 ### Spring
 
@@ -11843,69 +9214,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(EdgeEffect)
-
-```cangjie
-public operator func ==(other: EdgeEffect): Bool
-```
-
-**功能：** 判断两个EdgeEffect枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[EdgeEffect](#enum-edgeeffect)|是|-|要比较的另一个EdgeEffect枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(EdgeEffect)
-
-```cangjie
-public operator func !=(other: EdgeEffect): Bool
-```
-
-**功能：** 判断两个EdgeEffect枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[EdgeEffect](#enum-edgeeffect)|是|-|要比较的另一个EdgeEffect枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Edge
 
 ```cangjie
-public enum Edge <: Equatable<Edge>
+public enum Edge
 ```
 
 **功能：** 滚动到容器边缘。
 
+**扩展：**
+
+- [extend Edge <: Equatable\<Edge>](#extend-edge--equatableedge)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Edge](#enum-edge)>
 
 ### Top
 
@@ -11955,69 +9278,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(Edge)
-
-```cangjie
-public operator func ==(other: Edge): Bool
-```
-
-**功能：** 判断两个Edge枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Edge](#enum-edge)|是|-|要比较的另一个Edge枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Edge)
-
-```cangjie
-public operator func !=(other: Edge): Bool
-```
-
-**功能：** 判断两个Edge枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Edge](#enum-edge)|是|-|要比较的另一个Edge枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Placement
 
 ```cangjie
-public enum Placement <: Equatable<Placement>
+public enum Placement
 ```
 
 **功能：** 气泡提示位置设置。
 
+**扩展：**
+
+- [extend Placement <: Equatable\<Placement>](#extend-placement--equatableplacement)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Placement](#enum-placement)>
 
 ### Left
 
@@ -12163,69 +9438,21 @@ RightBottom
 
 **起始版本：** 22
 
-### operator func ==(Placement)
-
-```cangjie
-public operator func ==(other: Placement): Bool
-```
-
-**功能：** 判断两个Placement枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Placement](#enum-placement)|是|-|要比较的另一个Placement枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Placement)
-
-```cangjie
-public operator func !=(other: Placement): Bool
-```
-
-**功能：** 判断两个Placement枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Placement](#enum-placement)|是|-|要比较的另一个Placement枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum LineJoinStyle
 
 ```cangjie
-public enum LineJoinStyle <: Equatable<LineJoinStyle>
+public enum LineJoinStyle
 ```
 
 **功能：** 路径段连接方式。
 
+**扩展：**
+
+- [extend LineJoinStyle <: Equatable\<LineJoinStyle>](#extend-linejoinstyle--equatablelinejoinstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[LineJoinStyle](#enum-linejoinstyle)>
 
 ### Miter
 
@@ -12263,69 +9490,21 @@ Bevel
 
 **起始版本：** 22
 
-### operator func ==(LineJoinStyle)
-
-```cangjie
-public operator func ==(other: LineJoinStyle): Bool
-```
-
-**功能：** 判断两个LineJoinStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LineJoinStyle](#enum-linejoinstyle)|是|-|要比较的另一个LineJoinStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(LineJoinStyle)
-
-```cangjie
-public operator func !=(other: LineJoinStyle): Bool
-```
-
-**功能：** 判断两个LineJoinStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LineJoinStyle](#enum-linejoinstyle)|是|-|要比较的另一个LineJoinStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum BarPosition
 
 ```cangjie
-public enum BarPosition <: Equatable<BarPosition>
+public enum BarPosition
 ```
 
 **功能：** 设置TabBar的布局位置。
 
+**扩展：**
+
+- [extend BarPosition <: Equatable\<BarPosition>](#extend-barposition--equatablebarposition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BarPosition](#enum-barposition)>
 
 ### Start
 
@@ -12351,69 +9530,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(BarPosition)
-
-```cangjie
-public operator func ==(other: BarPosition): Bool
-```
-
-**功能：** 判断两个BarPosition枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarPosition](#enum-barposition)|是|-|要比较的另一个BarPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(BarPosition)
-
-```cangjie
-public operator func !=(other: BarPosition): Bool
-```
-
-**功能：** 判断两个BarPosition枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarPosition](#enum-barposition)|是|-|要比较的另一个BarPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum BarMode
 
 ```cangjie
-public enum BarMode <: Equatable<BarMode>
+public enum BarMode
 ```
 
 **功能：** TabBar布局模式枚举。
 
+**扩展：**
+
+- [extend BarMode <: Equatable\<BarMode>](#extend-barmode--equatablebarmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BarMode](#enum-barmode)>
 
 ### Fixed
 
@@ -12439,69 +9570,21 @@ Scrollable
 
 **起始版本：** 22
 
-### operator func ==(BarMode)
-
-```cangjie
-public operator func ==(other: BarMode): Bool
-```
-
-**功能：** 判断两个BarMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarMode](#enum-barmode)|是|-|要比较的另一个BarMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(BarMode)
-
-```cangjie
-public operator func !=(other: BarMode): Bool
-```
-
-**功能：** 判断两个BarMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarMode](#enum-barmode)|是|-|要比较的另一个BarMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ShadowType
 
 ```cangjie
-public enum ShadowType <: Equatable<ShadowType>
+public enum ShadowType
 ```
 
 **功能：** 阴影类型。
 
+**扩展：**
+
+- [extend ShadowType <: Equatable\<ShadowType>](#extend-shadowtype--equatableshadowtype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ShadowType](#enum-shadowtype)>
 
 ### Color
 
@@ -12527,69 +9610,21 @@ Blur
 
 **起始版本：** 22
 
-### operator func ==(ShadowType)
-
-```cangjie
-public operator func ==(other: ShadowType): Bool
-```
-
-**功能：** 判断两个ShadowType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ShadowType](#enum-shadowtype)|是|-|要比较的另一个ShadowType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ShadowType)
-
-```cangjie
-public operator func !=(other: ShadowType): Bool
-```
-
-**功能：** 判断两个ShadowType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ShadowType](#enum-shadowtype)|是|-|要比较的另一个ShadowType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextDecorationType
 
 ```cangjie
-public enum TextDecorationType <: Equatable<TextDecorationType>
+public enum TextDecorationType
 ```
 
 **功能：** 装饰线类型枚举。
 
+**扩展：**
+
+- [extend TextDecorationType <: Equatable\<TextDecorationType>](#extend-textdecorationtype--equatabletextdecorationtype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextDecorationType](#enum-textdecorationtype)>
 
 ### None
 
@@ -12639,69 +9674,21 @@ LineThrough
 
 **起始版本：** 22
 
-### operator func ==(TextDecorationType)
-
-```cangjie
-public operator func ==(other: TextDecorationType): Bool
-```
-
-**功能：** 判断两个TextDecorationType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextDecorationType](#enum-textdecorationtype)|是|-|要比较的另一个TextDecorationType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextDecorationType)
-
-```cangjie
-public operator func !=(other: TextDecorationType): Bool
-```
-
-**功能：** 判断两个TextDecorationType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextDecorationType](#enum-textdecorationtype)|是|-|要比较的另一个TextDecorationType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextAlign
 
 ```cangjie
-public enum TextAlign <: Equatable<TextAlign>
+public enum TextAlign
 ```
 
 **功能：** 文本对齐方式。
 
+**扩展：**
+
+- [extend TextAlign <: Equatable\<TextAlign>](#extend-textalign--equatabletextalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextAlign](#enum-textalign)>
 
 ### Start
 
@@ -12739,69 +9726,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(TextAlign)
-
-```cangjie
-public operator func ==(other: TextAlign): Bool
-```
-
-**功能：** 判断两个TextAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextAlign](#enum-textalign)|是|-|要比较的另一个TextAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextAlign)
-
-```cangjie
-public operator func !=(other: TextAlign): Bool
-```
-
-**功能：** 判断两个TextAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextAlign](#enum-textalign)|是|-|要比较的另一个TextAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextOverflow
 
 ```cangjie
-public enum TextOverflow <: Equatable<TextOverflow>
+public enum TextOverflow
 ```
 
 **功能：** 文本超长时的显示方式。
 
+**扩展：**
+
+- [extend TextOverflow <: Equatable\<TextOverflow>](#extend-textoverflow--equatabletextoverflow)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextOverflow](#enum-textoverflow)>
 
 ### Clip
 
@@ -12839,69 +9778,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(TextOverflow)
-
-```cangjie
-public operator func ==(other: TextOverflow): Bool
-```
-
-**功能：** 判断两个TextOverflow枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextOverflow](#enum-textoverflow)|是|-|要比较的另一个TextOverflow枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextOverflow)
-
-```cangjie
-public operator func !=(other: TextOverflow): Bool
-```
-
-**功能：** 判断两个TextOverflow枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextOverflow](#enum-textoverflow)|是|-|要比较的另一个TextOverflow枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum WordBreak
 
 ```cangjie
-public enum WordBreak <: Equatable<WordBreak>
+public enum WordBreak
 ```
 
 **功能：** 设置文本断行规则。
 
+**扩展：**
+
+- [extend WordBreak <: Equatable\<WordBreak>](#extend-wordbreak--equatablewordbreak)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WordBreak](#enum-wordbreak)>
 
 ### Normal
 
@@ -12939,69 +9830,21 @@ BreakWord
 
 **起始版本：** 22
 
-### operator func ==(WordBreak)
-
-```cangjie
-public operator func ==(other: WordBreak): Bool
-```
-
-**功能：** 判断两个WordBreak枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WordBreak](#enum-wordbreak)|是|-|要比较的另一个WordBreak枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(WordBreak)
-
-```cangjie
-public operator func !=(other: WordBreak): Bool
-```
-
-**功能：** 判断两个WordBreak枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WordBreak](#enum-wordbreak)|是|-|要比较的另一个WordBreak枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageRepeat
 
 ```cangjie
-public enum ImageRepeat <: Equatable<ImageRepeat>
+public enum ImageRepeat
 ```
 
 **功能：** 图片重复方式。
 
+**扩展：**
+
+- [extend ImageRepeat <: Equatable\<ImageRepeat>](#extend-imagerepeat--equatableimagerepeat)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageRepeat](#enum-imagerepeat)>
 
 ### NoRepeat
 
@@ -13051,69 +9894,21 @@ XY
 
 **起始版本：** 22
 
-### operator func ==(ImageRepeat)
-
-```cangjie
-public operator func ==(other: ImageRepeat): Bool
-```
-
-**功能：** 判断两个ImageRepeat枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageRepeat](#enum-imagerepeat)|是|-|要比较的另一个ImageRepeat枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageRepeat)
-
-```cangjie
-public operator func !=(other: ImageRepeat): Bool
-```
-
-**功能：** 判断两个ImageRepeat枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageRepeat](#enum-imagerepeat)|是|-|要比较的另一个ImageRepeat枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageSize
 
 ```cangjie
-public enum ImageSize <: Equatable<ImageSize>
+public enum ImageSize
 ```
 
 **功能：** 图片尺寸显示设置。
 
+**扩展：**
+
+- [extend ImageSize <: Equatable\<ImageSize>](#extend-imagesize--equatableimagesize)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageSize](#enum-imagesize)>
 
 ### Contain
 
@@ -13151,69 +9946,21 @@ Auto
 
 **起始版本：** 22
 
-### operator func ==(ImageSize)
-
-```cangjie
-public operator func ==(other: ImageSize): Bool
-```
-
-**功能：** 判断两个ImageSize枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageSize](#enum-imagesize)|是|-|要比较的另一个ImageSize枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageSize)
-
-```cangjie
-public operator func !=(other: ImageSize): Bool
-```
-
-**功能：** 判断两个ImageSize枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageSize](#enum-imagesize)|是|-|要比较的另一个ImageSize枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ShadowStyle
 
 ```cangjie
-public enum ShadowStyle <: Equatable<ShadowStyle>
+public enum ShadowStyle
 ```
 
 **功能：** 阴影样式。
 
+**扩展：**
+
+- [extend ShadowStyle <: Equatable\<ShadowStyle>](#extend-shadowstyle--equatableshadowstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ShadowStyle](#enum-shadowstyle)>
 
 ### OuterDefaultXS
 
@@ -13287,69 +10034,21 @@ OuterFloatingMD
 
 **起始版本：** 22
 
-### operator func ==(ShadowStyle)
-
-```cangjie
-public operator func ==(other: ShadowStyle): Bool
-```
-
-**功能：** 判断两个ShadowStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ShadowStyle](#enum-shadowstyle)|是|-|要比较的另一个ShadowStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ShadowStyle)
-
-```cangjie
-public operator func !=(other: ShadowStyle): Bool
-```
-
-**功能：** 判断两个ShadowStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ShadowStyle](#enum-shadowstyle)|是|-|要比较的另一个ShadowStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextCase
 
 ```cangjie
-public enum TextCase <: Equatable<TextCase>
+public enum TextCase
 ```
 
 **功能：** 文本大小写格式。
 
+**扩展：**
+
+- [extend TextCase <: Equatable\<TextCase>](#extend-textcase--equatabletextcase)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextCase](#enum-textcase)>
 
 ### Normal
 
@@ -13387,69 +10086,21 @@ UpperCase
 
 **起始版本：** 22
 
-### operator func ==(TextCase)
-
-```cangjie
-public operator func ==(other: TextCase): Bool
-```
-
-**功能：** 判断两个TextCase枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextCase](#enum-textcase)|是|-|要比较的另一个TextCase枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextCase)
-
-```cangjie
-public operator func !=(other: TextCase): Bool
-```
-
-**功能：** 判断两个TextCase枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextCase](#enum-textcase)|是|-|要比较的另一个TextCase枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum BorderStyle
 
 ```cangjie
-public enum BorderStyle <: Equatable<BorderStyle>
+public enum BorderStyle
 ```
 
 **功能：** 边框样式，用于描述组件边框四条边的样式。
 
+**扩展：**
+
+- [extend BorderStyle <: Equatable\<BorderStyle>](#extend-borderstyle--equatableborderstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BorderStyle](#enum-borderstyle)>
 
 ### Solid
 
@@ -13487,69 +10138,21 @@ Dotted
 
 **起始版本：** 22
 
-### operator func ==(BorderStyle)
-
-```cangjie
-public operator func ==(other: BorderStyle): Bool
-```
-
-**功能：** 判断两个BorderStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BorderStyle](#enum-borderstyle)|是|-|要比较的另一个BorderStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(BorderStyle)
-
-```cangjie
-public operator func !=(other: BorderStyle): Bool
-```
-
-**功能：** 判断两个BorderStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BorderStyle](#enum-borderstyle)|是|-|要比较的另一个BorderStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageFit
 
 ```cangjie
-public enum ImageFit <: Equatable<ImageFit>
+public enum ImageFit
 ```
 
 **功能：** 图片的显示适配方式。
 
+**扩展：**
+
+- [extend ImageFit <: Equatable\<ImageFit>](#extend-imagefit--equatableimagefit)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageFit](#enum-imagefit)>
 
 ### Fill
 
@@ -13623,69 +10226,21 @@ ScaleDown
 
 **起始版本：** 22
 
-### operator func ==(ImageFit)
-
-```cangjie
-public operator func ==(other: ImageFit): Bool
-```
-
-**功能：** 判断两个ImageFit枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageFit](#enum-imagefit)|是|-|要比较的另一个ImageFit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageFit)
-
-```cangjie
-public operator func !=(other: ImageFit): Bool
-```
-
-**功能：** 判断两个ImageFit枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageFit](#enum-imagefit)|是|-|要比较的另一个ImageFit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Direction
 
 ```cangjie
-public enum Direction <: Equatable<Direction>
+public enum Direction
 ```
 
 **功能：** 元素布局方向。
 
+**扩展：**
+
+- [extend Direction <: Equatable\<Direction>](#extend-direction--equatabledirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Direction](#enum-direction)>
 
 ### Ltr
 
@@ -13723,69 +10278,21 @@ Auto
 
 **起始版本：** 22
 
-### operator func ==(Direction)
-
-```cangjie
-public operator func ==(other: Direction): Bool
-```
-
-**功能：** 判断两个Direction枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Direction](#enum-direction)|是|-|要比较的另一个Direction枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Direction)
-
-```cangjie
-public operator func !=(other: Direction): Bool
-```
-
-**功能：** 判断两个Direction枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Direction](#enum-direction)|是|-|要比较的另一个Direction枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ScrollDirection
 
 ```cangjie
-public enum ScrollDirection <: Equatable<ScrollDirection>
+public enum ScrollDirection
 ```
 
 **功能：** 滚动方向枚举。
 
+**扩展：**
+
+- [extend ScrollDirection <: Equatable\<ScrollDirection>](#extend-scrolldirection--equatablescrolldirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ScrollDirection](#enum-scrolldirection)>
 
 ### Vertical
 
@@ -13823,69 +10330,21 @@ None
 
 **起始版本：** 26.1.0
 
-### operator func ==(ScrollDirection)
-
-```cangjie
-public operator func ==(other: ScrollDirection): Bool
-```
-
-**功能：** 判断两个ScrollDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollDirection](#enum-scrolldirection)|是|-|要比较的另一个ScrollDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ScrollDirection)
-
-```cangjie
-public operator func !=(other: ScrollDirection): Bool
-```
-
-**功能：** 判断两个ScrollDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollDirection](#enum-scrolldirection)|是|-|要比较的另一个ScrollDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ScrollBarDirection
 
 ```cangjie
-public enum ScrollBarDirection <: Equatable<ScrollBarDirection>
+public enum ScrollBarDirection
 ```
 
 **功能：** 设置滚动条的方向。
 
+**扩展：**
+
+- [extend ScrollBarDirection <: Equatable\<ScrollBarDirection>](#extend-scrollbardirection--equatablescrollbardirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ScrollBarDirection](#enum-scrollbardirection)>
 
 ### Vertical
 
@@ -13911,69 +10370,21 @@ Horizontal
 
 **起始版本：** 22
 
-### operator func ==(ScrollBarDirection)
-
-```cangjie
-public operator func ==(other: ScrollBarDirection): Bool
-```
-
-**功能：** 判断两个ScrollBarDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollBarDirection](#enum-scrollbardirection)|是|-|要比较的另一个ScrollBarDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ScrollBarDirection)
-
-```cangjie
-public operator func !=(other: ScrollBarDirection): Bool
-```
-
-**功能：** 判断两个ScrollBarDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollBarDirection](#enum-scrollbardirection)|是|-|要比较的另一个ScrollBarDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SliderChangeMode
 
 ```cangjie
-public enum SliderChangeMode <: Equatable<SliderChangeMode>
+public enum SliderChangeMode
 ```
 
 **功能：** Slider拖动或点击时触发事件的状态值。
 
+**扩展：**
+
+- [extend SliderChangeMode <: Equatable\<SliderChangeMode>](#extend-sliderchangemode--equatablesliderchangemode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SliderChangeMode](#enum-sliderchangemode)>
 
 ### Begin
 
@@ -14023,69 +10434,21 @@ Click
 
 **起始版本：** 22
 
-### operator func ==(SliderChangeMode)
-
-```cangjie
-public operator func ==(other: SliderChangeMode): Bool
-```
-
-**功能：** 判断两个SliderChangeMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SliderChangeMode](#enum-sliderchangemode)|是|-|要比较的另一个SliderChangeMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SliderChangeMode)
-
-```cangjie
-public operator func !=(other: SliderChangeMode): Bool
-```
-
-**功能：** 判断两个SliderChangeMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SliderChangeMode](#enum-sliderchangemode)|是|-|要比较的另一个SliderChangeMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum IndexerAlign
 
 ```cangjie
-public enum IndexerAlign <: Equatable<IndexerAlign>
+public enum IndexerAlign
 ```
 
 **功能：** 索引器对齐方式。
 
+**扩展：**
+
+- [extend IndexerAlign <: Equatable\<IndexerAlign>](#extend-indexeralign--equatableindexeralign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[IndexerAlign](#enum-indexeralign)>
 
 ### Left
 
@@ -14111,69 +10474,21 @@ Right
 
 **起始版本：** 22
 
-### operator func ==(IndexerAlign)
-
-```cangjie
-public operator func ==(other: IndexerAlign): Bool
-```
-
-**功能：** 判断两个IndexerAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[IndexerAlign](#enum-indexeralign)|是|-|要比较的另一个IndexerAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(IndexerAlign)
-
-```cangjie
-public operator func !=(other: IndexerAlign): Bool
-```
-
-**功能：** 判断两个IndexerAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[IndexerAlign](#enum-indexeralign)|是|-|要比较的另一个IndexerAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum InputType
 
 ```cangjie
-public enum InputType <: Equatable<InputType>
+public enum InputType
 ```
 
 **功能：** 表示输入框的类型。
 
+**扩展：**
+
+- [extend InputType <: Equatable\<InputType>](#extend-inputtype--equatableinputtype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[InputType](#enum-inputtype)>
 
 ### Normal
 
@@ -14235,69 +10550,21 @@ PhoneNumber
 
 **起始版本：** 22
 
-### operator func ==(InputType)
-
-```cangjie
-public operator func ==(other: InputType): Bool
-```
-
-**功能：** 判断两个InputType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[InputType](#enum-inputtype)|是|-|要比较的另一个InputType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(InputType)
-
-```cangjie
-public operator func !=(other: InputType): Bool
-```
-
-**功能：** 判断两个InputType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[InputType](#enum-inputtype)|是|-|要比较的另一个InputType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum EnterKeyType
 
 ```cangjie
-public enum EnterKeyType <: Equatable<EnterKeyType>
+public enum EnterKeyType
 ```
 
 **功能：** 表示键盘操作按钮的类型。
 
+**扩展：**
+
+- [extend EnterKeyType <: Equatable\<EnterKeyType>](#extend-enterkeytype--equatableenterkeytype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[EnterKeyType](#enum-enterkeytype)>
 
 ### Go
 
@@ -14383,69 +10650,21 @@ NewLine
 
 **起始版本：** 22
 
-### operator func ==(EnterKeyType)
-
-```cangjie
-public operator func ==(other: EnterKeyType): Bool
-```
-
-**功能：** 判断两个EnterKeyType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[EnterKeyType](#enum-enterkeytype)|是|-|要比较的另一个EnterKeyType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(EnterKeyType)
-
-```cangjie
-public operator func !=(other: EnterKeyType): Bool
-```
-
-**功能：** 判断两个EnterKeyType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[EnterKeyType](#enum-enterkeytype)|是|-|要比较的另一个EnterKeyType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FlexDirection
 
 ```cangjie
-public enum FlexDirection <: Equatable<FlexDirection>
+public enum FlexDirection
 ```
 
 **功能：** Flex布局容器方向。
 
+**扩展：**
+
+- [extend FlexDirection <: Equatable\<FlexDirection>](#extend-flexdirection--equatableflexdirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FlexDirection](#enum-flexdirection)>
 
 ### Row
 
@@ -14495,69 +10714,21 @@ ColumnReverse
 
 **起始版本：** 22
 
-### operator func ==(FlexDirection)
-
-```cangjie
-public operator func ==(other: FlexDirection): Bool
-```
-
-**功能：** 判断两个FlexDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FlexDirection](#enum-flexdirection)|是|-|要比较的另一个FlexDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FlexDirection)
-
-```cangjie
-public operator func !=(other: FlexDirection): Bool
-```
-
-**功能：** 判断两个FlexDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FlexDirection](#enum-flexdirection)|是|-|要比较的另一个FlexDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FlexWrap
 
 ```cangjie
-public enum FlexWrap <: Equatable<FlexWrap>
+public enum FlexWrap
 ```
 
 **功能：** FlexWrap枚举描述。
 
+**扩展：**
+
+- [extend FlexWrap <: Equatable\<FlexWrap>](#extend-flexwrap--equatableflexwrap)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FlexWrap](#enum-flexwrap)>
 
 ### NoWrap
 
@@ -14595,69 +10766,21 @@ WrapReverse
 
 **起始版本：** 22
 
-### operator func ==(FlexWrap)
-
-```cangjie
-public operator func ==(other: FlexWrap): Bool
-```
-
-**功能：** 判断两个FlexWrap枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FlexWrap](#enum-flexwrap)|是|-|要比较的另一个FlexWrap枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FlexWrap)
-
-```cangjie
-public operator func !=(other: FlexWrap): Bool
-```
-
-**功能：** 判断两个FlexWrap枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FlexWrap](#enum-flexwrap)|是|-|要比较的另一个FlexWrap枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FlexAlign
 
 ```cangjie
-public enum FlexAlign <: Equatable<FlexAlign>
+public enum FlexAlign
 ```
 
 **功能：** Flex容器对齐方式。
 
+**扩展：**
+
+- [extend FlexAlign <: Equatable\<FlexAlign>](#extend-flexalign--equatableflexalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FlexAlign](#enum-flexalign)>
 
 ### Start
 
@@ -14731,69 +10854,21 @@ SpaceEvenly
 
 **起始版本：** 22
 
-### operator func ==(FlexAlign)
-
-```cangjie
-public operator func ==(other: FlexAlign): Bool
-```
-
-**功能：** 判断两个FlexAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FlexAlign](#enum-flexalign)|是|-|要比较的另一个FlexAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FlexAlign)
-
-```cangjie
-public operator func !=(other: FlexAlign): Bool
-```
-
-**功能：** 判断两个FlexAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FlexAlign](#enum-flexalign)|是|-|要比较的另一个FlexAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ItemAlign
 
 ```cangjie
-public enum ItemAlign <: Equatable<ItemAlign>
+public enum ItemAlign
 ```
 
 **功能：** 元素对齐方式。
 
+**扩展：**
+
+- [extend ItemAlign <: Equatable\<ItemAlign>](#extend-itemalign--equatableitemalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ItemAlign](#enum-itemalign)>
 
 ### Auto
 
@@ -14867,69 +10942,21 @@ Baseline
 
 **起始版本：** 22
 
-### operator func ==(ItemAlign)
-
-```cangjie
-public operator func ==(other: ItemAlign): Bool
-```
-
-**功能：** 判断两个ItemAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ItemAlign](#enum-itemalign)|是|-|要比较的另一个ItemAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ItemAlign)
-
-```cangjie
-public operator func !=(other: ItemAlign): Bool
-```
-
-**功能：** 判断两个ItemAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ItemAlign](#enum-itemalign)|是|-|要比较的另一个ItemAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ToggleType
 
 ```cangjie
-public enum ToggleType <: Equatable<ToggleType>
+public enum ToggleType
 ```
 
 **功能：** 开关组件类型。
 
+**扩展：**
+
+- [extend ToggleType <: Equatable\<ToggleType>](#extend-toggletype--equatabletoggletype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ToggleType](#enum-toggletype)>
 
 ### Checkbox
 
@@ -14973,69 +11000,21 @@ Button
 
 **起始版本：** 22
 
-### operator func ==(ToggleType)
-
-```cangjie
-public operator func ==(other: ToggleType): Bool
-```
-
-**功能：** 判断两个ToggleType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ToggleType](#enum-toggletype)|是|-|要比较的另一个ToggleType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ToggleType)
-
-```cangjie
-public operator func !=(other: ToggleType): Bool
-```
-
-**功能：** 判断两个ToggleType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ToggleType](#enum-toggletype)|是|-|要比较的另一个ToggleType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FontStyle
 
 ```cangjie
-public enum FontStyle <: Equatable<FontStyle>
+public enum FontStyle
 ```
 
 **功能：** 字体样式。
 
+**扩展：**
+
+- [extend FontStyle <: Equatable\<FontStyle>](#extend-fontstyle--equatablefontstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FontStyle](#enum-fontstyle)>
 
 ### Normal
 
@@ -15061,69 +11040,21 @@ Italic
 
 **起始版本：** 22
 
-### operator func ==(FontStyle)
-
-```cangjie
-public operator func ==(other: FontStyle): Bool
-```
-
-**功能：** 判断两个FontStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FontStyle](#enum-fontstyle)|是|-|要比较的另一个FontStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FontStyle)
-
-```cangjie
-public operator func !=(other: FontStyle): Bool
-```
-
-**功能：** 判断两个FontStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FontStyle](#enum-fontstyle)|是|-|要比较的另一个FontStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Alignment
 
 ```cangjie
-public enum Alignment <: Equatable<Alignment>
+public enum Alignment
 ```
 
 **功能：** 对齐方式。
 
+**扩展：**
+
+- [extend Alignment <: Equatable\<Alignment>](#extend-alignment--equatablealignment)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Alignment](#enum-alignment)>
 
 ### TopStart
 
@@ -15233,69 +11164,21 @@ BottomEnd
 
 **起始版本：** 22
 
-### operator func ==(Alignment)
-
-```cangjie
-public operator func ==(other: Alignment): Bool
-```
-
-**功能：** 判断两个Alignment枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Alignment](#enum-alignment)|是|-|要比较的另一个Alignment枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Alignment)
-
-```cangjie
-public operator func !=(other: Alignment): Bool
-```
-
-**功能：** 判断两个Alignment枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Alignment](#enum-alignment)|是|-|要比较的另一个Alignment枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum HorizontalAlign
 
 ```cangjie
-public enum HorizontalAlign <: Equatable<HorizontalAlign>
+public enum HorizontalAlign
 ```
 
 **功能：** 水平方向对齐方式。
 
+**扩展：**
+
+- [extend HorizontalAlign <: Equatable\<HorizontalAlign>](#extend-horizontalalign--equatablehorizontalalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[HorizontalAlign](#enum-horizontalalign)>
 
 ### Start
 
@@ -15333,69 +11216,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(HorizontalAlign)
-
-```cangjie
-public operator func ==(other: HorizontalAlign): Bool
-```
-
-**功能：** 判断两个HorizontalAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[HorizontalAlign](#enum-horizontalalign)|是|-|要比较的另一个HorizontalAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(HorizontalAlign)
-
-```cangjie
-public operator func !=(other: HorizontalAlign): Bool
-```
-
-**功能：** 判断两个HorizontalAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[HorizontalAlign](#enum-horizontalalign)|是|-|要比较的另一个HorizontalAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum VerticalAlign
 
 ```cangjie
-public enum VerticalAlign <: Equatable<VerticalAlign>
+public enum VerticalAlign
 ```
 
 **功能：** 垂直方向上对齐方式。
 
+**扩展：**
+
+- [extend VerticalAlign <: Equatable\<VerticalAlign>](#extend-verticalalign--equatableverticalalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[VerticalAlign](#enum-verticalalign)>
 
 ### Top
 
@@ -15433,69 +11268,21 @@ Bottom
 
 **起始版本：** 22
 
-### operator func ==(VerticalAlign)
-
-```cangjie
-public operator func ==(other: VerticalAlign): Bool
-```
-
-**功能：** 判断两个VerticalAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[VerticalAlign](#enum-verticalalign)|是|-|要比较的另一个VerticalAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(VerticalAlign)
-
-```cangjie
-public operator func !=(other: VerticalAlign): Bool
-```
-
-**功能：** 判断两个VerticalAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[VerticalAlign](#enum-verticalalign)|是|-|要比较的另一个VerticalAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FontWeight
 
 ```cangjie
-public enum FontWeight <: Equatable<FontWeight>
+public enum FontWeight
 ```
 
 **功能：** 设置文本的字体粗细，设置过大可能会在不同字体下有截断。
 
+**扩展：**
+
+- [extend FontWeight <: Equatable\<FontWeight>](#extend-fontweight--equatablefontweight)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FontWeight](#enum-fontweight)>
 
 ### Normal
 
@@ -15677,69 +11464,21 @@ W900
 
 **起始版本：** 22
 
-### operator func ==(FontWeight)
-
-```cangjie
-public operator func ==(other: FontWeight): Bool
-```
-
-**功能：** 判断两个FontWeight枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FontWeight](#enum-fontweight)|是|-|要比较的另一个FontWeight枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FontWeight)
-
-```cangjie
-public operator func !=(other: FontWeight): Bool
-```
-
-**功能：** 判断两个FontWeight枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FontWeight](#enum-fontweight)|是|-|要比较的另一个FontWeight枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ListItemAlign
 
 ```cangjie
-public enum ListItemAlign <: Equatable<ListItemAlign>
+public enum ListItemAlign
 ```
 
 **功能：** ListItem在List中，交叉轴方向的对齐方式。
 
+**扩展：**
+
+- [extend ListItemAlign <: Equatable\<ListItemAlign>](#extend-listitemalign--equatablelistitemalign)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ListItemAlign](#enum-listitemalign)>
 
 ### Start
 
@@ -15777,69 +11516,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(ListItemAlign)
-
-```cangjie
-public operator func ==(other: ListItemAlign): Bool
-```
-
-**功能：** 判断两个ListItemAlign枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ListItemAlign](#enum-listitemalign)|是|-|要比较的另一个ListItemAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ListItemAlign)
-
-```cangjie
-public operator func !=(other: ListItemAlign): Bool
-```
-
-**功能：** 判断两个ListItemAlign枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ListItemAlign](#enum-listitemalign)|是|-|要比较的另一个ListItemAlign枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum StickyStyle
 
 ```cangjie
-public enum StickyStyle <: Equatable<StickyStyle>
+public enum StickyStyle
 ```
 
 **功能：** 设置ListItemGroup中header和footer是否要吸顶或吸底。
 
+**扩展：**
+
+- [extend StickyStyle <: Equatable\<StickyStyle>](#extend-stickystyle--equatablestickystyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[StickyStyle](#enum-stickystyle)>
 
 ### None
 
@@ -15877,69 +11568,21 @@ Footer
 
 **起始版本：** 22
 
-### operator func ==(StickyStyle)
-
-```cangjie
-public operator func ==(other: StickyStyle): Bool
-```
-
-**功能：** 判断两个StickyStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[StickyStyle](#enum-stickystyle)|是|-|要比较的另一个StickyStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(StickyStyle)
-
-```cangjie
-public operator func !=(other: StickyStyle): Bool
-```
-
-**功能：** 判断两个StickyStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[StickyStyle](#enum-stickystyle)|是|-|要比较的另一个StickyStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum RichEditorSpanType
 
 ```cangjie
-public enum RichEditorSpanType <: Equatable<RichEditorSpanType>
+public enum RichEditorSpanType
 ```
 
 **功能：** 表示Span类型信息。
 
+**扩展：**
+
+- [extend RichEditorSpanType <: Equatable\<RichEditorSpanType>](#extend-richeditorspantype--equatablericheditorspantype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[RichEditorSpanType](#enum-richeditorspantype)>
 
 ### Text
 
@@ -15977,69 +11620,21 @@ Mixed
 
 **起始版本：** 22
 
-### operator func ==(RichEditorSpanType)
-
-```cangjie
-public operator func ==(other: RichEditorSpanType): Bool
-```
-
-**功能：** 判断两个RichEditorSpanType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RichEditorSpanType](#enum-richeditorspantype)|是|-|要比较的另一个RichEditorSpanType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(RichEditorSpanType)
-
-```cangjie
-public operator func !=(other: RichEditorSpanType): Bool
-```
-
-**功能：** 判断两个RichEditorSpanType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RichEditorSpanType](#enum-richeditorspantype)|是|-|要比较的另一个RichEditorSpanType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ImageSpanAlignment
 
 ```cangjie
-public enum ImageSpanAlignment <: Equatable<ImageSpanAlignment>
+public enum ImageSpanAlignment
 ```
 
 **功能：** 图片基于行高的对齐方式。
 
+**扩展：**
+
+- [extend ImageSpanAlignment <: Equatable\<ImageSpanAlignment>](#extend-imagespanalignment--equatableimagespanalignment)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ImageSpanAlignment](#enum-imagespanalignment)>
 
 ### Top
 
@@ -16089,69 +11684,21 @@ Baseline
 
 **起始版本：** 22
 
-### operator func ==(ImageSpanAlignment)
-
-```cangjie
-public operator func ==(other: ImageSpanAlignment): Bool
-```
-
-**功能：** 判断两个ImageSpanAlignment枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageSpanAlignment](#enum-imagespanalignment)|是|-|要比较的另一个ImageSpanAlignment枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ImageSpanAlignment)
-
-```cangjie
-public operator func !=(other: ImageSpanAlignment): Bool
-```
-
-**功能：** 判断两个ImageSpanAlignment枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ImageSpanAlignment](#enum-imagespanalignment)|是|-|要比较的另一个ImageSpanAlignment枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum RichEditorDeleteDirection
 
 ```cangjie
-public enum RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection>
+public enum RichEditorDeleteDirection
 ```
 
 **功能：** 表示删除操作的方向。
 
+**扩展：**
+
+- [extend RichEditorDeleteDirection <: Equatable\<RichEditorDeleteDirection>](#extend-richeditordeletedirection--equatablericheditordeletedirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[RichEditorDeleteDirection](#enum-richeditordeletedirection)>
 
 ### Backward
 
@@ -16177,69 +11724,21 @@ Forward
 
 **起始版本：** 22
 
-### operator func ==(RichEditorDeleteDirection)
-
-```cangjie
-public operator func ==(other: RichEditorDeleteDirection): Bool
-```
-
-**功能：** 判断两个RichEditorDeleteDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RichEditorDeleteDirection](#enum-richeditordeletedirection)|是|-|要比较的另一个RichEditorDeleteDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(RichEditorDeleteDirection)
-
-```cangjie
-public operator func !=(other: RichEditorDeleteDirection): Bool
-```
-
-**功能：** 判断两个RichEditorDeleteDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RichEditorDeleteDirection](#enum-richeditordeletedirection)|是|-|要比较的另一个RichEditorDeleteDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum MixedMode
 
 ```cangjie
-public enum MixedMode <: Equatable<MixedMode>
+public enum MixedMode
 ```
 
 **功能：** 设置混合内容安全加载模式。
 
+**扩展：**
+
+- [extend MixedMode <: Equatable\<MixedMode>](#extend-mixedmode--equatablemixedmode)
+
 **系统能力：** SystemCapability.Web.Webview.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[MixedMode](#enum-mixedmode)>
 
 ### All
 
@@ -16277,69 +11776,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(MixedMode)
-
-```cangjie
-public operator func ==(other: MixedMode): Bool
-```
-
-**功能：** 判断两个MixedMode枚举是否相等。
-
-**系统能力：** SystemCapability.Web.Webview.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MixedMode](#enum-mixedmode)|是|-|要比较的另一个MixedMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(MixedMode)
-
-```cangjie
-public operator func !=(other: MixedMode): Bool
-```
-
-**功能：** 判断两个MixedMode枚举是否不相等。
-
-**系统能力：** SystemCapability.Web.Webview.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MixedMode](#enum-mixedmode)|是|-|要比较的另一个MixedMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum PlayMode
 
 ```cangjie
-public enum PlayMode <: Equatable<PlayMode>
+public enum PlayMode
 ```
 
 **功能：** 动画播放方向设置。
 
+**扩展：**
+
+- [extend PlayMode <: Equatable\<PlayMode>](#extend-playmode--equatableplaymode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[PlayMode](#enum-playmode)>
 
 ### Normal
 
@@ -16389,69 +11840,21 @@ AlternateReverse
 
 **起始版本：** 22
 
-### operator func ==(PlayMode)
-
-```cangjie
-public operator func ==(other: PlayMode): Bool
-```
-
-**功能：** 判断两个PlayMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[PlayMode](#enum-playmode)|是|-|要比较的另一个PlayMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(PlayMode)
-
-```cangjie
-public operator func !=(other: PlayMode): Bool
-```
-
-**功能：** 判断两个PlayMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[PlayMode](#enum-playmode)|是|-|要比较的另一个PlayMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum GradientDirection
 
 ```cangjie
-public enum GradientDirection <: Equatable<GradientDirection>
+public enum GradientDirection
 ```
 
 **功能：** 梯度方向。
 
+**扩展：**
+
+- [extend GradientDirection <: Equatable\<GradientDirection>](#extend-gradientdirection--equatablegradientdirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[GradientDirection](#enum-gradientdirection)>
 
 ### Left
 
@@ -16561,69 +11964,21 @@ None
 
 **起始版本：** 22
 
-### operator func ==(GradientDirection)
-
-```cangjie
-public operator func ==(other: GradientDirection): Bool
-```
-
-**功能：** 判断两个GradientDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[GradientDirection](#enum-gradientdirection)|是|-|要比较的另一个GradientDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(GradientDirection)
-
-```cangjie
-public operator func !=(other: GradientDirection): Bool
-```
-
-**功能：** 判断两个GradientDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[GradientDirection](#enum-gradientdirection)|是|-|要比较的另一个GradientDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum RenderFit
 
 ```cangjie
-public enum RenderFit <: Equatable<RenderFit>
+public enum RenderFit
 ```
 
 **功能：** 组件内容填充样式。
 
+**扩展：**
+
+- [extend RenderFit <: Equatable\<RenderFit>](#extend-renderfit--equatablerenderfit)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[RenderFit](#enum-renderfit)>
 
 ### Center
 
@@ -16763,7 +12118,7 @@ ResizeContain
 ResizeContainTopLeft
 ```
 
-**功能：** 持动画终态内容的宽高比进行缩小或放大，使内容完整显示在组件内。当组件宽方向有剩余时，内容与组件保持左侧对齐，当组件高方向有剩余时，内容与组件保持顶部对齐。
+**功能：** 保持动画终态内容的宽高比进行缩小或放大，使内容完整显示在组件内。当组件宽方向有剩余时，内容与组件保持左侧对齐，当组件高方向有剩余时，内容与组件保持顶部对齐。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -16799,7 +12154,7 @@ ResizeCover
 ResizeCoverTopLeft
 ```
 
-**功能：** 持动画终态内容的宽高比进行缩小或放大，使内容完整显示在组件内。当组件宽方向有剩余时，内容与组件保持左侧对齐，当组件高方向有剩余时，内容与组件保持顶部对齐。
+**功能：** 保持动画终态内容的宽高比进行缩小或放大，使内容的两边都恰好大于或等于组件两边。当内容宽方向有剩余时，内容与组件保持左侧对齐，显示内容的左侧部分。当内容高方向有剩余时，内容与组件保持顶部对齐，显示内容的顶侧部分。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -16817,69 +12172,21 @@ ResizeCoverBottomRight
 
 **起始版本：** 22
 
-### operator func ==(RenderFit)
-
-```cangjie
-public operator func ==(other: RenderFit): Bool
-```
-
-**功能：** 判断两个RenderFit枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RenderFit](#enum-renderfit)|是|-|要比较的另一个RenderFit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(RenderFit)
-
-```cangjie
-public operator func !=(other: RenderFit): Bool
-```
-
-**功能：** 判断两个RenderFit枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[RenderFit](#enum-renderfit)|是|-|要比较的另一个RenderFit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum DialogAlignment
 
 ```cangjie
-public enum DialogAlignment <: Equatable<DialogAlignment>
+public enum DialogAlignment
 ```
 
 **功能：** 弹窗在竖直方向上的对齐方式。
 
+**扩展：**
+
+- [extend DialogAlignment <: Equatable\<DialogAlignment>](#extend-dialogalignment--equatabledialogalignment)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[DialogAlignment](#enum-dialogalignment)>
 
 ### Top
 
@@ -17001,69 +12308,21 @@ BottomEnd
 
 **起始版本：** 22
 
-### operator func ==(DialogAlignment)
-
-```cangjie
-public operator func ==(other: DialogAlignment): Bool
-```
-
-**功能：** 判断两个DialogAlignment枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DialogAlignment](#enum-dialogalignment)|是|-|要比较的另一个DialogAlignment枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(DialogAlignment)
-
-```cangjie
-public operator func !=(other: DialogAlignment): Bool
-```
-
-**功能：** 判断两个DialogAlignment枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DialogAlignment](#enum-dialogalignment)|是|-|要比较的另一个DialogAlignment枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum BarrierDirection
 
 ```cangjie
-public enum BarrierDirection <: Equatable<BarrierDirection>
+public enum BarrierDirection
 ```
 
 **功能：** 定义屏障线的方向。
 
+**扩展：**
+
+- [extend BarrierDirection <: Equatable\<BarrierDirection>](#extend-barrierdirection--equatablebarrierdirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BarrierDirection](#enum-barrierdirection)>
 
 ### Left
 
@@ -17113,69 +12372,21 @@ Bottom
 
 **起始版本：** 22
 
-### operator func ==(BarrierDirection)
-
-```cangjie
-public operator func ==(other: BarrierDirection): Bool
-```
-
-**功能：** 判断两个BarrierDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarrierDirection](#enum-barrierdirection)|是|-|要比较的另一个BarrierDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(BarrierDirection)
-
-```cangjie
-public operator func !=(other: BarrierDirection): Bool
-```
-
-**功能：** 判断两个BarrierDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BarrierDirection](#enum-barrierdirection)|是|-|要比较的另一个BarrierDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SafeAreaType
 
 ```cangjie
-public enum SafeAreaType <: Equatable<SafeAreaType>
+public enum SafeAreaType
 ```
 
 **功能：** 扩展安全区域的枚举类型。
 
+**扩展：**
+
+- [extend SafeAreaType <: Equatable\<SafeAreaType>](#extend-safeareatype--equatablesafeareatype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SafeAreaType](#enum-safeareatype)>
 
 ### System
 
@@ -17213,69 +12424,21 @@ Keyboard
 
 **起始版本：** 22
 
-### operator func ==(SafeAreaType)
-
-```cangjie
-public operator func ==(other: SafeAreaType): Bool
-```
-
-**功能：** 判断两个SafeAreaType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaType](#enum-safeareatype)|是|-|要比较的另一个SafeAreaType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SafeAreaType)
-
-```cangjie
-public operator func !=(other: SafeAreaType): Bool
-```
-
-**功能：** 判断两个SafeAreaType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaType](#enum-safeareatype)|是|-|要比较的另一个SafeAreaType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SafeAreaEdge
 
 ```cangjie
-public enum SafeAreaEdge <: Equatable<SafeAreaEdge>
+public enum SafeAreaEdge
 ```
 
 **功能：** 扩展安全区域的方向。
 
+**扩展：**
+
+- [extend SafeAreaEdge <: Equatable\<SafeAreaEdge>](#extend-safeareaedge--equatablesafeareaedge)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SafeAreaEdge](#enum-safeareaedge)>
 
 ### Top
 
@@ -17325,69 +12488,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(SafeAreaEdge)
-
-```cangjie
-public operator func ==(other: SafeAreaEdge): Bool
-```
-
-**功能：** 判断两个SafeAreaEdge枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaEdge](#enum-safeareaedge)|是|-|要比较的另一个SafeAreaEdge枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SafeAreaEdge)
-
-```cangjie
-public operator func !=(other: SafeAreaEdge): Bool
-```
-
-**功能：** 判断两个SafeAreaEdge枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SafeAreaEdge](#enum-safeareaedge)|是|-|要比较的另一个SafeAreaEdge枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ColoringStrategy
 
 ```cangjie
-public enum ColoringStrategy <: Equatable<ColoringStrategy>
+public enum ColoringStrategy
 ```
 
 **功能：** 智能取色枚举类型。
 
+**扩展：**
+
+- [extend ColoringStrategy <: Equatable\<ColoringStrategy>](#extend-coloringstrategy--equatablecoloringstrategy)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ColoringStrategy](#enum-coloringstrategy)>
 
 ### Invert
 
@@ -17401,69 +12516,21 @@ Invert
 
 **起始版本：** 22
 
-### operator func ==(ColoringStrategy)
-
-```cangjie
-public operator func ==(other: ColoringStrategy): Bool
-```
-
-**功能：** 判断两个ColoringStrategy枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ColoringStrategy](#enum-coloringstrategy)|是|-|要比较的另一个ColoringStrategy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ColoringStrategy)
-
-```cangjie
-public operator func !=(other: ColoringStrategy): Bool
-```
-
-**功能：** 判断两个ColoringStrategy枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ColoringStrategy](#enum-coloringstrategy)|是|-|要比较的另一个ColoringStrategy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum NestedScrollMode
 
 ```cangjie
-public enum NestedScrollMode <: Equatable<NestedScrollMode>
+public enum NestedScrollMode
 ```
 
 **功能：** 可滚动组件往末尾端滚动时的嵌套滚动选项。
 
+**扩展：**
+
+- [extend NestedScrollMode <: Equatable\<NestedScrollMode>](#extend-nestedscrollmode--equatablenestedscrollmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[NestedScrollMode](#enum-nestedscrollmode)>
 
 ### SelfOnly
 
@@ -17513,69 +12580,21 @@ Parallel
 
 **起始版本：** 22
 
-### operator func ==(NestedScrollMode)
-
-```cangjie
-public operator func ==(other: NestedScrollMode): Bool
-```
-
-**功能：** 判断两个NestedScrollMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[NestedScrollMode](#enum-nestedscrollmode)|是|-|要比较的另一个NestedScrollMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(NestedScrollMode)
-
-```cangjie
-public operator func !=(other: NestedScrollMode): Bool
-```
-
-**功能：** 判断两个NestedScrollMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[NestedScrollMode](#enum-nestedscrollmode)|是|-|要比较的另一个NestedScrollMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ThemeColorMode
 
 ```cangjie
-public enum ThemeColorMode <: Equatable<ThemeColorMode>
+public enum ThemeColorMode
 ```
 
 **功能：** 主题颜色模式。
 
+**扩展：**
+
+- [extend ThemeColorMode <: Equatable\<ThemeColorMode>](#extend-themecolormode--equatablethemecolormode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ThemeColorMode](#enum-themecolormode)>
 
 ### System
 
@@ -17613,69 +12632,21 @@ Dark
 
 **起始版本：** 22
 
-### operator func ==(ThemeColorMode)
-
-```cangjie
-public operator func ==(other: ThemeColorMode): Bool
-```
-
-**功能：** 判断两个ThemeColorMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ThemeColorMode](#enum-themecolormode)|是|-|要比较的另一个ThemeColorMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ThemeColorMode)
-
-```cangjie
-public operator func !=(other: ThemeColorMode): Bool
-```
-
-**功能：** 判断两个ThemeColorMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ThemeColorMode](#enum-themecolormode)|是|-|要比较的另一个ThemeColorMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum AdaptiveColor
 
 ```cangjie
-public enum AdaptiveColor <: Equatable<AdaptiveColor>
+public enum AdaptiveColor
 ```
 
 **功能：** 取色模式。
 
+**扩展：**
+
+- [extend AdaptiveColor <: Equatable\<AdaptiveColor>](#extend-adaptivecolor--equatableadaptivecolor)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[AdaptiveColor](#enum-adaptivecolor)>
 
 ### Default
 
@@ -17701,69 +12672,21 @@ Average
 
 **起始版本：** 22
 
-### operator func ==(AdaptiveColor)
-
-```cangjie
-public operator func ==(other: AdaptiveColor): Bool
-```
-
-**功能：** 判断两个AdaptiveColor枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AdaptiveColor](#enum-adaptivecolor)|是|-|要比较的另一个AdaptiveColor枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(AdaptiveColor)
-
-```cangjie
-public operator func !=(other: AdaptiveColor): Bool
-```
-
-**功能：** 判断两个AdaptiveColor枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[AdaptiveColor](#enum-adaptivecolor)|是|-|要比较的另一个AdaptiveColor枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ControlSize
 
 ```cangjie
-public enum ControlSize <: Equatable<ControlSize>
+public enum ControlSize
 ```
 
 **功能：** 控制尺寸大小。
 
+**扩展：**
+
+- [extend ControlSize <: Equatable\<ControlSize>](#extend-controlsize--equatablecontrolsize)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ControlSize](#enum-controlsize)>
 
 ### Small
 
@@ -17789,69 +12712,21 @@ Normal
 
 **起始版本：** 22
 
-### operator func ==(ControlSize)
-
-```cangjie
-public operator func ==(other: ControlSize): Bool
-```
-
-**功能：** 判断两个ControlSize枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ControlSize](#enum-controlsize)|是|-|要比较的另一个ControlSize枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ControlSize)
-
-```cangjie
-public operator func !=(other: ControlSize): Bool
-```
-
-**功能：** 判断两个ControlSize枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ControlSize](#enum-controlsize)|是|-|要比较的另一个ControlSize枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum OptionWidthMode
 
 ```cangjie
-public enum OptionWidthMode <: Equatable<OptionWidthMode>
+public enum OptionWidthMode
 ```
 
 **功能：** 下拉菜单宽度设置。
 
+**扩展：**
+
+- [extend OptionWidthMode <: Equatable\<OptionWidthMode>](#extend-optionwidthmode--equatableoptionwidthmode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[OptionWidthMode](#enum-optionwidthmode)>
 
 ### FitContent
 
@@ -17877,69 +12752,21 @@ FitTrigger
 
 **起始版本：** 22
 
-### operator func ==(OptionWidthMode)
-
-```cangjie
-public operator func ==(other: OptionWidthMode): Bool
-```
-
-**功能：** 判断两个OptionWidthMode枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[OptionWidthMode](#enum-optionwidthmode)|是|-|要比较的另一个OptionWidthMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(OptionWidthMode)
-
-```cangjie
-public operator func !=(other: OptionWidthMode): Bool
-```
-
-**功能：** 判断两个OptionWidthMode枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[OptionWidthMode](#enum-optionwidthmode)|是|-|要比较的另一个OptionWidthMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ArrowPosition
 
 ```cangjie
-public enum ArrowPosition <: Equatable<ArrowPosition>
+public enum ArrowPosition
 ```
 
 **功能：** 下拉菜单项的文本与箭头之间的对齐方式。
 
+**扩展：**
+
+- [extend ArrowPosition <: Equatable\<ArrowPosition>](#extend-arrowposition--equatablearrowposition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ArrowPosition](#enum-arrowposition)>
 
 ### End
 
@@ -17965,69 +12792,21 @@ Start
 
 **起始版本：** 22
 
-### operator func ==(ArrowPosition)
-
-```cangjie
-public operator func ==(other: ArrowPosition): Bool
-```
-
-**功能：** 判断两个ArrowPosition枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ArrowPosition](#enum-arrowposition)|是|-|要比较的另一个ArrowPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ArrowPosition)
-
-```cangjie
-public operator func !=(other: ArrowPosition): Bool
-```
-
-**功能：** 判断两个ArrowPosition枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ArrowPosition](#enum-arrowposition)|是|-|要比较的另一个ArrowPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum MenuAlignType
 
 ```cangjie
-public enum MenuAlignType <: Equatable<MenuAlignType>
+public enum MenuAlignType
 ```
 
 **功能：** 菜单对齐类型。
 
+**扩展：**
+
+- [extend MenuAlignType <: Equatable\<MenuAlignType>](#extend-menualigntype--equatablemenualigntype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[MenuAlignType](#enum-menualigntype)>
 
 ### Start
 
@@ -18065,69 +12844,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(MenuAlignType)
-
-```cangjie
-public operator func ==(other: MenuAlignType): Bool
-```
-
-**功能：** 判断两个MenuAlignType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MenuAlignType](#enum-menualigntype)|是|-|要比较的另一个MenuAlignType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(MenuAlignType)
-
-```cangjie
-public operator func !=(other: MenuAlignType): Bool
-```
-
-**功能：** 判断两个MenuAlignType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MenuAlignType](#enum-menualigntype)|是|-|要比较的另一个MenuAlignType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum WebDarkMode
 
 ```cangjie
-public enum WebDarkMode <: Equatable<WebDarkMode>
+public enum WebDarkMode
 ```
 
 **功能：** Web的深色模式，默认关闭。
 
+**扩展：**
+
+- [extend WebDarkMode <: Equatable\<WebDarkMode>](#extend-webdarkmode--equatablewebdarkmode)
+
 **系统能力：** SystemCapability.Web.Webview.Core
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[WebDarkMode](#enum-webdarkmode)>
 
 ### Off
 
@@ -18165,69 +12896,21 @@ Auto
 
 **起始版本：** 22
 
-### operator func ==(WebDarkMode)
-
-```cangjie
-public operator func ==(other: WebDarkMode): Bool
-```
-
-**功能：** 判断两个WebDarkMode枚举是否相等。
-
-**系统能力：** SystemCapability.Web.Webview.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WebDarkMode](#enum-webdarkmode)|是|-|要比较的另一个WebDarkMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(WebDarkMode)
-
-```cangjie
-public operator func !=(other: WebDarkMode): Bool
-```
-
-**功能：** 判断两个WebDarkMode枚举是否不相等。
-
-**系统能力：** SystemCapability.Web.Webview.Core
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[WebDarkMode](#enum-webdarkmode)|是|-|要比较的另一个WebDarkMode枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum SourceTool
 
 ```cangjie
-public enum SourceTool <: Equatable<SourceTool>
+public enum SourceTool
 ```
 
 **功能：** 事件输入源
 
+**扩展：**
+
+- [extend SourceTool <: Equatable\<SourceTool>](#extend-sourcetool--equatablesourcetool)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[SourceTool](#enum-sourcetool)>
 
 ### Unknown
 
@@ -18301,69 +12984,21 @@ Joystick
 
 **起始版本：** 22
 
-### operator func ==(SourceTool)
-
-```cangjie
-public operator func ==(other: SourceTool): Bool
-```
-
-**功能：** 判断两个SourceTool枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SourceTool](#enum-sourcetool)|是|-|要比较的另一个SourceTool枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(SourceTool)
-
-```cangjie
-public operator func !=(other: SourceTool): Bool
-```
-
-**功能：** 判断两个SourceTool枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[SourceTool](#enum-sourcetool)|是|-|要比较的另一个SourceTool枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum Repetition
 
 ```cangjie
-public enum Repetition <: Equatable<Repetition>
+public enum Repetition
 ```
 
 **功能：** 设置图像重复的方式。
 
+**扩展：**
+
+- [extend Repetition <: Equatable\<Repetition>](#extend-repetition--equatablerepetition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[Repetition](#enum-repetition)>
 
 ### Repeat
 
@@ -18437,69 +13072,21 @@ Mirror
 
 **起始版本：** 22
 
-### operator func ==(Repetition)
-
-```cangjie
-public operator func ==(other: Repetition): Bool
-```
-
-**功能：** 判断两个Repetition枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Repetition](#enum-repetition)|是|-|要比较的另一个Repetition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(Repetition)
-
-```cangjie
-public operator func !=(other: Repetition): Bool
-```
-
-**功能：** 判断两个Repetition枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[Repetition](#enum-repetition)|是|-|要比较的另一个Repetition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ScrollSource
 
 ```cangjie
-public enum ScrollSource <: Equatable<ScrollSource>
+public enum ScrollSource
 ```
 
 **功能：** 滑动操作的来源。
 
+**扩展：**
+
+- [extend ScrollSource <: Equatable\<ScrollSource>](#extend-scrollsource--equatablescrollsource)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ScrollSource](#enum-scrollsource)>
 
 ### Drag
 
@@ -18597,69 +13184,21 @@ ScrollerAnimation
 
 **起始版本：** 22
 
-### operator func ==(ScrollSource)
-
-```cangjie
-public operator func ==(other: ScrollSource): Bool
-```
-
-**功能：** 判断两个ScrollSource枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSource](#enum-scrollsource)|是|-|要比较的另一个ScrollSource枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ScrollSource)
-
-```cangjie
-public operator func !=(other: ScrollSource): Bool
-```
-
-**功能：** 判断两个ScrollSource枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ScrollSource](#enum-scrollsource)|是|-|要比较的另一个ScrollSource枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ContentType
 
 ```cangjie
-public enum ContentType <: Equatable<ContentType>
+public enum ContentType
 ```
 
 **功能：** 自动填充类型。
 
+**扩展：**
+
+- [extend ContentType <: Equatable\<ContentType>](#extend-contenttype--equatablecontenttype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ContentType](#enum-contenttype)>
 
 ### UserName
 
@@ -18913,69 +13452,21 @@ FormatAddress
 
 **起始版本：** 22
 
-### operator func ==(ContentType)
-
-```cangjie
-public operator func ==(other: ContentType): Bool
-```
-
-**功能：** 判断两个ContentType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ContentType](#enum-contenttype)|是|-|要比较的另一个ContentType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ContentType)
-
-```cangjie
-public operator func !=(other: ContentType): Bool
-```
-
-**功能：** 判断两个ContentType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ContentType](#enum-contenttype)|是|-|要比较的另一个ContentType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum MenuPolicy
 
 ```cangjie
-public enum MenuPolicy <: Equatable<MenuPolicy>
+public enum MenuPolicy
 ```
 
 **功能：** 菜单弹出的策略。
 
+**扩展：**
+
+- [extend MenuPolicy <: Equatable\<MenuPolicy>](#extend-menupolicy--equatablemenupolicy)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[MenuPolicy](#enum-menupolicy)>
 
 ### Default
 
@@ -19013,69 +13504,21 @@ Show
 
 **起始版本：** 22
 
-### operator func ==(MenuPolicy)
-
-```cangjie
-public operator func ==(other: MenuPolicy): Bool
-```
-
-**功能：** 判断两个MenuPolicy枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MenuPolicy](#enum-menupolicy)|是|-|要比较的另一个MenuPolicy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(MenuPolicy)
-
-```cangjie
-public operator func !=(other: MenuPolicy): Bool
-```
-
-**功能：** 判断两个MenuPolicy枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[MenuPolicy](#enum-menupolicy)|是|-|要比较的另一个MenuPolicy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextDecorationStyle
 
 ```cangjie
-public enum TextDecorationStyle <: Equatable<TextDecorationStyle>
+public enum TextDecorationStyle
 ```
 
 **功能：** 设置文本装饰线样式。
 
+**扩展：**
+
+- [extend TextDecorationStyle <: Equatable\<TextDecorationStyle>](#extend-textdecorationstyle--equatabletextdecorationstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextDecorationStyle](#enum-textdecorationstyle)>
 
 ### Solid
 
@@ -19137,69 +13580,21 @@ Wavy
 
 **起始版本：** 22
 
-### operator func ==(TextDecorationStyle)
-
-```cangjie
-public operator func ==(other: TextDecorationStyle): Bool
-```
-
-**功能：** 判断两个TextDecorationStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextDecorationStyle](#enum-textdecorationstyle)|是|-|要比较的另一个TextDecorationStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextDecorationStyle)
-
-```cangjie
-public operator func !=(other: TextDecorationStyle): Bool
-```
-
-**功能：** 判断两个TextDecorationStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextDecorationStyle](#enum-textdecorationstyle)|是|-|要比较的另一个TextDecorationStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum LineBreakStrategy
 
 ```cangjie
-public enum LineBreakStrategy <: Equatable<LineBreakStrategy>
+public enum LineBreakStrategy
 ```
 
 **功能：** 文本的折行规则。
 
+**扩展：**
+
+- [extend LineBreakStrategy <: Equatable\<LineBreakStrategy>](#extend-linebreakstrategy--equatablelinebreakstrategy)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[LineBreakStrategy](#enum-linebreakstrategy)>
 
 ### Greedy
 
@@ -19237,69 +13632,21 @@ Balanced
 
 **起始版本：** 22
 
-### operator func ==(LineBreakStrategy)
-
-```cangjie
-public operator func ==(other: LineBreakStrategy): Bool
-```
-
-**功能：** 判断两个LineBreakStrategy枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LineBreakStrategy](#enum-linebreakstrategy)|是|-|要比较的另一个LineBreakStrategy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(LineBreakStrategy)
-
-```cangjie
-public operator func !=(other: LineBreakStrategy): Bool
-```
-
-**功能：** 判断两个LineBreakStrategy枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LineBreakStrategy](#enum-linebreakstrategy)|是|-|要比较的另一个LineBreakStrategy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextContentStyle
 
 ```cangjie
-public enum TextContentStyle <: Equatable<TextContentStyle>
+public enum TextContentStyle
 ```
 
 **功能：** 文本框多态样式。
 
+**扩展：**
+
+- [extend TextContentStyle <: Equatable\<TextContentStyle>](#extend-textcontentstyle--equatabletextcontentstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextContentStyle](#enum-textcontentstyle)>
 
 ### Default
 
@@ -19328,69 +13675,21 @@ Inline
 
 **起始版本：** 22
 
-### operator func ==(TextContentStyle)
-
-```cangjie
-public operator func ==(other: TextContentStyle): Bool
-```
-
-**功能：** 判断两个TextContentStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextContentStyle](#enum-textcontentstyle)|是|-|要比较的另一个TextContentStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextContentStyle)
-
-```cangjie
-public operator func !=(other: TextContentStyle): Bool
-```
-
-**功能：** 判断两个TextContentStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextContentStyle](#enum-textcontentstyle)|是|-|要比较的另一个TextContentStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum CheckBoxShape
 
 ```cangjie
-public enum CheckBoxShape <: Equatable<CheckBoxShape>
+public enum CheckBoxShape
 ```
 
 **功能：** 多选框形状类型。
 
+**扩展：**
+
+- [extend CheckBoxShape <: Equatable\<CheckBoxShape>](#extend-checkboxshape--equatablecheckboxshape)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[CheckBoxShape](#enum-checkboxshape)>
 
 ### Circle
 
@@ -19416,69 +13715,21 @@ RoundedSquare
 
 **起始版本：** 22
 
-### operator func ==(CheckBoxShape)
-
-```cangjie
-public operator func ==(other: CheckBoxShape): Bool
-```
-
-**功能：** 判断两个CheckBoxShape枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CheckBoxShape](#enum-checkboxshape)|是|-|要比较的另一个CheckBoxShape枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(CheckBoxShape)
-
-```cangjie
-public operator func !=(other: CheckBoxShape): Bool
-```
-
-**功能：** 判断两个CheckBoxShape枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CheckBoxShape](#enum-checkboxshape)|是|-|要比较的另一个CheckBoxShape枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextHeightAdaptivePolicy
 
 ```cangjie
-public enum TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy>
+public enum TextHeightAdaptivePolicy
 ```
 
 **功能：** 设置文本高度自适应方式。
 
+**扩展：**
+
+- [extend TextHeightAdaptivePolicy <: Equatable\<TextHeightAdaptivePolicy>](#extend-textheightadaptivepolicy--equatabletextheightadaptivepolicy)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)>
 
 ### MaxLinesFirst
 
@@ -19516,69 +13767,21 @@ LayoutConstraintFirst
 
 **起始版本：** 22
 
-### operator func ==(TextHeightAdaptivePolicy)
-
-```cangjie
-public operator func ==(other: TextHeightAdaptivePolicy): Bool
-```
-
-**功能：** 判断两个TextHeightAdaptivePolicy枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)|是|-|要比较的另一个TextHeightAdaptivePolicy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextHeightAdaptivePolicy)
-
-```cangjie
-public operator func !=(other: TextHeightAdaptivePolicy): Bool
-```
-
-**功能：** 判断两个TextHeightAdaptivePolicy枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)|是|-|要比较的另一个TextHeightAdaptivePolicy枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum ArrowPointPosition
 
 ```cangjie
-public enum ArrowPointPosition <: Equatable<ArrowPointPosition>
+public enum ArrowPointPosition
 ```
 
 **功能：** 箭头指向位置。
 
+**扩展：**
+
+- [extend ArrowPointPosition <: Equatable\<ArrowPointPosition>](#extend-arrowpointposition--equatablearrowpointposition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ArrowPointPosition](#enum-arrowpointposition)>
 
 ### Start
 
@@ -19616,69 +13819,21 @@ End
 
 **起始版本：** 22
 
-### operator func ==(ArrowPointPosition)
-
-```cangjie
-public operator func ==(other: ArrowPointPosition): Bool
-```
-
-**功能：** 判断两个ArrowPointPosition枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ArrowPointPosition](#enum-arrowpointposition)|是|-|要比较的另一个ArrowPointPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(ArrowPointPosition)
-
-```cangjie
-public operator func !=(other: ArrowPointPosition): Bool
-```
-
-**功能：** 判断两个ArrowPointPosition枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ArrowPointPosition](#enum-arrowpointposition)|是|-|要比较的另一个ArrowPointPosition枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TitleHeight
 
 ```cangjie
-public enum TitleHeight <: Equatable<TitleHeight>
+public enum TitleHeight
 ```
 
 **功能：** 设置标题栏高度。
 
+**扩展：**
+
+- [extend TitleHeight <: Equatable\<TitleHeight>](#extend-titleheight--equatabletitleheight)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TitleHeight](#enum-titleheight)>
 
 ### MainOnly
 
@@ -19704,69 +13859,21 @@ MainWithSub
 
 **起始版本：** 22
 
-### operator func ==(TitleHeight)
-
-```cangjie
-public operator func ==(other: TitleHeight): Bool
-```
-
-**功能：** 判断两个TitleHeight枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TitleHeight](#enum-titleheight)|是|-|要比较的另一个TitleHeight枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TitleHeight)
-
-```cangjie
-public operator func !=(other: TitleHeight): Bool
-```
-
-**功能：** 判断两个TitleHeight枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TitleHeight](#enum-titleheight)|是|-|要比较的另一个TitleHeight枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum DialogButtonStyle
 
 ```cangjie
-public enum DialogButtonStyle <: Equatable<DialogButtonStyle>
+public enum DialogButtonStyle
 ```
 
 **功能：** 对话框按钮样式。
 
+**扩展：**
+
+- [extend DialogButtonStyle <: Equatable\<DialogButtonStyle>](#extend-dialogbuttonstyle--equatabledialogbuttonstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[DialogButtonStyle](#enum-dialogbuttonstyle)>
 
 ### Default
 
@@ -19792,69 +13899,21 @@ Highlight
 
 **起始版本：** 22
 
-### operator func ==(DialogButtonStyle)
-
-```cangjie
-public operator func ==(other: DialogButtonStyle): Bool
-```
-
-**功能：** 判断两个DialogButtonStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DialogButtonStyle](#enum-dialogbuttonstyle)|是|-|要比较的另一个DialogButtonStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(DialogButtonStyle)
-
-```cangjie
-public operator func !=(other: DialogButtonStyle): Bool
-```
-
-**功能：** 判断两个DialogButtonStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DialogButtonStyle](#enum-dialogbuttonstyle)|是|-|要比较的另一个DialogButtonStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum LengthMetricsUnit
 
 ```cangjie
-public enum LengthMetricsUnit <: Equatable<LengthMetricsUnit>
+public enum LengthMetricsUnit
 ```
 
 **功能：** 长度度量单位枚举。
 
+**扩展：**
+
+- [extend LengthMetricsUnit <: Equatable\<LengthMetricsUnit>](#extend-lengthmetricsunit--equatablelengthmetricsunit)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[LengthMetricsUnit](#enum-lengthmetricsunit)>
 
 ### Default
 
@@ -19880,69 +13939,21 @@ Px
 
 **起始版本：** 22
 
-### operator func ==(LengthMetricsUnit)
-
-```cangjie
-public operator func ==(other: LengthMetricsUnit): Bool
-```
-
-**功能：** 判断两个LengthMetricsUnit枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LengthMetricsUnit](#enum-lengthmetricsunit)|是|-|要比较的另一个LengthMetricsUnit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(LengthMetricsUnit)
-
-```cangjie
-public operator func !=(other: LengthMetricsUnit): Bool
-```
-
-**功能：** 判断两个LengthMetricsUnit枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[LengthMetricsUnit](#enum-lengthmetricsunit)|是|-|要比较的另一个LengthMetricsUnit枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum CanvasDirection
 
 ```cangjie
-public enum CanvasDirection <: Equatable<CanvasDirection>
+public enum CanvasDirection
 ```
 
 **功能：** 设置绘制文字时使用的文字方向。
 
+**扩展：**
+
+- [extend CanvasDirection <: Equatable\<CanvasDirection>](#extend-canvasdirection--equatablecanvasdirection)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[CanvasDirection](#enum-canvasdirection)>
 
 ### Inherit
 
@@ -19980,69 +13991,21 @@ Rtl
 
 **起始版本：** 22
 
-### operator func ==(CanvasDirection)
-
-```cangjie
-public operator func ==(other: CanvasDirection): Bool
-```
-
-**功能：** 判断两个CanvasDirection枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CanvasDirection](#enum-canvasdirection)|是|-|要比较的另一个CanvasDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(CanvasDirection)
-
-```cangjie
-public operator func !=(other: CanvasDirection): Bool
-```
-
-**功能：** 判断两个CanvasDirection枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CanvasDirection](#enum-canvasdirection)|是|-|要比较的另一个CanvasDirection枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum CanvasFillRule
 
 ```cangjie
-public enum CanvasFillRule <: Equatable<CanvasFillRule>
+public enum CanvasFillRule
 ```
 
 **功能：** 指定要填充对象的规则。
 
+**扩展：**
+
+- [extend CanvasFillRule <: Equatable\<CanvasFillRule>](#extend-canvasfillrule--equatablecanvasfillrule)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[CanvasFillRule](#enum-canvasfillrule)>
 
 ### EvenOdd
 
@@ -20068,69 +14031,21 @@ NonZero
 
 **起始版本：** 22
 
-### operator func ==(CanvasFillRule)
-
-```cangjie
-public operator func ==(other: CanvasFillRule): Bool
-```
-
-**功能：** 判断两个CanvasFillRule枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CanvasFillRule](#enum-canvasfillrule)|是|-|要比较的另一个CanvasFillRule枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(CanvasFillRule)
-
-```cangjie
-public operator func !=(other: CanvasFillRule): Bool
-```
-
-**功能：** 判断两个CanvasFillRule枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[CanvasFillRule](#enum-canvasfillrule)|是|-|要比较的另一个CanvasFillRule枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum FinishCallbackType
 
 ```cangjie
-public enum FinishCallbackType <: Equatable<FinishCallbackType>
+public enum FinishCallbackType
 ```
 
 **功能：** 动画结束时的回调类型。
 
+**扩展：**
+
+- [extend FinishCallbackType <: Equatable\<FinishCallbackType>](#extend-finishcallbacktype--equatablefinishcallbacktype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[FinishCallbackType](#enum-finishcallbacktype)>
 
 ### Removed
 
@@ -20156,69 +14071,21 @@ Logically
 
 **起始版本：** 22
 
-### operator func ==(FinishCallbackType)
-
-```cangjie
-public operator func ==(other: FinishCallbackType): Bool
-```
-
-**功能：** 判断两个FinishCallbackType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FinishCallbackType](#enum-finishcallbacktype)|是|-|要比较的另一个FinishCallbackType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(FinishCallbackType)
-
-```cangjie
-public operator func !=(other: FinishCallbackType): Bool
-```
-
-**功能：** 判断两个FinishCallbackType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[FinishCallbackType](#enum-finishcallbacktype)|是|-|要比较的另一个FinishCallbackType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum BlurStyle
 
 ```cangjie
-public enum BlurStyle <: Equatable<BlurStyle>
+public enum BlurStyle
 ```
 
 **功能：** 前景模糊样式。
 
+**扩展：**
+
+- [extend BlurStyle <: Equatable\<BlurStyle>](#extend-blurstyle--equatableblurstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BlurStyle](#enum-blurstyle)>
 
 ### Thin
 
@@ -20376,69 +14243,21 @@ ComponentUltraThick
 
 **起始版本：** 22
 
-### operator func ==(BlurStyle)
-
-```cangjie
-public operator func ==(other: BlurStyle): Bool
-```
-
-**功能：** 判断两个BlurStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BlurStyle](#enum-blurstyle)|是|-|要比较的另一个BlurStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(BlurStyle)
-
-```cangjie
-public operator func !=(other: BlurStyle): Bool
-```
-
-**功能：** 判断两个BlurStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[BlurStyle](#enum-blurstyle)|是|-|要比较的另一个BlurStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum DismissReason
 
 ```cangjie
-public enum DismissReason <: Equatable<DismissReason>
+public enum DismissReason
 ```
 
 **功能：** 弹窗关闭原因。
 
+**扩展：**
+
+- [extend DismissReason <: Equatable\<DismissReason>](#extend-dismissreason--equatabledismissreason)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[DismissReason](#enum-dismissreason)>
 
 ### PressBack
 
@@ -20458,7 +14277,7 @@ PressBack
 TouchOutside
 ```
 
-**功能：** 点击遮障层时。
+**功能：** 点击遮罩层时。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -20488,69 +14307,21 @@ SlideDown
 
 **起始版本：** 22
 
-### operator func ==(DismissReason)
-
-```cangjie
-public operator func ==(other: DismissReason): Bool
-```
-
-**功能：** 判断两个DismissReason枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DismissReason](#enum-dismissreason)|是|-|要比较的另一个DismissReason枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(DismissReason)
-
-```cangjie
-public operator func !=(other: DismissReason): Bool
-```
-
-**功能：** 判断两个DismissReason枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[DismissReason](#enum-dismissreason)|是|-|要比较的另一个DismissReason枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextInputStyle
 
 ```cangjie
-public enum TextInputStyle <: Equatable<TextInputStyle>
+public enum TextInputStyle
 ```
 
 **功能：** 表示输入风格。
 
+**扩展：**
+
+- [extend TextInputStyle <: Equatable\<TextInputStyle>](#extend-textinputstyle--equatabletextinputstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextInputStyle](#enum-textinputstyle)>
 
 ### Default
 
@@ -20576,69 +14347,21 @@ Inline
 
 **起始版本：** 22
 
-### operator func ==(TextInputStyle)
-
-```cangjie
-public operator func ==(other: TextInputStyle): Bool
-```
-
-**功能：** 判断两个TextInputStyle枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextInputStyle](#enum-textinputstyle)|是|-|要比较的另一个TextInputStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextInputStyle)
-
-```cangjie
-public operator func !=(other: TextInputStyle): Bool
-```
-
-**功能：** 判断两个TextInputStyle枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextInputStyle](#enum-textinputstyle)|是|-|要比较的另一个TextInputStyle枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum TextAreaType
 
 ```cangjie
-public enum TextAreaType <: Equatable<TextAreaType>
+public enum TextAreaType
 ```
 
 **功能：** 表示输入框类型。
 
+**扩展：**
+
+- [extend TextAreaType <: Equatable\<TextAreaType>](#extend-textareatype--equatabletextareatype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TextAreaType](#enum-textareatype)>
 
 ### Normal
 
@@ -20712,69 +14435,21 @@ Url
 
 **起始版本：** 22
 
-### operator func ==(TextAreaType)
-
-```cangjie
-public operator func ==(other: TextAreaType): Bool
-```
-
-**功能：** 判断两个TextAreaType枚举是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextAreaType](#enum-textareatype)|是|-|要比较的另一个TextAreaType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举相等则返回true，否则返回false。|
-
-### operator func !=(TextAreaType)
-
-```cangjie
-public operator func !=(other: TextAreaType): Bool
-```
-
-**功能：** 判断两个TextAreaType枚举是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[TextAreaType](#enum-textareatype)|是|-|要比较的另一个TextAreaType枚举。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|如果两个枚举不相等则返回true，否则返回false。|
-
 ## enum EllipsisMode
 
 ```cangjie
-public enum EllipsisMode <: Equatable<EllipsisMode>
+public enum EllipsisMode
 ```
 
 **功能：** 省略的位置。
 
+**扩展：**
+
+- [extend EllipsisMode <: Equatable\<EllipsisMode>](#extend-ellipsismode--equatableellipsismode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[EllipsisMode](#enum-ellipsismode)>
 
 ### Start
 
@@ -20836,69 +14511,21 @@ MultilineCenter
 
 **起始版本：** 26.1.0
 
-### operator func ==(EllipsisMode)
-
-```cangjie
-public operator func ==(other: EllipsisMode): Bool
-```
-
-**功能：** 比较两个EllipsisMode是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| :--- | :--- | :--- | :--- |
-| other | [EllipsisMode](#enum-ellipsismode) | 是 | 用于比较的 EllipsisMode。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Bool | 两个 EllipsisMode 相等返回 true，否则返回 false。 |
-
-### operator func !=(EllipsisMode)
-
-```cangjie
-public operator func !=(other: EllipsisMode): Bool
-```
-
-**功能：** 比较两个EllipsisMode是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| :--- | :--- | :--- | :--- |
-| other | [EllipsisMode](#enum-ellipsismode) | 是 | 用于比较的 EllipsisMode。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Bool | 两个 EllipsisMode 不相等返回 true，否则返回 false。 |
-
 ## enum DynamicRangeMode
 
 ```cangjie
-public enum DynamicRangeMode <: Equatable<DynamicRangeMode>
+public enum DynamicRangeMode
 ```
 
 **功能：** 描述期望展示的图像动态范围。
 
+**扩展：**
+
+- [extend DynamicRangeMode <: Equatable\<DynamicRangeMode>](#extend-dynamicrangemode--equatabledynamicrangemode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-**父类型：**
-
-- Equatable\<[DynamicRangeMode](#enum-dynamicrangemode)>
 
 ### High
 
@@ -20935,54 +14562,6 @@ Standard
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 26.1.0
-
-### operator func ==(DynamicRangeMode)
-
-```cangjie
-public operator func ==(other: DynamicRangeMode): Bool
-```
-
-**功能：** 比较两个DynamicRangeMode是否相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| :--- | :--- | :--- | :--- |
-| other | [DynamicRangeMode](#enum-dynamicrangemode) | 是 | 用于比较的 DynamicRangeMode。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Bool | 两个 DynamicRangeMode 相等返回 true，否则返回 false。 |
-
-### operator func !=(DynamicRangeMode)
-
-```cangjie
-public operator func !=(other: DynamicRangeMode): Bool
-```
-
-**功能：** 比较两个DynamicRangeMode是否不相等。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| :--- | :--- | :--- | :--- |
-| other | [DynamicRangeMode](#enum-dynamicrangemode) | 是 | 用于比较的 DynamicRangeMode。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| :--- | :--- |
-| Bool | 两个 DynamicRangeMode 不相等返回 true，否则返回 false。 |
 
 ## type VoidCallback
 
@@ -21043,3 +14622,8564 @@ public type KeyGeneratorFunc<T> = (T, Int64) -> String
 **功能：** 定义键生成器函数。
 
 **类型：** (T, Int64) -> String
+
+## extend AdaptiveColor <: Equatable\<AdaptiveColor>
+
+```cangjie
+extend AdaptiveColor <: Equatable<AdaptiveColor>
+```
+
+**功能：** 为AdaptiveColor扩展Equatable\<AdaptiveColor>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [AdaptiveColor](#enum-adaptivecolor)
+
+**扩展接口：**
+
+- Equatable\<[AdaptiveColor](#enum-adaptivecolor)>
+
+### operator func ==(AdaptiveColor)
+
+```cangjie
+public operator func ==(other: AdaptiveColor): Bool
+```
+
+**功能：** 判断两个AdaptiveColor枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AdaptiveColor](#enum-adaptivecolor)|是|-|要比较的另一个AdaptiveColor枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(AdaptiveColor)
+
+```cangjie
+public operator func !=(other: AdaptiveColor): Bool
+```
+
+**功能：** 判断两个AdaptiveColor枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AdaptiveColor](#enum-adaptivecolor)|是|-|要比较的另一个AdaptiveColor枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Alignment <: Equatable\<Alignment>
+
+```cangjie
+extend Alignment <: Equatable<Alignment>
+```
+
+**功能：** 为Alignment扩展Equatable\<Alignment>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Alignment](#enum-alignment)
+
+**扩展接口：**
+
+- Equatable\<[Alignment](#enum-alignment)>
+
+### operator func ==(Alignment)
+
+```cangjie
+public operator func ==(other: Alignment): Bool
+```
+
+**功能：** 判断两个Alignment枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Alignment](#enum-alignment)|是|-|要比较的另一个Alignment枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Alignment)
+
+```cangjie
+public operator func !=(other: Alignment): Bool
+```
+
+**功能：** 判断两个Alignment枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Alignment](#enum-alignment)|是|-|要比较的另一个Alignment枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend AnimationStatus <: Equatable\<AnimationStatus>
+
+```cangjie
+extend AnimationStatus <: Equatable<AnimationStatus>
+```
+
+**功能：** 为AnimationStatus扩展Equatable\<AnimationStatus>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [AnimationStatus](#enum-animationstatus)
+
+**扩展接口：**
+
+- Equatable\<[AnimationStatus](#enum-animationstatus)>
+
+### operator func ==(AnimationStatus)
+
+```cangjie
+public operator func ==(other: AnimationStatus): Bool
+```
+
+**功能：** 判断两个AnimationStatus枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AnimationStatus](#enum-animationstatus)|是|-|要比较的另一个AnimationStatus枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(AnimationStatus)
+
+```cangjie
+public operator func !=(other: AnimationStatus): Bool
+```
+
+**功能：** 判断两个AnimationStatus枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[AnimationStatus](#enum-animationstatus)|是|-|要比较的另一个AnimationStatus枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ArrowPointPosition <: Equatable\<ArrowPointPosition>
+
+```cangjie
+extend ArrowPointPosition <: Equatable<ArrowPointPosition>
+```
+
+**功能：** 为ArrowPointPosition扩展Equatable\<ArrowPointPosition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ArrowPointPosition](#enum-arrowpointposition)
+
+**扩展接口：**
+
+- Equatable\<[ArrowPointPosition](#enum-arrowpointposition)>
+
+### operator func ==(ArrowPointPosition)
+
+```cangjie
+public operator func ==(other: ArrowPointPosition): Bool
+```
+
+**功能：** 判断两个ArrowPointPosition枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ArrowPointPosition](#enum-arrowpointposition)|是|-|要比较的另一个ArrowPointPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ArrowPointPosition)
+
+```cangjie
+public operator func !=(other: ArrowPointPosition): Bool
+```
+
+**功能：** 判断两个ArrowPointPosition枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ArrowPointPosition](#enum-arrowpointposition)|是|-|要比较的另一个ArrowPointPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ArrowPosition <: Equatable\<ArrowPosition>
+
+```cangjie
+extend ArrowPosition <: Equatable<ArrowPosition>
+```
+
+**功能：** 为ArrowPosition扩展Equatable\<ArrowPosition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ArrowPosition](#enum-arrowposition)
+
+**扩展接口：**
+
+- Equatable\<[ArrowPosition](#enum-arrowposition)>
+
+### operator func ==(ArrowPosition)
+
+```cangjie
+public operator func ==(other: ArrowPosition): Bool
+```
+
+**功能：** 判断两个ArrowPosition枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ArrowPosition](#enum-arrowposition)|是|-|要比较的另一个ArrowPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ArrowPosition)
+
+```cangjie
+public operator func !=(other: ArrowPosition): Bool
+```
+
+**功能：** 判断两个ArrowPosition枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ArrowPosition](#enum-arrowposition)|是|-|要比较的另一个ArrowPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Axis <: Equatable\<Axis>
+
+```cangjie
+extend Axis <: Equatable<Axis>
+```
+
+**功能：** 为Axis扩展Equatable\<Axis>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Axis](#enum-axis)
+
+**扩展接口：**
+
+- Equatable\<[Axis](#enum-axis)>
+
+### operator func ==(Axis)
+
+```cangjie
+public operator func ==(other: Axis): Bool
+```
+
+**功能：** 判断两个Axis枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Axis](#enum-axis)|是|-|要比较的另一个Axis枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Axis)
+
+```cangjie
+public operator func !=(other: Axis): Bool
+```
+
+**功能：** 判断两个Axis枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Axis](#enum-axis)|是|-|要比较的另一个Axis枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend BarMode <: Equatable\<BarMode>
+
+```cangjie
+extend BarMode <: Equatable<BarMode>
+```
+
+**功能：** 为BarMode扩展Equatable\<BarMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BarMode](#enum-barmode)
+
+**扩展接口：**
+
+- Equatable\<[BarMode](#enum-barmode)>
+
+### operator func ==(BarMode)
+
+```cangjie
+public operator func ==(other: BarMode): Bool
+```
+
+**功能：** 判断两个BarMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarMode](#enum-barmode)|是|-|要比较的另一个BarMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(BarMode)
+
+```cangjie
+public operator func !=(other: BarMode): Bool
+```
+
+**功能：** 判断两个BarMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarMode](#enum-barmode)|是|-|要比较的另一个BarMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend BarPosition <: Equatable\<BarPosition>
+
+```cangjie
+extend BarPosition <: Equatable<BarPosition>
+```
+
+**功能：** 为BarPosition扩展Equatable\<BarPosition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BarPosition](#enum-barposition)
+
+**扩展接口：**
+
+- Equatable\<[BarPosition](#enum-barposition)>
+
+### operator func ==(BarPosition)
+
+```cangjie
+public operator func ==(other: BarPosition): Bool
+```
+
+**功能：** 判断两个BarPosition枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarPosition](#enum-barposition)|是|-|要比较的另一个BarPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(BarPosition)
+
+```cangjie
+public operator func !=(other: BarPosition): Bool
+```
+
+**功能：** 判断两个BarPosition枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarPosition](#enum-barposition)|是|-|要比较的另一个BarPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend BarrierDirection <: Equatable\<BarrierDirection>
+
+```cangjie
+extend BarrierDirection <: Equatable<BarrierDirection>
+```
+
+**功能：** 为BarrierDirection扩展Equatable\<BarrierDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BarrierDirection](#enum-barrierdirection)
+
+**扩展接口：**
+
+- Equatable\<[BarrierDirection](#enum-barrierdirection)>
+
+### operator func ==(BarrierDirection)
+
+```cangjie
+public operator func ==(other: BarrierDirection): Bool
+```
+
+**功能：** 判断两个BarrierDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarrierDirection](#enum-barrierdirection)|是|-|要比较的另一个BarrierDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(BarrierDirection)
+
+```cangjie
+public operator func !=(other: BarrierDirection): Bool
+```
+
+**功能：** 判断两个BarrierDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarrierDirection](#enum-barrierdirection)|是|-|要比较的另一个BarrierDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend BarState <: Equatable\<BarState>
+
+```cangjie
+extend BarState <: Equatable<BarState>
+```
+
+**功能：** 为BarState扩展Equatable\<BarState>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BarState](#enum-barstate)
+
+**扩展接口：**
+
+- Equatable\<[BarState](#enum-barstate)>
+
+### operator func ==(BarState)
+
+```cangjie
+public operator func ==(other: BarState): Bool
+```
+
+**功能：** 判断两个BarState枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarState](#enum-barstate)|是|-|要比较的另一个BarState枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(BarState)
+
+```cangjie
+public operator func !=(other: BarState): Bool
+```
+
+**功能：** 判断两个BarState枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BarState](#enum-barstate)|是|-|要比较的另一个BarState枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend BlurStyle <: Equatable\<BlurStyle>
+
+```cangjie
+extend BlurStyle <: Equatable<BlurStyle>
+```
+
+**功能：** 为BlurStyle扩展Equatable\<BlurStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BlurStyle](#enum-blurstyle)
+
+**扩展接口：**
+
+- Equatable\<[BlurStyle](#enum-blurstyle)>
+
+### operator func ==(BlurStyle)
+
+```cangjie
+public operator func ==(other: BlurStyle): Bool
+```
+
+**功能：** 判断两个BlurStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BlurStyle](#enum-blurstyle)|是|-|要比较的另一个BlurStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(BlurStyle)
+
+```cangjie
+public operator func !=(other: BlurStyle): Bool
+```
+
+**功能：** 判断两个BlurStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BlurStyle](#enum-blurstyle)|是|-|要比较的另一个BlurStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend BorderStyle <: Equatable\<BorderStyle>
+
+```cangjie
+extend BorderStyle <: Equatable<BorderStyle>
+```
+
+**功能：** 为BorderStyle扩展Equatable\<BorderStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BorderStyle](#enum-borderstyle)
+
+**扩展接口：**
+
+- Equatable\<[BorderStyle](#enum-borderstyle)>
+
+### operator func ==(BorderStyle)
+
+```cangjie
+public operator func ==(other: BorderStyle): Bool
+```
+
+**功能：** 判断两个BorderStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BorderStyle](#enum-borderstyle)|是|-|要比较的另一个BorderStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(BorderStyle)
+
+```cangjie
+public operator func !=(other: BorderStyle): Bool
+```
+
+**功能：** 判断两个BorderStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[BorderStyle](#enum-borderstyle)|是|-|要比较的另一个BorderStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend CanvasDirection <: Equatable\<CanvasDirection>
+
+```cangjie
+extend CanvasDirection <: Equatable<CanvasDirection>
+```
+
+**功能：** 为CanvasDirection扩展Equatable\<CanvasDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [CanvasDirection](#enum-canvasdirection)
+
+**扩展接口：**
+
+- Equatable\<[CanvasDirection](#enum-canvasdirection)>
+
+### operator func ==(CanvasDirection)
+
+```cangjie
+public operator func ==(other: CanvasDirection): Bool
+```
+
+**功能：** 判断两个CanvasDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CanvasDirection](#enum-canvasdirection)|是|-|要比较的另一个CanvasDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(CanvasDirection)
+
+```cangjie
+public operator func !=(other: CanvasDirection): Bool
+```
+
+**功能：** 判断两个CanvasDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CanvasDirection](#enum-canvasdirection)|是|-|要比较的另一个CanvasDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend CanvasFillRule <: Equatable\<CanvasFillRule>
+
+```cangjie
+extend CanvasFillRule <: Equatable<CanvasFillRule>
+```
+
+**功能：** 为CanvasFillRule扩展Equatable\<CanvasFillRule>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [CanvasFillRule](#enum-canvasfillrule)
+
+**扩展接口：**
+
+- Equatable\<[CanvasFillRule](#enum-canvasfillrule)>
+
+### operator func ==(CanvasFillRule)
+
+```cangjie
+public operator func ==(other: CanvasFillRule): Bool
+```
+
+**功能：** 判断两个CanvasFillRule枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CanvasFillRule](#enum-canvasfillrule)|是|-|要比较的另一个CanvasFillRule枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(CanvasFillRule)
+
+```cangjie
+public operator func !=(other: CanvasFillRule): Bool
+```
+
+**功能：** 判断两个CanvasFillRule枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CanvasFillRule](#enum-canvasfillrule)|是|-|要比较的另一个CanvasFillRule枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend CheckBoxShape <: Equatable\<CheckBoxShape>
+
+```cangjie
+extend CheckBoxShape <: Equatable<CheckBoxShape>
+```
+
+**功能：** 为CheckBoxShape扩展Equatable\<CheckBoxShape>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [CheckBoxShape](#enum-checkboxshape)
+
+**扩展接口：**
+
+- Equatable\<[CheckBoxShape](#enum-checkboxshape)>
+
+### operator func ==(CheckBoxShape)
+
+```cangjie
+public operator func ==(other: CheckBoxShape): Bool
+```
+
+**功能：** 判断两个CheckBoxShape枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CheckBoxShape](#enum-checkboxshape)|是|-|要比较的另一个CheckBoxShape枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(CheckBoxShape)
+
+```cangjie
+public operator func !=(other: CheckBoxShape): Bool
+```
+
+**功能：** 判断两个CheckBoxShape枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CheckBoxShape](#enum-checkboxshape)|是|-|要比较的另一个CheckBoxShape枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ColoringStrategy <: Equatable\<ColoringStrategy>
+
+```cangjie
+extend ColoringStrategy <: Equatable<ColoringStrategy>
+```
+
+**功能：** 为ColoringStrategy扩展Equatable\<ColoringStrategy>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ColoringStrategy](#enum-coloringstrategy)
+
+**扩展接口：**
+
+- Equatable\<[ColoringStrategy](#enum-coloringstrategy)>
+
+### operator func ==(ColoringStrategy)
+
+```cangjie
+public operator func ==(other: ColoringStrategy): Bool
+```
+
+**功能：** 判断两个ColoringStrategy枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ColoringStrategy](#enum-coloringstrategy)|是|-|要比较的另一个ColoringStrategy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ColoringStrategy)
+
+```cangjie
+public operator func !=(other: ColoringStrategy): Bool
+```
+
+**功能：** 判断两个ColoringStrategy枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ColoringStrategy](#enum-coloringstrategy)|是|-|要比较的另一个ColoringStrategy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ContentType <: Equatable\<ContentType>
+
+```cangjie
+extend ContentType <: Equatable<ContentType>
+```
+
+**功能：** 为ContentType扩展Equatable\<ContentType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ContentType](#enum-contenttype)
+
+**扩展接口：**
+
+- Equatable\<[ContentType](#enum-contenttype)>
+
+### operator func ==(ContentType)
+
+```cangjie
+public operator func ==(other: ContentType): Bool
+```
+
+**功能：** 判断两个ContentType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ContentType](#enum-contenttype)|是|-|要比较的另一个ContentType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ContentType)
+
+```cangjie
+public operator func !=(other: ContentType): Bool
+```
+
+**功能：** 判断两个ContentType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ContentType](#enum-contenttype)|是|-|要比较的另一个ContentType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ControlSize <: Equatable\<ControlSize>
+
+```cangjie
+extend ControlSize <: Equatable<ControlSize>
+```
+
+**功能：** 为ControlSize扩展Equatable\<ControlSize>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ControlSize](#enum-controlsize)
+
+**扩展接口：**
+
+- Equatable\<[ControlSize](#enum-controlsize)>
+
+### operator func ==(ControlSize)
+
+```cangjie
+public operator func ==(other: ControlSize): Bool
+```
+
+**功能：** 判断两个ControlSize枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ControlSize](#enum-controlsize)|是|-|要比较的另一个ControlSize枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ControlSize)
+
+```cangjie
+public operator func !=(other: ControlSize): Bool
+```
+
+**功能：** 判断两个ControlSize枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ControlSize](#enum-controlsize)|是|-|要比较的另一个ControlSize枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend CopyOptions <: Equatable\<CopyOptions>
+
+```cangjie
+extend CopyOptions <: Equatable<CopyOptions>
+```
+
+**功能：** 为CopyOptions扩展Equatable\<CopyOptions>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [CopyOptions](#enum-copyoptions)
+
+**扩展接口：**
+
+- Equatable\<[CopyOptions](#enum-copyoptions)>
+
+### operator func ==(CopyOptions)
+
+```cangjie
+public operator func ==(other: CopyOptions): Bool
+```
+
+**功能：** 判断两个CopyOptions枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CopyOptions](#enum-copyoptions)|是|-|要比较的另一个CopyOptions枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(CopyOptions)
+
+```cangjie
+public operator func !=(other: CopyOptions): Bool
+```
+
+**功能：** 判断两个CopyOptions枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[CopyOptions](#enum-copyoptions)|是|-|要比较的另一个CopyOptions枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Curve <: Equatable\<Curve>
+
+```cangjie
+extend Curve <: Equatable<Curve>
+```
+
+**功能：** 为Curve扩展Equatable\<Curve>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Curve](#enum-curve)
+
+**扩展接口：**
+
+- Equatable\<[Curve](#enum-curve)>
+
+### operator func ==(Curve)
+
+```cangjie
+public operator func ==(other: Curve): Bool
+```
+
+**功能：** 判断两个Curve枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Curve](#enum-curve)|是|-|要比较的另一个Curve枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Curve)
+
+```cangjie
+public operator func !=(other: Curve): Bool
+```
+
+**功能：** 判断两个Curve枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Curve](#enum-curve)|是|-|要比较的另一个Curve枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend DataPanelType <: Equatable\<DataPanelType>
+
+```cangjie
+extend DataPanelType <: Equatable<DataPanelType>
+```
+
+**功能：** 为DataPanelType扩展Equatable\<DataPanelType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DataPanelType](#enum-datapaneltype)
+
+**扩展接口：**
+
+- Equatable\<[DataPanelType](#enum-datapaneltype)>
+
+### operator func ==(DataPanelType)
+
+```cangjie
+public operator func ==(other: DataPanelType): Bool
+```
+
+**功能：** 判断两个DataPanelType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DataPanelType](#enum-datapaneltype)|是|-|要比较的另一个DataPanelType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(DataPanelType)
+
+```cangjie
+public operator func !=(other: DataPanelType): Bool
+```
+
+**功能：** 判断两个DataPanelType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DataPanelType](#enum-datapaneltype)|是|-|要比较的另一个DataPanelType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend DialogAlignment <: Equatable\<DialogAlignment>
+
+```cangjie
+extend DialogAlignment <: Equatable<DialogAlignment>
+```
+
+**功能：** 为DialogAlignment扩展Equatable\<DialogAlignment>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DialogAlignment](#enum-dialogalignment)
+
+**扩展接口：**
+
+- Equatable\<[DialogAlignment](#enum-dialogalignment)>
+
+### operator func ==(DialogAlignment)
+
+```cangjie
+public operator func ==(other: DialogAlignment): Bool
+```
+
+**功能：** 判断两个DialogAlignment枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DialogAlignment](#enum-dialogalignment)|是|-|要比较的另一个DialogAlignment枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(DialogAlignment)
+
+```cangjie
+public operator func !=(other: DialogAlignment): Bool
+```
+
+**功能：** 判断两个DialogAlignment枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DialogAlignment](#enum-dialogalignment)|是|-|要比较的另一个DialogAlignment枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend DialogButtonStyle <: Equatable\<DialogButtonStyle>
+
+```cangjie
+extend DialogButtonStyle <: Equatable<DialogButtonStyle>
+```
+
+**功能：** 为DialogButtonStyle扩展Equatable\<DialogButtonStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DialogButtonStyle](#enum-dialogbuttonstyle)
+
+**扩展接口：**
+
+- Equatable\<[DialogButtonStyle](#enum-dialogbuttonstyle)>
+
+### operator func ==(DialogButtonStyle)
+
+```cangjie
+public operator func ==(other: DialogButtonStyle): Bool
+```
+
+**功能：** 判断两个DialogButtonStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DialogButtonStyle](#enum-dialogbuttonstyle)|是|-|要比较的另一个DialogButtonStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(DialogButtonStyle)
+
+```cangjie
+public operator func !=(other: DialogButtonStyle): Bool
+```
+
+**功能：** 判断两个DialogButtonStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DialogButtonStyle](#enum-dialogbuttonstyle)|是|-|要比较的另一个DialogButtonStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Direction <: Equatable\<Direction>
+
+```cangjie
+extend Direction <: Equatable<Direction>
+```
+
+**功能：** 为Direction扩展Equatable\<Direction>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Direction](#enum-direction)
+
+**扩展接口：**
+
+- Equatable\<[Direction](#enum-direction)>
+
+### operator func ==(Direction)
+
+```cangjie
+public operator func ==(other: Direction): Bool
+```
+
+**功能：** 判断两个Direction枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Direction](#enum-direction)|是|-|要比较的另一个Direction枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Direction)
+
+```cangjie
+public operator func !=(other: Direction): Bool
+```
+
+**功能：** 判断两个Direction枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Direction](#enum-direction)|是|-|要比较的另一个Direction枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend DismissReason <: Equatable\<DismissReason>
+
+```cangjie
+extend DismissReason <: Equatable<DismissReason>
+```
+
+**功能：** 为DismissReason扩展Equatable\<DismissReason>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DismissReason](#enum-dismissreason)
+
+**扩展接口：**
+
+- Equatable\<[DismissReason](#enum-dismissreason)>
+
+### operator func ==(DismissReason)
+
+```cangjie
+public operator func ==(other: DismissReason): Bool
+```
+
+**功能：** 判断两个DismissReason枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DismissReason](#enum-dismissreason)|是|-|要比较的另一个DismissReason枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(DismissReason)
+
+```cangjie
+public operator func !=(other: DismissReason): Bool
+```
+
+**功能：** 判断两个DismissReason枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[DismissReason](#enum-dismissreason)|是|-|要比较的另一个DismissReason枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend DynamicRangeMode <: Equatable\<DynamicRangeMode>
+
+```cangjie
+extend DynamicRangeMode <: Equatable<DynamicRangeMode>
+```
+
+**功能：** 为DynamicRangeMode扩展Equatable\<DynamicRangeMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [DynamicRangeMode](#enum-dynamicrangemode)
+
+**扩展接口：**
+
+- Equatable\<[DynamicRangeMode](#enum-dynamicrangemode)>
+
+### operator func ==(DynamicRangeMode)
+
+```cangjie
+public operator func ==(other: DynamicRangeMode): Bool
+```
+
+**功能：** 比较两个DynamicRangeMode是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| other | [DynamicRangeMode](#enum-dynamicrangemode) | 是 | 用于比较的 DynamicRangeMode。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| :--- | :--- |
+| Bool | 两个 DynamicRangeMode 相等返回 true，否则返回 false。 |
+
+### operator func !=(DynamicRangeMode)
+
+```cangjie
+public operator func !=(other: DynamicRangeMode): Bool
+```
+
+**功能：** 比较两个DynamicRangeMode是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| other | [DynamicRangeMode](#enum-dynamicrangemode) | 是 | 用于比较的 DynamicRangeMode。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| :--- | :--- |
+| Bool | 两个 DynamicRangeMode 不相等返回 true，否则返回 false。 |
+
+## extend Edge <: Equatable\<Edge>
+
+```cangjie
+extend Edge <: Equatable<Edge>
+```
+
+**功能：** 为Edge扩展Equatable\<Edge>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Edge](#enum-edge)
+
+**扩展接口：**
+
+- Equatable\<[Edge](#enum-edge)>
+
+### operator func ==(Edge)
+
+```cangjie
+public operator func ==(other: Edge): Bool
+```
+
+**功能：** 判断两个Edge枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Edge](#enum-edge)|是|-|要比较的另一个Edge枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Edge)
+
+```cangjie
+public operator func !=(other: Edge): Bool
+```
+
+**功能：** 判断两个Edge枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Edge](#enum-edge)|是|-|要比较的另一个Edge枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend EdgeEffect <: Equatable\<EdgeEffect>
+
+```cangjie
+extend EdgeEffect <: Equatable<EdgeEffect>
+```
+
+**功能：** 为EdgeEffect扩展Equatable\<EdgeEffect>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [EdgeEffect](#enum-edgeeffect)
+
+**扩展接口：**
+
+- Equatable\<[EdgeEffect](#enum-edgeeffect)>
+
+### operator func ==(EdgeEffect)
+
+```cangjie
+public operator func ==(other: EdgeEffect): Bool
+```
+
+**功能：** 判断两个EdgeEffect枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[EdgeEffect](#enum-edgeeffect)|是|-|要比较的另一个EdgeEffect枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(EdgeEffect)
+
+```cangjie
+public operator func !=(other: EdgeEffect): Bool
+```
+
+**功能：** 判断两个EdgeEffect枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[EdgeEffect](#enum-edgeeffect)|是|-|要比较的另一个EdgeEffect枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend EllipsisMode <: Equatable\<EllipsisMode>
+
+```cangjie
+extend EllipsisMode <: Equatable<EllipsisMode>
+```
+
+**功能：** 为EllipsisMode扩展Equatable\<EllipsisMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [EllipsisMode](#enum-ellipsismode)
+
+**扩展接口：**
+
+- Equatable\<[EllipsisMode](#enum-ellipsismode)>
+
+### operator func ==(EllipsisMode)
+
+```cangjie
+public operator func ==(other: EllipsisMode): Bool
+```
+
+**功能：** 比较两个EllipsisMode是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| other | [EllipsisMode](#enum-ellipsismode) | 是 | 用于比较的 EllipsisMode。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| :--- | :--- |
+| Bool | 两个 EllipsisMode 相等返回 true，否则返回 false。 |
+
+### operator func !=(EllipsisMode)
+
+```cangjie
+public operator func !=(other: EllipsisMode): Bool
+```
+
+**功能：** 比较两个EllipsisMode是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| other | [EllipsisMode](#enum-ellipsismode) | 是 | 用于比较的 EllipsisMode。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| :--- | :--- |
+| Bool | 两个 EllipsisMode 不相等返回 true，否则返回 false。 |
+
+## extend EnterKeyType <: Equatable\<EnterKeyType>
+
+```cangjie
+extend EnterKeyType <: Equatable<EnterKeyType>
+```
+
+**功能：** 为EnterKeyType扩展Equatable\<EnterKeyType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [EnterKeyType](#enum-enterkeytype)
+
+**扩展接口：**
+
+- Equatable\<[EnterKeyType](#enum-enterkeytype)>
+
+### operator func ==(EnterKeyType)
+
+```cangjie
+public operator func ==(other: EnterKeyType): Bool
+```
+
+**功能：** 判断两个EnterKeyType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[EnterKeyType](#enum-enterkeytype)|是|-|要比较的另一个EnterKeyType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(EnterKeyType)
+
+```cangjie
+public operator func !=(other: EnterKeyType): Bool
+```
+
+**功能：** 判断两个EnterKeyType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[EnterKeyType](#enum-enterkeytype)|是|-|要比较的另一个EnterKeyType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FillMode <: Equatable\<FillMode>
+
+```cangjie
+extend FillMode <: Equatable<FillMode>
+```
+
+**功能：** 为FillMode扩展Equatable\<FillMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FillMode](#enum-fillmode)
+
+**扩展接口：**
+
+- Equatable\<[FillMode](#enum-fillmode)>
+
+### operator func ==(FillMode)
+
+```cangjie
+public operator func ==(other: FillMode): Bool
+```
+
+**功能：** 判断两个FillMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FillMode](#enum-fillmode)|是|-|要比较的另一个FillMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FillMode)
+
+```cangjie
+public operator func !=(other: FillMode): Bool
+```
+
+**功能：** 判断两个FillMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FillMode](#enum-fillmode)|是|-|要比较的另一个FillMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FinishCallbackType <: Equatable\<FinishCallbackType>
+
+```cangjie
+extend FinishCallbackType <: Equatable<FinishCallbackType>
+```
+
+**功能：** 为FinishCallbackType扩展Equatable\<FinishCallbackType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FinishCallbackType](#enum-finishcallbacktype)
+
+**扩展接口：**
+
+- Equatable\<[FinishCallbackType](#enum-finishcallbacktype)>
+
+### operator func ==(FinishCallbackType)
+
+```cangjie
+public operator func ==(other: FinishCallbackType): Bool
+```
+
+**功能：** 判断两个FinishCallbackType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FinishCallbackType](#enum-finishcallbacktype)|是|-|要比较的另一个FinishCallbackType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FinishCallbackType)
+
+```cangjie
+public operator func !=(other: FinishCallbackType): Bool
+```
+
+**功能：** 判断两个FinishCallbackType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FinishCallbackType](#enum-finishcallbacktype)|是|-|要比较的另一个FinishCallbackType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FlexAlign <: Equatable\<FlexAlign>
+
+```cangjie
+extend FlexAlign <: Equatable<FlexAlign>
+```
+
+**功能：** 为FlexAlign扩展Equatable\<FlexAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FlexAlign](#enum-flexalign)
+
+**扩展接口：**
+
+- Equatable\<[FlexAlign](#enum-flexalign)>
+
+### operator func ==(FlexAlign)
+
+```cangjie
+public operator func ==(other: FlexAlign): Bool
+```
+
+**功能：** 判断两个FlexAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FlexAlign](#enum-flexalign)|是|-|要比较的另一个FlexAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FlexAlign)
+
+```cangjie
+public operator func !=(other: FlexAlign): Bool
+```
+
+**功能：** 判断两个FlexAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FlexAlign](#enum-flexalign)|是|-|要比较的另一个FlexAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FlexDirection <: Equatable\<FlexDirection>
+
+```cangjie
+extend FlexDirection <: Equatable<FlexDirection>
+```
+
+**功能：** 为FlexDirection扩展Equatable\<FlexDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FlexDirection](#enum-flexdirection)
+
+**扩展接口：**
+
+- Equatable\<[FlexDirection](#enum-flexdirection)>
+
+### operator func ==(FlexDirection)
+
+```cangjie
+public operator func ==(other: FlexDirection): Bool
+```
+
+**功能：** 判断两个FlexDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FlexDirection](#enum-flexdirection)|是|-|要比较的另一个FlexDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FlexDirection)
+
+```cangjie
+public operator func !=(other: FlexDirection): Bool
+```
+
+**功能：** 判断两个FlexDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FlexDirection](#enum-flexdirection)|是|-|要比较的另一个FlexDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FlexWrap <: Equatable\<FlexWrap>
+
+```cangjie
+extend FlexWrap <: Equatable<FlexWrap>
+```
+
+**功能：** 为FlexWrap扩展Equatable\<FlexWrap>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FlexWrap](#enum-flexwrap)
+
+**扩展接口：**
+
+- Equatable\<[FlexWrap](#enum-flexwrap)>
+
+### operator func ==(FlexWrap)
+
+```cangjie
+public operator func ==(other: FlexWrap): Bool
+```
+
+**功能：** 判断两个FlexWrap枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FlexWrap](#enum-flexwrap)|是|-|要比较的另一个FlexWrap枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FlexWrap)
+
+```cangjie
+public operator func !=(other: FlexWrap): Bool
+```
+
+**功能：** 判断两个FlexWrap枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FlexWrap](#enum-flexwrap)|是|-|要比较的另一个FlexWrap枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Float64 <: LengthProp & Length
+
+```cangjie
+extend Float64 <: LengthProp & Length
+```
+
+**功能：** 为Float64扩展LengthProp、Length接口。
+
+**被扩展类型：**
+
+- Float64
+
+**扩展接口：**
+
+- [LengthProp](#interface-lengthprop)
+- [Length](#interface-length)
+
+### prop px
+
+```cangjie
+public prop px: Length
+```
+
+**功能：** 以px为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop vp
+
+```cangjie
+public prop vp: Length
+```
+
+**功能：** 以vp为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop fp
+
+```cangjie
+public prop fp: Length
+```
+
+**功能：** 以fp为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop percent
+
+```cangjie
+public prop percent: Length
+```
+
+**功能：** 以百分比为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop lpx
+
+```cangjie
+public prop lpx: Length
+```
+
+**功能：** 以lpx为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop value
+
+```cangjie
+public prop value: Float64
+```
+
+**功能：** 长度属性的值。
+
+**类型：** Float64
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop unitType
+
+```cangjie
+public prop unitType: LengthUnit
+```
+
+**功能：** 长度属性的单位。
+
+**类型：** [LengthUnit](#enum-lengthunit)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+## extend FontStyle <: Equatable\<FontStyle>
+
+```cangjie
+extend FontStyle <: Equatable<FontStyle>
+```
+
+**功能：** 为FontStyle扩展Equatable\<FontStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FontStyle](#enum-fontstyle)
+
+**扩展接口：**
+
+- Equatable\<[FontStyle](#enum-fontstyle)>
+
+### operator func ==(FontStyle)
+
+```cangjie
+public operator func ==(other: FontStyle): Bool
+```
+
+**功能：** 判断两个FontStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FontStyle](#enum-fontstyle)|是|-|要比较的另一个FontStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FontStyle)
+
+```cangjie
+public operator func !=(other: FontStyle): Bool
+```
+
+**功能：** 判断两个FontStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FontStyle](#enum-fontstyle)|是|-|要比较的另一个FontStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FontWeight <: Equatable\<FontWeight>
+
+```cangjie
+extend FontWeight <: Equatable<FontWeight>
+```
+
+**功能：** 为FontWeight扩展Equatable\<FontWeight>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FontWeight](#enum-fontweight)
+
+**扩展接口：**
+
+- Equatable\<[FontWeight](#enum-fontweight)>
+
+### operator func ==(FontWeight)
+
+```cangjie
+public operator func ==(other: FontWeight): Bool
+```
+
+**功能：** 判断两个FontWeight枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FontWeight](#enum-fontweight)|是|-|要比较的另一个FontWeight枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FontWeight)
+
+```cangjie
+public operator func !=(other: FontWeight): Bool
+```
+
+**功能：** 判断两个FontWeight枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FontWeight](#enum-fontweight)|是|-|要比较的另一个FontWeight枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend FunctionKey <: CombinationKeyType
+
+```cangjie
+extend FunctionKey <: CombinationKeyType
+```
+
+**功能：** 为FunctionKey扩展CombinationKeyType接口。
+
+**被扩展类型：**
+
+- [FunctionKey](#enum-functionkey)
+
+**扩展接口：**
+
+- CombinationKeyType
+
+## extend FunctionKey <: Equatable\<FunctionKey>
+
+```cangjie
+extend FunctionKey <: Equatable<FunctionKey>
+```
+
+**功能：** 为FunctionKey扩展Equatable\<FunctionKey>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [FunctionKey](#enum-functionkey)
+
+**扩展接口：**
+
+- Equatable\<[FunctionKey](#enum-functionkey)>
+
+### operator func ==(FunctionKey)
+
+```cangjie
+public operator func ==(other: FunctionKey): Bool
+```
+
+**功能：** 判断两个FunctionKey枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FunctionKey](#enum-functionkey)|是|-|要比较的另一个FunctionKey枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(FunctionKey)
+
+```cangjie
+public operator func !=(other: FunctionKey): Bool
+```
+
+**功能：** 判断两个FunctionKey枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[FunctionKey](#enum-functionkey)|是|-|要比较的另一个FunctionKey枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend GestureMask <: Equatable\<GestureMask>
+
+```cangjie
+extend GestureMask <: Equatable<GestureMask>
+```
+
+**功能：** 为GestureMask扩展Equatable\<GestureMask>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [GestureMask](#enum-gesturemask)
+
+**扩展接口：**
+
+- Equatable\<[GestureMask](#enum-gesturemask)>
+
+### operator func ==(GestureMask)
+
+```cangjie
+public operator func ==(other: GestureMask): Bool
+```
+
+**功能：** 判断两个GestureMask枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[GestureMask](#enum-gesturemask)|是|-|要比较的另一个GestureMask枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(GestureMask)
+
+```cangjie
+public operator func !=(other: GestureMask): Bool
+```
+
+**功能：** 判断两个GestureMask枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[GestureMask](#enum-gesturemask)|是|-|要比较的另一个GestureMask枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend GestureMode <: Equatable\<GestureMode>
+
+```cangjie
+extend GestureMode <: Equatable<GestureMode>
+```
+
+**功能：** 为GestureMode扩展Equatable\<GestureMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [GestureMode](#enum-gesturemode)
+
+**扩展接口：**
+
+- Equatable\<[GestureMode](#enum-gesturemode)>
+
+### operator func ==(GestureMode)
+
+```cangjie
+public operator func ==(other: GestureMode): Bool
+```
+
+**功能：** 判断两个GestureMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[GestureMode](#enum-gesturemode)|是|-|要比较的另一个GestureMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(GestureMode)
+
+```cangjie
+public operator func !=(other: GestureMode): Bool
+```
+
+**功能：** 判断两个GestureMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[GestureMode](#enum-gesturemode)|是|-|要比较的另一个GestureMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend GradientDirection <: Equatable\<GradientDirection>
+
+```cangjie
+extend GradientDirection <: Equatable<GradientDirection>
+```
+
+**功能：** 为GradientDirection扩展Equatable\<GradientDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [GradientDirection](#enum-gradientdirection)
+
+**扩展接口：**
+
+- Equatable\<[GradientDirection](#enum-gradientdirection)>
+
+### operator func ==(GradientDirection)
+
+```cangjie
+public operator func ==(other: GradientDirection): Bool
+```
+
+**功能：** 判断两个GradientDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[GradientDirection](#enum-gradientdirection)|是|-|要比较的另一个GradientDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(GradientDirection)
+
+```cangjie
+public operator func !=(other: GradientDirection): Bool
+```
+
+**功能：** 判断两个GradientDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[GradientDirection](#enum-gradientdirection)|是|-|要比较的另一个GradientDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend HitTestMode <: Equatable\<HitTestMode>
+
+```cangjie
+extend HitTestMode <: Equatable<HitTestMode>
+```
+
+**功能：** 为HitTestMode扩展Equatable\<HitTestMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [HitTestMode](#enum-hittestmode)
+
+**扩展接口：**
+
+- Equatable\<[HitTestMode](#enum-hittestmode)>
+
+### operator func ==(HitTestMode)
+
+```cangjie
+public operator func ==(other: HitTestMode): Bool
+```
+
+**功能：** 判断两个HitTestMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[HitTestMode](#enum-hittestmode)|是|-|要比较的另一个HitTestMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(HitTestMode)
+
+```cangjie
+public operator func !=(other: HitTestMode): Bool
+```
+
+**功能：** 判断两个HitTestMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[HitTestMode](#enum-hittestmode)|是|-|要比较的另一个HitTestMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend HorizontalAlign <: Equatable\<HorizontalAlign>
+
+```cangjie
+extend HorizontalAlign <: Equatable<HorizontalAlign>
+```
+
+**功能：** 为HorizontalAlign扩展Equatable\<HorizontalAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [HorizontalAlign](#enum-horizontalalign)
+
+**扩展接口：**
+
+- Equatable\<[HorizontalAlign](#enum-horizontalalign)>
+
+### operator func ==(HorizontalAlign)
+
+```cangjie
+public operator func ==(other: HorizontalAlign): Bool
+```
+
+**功能：** 判断两个HorizontalAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[HorizontalAlign](#enum-horizontalalign)|是|-|要比较的另一个HorizontalAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(HorizontalAlign)
+
+```cangjie
+public operator func !=(other: HorizontalAlign): Bool
+```
+
+**功能：** 判断两个HorizontalAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[HorizontalAlign](#enum-horizontalalign)|是|-|要比较的另一个HorizontalAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend HoverEffect <: Equatable\<HoverEffect>
+
+```cangjie
+extend HoverEffect <: Equatable<HoverEffect>
+```
+
+**功能：** 为HoverEffect扩展Equatable\<HoverEffect>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [HoverEffect](#enum-hovereffect)
+
+**扩展接口：**
+
+- Equatable\<[HoverEffect](#enum-hovereffect)>
+
+### operator func ==(HoverEffect)
+
+```cangjie
+public operator func ==(other: HoverEffect): Bool
+```
+
+**功能：** 判断两个HoverEffect枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[HoverEffect](#enum-hovereffect)|是|-|要比较的另一个HoverEffect枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(HoverEffect)
+
+```cangjie
+public operator func !=(other: HoverEffect): Bool
+```
+
+**功能：** 判断两个HoverEffect枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[HoverEffect](#enum-hovereffect)|是|-|要比较的另一个HoverEffect枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageFit <: Equatable\<ImageFit>
+
+```cangjie
+extend ImageFit <: Equatable<ImageFit>
+```
+
+**功能：** 为ImageFit扩展Equatable\<ImageFit>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageFit](#enum-imagefit)
+
+**扩展接口：**
+
+- Equatable\<[ImageFit](#enum-imagefit)>
+
+### operator func ==(ImageFit)
+
+```cangjie
+public operator func ==(other: ImageFit): Bool
+```
+
+**功能：** 判断两个ImageFit枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageFit](#enum-imagefit)|是|-|要比较的另一个ImageFit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageFit)
+
+```cangjie
+public operator func !=(other: ImageFit): Bool
+```
+
+**功能：** 判断两个ImageFit枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageFit](#enum-imagefit)|是|-|要比较的另一个ImageFit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageInterpolation <: Equatable\<ImageInterpolation>
+
+```cangjie
+extend ImageInterpolation <: Equatable<ImageInterpolation>
+```
+
+**功能：** 为ImageInterpolation扩展Equatable\<ImageInterpolation>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageInterpolation](#enum-imageinterpolation)
+
+**扩展接口：**
+
+- Equatable\<[ImageInterpolation](#enum-imageinterpolation)>
+
+### operator func ==(ImageInterpolation)
+
+```cangjie
+public operator func ==(other: ImageInterpolation): Bool
+```
+
+**功能：** 判断两个ImageInterpolation枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageInterpolation](#enum-imageinterpolation)|是|-|要比较的另一个ImageInterpolation枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageInterpolation)
+
+```cangjie
+public operator func !=(other: ImageInterpolation): Bool
+```
+
+**功能：** 判断两个ImageInterpolation枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageInterpolation](#enum-imageinterpolation)|是|-|要比较的另一个ImageInterpolation枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageRenderMode <: Equatable\<ImageRenderMode>
+
+```cangjie
+extend ImageRenderMode <: Equatable<ImageRenderMode>
+```
+
+**功能：** 为ImageRenderMode扩展Equatable\<ImageRenderMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageRenderMode](#enum-imagerendermode)
+
+**扩展接口：**
+
+- Equatable\<[ImageRenderMode](#enum-imagerendermode)>
+
+### operator func ==(ImageRenderMode)
+
+```cangjie
+public operator func ==(other: ImageRenderMode): Bool
+```
+
+**功能：** 判断两个ImageRenderMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageRenderMode](#enum-imagerendermode)|是|-|要比较的另一个ImageRenderMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageRenderMode)
+
+```cangjie
+public operator func !=(other: ImageRenderMode): Bool
+```
+
+**功能：** 判断两个ImageRenderMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageRenderMode](#enum-imagerendermode)|是|-|要比较的另一个ImageRenderMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageRepeat <: Equatable\<ImageRepeat>
+
+```cangjie
+extend ImageRepeat <: Equatable<ImageRepeat>
+```
+
+**功能：** 为ImageRepeat扩展Equatable\<ImageRepeat>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageRepeat](#enum-imagerepeat)
+
+**扩展接口：**
+
+- Equatable\<[ImageRepeat](#enum-imagerepeat)>
+
+### operator func ==(ImageRepeat)
+
+```cangjie
+public operator func ==(other: ImageRepeat): Bool
+```
+
+**功能：** 判断两个ImageRepeat枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageRepeat](#enum-imagerepeat)|是|-|要比较的另一个ImageRepeat枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageRepeat)
+
+```cangjie
+public operator func !=(other: ImageRepeat): Bool
+```
+
+**功能：** 判断两个ImageRepeat枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageRepeat](#enum-imagerepeat)|是|-|要比较的另一个ImageRepeat枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageSize <: Equatable\<ImageSize>
+
+```cangjie
+extend ImageSize <: Equatable<ImageSize>
+```
+
+**功能：** 为ImageSize扩展Equatable\<ImageSize>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageSize](#enum-imagesize)
+
+**扩展接口：**
+
+- Equatable\<[ImageSize](#enum-imagesize)>
+
+### operator func ==(ImageSize)
+
+```cangjie
+public operator func ==(other: ImageSize): Bool
+```
+
+**功能：** 判断两个ImageSize枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageSize](#enum-imagesize)|是|-|要比较的另一个ImageSize枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageSize)
+
+```cangjie
+public operator func !=(other: ImageSize): Bool
+```
+
+**功能：** 判断两个ImageSize枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageSize](#enum-imagesize)|是|-|要比较的另一个ImageSize枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageSmoothingQuality <: Equatable\<ImageSmoothingQuality>
+
+```cangjie
+extend ImageSmoothingQuality <: Equatable<ImageSmoothingQuality>
+```
+
+**功能：** 为ImageSmoothingQuality扩展Equatable\<ImageSmoothingQuality>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageSmoothingQuality](#enum-imagesmoothingquality)
+
+**扩展接口：**
+
+- Equatable\<[ImageSmoothingQuality](#enum-imagesmoothingquality)>
+
+### operator func ==(ImageSmoothingQuality)
+
+```cangjie
+public operator func ==(other: ImageSmoothingQuality): Bool
+```
+
+**功能：** 判断两个ImageSmoothingQuality枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageSmoothingQuality](#enum-imagesmoothingquality)|是|-|要比较的另一个ImageSmoothingQuality枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageSmoothingQuality)
+
+```cangjie
+public operator func !=(other: ImageSmoothingQuality): Bool
+```
+
+**功能：** 判断两个ImageSmoothingQuality枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageSmoothingQuality](#enum-imagesmoothingquality)|是|-|要比较的另一个ImageSmoothingQuality枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ImageSpanAlignment <: Equatable\<ImageSpanAlignment>
+
+```cangjie
+extend ImageSpanAlignment <: Equatable<ImageSpanAlignment>
+```
+
+**功能：** 为ImageSpanAlignment扩展Equatable\<ImageSpanAlignment>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ImageSpanAlignment](#enum-imagespanalignment)
+
+**扩展接口：**
+
+- Equatable\<[ImageSpanAlignment](#enum-imagespanalignment)>
+
+### operator func ==(ImageSpanAlignment)
+
+```cangjie
+public operator func ==(other: ImageSpanAlignment): Bool
+```
+
+**功能：** 判断两个ImageSpanAlignment枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageSpanAlignment](#enum-imagespanalignment)|是|-|要比较的另一个ImageSpanAlignment枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ImageSpanAlignment)
+
+```cangjie
+public operator func !=(other: ImageSpanAlignment): Bool
+```
+
+**功能：** 判断两个ImageSpanAlignment枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ImageSpanAlignment](#enum-imagespanalignment)|是|-|要比较的另一个ImageSpanAlignment枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend IndexerAlign <: Equatable\<IndexerAlign>
+
+```cangjie
+extend IndexerAlign <: Equatable<IndexerAlign>
+```
+
+**功能：** 为IndexerAlign扩展Equatable\<IndexerAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [IndexerAlign](#enum-indexeralign)
+
+**扩展接口：**
+
+- Equatable\<[IndexerAlign](#enum-indexeralign)>
+
+### operator func ==(IndexerAlign)
+
+```cangjie
+public operator func ==(other: IndexerAlign): Bool
+```
+
+**功能：** 判断两个IndexerAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[IndexerAlign](#enum-indexeralign)|是|-|要比较的另一个IndexerAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(IndexerAlign)
+
+```cangjie
+public operator func !=(other: IndexerAlign): Bool
+```
+
+**功能：** 判断两个IndexerAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[IndexerAlign](#enum-indexeralign)|是|-|要比较的另一个IndexerAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend InputType <: Equatable\<InputType>
+
+```cangjie
+extend InputType <: Equatable<InputType>
+```
+
+**功能：** 为InputType扩展Equatable\<InputType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [InputType](#enum-inputtype)
+
+**扩展接口：**
+
+- Equatable\<[InputType](#enum-inputtype)>
+
+### operator func ==(InputType)
+
+```cangjie
+public operator func ==(other: InputType): Bool
+```
+
+**功能：** 判断两个InputType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[InputType](#enum-inputtype)|是|-|要比较的另一个InputType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(InputType)
+
+```cangjie
+public operator func !=(other: InputType): Bool
+```
+
+**功能：** 判断两个InputType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[InputType](#enum-inputtype)|是|-|要比较的另一个InputType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Int64 <: LengthProp & Length
+
+```cangjie
+extend Int64 <: LengthProp & Length
+```
+
+**功能：** 为Int64扩展LengthProp、Length接口。
+
+**被扩展类型：**
+
+- Int64
+
+**扩展接口：**
+
+- [LengthProp](#interface-lengthprop)
+- [Length](#interface-length)
+
+### prop px
+
+```cangjie
+public prop px: Length
+```
+
+**功能：** 以px为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop vp
+
+```cangjie
+public prop vp: Length
+```
+
+**功能：** 以vp为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop fp
+
+```cangjie
+public prop fp: Length
+```
+
+**功能：** 以fp为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop percent
+
+```cangjie
+public prop percent: Length
+```
+
+**功能：** 以百分比为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop lpx
+
+```cangjie
+public prop lpx: Length
+```
+
+**功能：** 以lpx为单位的长度属性。
+
+**类型：** [Length](#interface-length)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop value
+
+```cangjie
+public prop value: Float64
+```
+
+**功能：** 长度属性的值。
+
+**类型：** Float64
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### prop unitType
+
+```cangjie
+public prop unitType: LengthUnit
+```
+
+**功能：** 长度属性的单位。
+
+**类型：** [LengthUnit](#enum-lengthunit)
+
+**读写能力：** 只读
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+## extend Int64 <: ResourceColor
+
+```cangjie
+extend Int64 <: ResourceColor
+```
+
+**功能：** 为Int64扩展ResourceColor接口，实现转为UInt32颜色取值功能。
+
+**被扩展类型：**
+
+- Int64
+
+**扩展接口：**
+
+- [ResourceColor](#interface-resourcecolor)
+
+### func toUInt32()
+
+```cangjie
+public func toUInt32(): UInt32
+```
+
+**功能：** 转为UInt32颜色取值。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|UInt32|ResourceColor的UInt32值。|
+
+## extend InteractionHand <: Equatable\<InteractionHand>
+
+```cangjie
+extend InteractionHand <: Equatable<InteractionHand>
+```
+
+**功能：** 为InteractionHand扩展Equatable\<InteractionHand>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [InteractionHand](#enum-interactionhand)
+
+**扩展接口：**
+
+- Equatable\<[InteractionHand](#enum-interactionhand)>
+
+### operator func ==(InteractionHand)
+
+```cangjie
+public operator func ==(other: InteractionHand): Bool
+```
+
+**功能：** 判断两个InteractionHand枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[InteractionHand](#enum-interactionhand)|是|-|要比较的另一个InteractionHand枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(InteractionHand)
+
+```cangjie
+public operator func !=(other: InteractionHand): Bool
+```
+
+**功能：** 判断两个InteractionHand枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[InteractionHand](#enum-interactionhand)|是|-|要比较的另一个InteractionHand枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ItemAlign <: Equatable\<ItemAlign>
+
+```cangjie
+extend ItemAlign <: Equatable<ItemAlign>
+```
+
+**功能：** 为ItemAlign扩展Equatable\<ItemAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ItemAlign](#enum-itemalign)
+
+**扩展接口：**
+
+- Equatable\<[ItemAlign](#enum-itemalign)>
+
+### operator func ==(ItemAlign)
+
+```cangjie
+public operator func ==(other: ItemAlign): Bool
+```
+
+**功能：** 判断两个ItemAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ItemAlign](#enum-itemalign)|是|-|要比较的另一个ItemAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ItemAlign)
+
+```cangjie
+public operator func !=(other: ItemAlign): Bool
+```
+
+**功能：** 判断两个ItemAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ItemAlign](#enum-itemalign)|是|-|要比较的另一个ItemAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ItemState <: Equatable\<ItemState>
+
+```cangjie
+extend ItemState <: Equatable<ItemState>
+```
+
+**功能：** 为ItemState扩展Equatable\<ItemState>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ItemState](#enum-itemstate)
+
+**扩展接口：**
+
+- Equatable\<[ItemState](#enum-itemstate)>
+
+### operator func ==(ItemState)
+
+```cangjie
+public operator func ==(other: ItemState): Bool
+```
+
+**功能：** 判断两个ItemState枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ItemState](#enum-itemstate)|是|-|要比较的另一个ItemState枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ItemState)
+
+```cangjie
+public operator func !=(other: ItemState): Bool
+```
+
+**功能：** 判断两个ItemState枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ItemState](#enum-itemstate)|是|-|要比较的另一个ItemState枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend KeySource <: Equatable\<KeySource>
+
+```cangjie
+extend KeySource <: Equatable<KeySource>
+```
+
+**功能：** 为KeySource扩展Equatable\<KeySource>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [KeySource](#enum-keysource)
+
+**扩展接口：**
+
+- Equatable\<[KeySource](#enum-keysource)>
+
+### operator func ==(KeySource)
+
+```cangjie
+public operator func ==(other: KeySource): Bool
+```
+
+**功能：** 判断两个KeySource枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[KeySource](#enum-keysource)|是|-|要比较的另一个KeySource枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(KeySource)
+
+```cangjie
+public operator func !=(other: KeySource): Bool
+```
+
+**功能：** 判断两个KeySource枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[KeySource](#enum-keysource)|是|-|要比较的另一个KeySource枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend KeyType <: Equatable\<KeyType>
+
+```cangjie
+extend KeyType <: Equatable<KeyType>
+```
+
+**功能：** 为KeyType扩展Equatable\<KeyType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [KeyType](#enum-keytype)
+
+**扩展接口：**
+
+- Equatable\<[KeyType](#enum-keytype)>
+
+### operator func ==(KeyType)
+
+```cangjie
+public operator func ==(other: KeyType): Bool
+```
+
+**功能：** 判断两个KeyType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[KeyType](#enum-keytype)|是|-|要比较的另一个KeyType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(KeyType)
+
+```cangjie
+public operator func !=(other: KeyType): Bool
+```
+
+**功能：** 判断两个KeyType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[KeyType](#enum-keytype)|是|-|要比较的另一个KeyType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend LengthMetricsUnit <: Equatable\<LengthMetricsUnit>
+
+```cangjie
+extend LengthMetricsUnit <: Equatable<LengthMetricsUnit>
+```
+
+**功能：** 为LengthMetricsUnit扩展Equatable\<LengthMetricsUnit>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [LengthMetricsUnit](#enum-lengthmetricsunit)
+
+**扩展接口：**
+
+- Equatable\<[LengthMetricsUnit](#enum-lengthmetricsunit)>
+
+### operator func ==(LengthMetricsUnit)
+
+```cangjie
+public operator func ==(other: LengthMetricsUnit): Bool
+```
+
+**功能：** 判断两个LengthMetricsUnit枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LengthMetricsUnit](#enum-lengthmetricsunit)|是|-|要比较的另一个LengthMetricsUnit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(LengthMetricsUnit)
+
+```cangjie
+public operator func !=(other: LengthMetricsUnit): Bool
+```
+
+**功能：** 判断两个LengthMetricsUnit枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LengthMetricsUnit](#enum-lengthmetricsunit)|是|-|要比较的另一个LengthMetricsUnit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend LengthUnit <: Equatable\<LengthUnit>
+
+```cangjie
+extend LengthUnit <: Equatable<LengthUnit>
+```
+
+**功能：** 为LengthUnit扩展Equatable\<LengthUnit>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [LengthUnit](#enum-lengthunit)
+
+**扩展接口：**
+
+- Equatable\<[LengthUnit](#enum-lengthunit)>
+
+### operator func !=(LengthUnit)
+
+```cangjie
+public operator func !=(other: LengthUnit): Bool
+```
+
+**功能：** 不等比较运算符。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LengthUnit](#enum-lengthunit)|是|-|要比较的另一个LengthUnit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(LengthUnit)
+
+```cangjie
+public operator func ==(other: LengthUnit): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LengthUnit](#enum-lengthunit)|是|-|要比较的另一个LengthUnit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|
+
+## extend LineBreakStrategy <: Equatable\<LineBreakStrategy>
+
+```cangjie
+extend LineBreakStrategy <: Equatable<LineBreakStrategy>
+```
+
+**功能：** 为LineBreakStrategy扩展Equatable\<LineBreakStrategy>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [LineBreakStrategy](#enum-linebreakstrategy)
+
+**扩展接口：**
+
+- Equatable\<[LineBreakStrategy](#enum-linebreakstrategy)>
+
+### operator func ==(LineBreakStrategy)
+
+```cangjie
+public operator func ==(other: LineBreakStrategy): Bool
+```
+
+**功能：** 判断两个LineBreakStrategy枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LineBreakStrategy](#enum-linebreakstrategy)|是|-|要比较的另一个LineBreakStrategy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(LineBreakStrategy)
+
+```cangjie
+public operator func !=(other: LineBreakStrategy): Bool
+```
+
+**功能：** 判断两个LineBreakStrategy枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LineBreakStrategy](#enum-linebreakstrategy)|是|-|要比较的另一个LineBreakStrategy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend LineCapStyle <: Equatable\<LineCapStyle>
+
+```cangjie
+extend LineCapStyle <: Equatable<LineCapStyle>
+```
+
+**功能：** 为LineCapStyle扩展Equatable\<LineCapStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [LineCapStyle](#enum-linecapstyle)
+
+**扩展接口：**
+
+- Equatable\<[LineCapStyle](#enum-linecapstyle)>
+
+### operator func ==(LineCapStyle)
+
+```cangjie
+public operator func ==(other: LineCapStyle): Bool
+```
+
+**功能：** 判断两个LineCapStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LineCapStyle](#enum-linecapstyle)|是|-|要比较的另一个LineCapStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(LineCapStyle)
+
+```cangjie
+public operator func !=(other: LineCapStyle): Bool
+```
+
+**功能：** 判断两个LineCapStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LineCapStyle](#enum-linecapstyle)|是|-|要比较的另一个LineCapStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend LineJoinStyle <: Equatable\<LineJoinStyle>
+
+```cangjie
+extend LineJoinStyle <: Equatable<LineJoinStyle>
+```
+
+**功能：** 为LineJoinStyle扩展Equatable\<LineJoinStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [LineJoinStyle](#enum-linejoinstyle)
+
+**扩展接口：**
+
+- Equatable\<[LineJoinStyle](#enum-linejoinstyle)>
+
+### operator func ==(LineJoinStyle)
+
+```cangjie
+public operator func ==(other: LineJoinStyle): Bool
+```
+
+**功能：** 判断两个LineJoinStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LineJoinStyle](#enum-linejoinstyle)|是|-|要比较的另一个LineJoinStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(LineJoinStyle)
+
+```cangjie
+public operator func !=(other: LineJoinStyle): Bool
+```
+
+**功能：** 判断两个LineJoinStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[LineJoinStyle](#enum-linejoinstyle)|是|-|要比较的另一个LineJoinStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ListItemAlign <: Equatable\<ListItemAlign>
+
+```cangjie
+extend ListItemAlign <: Equatable<ListItemAlign>
+```
+
+**功能：** 为ListItemAlign扩展Equatable\<ListItemAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ListItemAlign](#enum-listitemalign)
+
+**扩展接口：**
+
+- Equatable\<[ListItemAlign](#enum-listitemalign)>
+
+### operator func ==(ListItemAlign)
+
+```cangjie
+public operator func ==(other: ListItemAlign): Bool
+```
+
+**功能：** 判断两个ListItemAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ListItemAlign](#enum-listitemalign)|是|-|要比较的另一个ListItemAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ListItemAlign)
+
+```cangjie
+public operator func !=(other: ListItemAlign): Bool
+```
+
+**功能：** 判断两个ListItemAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ListItemAlign](#enum-listitemalign)|是|-|要比较的另一个ListItemAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend MenuAlignType <: Equatable\<MenuAlignType>
+
+```cangjie
+extend MenuAlignType <: Equatable<MenuAlignType>
+```
+
+**功能：** 为MenuAlignType扩展Equatable\<MenuAlignType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [MenuAlignType](#enum-menualigntype)
+
+**扩展接口：**
+
+- Equatable\<[MenuAlignType](#enum-menualigntype)>
+
+### operator func ==(MenuAlignType)
+
+```cangjie
+public operator func ==(other: MenuAlignType): Bool
+```
+
+**功能：** 判断两个MenuAlignType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MenuAlignType](#enum-menualigntype)|是|-|要比较的另一个MenuAlignType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(MenuAlignType)
+
+```cangjie
+public operator func !=(other: MenuAlignType): Bool
+```
+
+**功能：** 判断两个MenuAlignType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MenuAlignType](#enum-menualigntype)|是|-|要比较的另一个MenuAlignType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend MenuPolicy <: Equatable\<MenuPolicy>
+
+```cangjie
+extend MenuPolicy <: Equatable<MenuPolicy>
+```
+
+**功能：** 为MenuPolicy扩展Equatable\<MenuPolicy>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [MenuPolicy](#enum-menupolicy)
+
+**扩展接口：**
+
+- Equatable\<[MenuPolicy](#enum-menupolicy)>
+
+### operator func ==(MenuPolicy)
+
+```cangjie
+public operator func ==(other: MenuPolicy): Bool
+```
+
+**功能：** 判断两个MenuPolicy枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MenuPolicy](#enum-menupolicy)|是|-|要比较的另一个MenuPolicy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(MenuPolicy)
+
+```cangjie
+public operator func !=(other: MenuPolicy): Bool
+```
+
+**功能：** 判断两个MenuPolicy枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MenuPolicy](#enum-menupolicy)|是|-|要比较的另一个MenuPolicy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend MixedMode <: Equatable\<MixedMode>
+
+```cangjie
+extend MixedMode <: Equatable<MixedMode>
+```
+
+**功能：** 为MixedMode扩展Equatable\<MixedMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [MixedMode](#enum-mixedmode)
+
+**扩展接口：**
+
+- Equatable\<[MixedMode](#enum-mixedmode)>
+
+### operator func ==(MixedMode)
+
+```cangjie
+public operator func ==(other: MixedMode): Bool
+```
+
+**功能：** 判断两个MixedMode枚举是否相等。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MixedMode](#enum-mixedmode)|是|-|要比较的另一个MixedMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(MixedMode)
+
+```cangjie
+public operator func !=(other: MixedMode): Bool
+```
+
+**功能：** 判断两个MixedMode枚举是否不相等。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MixedMode](#enum-mixedmode)|是|-|要比较的另一个MixedMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ModalTransition <: Equatable\<ModalTransition>
+
+```cangjie
+extend ModalTransition <: Equatable<ModalTransition>
+```
+
+**功能：** 为ModalTransition扩展Equatable\<ModalTransition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ModalTransition](#enum-modaltransition)
+
+**扩展接口：**
+
+- Equatable\<[ModalTransition](#enum-modaltransition)>
+
+### operator func ==(ModalTransition)
+
+```cangjie
+public operator func ==(other: ModalTransition): Bool
+```
+
+**功能：** 判断两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ModalTransition](#enum-modaltransition)|是|-|要比较的另一个ModalTransition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ModalTransition)
+
+```cangjie
+public operator func !=(other: ModalTransition): Bool
+```
+
+**功能：** 判断两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ModalTransition](#enum-modaltransition)|是|-|要比较的另一个ModalTransition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ModifierKey <: Equatable\<ModifierKey>
+
+```cangjie
+extend ModifierKey <: Equatable<ModifierKey>
+```
+
+**功能：** 为ModifierKey扩展Equatable\<ModifierKey>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ModifierKey](#enum-modifierkey)
+
+**扩展接口：**
+
+- Equatable\<[ModifierKey](#enum-modifierkey)>
+
+### operator func ==(ModifierKey)
+
+```cangjie
+public operator func ==(other: ModifierKey): Bool
+```
+
+**功能：** 判断两个ModifierKey枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ModifierKey](#enum-modifierkey)|是|-|要比较的另一个ModifierKey枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ModifierKey)
+
+```cangjie
+public operator func !=(other: ModifierKey): Bool
+```
+
+**功能：** 判断两个ModifierKey枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ModifierKey](#enum-modifierkey)|是|-|要比较的另一个ModifierKey枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend MouseAction <: Equatable\<MouseAction>
+
+```cangjie
+extend MouseAction <: Equatable<MouseAction>
+```
+
+**功能：** 为MouseAction扩展Equatable\<MouseAction>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [MouseAction](#enum-mouseaction)
+
+**扩展接口：**
+
+- Equatable\<[MouseAction](#enum-mouseaction)>
+
+### operator func ==(MouseAction)
+
+```cangjie
+public operator func ==(other: MouseAction): Bool
+```
+
+**功能：** 判断两个MouseAction枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MouseAction](#enum-mouseaction)|是|-|要比较的另一个MouseAction枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(MouseAction)
+
+```cangjie
+public operator func !=(other: MouseAction): Bool
+```
+
+**功能：** 判断两个MouseAction枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MouseAction](#enum-mouseaction)|是|-|要比较的另一个MouseAction枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend MouseButton <: Equatable\<MouseButton>
+
+```cangjie
+extend MouseButton <: Equatable<MouseButton>
+```
+
+**功能：** 为MouseButton扩展Equatable\<MouseButton>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [MouseButton](#enum-mousebutton)
+
+**扩展接口：**
+
+- Equatable\<[MouseButton](#enum-mousebutton)>
+
+### operator func ==(MouseButton)
+
+```cangjie
+public operator func ==(other: MouseButton): Bool
+```
+
+**功能：** 判断两个MouseButton枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MouseButton](#enum-mousebutton)|是|-|要比较的另一个MouseButton枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(MouseButton)
+
+```cangjie
+public operator func !=(other: MouseButton): Bool
+```
+
+**功能：** 判断两个MouseButton枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[MouseButton](#enum-mousebutton)|是|-|要比较的另一个MouseButton枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend NavigationType <: Equatable\<NavigationType>
+
+```cangjie
+extend NavigationType <: Equatable<NavigationType>
+```
+
+**功能：** 为NavigationType扩展Equatable\<NavigationType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [NavigationType](#enum-navigationtype)
+
+**扩展接口：**
+
+- Equatable\<[NavigationType](#enum-navigationtype)>
+
+### operator func ==(NavigationType)
+
+```cangjie
+public operator func ==(other: NavigationType): Bool
+```
+
+**功能：** 判断两个NavigationType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[NavigationType](#enum-navigationtype)|是|-|要比较的另一个NavigationType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(NavigationType)
+
+```cangjie
+public operator func !=(other: NavigationType): Bool
+```
+
+**功能：** 判断两个NavigationType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[NavigationType](#enum-navigationtype)|是|-|要比较的另一个NavigationType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend NestedScrollMode <: Equatable\<NestedScrollMode>
+
+```cangjie
+extend NestedScrollMode <: Equatable<NestedScrollMode>
+```
+
+**功能：** 为NestedScrollMode扩展Equatable\<NestedScrollMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [NestedScrollMode](#enum-nestedscrollmode)
+
+**扩展接口：**
+
+- Equatable\<[NestedScrollMode](#enum-nestedscrollmode)>
+
+### operator func ==(NestedScrollMode)
+
+```cangjie
+public operator func ==(other: NestedScrollMode): Bool
+```
+
+**功能：** 判断两个NestedScrollMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[NestedScrollMode](#enum-nestedscrollmode)|是|-|要比较的另一个NestedScrollMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(NestedScrollMode)
+
+```cangjie
+public operator func !=(other: NestedScrollMode): Bool
+```
+
+**功能：** 判断两个NestedScrollMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[NestedScrollMode](#enum-nestedscrollmode)|是|-|要比较的另一个NestedScrollMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend OptionWidthMode <: Equatable\<OptionWidthMode>
+
+```cangjie
+extend OptionWidthMode <: Equatable<OptionWidthMode>
+```
+
+**功能：** 为OptionWidthMode扩展Equatable\<OptionWidthMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [OptionWidthMode](#enum-optionwidthmode)
+
+**扩展接口：**
+
+- Equatable\<[OptionWidthMode](#enum-optionwidthmode)>
+
+### operator func ==(OptionWidthMode)
+
+```cangjie
+public operator func ==(other: OptionWidthMode): Bool
+```
+
+**功能：** 判断两个OptionWidthMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[OptionWidthMode](#enum-optionwidthmode)|是|-|要比较的另一个OptionWidthMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(OptionWidthMode)
+
+```cangjie
+public operator func !=(other: OptionWidthMode): Bool
+```
+
+**功能：** 判断两个OptionWidthMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[OptionWidthMode](#enum-optionwidthmode)|是|-|要比较的另一个OptionWidthMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend PanDirection <: Equatable\<PanDirection>
+
+```cangjie
+extend PanDirection <: Equatable<PanDirection>
+```
+
+**功能：** 为PanDirection扩展Equatable\<PanDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [PanDirection](#enum-pandirection)
+
+**扩展接口：**
+
+- Equatable\<[PanDirection](#enum-pandirection)>
+
+### operator func ==(PanDirection)
+
+```cangjie
+public operator func ==(other: PanDirection): Bool
+```
+
+**功能：** 判断两个PanDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[PanDirection](#enum-pandirection)|是|-|要比较的另一个PanDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(PanDirection)
+
+```cangjie
+public operator func !=(other: PanDirection): Bool
+```
+
+**功能：** 判断两个PanDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[PanDirection](#enum-pandirection)|是|-|要比较的另一个PanDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Placement <: Equatable\<Placement>
+
+```cangjie
+extend Placement <: Equatable<Placement>
+```
+
+**功能：** 为Placement扩展Equatable\<Placement>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Placement](#enum-placement)
+
+**扩展接口：**
+
+- Equatable\<[Placement](#enum-placement)>
+
+### operator func ==(Placement)
+
+```cangjie
+public operator func ==(other: Placement): Bool
+```
+
+**功能：** 判断两个Placement枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Placement](#enum-placement)|是|-|要比较的另一个Placement枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Placement)
+
+```cangjie
+public operator func !=(other: Placement): Bool
+```
+
+**功能：** 判断两个Placement枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Placement](#enum-placement)|是|-|要比较的另一个Placement枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend PlaybackSpeed <: Equatable\<PlaybackSpeed>
+
+```cangjie
+extend PlaybackSpeed <: Equatable<PlaybackSpeed>
+```
+
+**功能：** 为PlaybackSpeed扩展Equatable\<PlaybackSpeed>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [PlaybackSpeed](#enum-playbackspeed)
+
+**扩展接口：**
+
+- Equatable\<[PlaybackSpeed](#enum-playbackspeed)>
+
+### operator func ==(PlaybackSpeed)
+
+```cangjie
+public operator func ==(other: PlaybackSpeed): Bool
+```
+
+**功能：** 判断两个PlaybackSpeed枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[PlaybackSpeed](#enum-playbackspeed)|是|-|要比较的另一个PlaybackSpeed枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(PlaybackSpeed)
+
+```cangjie
+public operator func !=(other: PlaybackSpeed): Bool
+```
+
+**功能：** 判断两个PlaybackSpeed枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[PlaybackSpeed](#enum-playbackspeed)|是|-|要比较的另一个PlaybackSpeed枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend PlayMode <: Equatable\<PlayMode>
+
+```cangjie
+extend PlayMode <: Equatable<PlayMode>
+```
+
+**功能：** 为PlayMode扩展Equatable\<PlayMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [PlayMode](#enum-playmode)
+
+**扩展接口：**
+
+- Equatable\<[PlayMode](#enum-playmode)>
+
+### operator func ==(PlayMode)
+
+```cangjie
+public operator func ==(other: PlayMode): Bool
+```
+
+**功能：** 判断两个PlayMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[PlayMode](#enum-playmode)|是|-|要比较的另一个PlayMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(PlayMode)
+
+```cangjie
+public operator func !=(other: PlayMode): Bool
+```
+
+**功能：** 判断两个PlayMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[PlayMode](#enum-playmode)|是|-|要比较的另一个PlayMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ProgressType <: Equatable\<ProgressType>
+
+```cangjie
+extend ProgressType <: Equatable<ProgressType>
+```
+
+**功能：** 为ProgressType扩展Equatable\<ProgressType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ProgressType](#enum-progresstype)
+
+**扩展接口：**
+
+- Equatable\<[ProgressType](#enum-progresstype)>
+
+### operator func ==(ProgressType)
+
+```cangjie
+public operator func ==(other: ProgressType): Bool
+```
+
+**功能：** 判断两个ProgressType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ProgressType](#enum-progresstype)|是|-|要比较的另一个ProgressType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ProgressType)
+
+```cangjie
+public operator func !=(other: ProgressType): Bool
+```
+
+**功能：** 判断两个ProgressType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ProgressType](#enum-progresstype)|是|-|要比较的另一个ProgressType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend RefreshStatus <: Equatable\<RefreshStatus>
+
+```cangjie
+extend RefreshStatus <: Equatable<RefreshStatus>
+```
+
+**功能：** 为RefreshStatus扩展Equatable\<RefreshStatus>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RefreshStatus](#enum-refreshstatus)
+
+**扩展接口：**
+
+- Equatable\<[RefreshStatus](#enum-refreshstatus)>
+
+### operator func ==(RefreshStatus)
+
+```cangjie
+public operator func ==(other: RefreshStatus): Bool
+```
+
+**功能：** 判断两个RefreshStatus枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RefreshStatus](#enum-refreshstatus)|是|-|要比较的另一个RefreshStatus枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(RefreshStatus)
+
+```cangjie
+public operator func !=(other: RefreshStatus): Bool
+```
+
+**功能：** 判断两个RefreshStatus枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RefreshStatus](#enum-refreshstatus)|是|-|要比较的另一个RefreshStatus枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend RenderFit <: Equatable\<RenderFit>
+
+```cangjie
+extend RenderFit <: Equatable<RenderFit>
+```
+
+**功能：** 为RenderFit扩展Equatable\<RenderFit>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RenderFit](#enum-renderfit)
+
+**扩展接口：**
+
+- Equatable\<[RenderFit](#enum-renderfit)>
+
+### operator func ==(RenderFit)
+
+```cangjie
+public operator func ==(other: RenderFit): Bool
+```
+
+**功能：** 判断两个RenderFit枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RenderFit](#enum-renderfit)|是|-|要比较的另一个RenderFit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(RenderFit)
+
+```cangjie
+public operator func !=(other: RenderFit): Bool
+```
+
+**功能：** 判断两个RenderFit枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RenderFit](#enum-renderfit)|是|-|要比较的另一个RenderFit枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Repetition <: Equatable\<Repetition>
+
+```cangjie
+extend Repetition <: Equatable<Repetition>
+```
+
+**功能：** 为Repetition扩展Equatable\<Repetition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Repetition](#enum-repetition)
+
+**扩展接口：**
+
+- Equatable\<[Repetition](#enum-repetition)>
+
+### operator func ==(Repetition)
+
+```cangjie
+public operator func ==(other: Repetition): Bool
+```
+
+**功能：** 判断两个Repetition枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Repetition](#enum-repetition)|是|-|要比较的另一个Repetition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Repetition)
+
+```cangjie
+public operator func !=(other: Repetition): Bool
+```
+
+**功能：** 判断两个Repetition枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Repetition](#enum-repetition)|是|-|要比较的另一个Repetition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ResponseType <: Equatable\<ResponseType>
+
+```cangjie
+extend ResponseType <: Equatable<ResponseType>
+```
+
+**功能：** 为ResponseType扩展Equatable\<ResponseType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ResponseType](#enum-responsetype)
+
+**扩展接口：**
+
+- Equatable\<[ResponseType](#enum-responsetype)>
+
+### operator func ==(ResponseType)
+
+```cangjie
+public operator func ==(other: ResponseType): Bool
+```
+
+**功能：** 判断两个ResponseType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ResponseType](#enum-responsetype)|是|-|要比较的另一个ResponseType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ResponseType)
+
+```cangjie
+public operator func !=(other: ResponseType): Bool
+```
+
+**功能：** 判断两个ResponseType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ResponseType](#enum-responsetype)|是|-|要比较的另一个ResponseType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend RichEditorDeleteDirection <: Equatable\<RichEditorDeleteDirection>
+
+```cangjie
+extend RichEditorDeleteDirection <: Equatable<RichEditorDeleteDirection>
+```
+
+**功能：** 为RichEditorDeleteDirection扩展Equatable\<RichEditorDeleteDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RichEditorDeleteDirection](#enum-richeditordeletedirection)
+
+**扩展接口：**
+
+- Equatable\<[RichEditorDeleteDirection](#enum-richeditordeletedirection)>
+
+### operator func ==(RichEditorDeleteDirection)
+
+```cangjie
+public operator func ==(other: RichEditorDeleteDirection): Bool
+```
+
+**功能：** 判断两个RichEditorDeleteDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RichEditorDeleteDirection](#enum-richeditordeletedirection)|是|-|要比较的另一个RichEditorDeleteDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(RichEditorDeleteDirection)
+
+```cangjie
+public operator func !=(other: RichEditorDeleteDirection): Bool
+```
+
+**功能：** 判断两个RichEditorDeleteDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RichEditorDeleteDirection](#enum-richeditordeletedirection)|是|-|要比较的另一个RichEditorDeleteDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend RichEditorSpanType <: Equatable\<RichEditorSpanType>
+
+```cangjie
+extend RichEditorSpanType <: Equatable<RichEditorSpanType>
+```
+
+**功能：** 为RichEditorSpanType扩展Equatable\<RichEditorSpanType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RichEditorSpanType](#enum-richeditorspantype)
+
+**扩展接口：**
+
+- Equatable\<[RichEditorSpanType](#enum-richeditorspantype)>
+
+### operator func ==(RichEditorSpanType)
+
+```cangjie
+public operator func ==(other: RichEditorSpanType): Bool
+```
+
+**功能：** 判断两个RichEditorSpanType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RichEditorSpanType](#enum-richeditorspantype)|是|-|要比较的另一个RichEditorSpanType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(RichEditorSpanType)
+
+```cangjie
+public operator func !=(other: RichEditorSpanType): Bool
+```
+
+**功能：** 判断两个RichEditorSpanType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[RichEditorSpanType](#enum-richeditorspantype)|是|-|要比较的另一个RichEditorSpanType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SafeAreaEdge <: Equatable\<SafeAreaEdge>
+
+```cangjie
+extend SafeAreaEdge <: Equatable<SafeAreaEdge>
+```
+
+**功能：** 为SafeAreaEdge扩展Equatable\<SafeAreaEdge>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SafeAreaEdge](#enum-safeareaedge)
+
+**扩展接口：**
+
+- Equatable\<[SafeAreaEdge](#enum-safeareaedge)>
+
+### operator func ==(SafeAreaEdge)
+
+```cangjie
+public operator func ==(other: SafeAreaEdge): Bool
+```
+
+**功能：** 判断两个SafeAreaEdge枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaEdge](#enum-safeareaedge)|是|-|要比较的另一个SafeAreaEdge枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SafeAreaEdge)
+
+```cangjie
+public operator func !=(other: SafeAreaEdge): Bool
+```
+
+**功能：** 判断两个SafeAreaEdge枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaEdge](#enum-safeareaedge)|是|-|要比较的另一个SafeAreaEdge枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SafeAreaType <: Equatable\<SafeAreaType>
+
+```cangjie
+extend SafeAreaType <: Equatable<SafeAreaType>
+```
+
+**功能：** 为SafeAreaType扩展Equatable\<SafeAreaType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SafeAreaType](#enum-safeareatype)
+
+**扩展接口：**
+
+- Equatable\<[SafeAreaType](#enum-safeareatype)>
+
+### operator func ==(SafeAreaType)
+
+```cangjie
+public operator func ==(other: SafeAreaType): Bool
+```
+
+**功能：** 判断两个SafeAreaType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaType](#enum-safeareatype)|是|-|要比较的另一个SafeAreaType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SafeAreaType)
+
+```cangjie
+public operator func !=(other: SafeAreaType): Bool
+```
+
+**功能：** 判断两个SafeAreaType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SafeAreaType](#enum-safeareatype)|是|-|要比较的另一个SafeAreaType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ScrollBarDirection <: Equatable\<ScrollBarDirection>
+
+```cangjie
+extend ScrollBarDirection <: Equatable<ScrollBarDirection>
+```
+
+**功能：** 为ScrollBarDirection扩展Equatable\<ScrollBarDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollBarDirection](#enum-scrollbardirection)
+
+**扩展接口：**
+
+- Equatable\<[ScrollBarDirection](#enum-scrollbardirection)>
+
+### operator func ==(ScrollBarDirection)
+
+```cangjie
+public operator func ==(other: ScrollBarDirection): Bool
+```
+
+**功能：** 判断两个ScrollBarDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollBarDirection](#enum-scrollbardirection)|是|-|要比较的另一个ScrollBarDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ScrollBarDirection)
+
+```cangjie
+public operator func !=(other: ScrollBarDirection): Bool
+```
+
+**功能：** 判断两个ScrollBarDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollBarDirection](#enum-scrollbardirection)|是|-|要比较的另一个ScrollBarDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ScrollDirection <: Equatable\<ScrollDirection>
+
+```cangjie
+extend ScrollDirection <: Equatable<ScrollDirection>
+```
+
+**功能：** 为ScrollDirection扩展Equatable\<ScrollDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollDirection](#enum-scrolldirection)
+
+**扩展接口：**
+
+- Equatable\<[ScrollDirection](#enum-scrolldirection)>
+
+### operator func ==(ScrollDirection)
+
+```cangjie
+public operator func ==(other: ScrollDirection): Bool
+```
+
+**功能：** 判断两个ScrollDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollDirection](#enum-scrolldirection)|是|-|要比较的另一个ScrollDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ScrollDirection)
+
+```cangjie
+public operator func !=(other: ScrollDirection): Bool
+```
+
+**功能：** 判断两个ScrollDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollDirection](#enum-scrolldirection)|是|-|要比较的另一个ScrollDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ScrollSizeMode <: Equatable\<ScrollSizeMode>
+
+```cangjie
+extend ScrollSizeMode <: Equatable<ScrollSizeMode>
+```
+
+**功能：** 为ScrollSizeMode扩展Equatable\<ScrollSizeMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollSizeMode](#enum-scrollsizemode)
+
+**扩展接口：**
+
+- Equatable\<[ScrollSizeMode](#enum-scrollsizemode)>
+
+### operator func ==(ScrollSizeMode)
+
+```cangjie
+public operator func ==(other: ScrollSizeMode): Bool
+```
+
+**功能：** 判断两个ScrollSizeMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSizeMode](#enum-scrollsizemode)|是|-|要比较的另一个ScrollSizeMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ScrollSizeMode)
+
+```cangjie
+public operator func !=(other: ScrollSizeMode): Bool
+```
+
+**功能：** 判断两个ScrollSizeMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSizeMode](#enum-scrollsizemode)|是|-|要比较的另一个ScrollSizeMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ScrollSource <: Equatable\<ScrollSource>
+
+```cangjie
+extend ScrollSource <: Equatable<ScrollSource>
+```
+
+**功能：** 为ScrollSource扩展Equatable\<ScrollSource>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollSource](#enum-scrollsource)
+
+**扩展接口：**
+
+- Equatable\<[ScrollSource](#enum-scrollsource)>
+
+### operator func ==(ScrollSource)
+
+```cangjie
+public operator func ==(other: ScrollSource): Bool
+```
+
+**功能：** 判断两个ScrollSource枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSource](#enum-scrollsource)|是|-|要比较的另一个ScrollSource枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ScrollSource)
+
+```cangjie
+public operator func !=(other: ScrollSource): Bool
+```
+
+**功能：** 判断两个ScrollSource枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollSource](#enum-scrollsource)|是|-|要比较的另一个ScrollSource枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ScrollState <: Equatable\<ScrollState>
+
+```cangjie
+extend ScrollState <: Equatable<ScrollState>
+```
+
+**功能：** 为ScrollState扩展Equatable\<ScrollState>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ScrollState](#enum-scrollstate)
+
+**扩展接口：**
+
+- Equatable\<[ScrollState](#enum-scrollstate)>
+
+### operator func ==(ScrollState)
+
+```cangjie
+public operator func ==(other: ScrollState): Bool
+```
+
+**功能：** 判断两个ScrollState枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollState](#enum-scrollstate)|是|-|要比较的另一个ScrollState枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ScrollState)
+
+```cangjie
+public operator func !=(other: ScrollState): Bool
+```
+
+**功能：** 判断两个ScrollState枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ScrollState](#enum-scrollstate)|是|-|要比较的另一个ScrollState枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SeekMode <: Equatable\<SeekMode>
+
+```cangjie
+extend SeekMode <: Equatable<SeekMode>
+```
+
+**功能：** 为SeekMode扩展Equatable\<SeekMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SeekMode](#enum-seekmode)
+
+**扩展接口：**
+
+- Equatable\<[SeekMode](#enum-seekmode)>
+
+### operator func ==(SeekMode)
+
+```cangjie
+public operator func ==(other: SeekMode): Bool
+```
+
+**功能：** 判断两个SeekMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SeekMode](#enum-seekmode)|是|-|要比较的另一个SeekMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SeekMode)
+
+```cangjie
+public operator func !=(other: SeekMode): Bool
+```
+
+**功能：** 判断两个SeekMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SeekMode](#enum-seekmode)|是|-|要比较的另一个SeekMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SelectStatus <: Equatable\<SelectStatus>
+
+```cangjie
+extend SelectStatus <: Equatable<SelectStatus>
+```
+
+**功能：** 为SelectStatus扩展Equatable\<SelectStatus>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SelectStatus](#enum-selectstatus)
+
+**扩展接口：**
+
+- Equatable\<[SelectStatus](#enum-selectstatus)>
+
+### operator func ==(SelectStatus)
+
+```cangjie
+public operator func ==(other: SelectStatus): Bool
+```
+
+**功能：** 判断两个SelectStatus枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SelectStatus](#enum-selectstatus)|是|-|要比较的另一个SelectStatus枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SelectStatus)
+
+```cangjie
+public operator func !=(other: SelectStatus): Bool
+```
+
+**功能：** 判断两个SelectStatus枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SelectStatus](#enum-selectstatus)|是|-|要比较的另一个SelectStatus枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ShadowStyle <: Equatable\<ShadowStyle>
+
+```cangjie
+extend ShadowStyle <: Equatable<ShadowStyle>
+```
+
+**功能：** 为ShadowStyle扩展Equatable\<ShadowStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ShadowStyle](#enum-shadowstyle)
+
+**扩展接口：**
+
+- Equatable\<[ShadowStyle](#enum-shadowstyle)>
+
+### operator func ==(ShadowStyle)
+
+```cangjie
+public operator func ==(other: ShadowStyle): Bool
+```
+
+**功能：** 判断两个ShadowStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ShadowStyle](#enum-shadowstyle)|是|-|要比较的另一个ShadowStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ShadowStyle)
+
+```cangjie
+public operator func !=(other: ShadowStyle): Bool
+```
+
+**功能：** 判断两个ShadowStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ShadowStyle](#enum-shadowstyle)|是|-|要比较的另一个ShadowStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ShadowType <: Equatable\<ShadowType>
+
+```cangjie
+extend ShadowType <: Equatable<ShadowType>
+```
+
+**功能：** 为ShadowType扩展Equatable\<ShadowType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ShadowType](#enum-shadowtype)
+
+**扩展接口：**
+
+- Equatable\<[ShadowType](#enum-shadowtype)>
+
+### operator func ==(ShadowType)
+
+```cangjie
+public operator func ==(other: ShadowType): Bool
+```
+
+**功能：** 判断两个ShadowType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ShadowType](#enum-shadowtype)|是|-|要比较的另一个ShadowType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ShadowType)
+
+```cangjie
+public operator func !=(other: ShadowType): Bool
+```
+
+**功能：** 判断两个ShadowType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ShadowType](#enum-shadowtype)|是|-|要比较的另一个ShadowType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SharedTransitionEffectType <: Equatable\<SharedTransitionEffectType>
+
+```cangjie
+extend SharedTransitionEffectType <: Equatable<SharedTransitionEffectType>
+```
+
+**功能：** 为SharedTransitionEffectType扩展Equatable\<SharedTransitionEffectType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SharedTransitionEffectType](#enum-sharedtransitioneffecttype)
+
+**扩展接口：**
+
+- Equatable\<[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)>
+
+### operator func ==(SharedTransitionEffectType)
+
+```cangjie
+public operator func ==(other: SharedTransitionEffectType): Bool
+```
+
+**功能：** 判断两个SharedTransitionEffectType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)|是|-|要比较的另一个SharedTransitionEffectType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SharedTransitionEffectType)
+
+```cangjie
+public operator func !=(other: SharedTransitionEffectType): Bool
+```
+
+**功能：** 判断两个SharedTransitionEffectType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SharedTransitionEffectType](#enum-sharedtransitioneffecttype)|是|-|要比较的另一个SharedTransitionEffectType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SheetMode <: Equatable\<SheetMode>
+
+```cangjie
+extend SheetMode <: Equatable<SheetMode>
+```
+
+**功能：** 为SheetMode扩展Equatable\<SheetMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SheetMode](#enum-sheetmode)
+
+**扩展接口：**
+
+- Equatable\<[SheetMode](#enum-sheetmode)>
+
+### operator func ==(SheetMode)
+
+```cangjie
+public operator func ==(other: SheetMode): Bool
+```
+
+**功能：** 判断两个SheetMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SheetMode](#enum-sheetmode)|是|-|要比较的另一个SheetMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SheetMode)
+
+```cangjie
+public operator func !=(other: SheetMode): Bool
+```
+
+**功能：** 判断两个SheetMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SheetMode](#enum-sheetmode)|是|-|要比较的另一个SheetMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SheetSize <: Equatable\<SheetSize>
+
+```cangjie
+extend SheetSize <: Equatable<SheetSize>
+```
+
+**功能：** 为SheetSize扩展Equatable\<SheetSize>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SheetSize](#enum-sheetsize)
+
+**扩展接口：**
+
+- Equatable\<[SheetSize](#enum-sheetsize)>
+
+### operator func ==(SheetSize)
+
+```cangjie
+public operator func ==(other: SheetSize): Bool
+```
+
+**功能：** 判断两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SheetSize](#enum-sheetsize)|是|-|要比较的另一个SheetSize枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SheetSize)
+
+```cangjie
+public operator func !=(other: SheetSize): Bool
+```
+
+**功能：** 判断两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SheetSize](#enum-sheetsize)|是|-|要比较的另一个SheetSize枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SheetType <: Equatable\<SheetType>
+
+```cangjie
+extend SheetType <: Equatable<SheetType>
+```
+
+**功能：** 为SheetType扩展Equatable\<SheetType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SheetType](#enum-sheettype)
+
+**扩展接口：**
+
+- Equatable\<[SheetType](#enum-sheettype)>
+
+### operator func ==(SheetType)
+
+```cangjie
+public operator func ==(other: SheetType): Bool
+```
+
+**功能：** 判断两个枚举值是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SheetType](#enum-sheettype)|是|-|要比较的另一个SheetType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SheetType)
+
+```cangjie
+public operator func !=(other: SheetType): Bool
+```
+
+**功能：** 判断两个枚举值是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SheetType](#enum-sheettype)|是|-|要比较的另一个SheetType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SideBarContainerType <: Equatable\<SideBarContainerType>
+
+```cangjie
+extend SideBarContainerType <: Equatable<SideBarContainerType>
+```
+
+**功能：** 为SideBarContainerType扩展Equatable\<SideBarContainerType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SideBarContainerType](#enum-sidebarcontainertype)
+
+**扩展接口：**
+
+- Equatable\<[SideBarContainerType](#enum-sidebarcontainertype)>
+
+### operator func ==(SideBarContainerType)
+
+```cangjie
+public operator func ==(other: SideBarContainerType): Bool
+```
+
+**功能：** 判断两个SideBarContainerType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SideBarContainerType](#enum-sidebarcontainertype)|是|-|要比较的另一个SideBarContainerType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SideBarContainerType)
+
+```cangjie
+public operator func !=(other: SideBarContainerType): Bool
+```
+
+**功能：** 判断两个SideBarContainerType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SideBarContainerType](#enum-sidebarcontainertype)|是|-|要比较的另一个SideBarContainerType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SideBarPosition <: Equatable\<SideBarPosition>
+
+```cangjie
+extend SideBarPosition <: Equatable<SideBarPosition>
+```
+
+**功能：** 为SideBarPosition扩展Equatable\<SideBarPosition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SideBarPosition](#enum-sidebarposition)
+
+**扩展接口：**
+
+- Equatable\<[SideBarPosition](#enum-sidebarposition)>
+
+### operator func ==(SideBarPosition)
+
+```cangjie
+public operator func ==(other: SideBarPosition): Bool
+```
+
+**功能：** 判断两个SideBarPosition枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SideBarPosition](#enum-sidebarposition)|是|-|要比较的另一个SideBarPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SideBarPosition)
+
+```cangjie
+public operator func !=(other: SideBarPosition): Bool
+```
+
+**功能：** 判断两个SideBarPosition枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SideBarPosition](#enum-sidebarposition)|是|-|要比较的另一个SideBarPosition枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SliderChangeMode <: Equatable\<SliderChangeMode>
+
+```cangjie
+extend SliderChangeMode <: Equatable<SliderChangeMode>
+```
+
+**功能：** 为SliderChangeMode扩展Equatable\<SliderChangeMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SliderChangeMode](#enum-sliderchangemode)
+
+**扩展接口：**
+
+- Equatable\<[SliderChangeMode](#enum-sliderchangemode)>
+
+### operator func ==(SliderChangeMode)
+
+```cangjie
+public operator func ==(other: SliderChangeMode): Bool
+```
+
+**功能：** 判断两个SliderChangeMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SliderChangeMode](#enum-sliderchangemode)|是|-|要比较的另一个SliderChangeMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SliderChangeMode)
+
+```cangjie
+public operator func !=(other: SliderChangeMode): Bool
+```
+
+**功能：** 判断两个SliderChangeMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SliderChangeMode](#enum-sliderchangemode)|是|-|要比较的另一个SliderChangeMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SliderStyle <: Equatable\<SliderStyle>
+
+```cangjie
+extend SliderStyle <: Equatable<SliderStyle>
+```
+
+**功能：** 为SliderStyle扩展Equatable\<SliderStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SliderStyle](#enum-sliderstyle)
+
+**扩展接口：**
+
+- Equatable\<[SliderStyle](#enum-sliderstyle)>
+
+### operator func ==(SliderStyle)
+
+```cangjie
+public operator func ==(other: SliderStyle): Bool
+```
+
+**功能：** 判断两个SliderStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SliderStyle](#enum-sliderstyle)|是|-|要比较的另一个SliderStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SliderStyle)
+
+```cangjie
+public operator func !=(other: SliderStyle): Bool
+```
+
+**功能：** 判断两个SliderStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SliderStyle](#enum-sliderstyle)|是|-|要比较的另一个SliderStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SourceTool <: Equatable\<SourceTool>
+
+```cangjie
+extend SourceTool <: Equatable<SourceTool>
+```
+
+**功能：** 为SourceTool扩展Equatable\<SourceTool>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SourceTool](#enum-sourcetool)
+
+**扩展接口：**
+
+- Equatable\<[SourceTool](#enum-sourcetool)>
+
+### operator func ==(SourceTool)
+
+```cangjie
+public operator func ==(other: SourceTool): Bool
+```
+
+**功能：** 判断两个SourceTool枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SourceTool](#enum-sourcetool)|是|-|要比较的另一个SourceTool枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SourceTool)
+
+```cangjie
+public operator func !=(other: SourceTool): Bool
+```
+
+**功能：** 判断两个SourceTool枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SourceTool](#enum-sourcetool)|是|-|要比较的另一个SourceTool枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SourceType <: Equatable\<SourceType>
+
+```cangjie
+extend SourceType <: Equatable<SourceType>
+```
+
+**功能：** 为SourceType扩展Equatable\<SourceType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SourceType](#enum-sourcetype)
+
+**扩展接口：**
+
+- Equatable\<[SourceType](#enum-sourcetype)>
+
+### operator func ==(SourceType)
+
+```cangjie
+public operator func ==(other: SourceType): Bool
+```
+
+**功能：** 判断两个SourceType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SourceType](#enum-sourcetype)|是|-|要比较的另一个SourceType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SourceType)
+
+```cangjie
+public operator func !=(other: SourceType): Bool
+```
+
+**功能：** 判断两个SourceType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SourceType](#enum-sourcetype)|是|-|要比较的另一个SourceType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend StickyStyle <: Equatable\<StickyStyle>
+
+```cangjie
+extend StickyStyle <: Equatable<StickyStyle>
+```
+
+**功能：** 为StickyStyle扩展Equatable\<StickyStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [StickyStyle](#enum-stickystyle)
+
+**扩展接口：**
+
+- Equatable\<[StickyStyle](#enum-stickystyle)>
+
+### operator func ==(StickyStyle)
+
+```cangjie
+public operator func ==(other: StickyStyle): Bool
+```
+
+**功能：** 判断两个StickyStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[StickyStyle](#enum-stickystyle)|是|-|要比较的另一个StickyStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(StickyStyle)
+
+```cangjie
+public operator func !=(other: StickyStyle): Bool
+```
+
+**功能：** 判断两个StickyStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[StickyStyle](#enum-stickystyle)|是|-|要比较的另一个StickyStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend String <: ResourceStr
+
+```cangjie
+extend String <: ResourceStr
+```
+
+**功能：** 为String扩展ResourceStr接口。
+
+**被扩展类型：**
+
+- String
+
+**扩展接口：**
+
+- [ResourceStr](#interface-resourcestr)
+
+## extend SwipeDirection <: Equatable\<SwipeDirection>
+
+```cangjie
+extend SwipeDirection <: Equatable<SwipeDirection>
+```
+
+**功能：** 为SwipeDirection扩展Equatable\<SwipeDirection>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SwipeDirection](#enum-swipedirection)
+
+**扩展接口：**
+
+- Equatable\<[SwipeDirection](#enum-swipedirection)>
+
+### operator func ==(SwipeDirection)
+
+```cangjie
+public operator func ==(other: SwipeDirection): Bool
+```
+
+**功能：** 判断两个SwipeDirection枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SwipeDirection](#enum-swipedirection)|是|-|要比较的另一个SwipeDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SwipeDirection)
+
+```cangjie
+public operator func !=(other: SwipeDirection): Bool
+```
+
+**功能：** 判断两个SwipeDirection枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SwipeDirection](#enum-swipedirection)|是|-|要比较的另一个SwipeDirection枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SwipeEdgeEffect <: Equatable\<SwipeEdgeEffect>
+
+```cangjie
+extend SwipeEdgeEffect <: Equatable<SwipeEdgeEffect>
+```
+
+**功能：** 为SwipeEdgeEffect扩展Equatable\<SwipeEdgeEffect>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SwipeEdgeEffect](#enum-swipeedgeeffect)
+
+**扩展接口：**
+
+- Equatable\<[SwipeEdgeEffect](#enum-swipeedgeeffect)>
+
+### operator func ==(SwipeEdgeEffect)
+
+```cangjie
+public operator func ==(other: SwipeEdgeEffect): Bool
+```
+
+**功能：** 判断两个SwipeEdgeEffect枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SwipeEdgeEffect](#enum-swipeedgeeffect)|是|-|要比较的另一个SwipeEdgeEffect枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SwipeEdgeEffect)
+
+```cangjie
+public operator func !=(other: SwipeEdgeEffect): Bool
+```
+
+**功能：** 判断两个SwipeEdgeEffect枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SwipeEdgeEffect](#enum-swipeedgeeffect)|是|-|要比较的另一个SwipeEdgeEffect枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend SwiperDisplayMode <: Equatable\<SwiperDisplayMode>
+
+```cangjie
+extend SwiperDisplayMode <: Equatable<SwiperDisplayMode>
+```
+
+**功能：** 为SwiperDisplayMode扩展Equatable\<SwiperDisplayMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [SwiperDisplayMode](#enum-swiperdisplaymode)
+
+**扩展接口：**
+
+- Equatable\<[SwiperDisplayMode](#enum-swiperdisplaymode)>
+
+### operator func ==(SwiperDisplayMode)
+
+```cangjie
+public operator func ==(other: SwiperDisplayMode): Bool
+```
+
+**功能：** 判断两个SwiperDisplayMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|是|-|要比较的另一个SwiperDisplayMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(SwiperDisplayMode)
+
+```cangjie
+public operator func !=(other: SwiperDisplayMode): Bool
+```
+
+**功能：** 判断两个SwiperDisplayMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[SwiperDisplayMode](#enum-swiperdisplaymode)|是|-|要比较的另一个SwiperDisplayMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextAlign <: Equatable\<TextAlign>
+
+```cangjie
+extend TextAlign <: Equatable<TextAlign>
+```
+
+**功能：** 为TextAlign扩展Equatable\<TextAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextAlign](#enum-textalign)
+
+**扩展接口：**
+
+- Equatable\<[TextAlign](#enum-textalign)>
+
+### operator func ==(TextAlign)
+
+```cangjie
+public operator func ==(other: TextAlign): Bool
+```
+
+**功能：** 判断两个TextAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextAlign](#enum-textalign)|是|-|要比较的另一个TextAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextAlign)
+
+```cangjie
+public operator func !=(other: TextAlign): Bool
+```
+
+**功能：** 判断两个TextAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextAlign](#enum-textalign)|是|-|要比较的另一个TextAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextAreaType <: Equatable\<TextAreaType>
+
+```cangjie
+extend TextAreaType <: Equatable<TextAreaType>
+```
+
+**功能：** 为TextAreaType扩展Equatable\<TextAreaType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextAreaType](#enum-textareatype)
+
+**扩展接口：**
+
+- Equatable\<[TextAreaType](#enum-textareatype)>
+
+### operator func ==(TextAreaType)
+
+```cangjie
+public operator func ==(other: TextAreaType): Bool
+```
+
+**功能：** 判断两个TextAreaType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextAreaType](#enum-textareatype)|是|-|要比较的另一个TextAreaType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextAreaType)
+
+```cangjie
+public operator func !=(other: TextAreaType): Bool
+```
+
+**功能：** 判断两个TextAreaType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextAreaType](#enum-textareatype)|是|-|要比较的另一个TextAreaType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextCase <: Equatable\<TextCase>
+
+```cangjie
+extend TextCase <: Equatable<TextCase>
+```
+
+**功能：** 为TextCase扩展Equatable\<TextCase>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextCase](#enum-textcase)
+
+**扩展接口：**
+
+- Equatable\<[TextCase](#enum-textcase)>
+
+### operator func ==(TextCase)
+
+```cangjie
+public operator func ==(other: TextCase): Bool
+```
+
+**功能：** 判断两个TextCase枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextCase](#enum-textcase)|是|-|要比较的另一个TextCase枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextCase)
+
+```cangjie
+public operator func !=(other: TextCase): Bool
+```
+
+**功能：** 判断两个TextCase枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextCase](#enum-textcase)|是|-|要比较的另一个TextCase枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextContentStyle <: Equatable\<TextContentStyle>
+
+```cangjie
+extend TextContentStyle <: Equatable<TextContentStyle>
+```
+
+**功能：** 为TextContentStyle扩展Equatable\<TextContentStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextContentStyle](#enum-textcontentstyle)
+
+**扩展接口：**
+
+- Equatable\<[TextContentStyle](#enum-textcontentstyle)>
+
+### operator func ==(TextContentStyle)
+
+```cangjie
+public operator func ==(other: TextContentStyle): Bool
+```
+
+**功能：** 判断两个TextContentStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextContentStyle](#enum-textcontentstyle)|是|-|要比较的另一个TextContentStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextContentStyle)
+
+```cangjie
+public operator func !=(other: TextContentStyle): Bool
+```
+
+**功能：** 判断两个TextContentStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextContentStyle](#enum-textcontentstyle)|是|-|要比较的另一个TextContentStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextDecorationStyle <: Equatable\<TextDecorationStyle>
+
+```cangjie
+extend TextDecorationStyle <: Equatable<TextDecorationStyle>
+```
+
+**功能：** 为TextDecorationStyle扩展Equatable\<TextDecorationStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextDecorationStyle](#enum-textdecorationstyle)
+
+**扩展接口：**
+
+- Equatable\<[TextDecorationStyle](#enum-textdecorationstyle)>
+
+### operator func ==(TextDecorationStyle)
+
+```cangjie
+public operator func ==(other: TextDecorationStyle): Bool
+```
+
+**功能：** 判断两个TextDecorationStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextDecorationStyle](#enum-textdecorationstyle)|是|-|要比较的另一个TextDecorationStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextDecorationStyle)
+
+```cangjie
+public operator func !=(other: TextDecorationStyle): Bool
+```
+
+**功能：** 判断两个TextDecorationStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextDecorationStyle](#enum-textdecorationstyle)|是|-|要比较的另一个TextDecorationStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextDecorationType <: Equatable\<TextDecorationType>
+
+```cangjie
+extend TextDecorationType <: Equatable<TextDecorationType>
+```
+
+**功能：** 为TextDecorationType扩展Equatable\<TextDecorationType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextDecorationType](#enum-textdecorationtype)
+
+**扩展接口：**
+
+- Equatable\<[TextDecorationType](#enum-textdecorationtype)>
+
+### operator func ==(TextDecorationType)
+
+```cangjie
+public operator func ==(other: TextDecorationType): Bool
+```
+
+**功能：** 判断两个TextDecorationType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextDecorationType](#enum-textdecorationtype)|是|-|要比较的另一个TextDecorationType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextDecorationType)
+
+```cangjie
+public operator func !=(other: TextDecorationType): Bool
+```
+
+**功能：** 判断两个TextDecorationType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextDecorationType](#enum-textdecorationtype)|是|-|要比较的另一个TextDecorationType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextHeightAdaptivePolicy <: Equatable\<TextHeightAdaptivePolicy>
+
+```cangjie
+extend TextHeightAdaptivePolicy <: Equatable<TextHeightAdaptivePolicy>
+```
+
+**功能：** 为TextHeightAdaptivePolicy扩展Equatable\<TextHeightAdaptivePolicy>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)
+
+**扩展接口：**
+
+- Equatable\<[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)>
+
+### operator func ==(TextHeightAdaptivePolicy)
+
+```cangjie
+public operator func ==(other: TextHeightAdaptivePolicy): Bool
+```
+
+**功能：** 判断两个TextHeightAdaptivePolicy枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)|是|-|要比较的另一个TextHeightAdaptivePolicy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextHeightAdaptivePolicy)
+
+```cangjie
+public operator func !=(other: TextHeightAdaptivePolicy): Bool
+```
+
+**功能：** 判断两个TextHeightAdaptivePolicy枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextHeightAdaptivePolicy](#enum-textheightadaptivepolicy)|是|-|要比较的另一个TextHeightAdaptivePolicy枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextInputStyle <: Equatable\<TextInputStyle>
+
+```cangjie
+extend TextInputStyle <: Equatable<TextInputStyle>
+```
+
+**功能：** 为TextInputStyle扩展Equatable\<TextInputStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextInputStyle](#enum-textinputstyle)
+
+**扩展接口：**
+
+- Equatable\<[TextInputStyle](#enum-textinputstyle)>
+
+### operator func ==(TextInputStyle)
+
+```cangjie
+public operator func ==(other: TextInputStyle): Bool
+```
+
+**功能：** 判断两个TextInputStyle枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextInputStyle](#enum-textinputstyle)|是|-|要比较的另一个TextInputStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextInputStyle)
+
+```cangjie
+public operator func !=(other: TextInputStyle): Bool
+```
+
+**功能：** 判断两个TextInputStyle枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextInputStyle](#enum-textinputstyle)|是|-|要比较的另一个TextInputStyle枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TextOverflow <: Equatable\<TextOverflow>
+
+```cangjie
+extend TextOverflow <: Equatable<TextOverflow>
+```
+
+**功能：** 为TextOverflow扩展Equatable\<TextOverflow>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TextOverflow](#enum-textoverflow)
+
+**扩展接口：**
+
+- Equatable\<[TextOverflow](#enum-textoverflow)>
+
+### operator func ==(TextOverflow)
+
+```cangjie
+public operator func ==(other: TextOverflow): Bool
+```
+
+**功能：** 判断两个TextOverflow枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextOverflow](#enum-textoverflow)|是|-|要比较的另一个TextOverflow枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TextOverflow)
+
+```cangjie
+public operator func !=(other: TextOverflow): Bool
+```
+
+**功能：** 判断两个TextOverflow枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TextOverflow](#enum-textoverflow)|是|-|要比较的另一个TextOverflow枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ThemeColorMode <: Equatable\<ThemeColorMode>
+
+```cangjie
+extend ThemeColorMode <: Equatable<ThemeColorMode>
+```
+
+**功能：** 为ThemeColorMode扩展Equatable\<ThemeColorMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ThemeColorMode](#enum-themecolormode)
+
+**扩展接口：**
+
+- Equatable\<[ThemeColorMode](#enum-themecolormode)>
+
+### operator func ==(ThemeColorMode)
+
+```cangjie
+public operator func ==(other: ThemeColorMode): Bool
+```
+
+**功能：** 判断两个ThemeColorMode枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ThemeColorMode](#enum-themecolormode)|是|-|要比较的另一个ThemeColorMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ThemeColorMode)
+
+```cangjie
+public operator func !=(other: ThemeColorMode): Bool
+```
+
+**功能：** 判断两个ThemeColorMode枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ThemeColorMode](#enum-themecolormode)|是|-|要比较的另一个ThemeColorMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TitleHeight <: Equatable\<TitleHeight>
+
+```cangjie
+extend TitleHeight <: Equatable<TitleHeight>
+```
+
+**功能：** 为TitleHeight扩展Equatable\<TitleHeight>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TitleHeight](#enum-titleheight)
+
+**扩展接口：**
+
+- Equatable\<[TitleHeight](#enum-titleheight)>
+
+### operator func ==(TitleHeight)
+
+```cangjie
+public operator func ==(other: TitleHeight): Bool
+```
+
+**功能：** 判断两个TitleHeight枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TitleHeight](#enum-titleheight)|是|-|要比较的另一个TitleHeight枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TitleHeight)
+
+```cangjie
+public operator func !=(other: TitleHeight): Bool
+```
+
+**功能：** 判断两个TitleHeight枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TitleHeight](#enum-titleheight)|是|-|要比较的另一个TitleHeight枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend ToggleType <: Equatable\<ToggleType>
+
+```cangjie
+extend ToggleType <: Equatable<ToggleType>
+```
+
+**功能：** 为ToggleType扩展Equatable\<ToggleType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ToggleType](#enum-toggletype)
+
+**扩展接口：**
+
+- Equatable\<[ToggleType](#enum-toggletype)>
+
+### operator func ==(ToggleType)
+
+```cangjie
+public operator func ==(other: ToggleType): Bool
+```
+
+**功能：** 判断两个ToggleType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ToggleType](#enum-toggletype)|是|-|要比较的另一个ToggleType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(ToggleType)
+
+```cangjie
+public operator func !=(other: ToggleType): Bool
+```
+
+**功能：** 判断两个ToggleType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ToggleType](#enum-toggletype)|是|-|要比较的另一个ToggleType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend TouchType <: Equatable\<TouchType>
+
+```cangjie
+extend TouchType <: Equatable<TouchType>
+```
+
+**功能：** 为TouchType扩展Equatable\<TouchType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TouchType](#enum-touchtype)
+
+**扩展接口：**
+
+- Equatable\<[TouchType](#enum-touchtype)>
+
+### operator func ==(TouchType)
+
+```cangjie
+public operator func ==(other: TouchType): Bool
+```
+
+**功能：** 判断两个TouchType枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TouchType](#enum-touchtype)|是|-|要比较的另一个TouchType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(TouchType)
+
+```cangjie
+public operator func !=(other: TouchType): Bool
+```
+
+**功能：** 判断两个TouchType枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[TouchType](#enum-touchtype)|是|-|要比较的另一个TouchType枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend UInt32 <: ResourceColor
+
+```cangjie
+extend UInt32 <: ResourceColor
+```
+
+**功能：** 为UInt32扩展ResourceColor接口，实现转为UInt32颜色取值功能。
+
+**被扩展类型：**
+
+- UInt32
+
+**扩展接口：**
+
+- [ResourceColor](#interface-resourcecolor)
+
+### func toUInt32()
+
+```cangjie
+public func toUInt32(): UInt32
+```
+
+**功能：** 转为UInt32颜色取值。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|UInt32|ResourceColor的UInt32值。|
+
+## extend VerticalAlign <: Equatable\<VerticalAlign>
+
+```cangjie
+extend VerticalAlign <: Equatable<VerticalAlign>
+```
+
+**功能：** 为VerticalAlign扩展Equatable\<VerticalAlign>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [VerticalAlign](#enum-verticalalign)
+
+**扩展接口：**
+
+- Equatable\<[VerticalAlign](#enum-verticalalign)>
+
+### operator func ==(VerticalAlign)
+
+```cangjie
+public operator func ==(other: VerticalAlign): Bool
+```
+
+**功能：** 判断两个VerticalAlign枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[VerticalAlign](#enum-verticalalign)|是|-|要比较的另一个VerticalAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(VerticalAlign)
+
+```cangjie
+public operator func !=(other: VerticalAlign): Bool
+```
+
+**功能：** 判断两个VerticalAlign枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[VerticalAlign](#enum-verticalalign)|是|-|要比较的另一个VerticalAlign枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend Visibility <: Equatable\<Visibility>
+
+```cangjie
+extend Visibility <: Equatable<Visibility>
+```
+
+**功能：** 为Visibility扩展Equatable\<Visibility>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [Visibility](#enum-visibility)
+
+**扩展接口：**
+
+- Equatable\<[Visibility](#enum-visibility)>
+
+### operator func ==(Visibility)
+
+```cangjie
+public operator func ==(other: Visibility): Bool
+```
+
+**功能：** 判断两个Visibility枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Visibility](#enum-visibility)|是|-|要比较的另一个Visibility枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(Visibility)
+
+```cangjie
+public operator func !=(other: Visibility): Bool
+```
+
+**功能：** 判断两个Visibility枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[Visibility](#enum-visibility)|是|-|要比较的另一个Visibility枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend WebDarkMode <: Equatable\<WebDarkMode>
+
+```cangjie
+extend WebDarkMode <: Equatable<WebDarkMode>
+```
+
+**功能：** 为WebDarkMode扩展Equatable\<WebDarkMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WebDarkMode](#enum-webdarkmode)
+
+**扩展接口：**
+
+- Equatable\<[WebDarkMode](#enum-webdarkmode)>
+
+### operator func ==(WebDarkMode)
+
+```cangjie
+public operator func ==(other: WebDarkMode): Bool
+```
+
+**功能：** 判断两个WebDarkMode枚举是否相等。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WebDarkMode](#enum-webdarkmode)|是|-|要比较的另一个WebDarkMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(WebDarkMode)
+
+```cangjie
+public operator func !=(other: WebDarkMode): Bool
+```
+
+**功能：** 判断两个WebDarkMode枚举是否不相等。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WebDarkMode](#enum-webdarkmode)|是|-|要比较的另一个WebDarkMode枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend WordBreak <: Equatable\<WordBreak>
+
+```cangjie
+extend WordBreak <: Equatable<WordBreak>
+```
+
+**功能：** 为WordBreak扩展Equatable\<WordBreak>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [WordBreak](#enum-wordbreak)
+
+**扩展接口：**
+
+- Equatable\<[WordBreak](#enum-wordbreak)>
+
+### operator func ==(WordBreak)
+
+```cangjie
+public operator func ==(other: WordBreak): Bool
+```
+
+**功能：** 判断两个WordBreak枚举是否相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WordBreak](#enum-wordbreak)|是|-|要比较的另一个WordBreak枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举相等则返回true，否则返回false。|
+
+### operator func !=(WordBreak)
+
+```cangjie
+public operator func !=(other: WordBreak): Bool
+```
+
+**功能：** 判断两个WordBreak枚举是否不相等。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[WordBreak](#enum-wordbreak)|是|-|要比较的另一个WordBreak枚举。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|如果两个枚举不相等则返回true，否则返回false。|
+
+## extend\<T> Array\<T> <: CollectionEx\<T>
+
+```cangjie
+extend<T> Array<T> <: CollectionEx<T>
+```
+
+**功能：** 为Array\<T>扩展CollectionEx\<T>接口。
+
+**被扩展类型：**
+
+- Array\<T>
+
+**扩展接口：**
+
+- [CollectionEx\<T>](#interface-collectionext)
+
+## extend\<T> ArrayList\<T> <: CollectionEx\<T>
+
+```cangjie
+extend<T> ArrayList<T> <: CollectionEx<T>
+```
+
+**功能：** 为ArrayList\<T>扩展CollectionEx\<T>接口。
+
+**被扩展类型：**
+
+- ArrayList\<T>
+
+**扩展接口：**
+
+- [CollectionEx\<T>](#interface-collectionext)
+
+### operator func \[](Int64, T)
+
+```cangjie
+operator func [](idx: Int64, value!: T): Unit
+```
+
+**功能：** 设置指定索引位置的元素值。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|idx|Int64|是|-|元素索引。|
+|value|T|是|-|**命名参数。** 元素值。|
+
+### operator func \[](Int64)
+
+```cangjie
+operator func [](idx: Int64): T
+```
+
+**功能：** 获取指定索引位置的元素值。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|idx|Int64|是|-|元素索引。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|T|指定索引位置的元素值。|

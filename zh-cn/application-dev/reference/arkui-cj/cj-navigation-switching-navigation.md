@@ -544,18 +544,18 @@ public let result: String
 ### enum BarStyle
 
 ```cangjie
-public enum BarStyle <: Equatable<BarStyle>
+public enum BarStyle
 ```
 
 **功能：** 标题栏或工具栏的布局样式。
 
+**扩展：**
+
+- [extend BarStyle <: Equatable\<BarStyle>](#extend-barstyle--equatablebarstyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BarStyle](#enum-barstyle)>
 
 #### Stack
 
@@ -580,6 +580,86 @@ Standard
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+### enum LaunchMode
+
+```cangjie
+public enum LaunchMode
+```
+
+**功能：** 定义栈操作的模式。
+
+**扩展：**
+
+- [extend LaunchMode <: Equatable\<LaunchMode>](#extend-launchmode--equatablelaunchmode)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### MoveToTopSingleTon
+
+```cangjie
+MoveToTopSingleTon
+```
+
+**功能：** 当具有指定名称的NavDestination存在时，将其移到栈顶，否则行为与Standard模式一致。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### NewInstance
+
+```cangjie
+NewInstance
+```
+
+**功能：** 此模式创建NavDestination实例。与Standard相比，此模式不会重用栈中同名实例。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### PopToSingleTon
+
+```cangjie
+PopToSingleTon
+```
+
+**功能：** 当具有指定名称的NavDestination存在时，栈将弹出直到该NavDestination，否则行为与Standard模式一致。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### Standard
+
+```cangjie
+Standard
+```
+
+**功能：** 默认导航栈操作模式。在此模式下，push操作将指定的NavDestination页面添加到栈中；replace操作替换当前顶部的NavDestination页面。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### extend BarStyle <: Equatable\<BarStyle>
+
+```cangjie
+extend BarStyle <: Equatable<BarStyle>
+```
+
+**功能：** 为BarStyle扩展Equatable\<BarStyle>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BarStyle](#enum-barstyle)
+
+**扩展接口：**
+
+- Equatable\<[BarStyle](#enum-barstyle)>
 
 #### operator func !=(BarStyle)
 
@@ -629,69 +709,21 @@ public operator func ==(other: BarStyle): Bool
 |:----|:----|
 |Bool|如果两个枚举值相等则返回true，否则返回false。|
 
-### enum LaunchMode
+### extend LaunchMode <: Equatable\<LaunchMode>
 
 ```cangjie
-public enum LaunchMode <: Equatable<LaunchMode>
+extend LaunchMode <: Equatable<LaunchMode>
 ```
 
-**功能：** 定义栈操作的模式。
+**功能：** 为LaunchMode扩展Equatable\<LaunchMode>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [LaunchMode](#enum-launchmode)
 
-**父类型：**
+**扩展接口：**
 
 - Equatable\<[LaunchMode](#enum-launchmode)>
-
-#### MoveToTopSingleTon
-
-```cangjie
-MoveToTopSingleTon
-```
-
-**功能：** 当具有指定名称的NavDestination存在时，将其移到栈顶，否则行为与Standard模式一致。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### NewInstance
-
-```cangjie
-NewInstance
-```
-
-**功能：** 此模式创建NavDestination实例。与Standard相比，此模式不会重用栈中同名实例。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### PopToSingleTon
-
-```cangjie
-PopToSingleTon
-```
-
-**功能：** 当具有指定名称的NavDestination存在时，栈将弹出直到该NavDestination，否则行为与Standard模式一致。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### Standard
-
-```cangjie
-Standard
-```
-
-**功能：** 默认导航栈操作模式。在此模式下，push操作将指定的NavDestination页面添加到栈中；replace操作替换当前顶部的NavDestination页面。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
 
 #### operator func !=(LaunchMode)
 

@@ -22,6 +22,11 @@ public class CanvasPattern
 
 **Description:** An Object instance created using the createPattern method, which generates an image filling template by specifying an image and repetition method.
 
+**Extensions:**
+
+- [extend CanvasPattern <: FillStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvaspattern--fillstyle)
+- [extend CanvasPattern <: StrokeStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvaspattern--strokestyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22

@@ -1937,18 +1937,18 @@ If called multiple times, this API will destroy the existing page content (UICon
 ## enum AvoidAreaType
 
 ```cangjie
-public enum AvoidAreaType <: Equatable<AvoidAreaType>
+public enum AvoidAreaType
 ```
 
 **Description:** Describes types of avoidable areas.
 
+**Extensions:**
+
+- [extend AvoidAreaType <: Equatable\<AvoidAreaType>](#extend-avoidareatype--equatableavoidareatype)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[AvoidAreaType](#enum-avoidareatype)>
 
 ### TypeSystem
 
@@ -2010,69 +2010,21 @@ TypeNavigationIndicator
 
 **Since:** 22
 
-### operator func !=(AvoidAreaType)
-
-```cangjie
-public operator func !=(other: AvoidAreaType): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type                     | Required | Default | Description                          |
-|:----------|:-------------------------|:---------|:--------|:-------------------------------------|
-| other     | [AvoidAreaType](#enum-avoidareatype) | Yes      | -       | Another AvoidAreaType instance to compare. |
-
-**Return Value:**
-
-| Type | Description                              |
-|:-----|:-----------------------------------------|
-| Bool | Returns `true` if the instances are not equal. |
-
-### operator func ==(AvoidAreaType)
-
-```cangjie
-public operator func ==(other: AvoidAreaType): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type                     | Required | Default | Description                          |
-|:----------|:-------------------------|:---------|:--------|:-------------------------------------|
-| other     | [AvoidAreaType](#enum-avoidareatype) | Yes      | -       | Another AvoidAreaType instance to compare. |
-
-**Return Value:**
-
-| Type | Description                            |
-|:-----|:---------------------------------------|
-| Bool | Returns `true` if the instances are equal. |
-
 ## enum ColorSpace
 
 ```cangjie
-public enum ColorSpace <: Equatable<ColorSpace>
+public enum ColorSpace
 ```
 
 **Description:** Specifies allowed color space types.
 
+**Extensions:**
+
+- [extend ColorSpace <: Equatable\<ColorSpace>](#extend-colorspace--equatablecolorspace)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ColorSpace](#enum-colorspace)>
 
 ### Default
 
@@ -2098,69 +2050,21 @@ WideGamut
 
 **Since:** 22
 
-### operator func !=(ColorSpace)
-
-```cangjie
-public operator func !=(other: ColorSpace): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type                   | Required | Default | Description                        |
-|:----------|:-----------------------|:---------|:--------|:-----------------------------------|
-| other     | [ColorSpace](#enum-colorspace) | Yes      | -       | Another ColorSpace instance to compare. |
-
-**Return Value:**
-
-| Type | Description                              |
-|:-----|:-----------------------------------------|
-| Bool | Returns `true` if the instances are not equal. |
-
-### operator func ==(ColorSpace)
-
-```cangjie
-public operator func ==(other: ColorSpace): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type                   | Required | Default | Description                        |
-|:----------|:-----------------------|:---------|:--------|:-----------------------------------|
-| other     | [ColorSpace](#enum-colorspace) | Yes      | -       | Another ColorSpace instance to compare. |
-
-**Return Value:**
-
-| Type | Description                            |
-|:-----|:---------------------------------------|
-| Bool | Returns `true` if the instances are equal. |
-
 ## enum Orientation
 
 ```cangjie
-public enum Orientation <: Equatable<Orientation>
+public enum Orientation
 ```
 
 **Description:** Display orientation.
 
+**Extensions:**
+
+- [extend Orientation <: Equatable\<Orientation>](#extend-orientation--equatableorientation)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[Orientation](#enum-orientation)>
 
 ### Unspecified
 
@@ -2306,68 +2210,21 @@ Locked
 
 **Since:** 22
 
-### operator func !=(Orientation)
-
-```cangjie
-public operator func !=(other: Orientation): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type                   | Required | Default | Description                        |
-|:----------|:-----------------------|:---------|:--------|:-----------------------------------|
-| other     | [Orientation](#enum-orientation) | Yes      | -       | Another Orientation instance to compare. |
-
-**Return Value:**
-
-| Type | Description                              |
-|:-----|:-----------------------------------------|
-| Bool | Returns `true` if the instances are not equal. |
-
-### operator func ==(Orientation)
-
-```cangjie
-public operator func ==(other: Orientation): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter | Type                   | Required | Default | Description                        |
-|:----------|:-----------------------|:---------|:--------|:-----------------------------------|
-| other     | [Orientation](#enum-orientation) | Yes      | -       | Another Orientation instance to compare. |
-
-**Return Value:**
-
-| Type | Description                            |
-|:-----|:---------------------------------------|
-| Bool | Returns `true` if the instances are equal. |
 ## enum SystemBarType
 
 ```cangjie
-public enum SystemBarType <: Equatable<SystemBarType>
+public enum SystemBarType
 ```
 
 **Description:** Enumeration of system bar types.
 
+**Extensions:**
+
+- [extend SystemBarType <: Equatable\<SystemBarType>](#extend-systembartype--equatablesystembartype)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[SystemBarType](#enum-systembartype)>
 
 ### Status
 
@@ -2393,69 +2250,21 @@ Navigation
 
 **Since:** 22
 
-### operator func !=(SystemBarType)
-
-```cangjie
-public operator func !=(other: SystemBarType): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SystemBarType](#enum-systembartype)|Yes|-|Another SystemBarType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true when not equal.|
-
-### operator func ==(SystemBarType)
-
-```cangjie
-public operator func ==(other: SystemBarType): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[SystemBarType](#enum-systembartype)|Yes|-|Another SystemBarType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true when equal.|
-
 ## enum WindowCallbackType
 
 ```cangjie
-public enum WindowCallbackType <: Equatable<WindowCallbackType>
+public enum WindowCallbackType
 ```
 
 **Description:** Enumeration of listening events.
 
+**Extensions:**
+
+- [extend WindowCallbackType <: Equatable\<WindowCallbackType>](#extend-windowcallbacktype--equatablewindowcallbacktype)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WindowCallbackType](#enum-windowcallbacktype)>
 
 ### WindowStageEvent
 
@@ -2625,69 +2434,21 @@ WindowRectChange
 
 **Since:** 22
 
-### operator func !=(WindowCallbackType)
-
-```cangjie
-public operator func !=(other: WindowCallbackType): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowCallbackType](#enum-windowcallbacktype)|Yes|-|Another WindowCallbackType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true when not equal.|
-
-### operator func ==(WindowCallbackType)
-
-```cangjie
-public operator func ==(other: WindowCallbackType): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowCallbackType](#enum-windowcallbacktype)|Yes|-|Another WindowCallbackType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true when equal.|
-
 ## enum WindowEventType
 
 ```cangjie
-public enum WindowEventType <: Equatable<WindowEventType>
+public enum WindowEventType
 ```
 
 **Description:** Enumeration of window callback event types.
 
+**Extensions:**
+
+- [extend WindowEventType <: Equatable\<WindowEventType>](#extend-windoweventtype--equatablewindoweventtype)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WindowEventType](#enum-windoweventtype)>
 
 ### WindowShown
 
@@ -2749,69 +2510,21 @@ WindowDestroyed
 
 **Since:** 22
 
-### operator func !=(WindowEventType)
-
-```cangjie
-public operator func !=(other: WindowEventType): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowEventType](#enum-windoweventtype)|Yes|-|Another WindowEventType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true when not equal.|
-
-### operator func ==(WindowEventType)
-
-```cangjie
-public operator func ==(other: WindowEventType): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowEventType](#enum-windoweventtype)|Yes|-|Another WindowEventType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true when equal.|
-
 ## enum WindowStageEventType
 
 ```cangjie
-public enum WindowStageEventType <: Equatable<WindowStageEventType>
+public enum WindowStageEventType
 ```
 
 **Description:** Window stage callback event types.
 
+**Extensions:**
+
+- [extend WindowStageEventType <: Equatable\<WindowStageEventType>](#extend-windowstageeventtype--equatablewindowstageeventtype)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WindowStageEventType](#enum-windowstageeventtype)>
 
 ### Shown
 
@@ -2885,69 +2598,21 @@ Paused
 
 **Since:** 22
 
-### operator func !=(WindowStageEventType)
-
-```cangjie
-public operator func !=(other: WindowStageEventType): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowStageEventType](#enum-windowstageeventtype)|Yes|-|Another WindowStageEventType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true if not equal.|
-
-### operator func ==(WindowStageEventType)
-
-```cangjie
-public operator func ==(other: WindowStageEventType): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.WindowManager.WindowManager.Core
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowStageEventType](#enum-windowstageeventtype)|Yes|-|Another WindowStageEventType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true if equal.|
-
 ## enum WindowStatusType
 
 ```cangjie
-public enum WindowStatusType <: Equatable<WindowStatusType>
+public enum WindowStatusType
 ```
 
 **Description:** Describes the window status of an application.
 
+**Extensions:**
+
+- [extend WindowStatusType <: Equatable\<WindowStatusType>](#extend-windowstatustype--equatablewindowstatustype)
+
 **System Capability:** SystemCapability.Window.SessionManager
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WindowStatusType](#enum-windowstatustype)>
 
 ### Undefined
 
@@ -3021,69 +2686,21 @@ SplitScreen
 
 **Since:** 22
 
-### operator func !=(WindowStatusType)
-
-```cangjie
-public operator func !=(other: WindowStatusType): Bool
-```
-
-**Description:** Inequality comparison operator.
-
-**System Capability:** SystemCapability.Window.SessionManager
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowStatusType](#enum-windowstatustype)|Yes|-|Another WindowStatusType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true if not equal.|
-
-### operator func ==(WindowStatusType)
-
-```cangjie
-public operator func ==(other: WindowStatusType): Bool
-```
-
-**Description:** Equality comparison operator.
-
-**System Capability:** SystemCapability.Window.SessionManager
-
-**Since:** 22
-
-**Parameters:**
-
-|Name|Type|Mandatory|Default Value|Description|
-|:---|:---|:---|:---|:---|
-|other|[WindowStatusType](#enum-windowstatustype)|Yes|-|Another WindowStatusType instance to compare.|
-
-**Return Value:**
-
-|Type|Description|
-|:----|:----|
-|Bool|Comparison result, returns true if equal.|
-
 ## enum WindowType
 
 ```cangjie
-public enum WindowType <: Equatable<WindowType>
+public enum WindowType
 ```
 
 **Description:** Window types.
 
+**Extensions:**
+
+- [extend WindowType <: Equatable\<WindowType>](#extend-windowtype--equatablewindowtype)
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[WindowType](#enum-windowtype)>
 
 ### TypeApp
 
@@ -3132,6 +2749,534 @@ TypeDialog
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
+
+## extend AvoidAreaType <: Equatable\<AvoidAreaType>
+
+```cangjie
+extend AvoidAreaType <: Equatable<AvoidAreaType>
+```
+
+**Function:** Extends AvoidAreaType to implement the Equatable\<AvoidAreaType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [AvoidAreaType](#enum-avoidareatype)
+
+**Extended Interface:**
+
+- Equatable\<[AvoidAreaType](#enum-avoidareatype)>
+
+### operator func !=(AvoidAreaType)
+
+```cangjie
+public operator func !=(other: AvoidAreaType): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type                     | Required | Default | Description                          |
+|:----------|:-------------------------|:---------|:--------|:-------------------------------------|
+| other     | [AvoidAreaType](#enum-avoidareatype) | Yes      | -       | Another AvoidAreaType instance to compare. |
+
+**Return Value:**
+
+| Type | Description                              |
+|:-----|:-----------------------------------------|
+| Bool | Returns `true` if the instances are not equal. |
+
+### operator func ==(AvoidAreaType)
+
+```cangjie
+public operator func ==(other: AvoidAreaType): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type                     | Required | Default | Description                          |
+|:----------|:-------------------------|:---------|:--------|:-------------------------------------|
+| other     | [AvoidAreaType](#enum-avoidareatype) | Yes      | -       | Another AvoidAreaType instance to compare. |
+
+**Return Value:**
+
+| Type | Description                            |
+|:-----|:---------------------------------------|
+| Bool | Returns `true` if the instances are equal. |
+
+## extend ColorSpace <: Equatable\<ColorSpace>
+
+```cangjie
+extend ColorSpace <: Equatable<ColorSpace>
+```
+
+**Function:** Extends ColorSpace to implement the Equatable\<ColorSpace> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ColorSpace](#enum-colorspace)
+
+**Extended Interface:**
+
+- Equatable\<[ColorSpace](#enum-colorspace)>
+
+### operator func !=(ColorSpace)
+
+```cangjie
+public operator func !=(other: ColorSpace): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type                   | Required | Default | Description                        |
+|:----------|:-----------------------|:---------|:--------|:-----------------------------------|
+| other     | [ColorSpace](#enum-colorspace) | Yes      | -       | Another ColorSpace instance to compare. |
+
+**Return Value:**
+
+| Type | Description                              |
+|:-----|:-----------------------------------------|
+| Bool | Returns `true` if the instances are not equal. |
+
+### operator func ==(ColorSpace)
+
+```cangjie
+public operator func ==(other: ColorSpace): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type                   | Required | Default | Description                        |
+|:----------|:-----------------------|:---------|:--------|:-----------------------------------|
+| other     | [ColorSpace](#enum-colorspace) | Yes      | -       | Another ColorSpace instance to compare. |
+
+**Return Value:**
+
+| Type | Description                            |
+|:-----|:---------------------------------------|
+| Bool | Returns `true` if the instances are equal. |
+
+## extend Orientation <: Equatable\<Orientation>
+
+```cangjie
+extend Orientation <: Equatable<Orientation>
+```
+
+**Function:** Extends Orientation to implement the Equatable\<Orientation> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [Orientation](#enum-orientation)
+
+**Extended Interface:**
+
+- Equatable\<[Orientation](#enum-orientation)>
+
+### operator func !=(Orientation)
+
+```cangjie
+public operator func !=(other: Orientation): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Orientation](#enum-orientation) | Yes | - | Another Orientation instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true when not equal. |
+
+### operator func ==(Orientation)
+
+```cangjie
+public operator func ==(other: Orientation): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|:---|:---|:---|:---|:---|
+| other | [Orientation](#enum-orientation) | Yes | - | Another Orientation instance to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Comparison result, returns true when equal. |
+
+## extend SystemBarType <: Equatable\<SystemBarType>
+
+```cangjie
+extend SystemBarType <: Equatable<SystemBarType>
+```
+
+**Function:** Extends SystemBarType to implement the Equatable\<SystemBarType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [SystemBarType](#enum-systembartype)
+
+**Extended Interface:**
+
+- Equatable\<[SystemBarType](#enum-systembartype)>
+
+### operator func !=(SystemBarType)
+
+```cangjie
+public operator func !=(other: SystemBarType): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SystemBarType](#enum-systembartype)|Yes|-|Another SystemBarType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true when not equal.|
+
+### operator func ==(SystemBarType)
+
+```cangjie
+public operator func ==(other: SystemBarType): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[SystemBarType](#enum-systembartype)|Yes|-|Another SystemBarType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true when equal.|
+
+## extend WindowCallbackType <: Equatable\<WindowCallbackType>
+
+```cangjie
+extend WindowCallbackType <: Equatable<WindowCallbackType>
+```
+
+**Function:** Extends WindowCallbackType to implement the Equatable\<WindowCallbackType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WindowCallbackType](#enum-windowcallbacktype)
+
+**Extended Interface:**
+
+- Equatable\<[WindowCallbackType](#enum-windowcallbacktype)>
+
+### operator func !=(WindowCallbackType)
+
+```cangjie
+public operator func !=(other: WindowCallbackType): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowCallbackType](#enum-windowcallbacktype)|Yes|-|Another WindowCallbackType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true when not equal.|
+
+### operator func ==(WindowCallbackType)
+
+```cangjie
+public operator func ==(other: WindowCallbackType): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowCallbackType](#enum-windowcallbacktype)|Yes|-|Another WindowCallbackType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true when equal.|
+
+## extend WindowEventType <: Equatable\<WindowEventType>
+
+```cangjie
+extend WindowEventType <: Equatable<WindowEventType>
+```
+
+**Function:** Extends WindowEventType to implement the Equatable\<WindowEventType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WindowEventType](#enum-windoweventtype)
+
+**Extended Interface:**
+
+- Equatable\<[WindowEventType](#enum-windoweventtype)>
+
+### operator func !=(WindowEventType)
+
+```cangjie
+public operator func !=(other: WindowEventType): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowEventType](#enum-windoweventtype)|Yes|-|Another WindowEventType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true when not equal.|
+
+### operator func ==(WindowEventType)
+
+```cangjie
+public operator func ==(other: WindowEventType): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowEventType](#enum-windoweventtype)|Yes|-|Another WindowEventType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true when equal.|
+
+## extend WindowStageEventType <: Equatable\<WindowStageEventType>
+
+```cangjie
+extend WindowStageEventType <: Equatable<WindowStageEventType>
+```
+
+**Function:** Extends WindowStageEventType to implement the Equatable\<WindowStageEventType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WindowStageEventType](#enum-windowstageeventtype)
+
+**Extended Interface:**
+
+- Equatable\<[WindowStageEventType](#enum-windowstageeventtype)>
+
+### operator func !=(WindowStageEventType)
+
+```cangjie
+public operator func !=(other: WindowStageEventType): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowStageEventType](#enum-windowstageeventtype)|Yes|-|Another WindowStageEventType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true if not equal.|
+
+### operator func ==(WindowStageEventType)
+
+```cangjie
+public operator func ==(other: WindowStageEventType): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.WindowManager.WindowManager.Core
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowStageEventType](#enum-windowstageeventtype)|Yes|-|Another WindowStageEventType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true if equal.|
+
+## extend WindowStatusType <: Equatable\<WindowStatusType>
+
+```cangjie
+extend WindowStatusType <: Equatable<WindowStatusType>
+```
+
+**Function:** Extends WindowStatusType to implement the Equatable\<WindowStatusType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WindowStatusType](#enum-windowstatustype)
+
+**Extended Interface:**
+
+- Equatable\<[WindowStatusType](#enum-windowstatustype)>
+
+### operator func !=(WindowStatusType)
+
+```cangjie
+public operator func !=(other: WindowStatusType): Bool
+```
+
+**Description:** Inequality comparison operator.
+
+**System Capability:** SystemCapability.Window.SessionManager
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowStatusType](#enum-windowstatustype)|Yes|-|Another WindowStatusType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true if not equal.|
+
+### operator func ==(WindowStatusType)
+
+```cangjie
+public operator func ==(other: WindowStatusType): Bool
+```
+
+**Description:** Equality comparison operator.
+
+**System Capability:** SystemCapability.Window.SessionManager
+
+**Since:** 22
+
+**Parameters:**
+
+|Name|Type|Mandatory|Default Value|Description|
+|:---|:---|:---|:---|:---|
+|other|[WindowStatusType](#enum-windowstatustype)|Yes|-|Another WindowStatusType instance to compare.|
+
+**Return Value:**
+
+|Type|Description|
+|:----|:----|
+|Bool|Comparison result, returns true if equal.|
+
+## extend WindowType <: Equatable\<WindowType>
+
+```cangjie
+extend WindowType <: Equatable<WindowType>
+```
+
+**Function:** Extends WindowType to implement the Equatable\<WindowType> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [WindowType](#enum-windowtype)
+
+**Extended Interface:**
+
+- Equatable\<[WindowType](#enum-windowtype)>
 
 ### operator func !=(WindowType)
 

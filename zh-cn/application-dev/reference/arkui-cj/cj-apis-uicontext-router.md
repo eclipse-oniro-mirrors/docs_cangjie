@@ -210,18 +210,18 @@ public init(
 ## enum RouterMode
 
 ```cangjie
-public enum RouterMode <: Equatable<RouterMode>
+public enum RouterMode
 ```
 
 **功能：** 路由跳转模式。
 
+**扩展：**
+
+- [extend RouterMode <: Equatable\<RouterMode>](#extend-routermode--equatableroutermode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[RouterMode](#enum-routermode)>
 
 ### Standard
 
@@ -246,6 +246,22 @@ Single
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+## extend RouterMode <: Equatable\<RouterMode>
+
+```cangjie
+extend RouterMode <: Equatable<RouterMode>
+```
+
+**功能：** 为RouterMode扩展Equatable\<RouterMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [RouterMode](#enum-routermode)
+
+**扩展接口：**
+
+- Equatable\<[RouterMode](#enum-routermode)>
 
 ### operator func !=(RouterMode)
 

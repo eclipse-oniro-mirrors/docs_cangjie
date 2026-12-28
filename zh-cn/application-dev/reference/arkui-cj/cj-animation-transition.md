@@ -737,18 +737,18 @@ public func combine(transitionEffect: TransitionEffect): TransitionEffect
 ## enum TransitionEdge
 
 ```cangjie
-public enum TransitionEdge <: Equatable<TransitionEdge>
+public enum TransitionEdge
 ```
 
 **功能：** 定义边缘对象。
 
+**扩展：**
+
+- [extend TransitionEdge <: Equatable\<TransitionEdge>](#extend-transitionedge--equatabletransitionedge)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[TransitionEdge](#enum-transitionedge)>
 
 ### Top
 
@@ -797,6 +797,22 @@ End
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+## extend TransitionEdge <: Equatable\<TransitionEdge>
+
+```cangjie
+extend TransitionEdge <: Equatable<TransitionEdge>
+```
+
+**功能：** 为TransitionEdge扩展Equatable\<TransitionEdge>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [TransitionEdge](#enum-transitionedge)
+
+**扩展接口：**
+
+- Equatable\<[TransitionEdge](#enum-transitionedge)>
 
 ### operator func !=(TransitionEdge)
 

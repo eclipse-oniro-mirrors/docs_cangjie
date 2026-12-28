@@ -170,6 +170,11 @@ public class CanvasGradient
 
 **Function:** An opaque object describing a gradient, created by createLinearGradient() or createRadialGradient().
 
+**Extensions:**
+
+- [extend CanvasGradient <: FillStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvasgradient--fillstyle)
+- [extend CanvasGradient <: StrokeStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvasgradient--strokestyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22

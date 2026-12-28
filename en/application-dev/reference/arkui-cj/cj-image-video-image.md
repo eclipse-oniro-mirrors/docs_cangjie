@@ -910,8 +910,8 @@ class EntryView {
                 .borderWidth(1)
                 .fillColor(Color.Red)
         }
-        .height(100.percent)```kotlin
-        .width(100.percent)
+            .height(100.percent)
+            .width(100.percent)
     }
 }
 ```

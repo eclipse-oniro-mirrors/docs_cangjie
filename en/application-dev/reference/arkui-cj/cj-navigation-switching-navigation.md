@@ -544,18 +544,18 @@ public let result: String
 ### enum BarStyle
 
 ```cangjie
-public enum BarStyle <: Equatable<BarStyle>
+public enum BarStyle
 ```
 
 **Function:** Layout style of the title bar or toolbar.
 
+**Extensions:**
+
+- [extend BarStyle <: Equatable\<BarStyle>](#extend-barstyle--equatablebarstyle)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[BarStyle](#enum-barstyle)>
 
 #### Stack
 
@@ -580,6 +580,86 @@ Standard
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+### enum LaunchMode
+
+```cangjie
+public enum LaunchMode
+```
+
+**Function:** Defines the mode of stack operations.
+
+**Extensions:**
+
+- [extend LaunchMode <: Equatable\<LaunchMode>](#extend-launchmode--equatablelaunchmode)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### MoveToTopSingleTon
+
+```cangjie
+MoveToTopSingleTon
+```
+
+**Function:** If a NavDestination with the specified name exists, moves it to the top of the stack; otherwise, behaves the same as Standard mode.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### NewInstance
+
+```cangjie
+NewInstance
+```
+
+**Function:** This mode creates a NavDestination instance. Unlike Standard, this mode does not reuse instances with the same name in the stack.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### PopToSingleTon
+
+```cangjie
+PopToSingleTon
+```
+
+**Function:** If a NavDestination with the specified name exists, pops the stack until that NavDestination; otherwise, behaves the same as Standard mode.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Standard
+
+```cangjie
+Standard
+```
+
+**Function:** Default navigation stack operation mode. In this mode, the push operation adds the specified NavDestination page to the stack; the replace operation replaces the current top NavDestination page.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### extend BarStyle <: Equatable\<BarStyle>
+
+```cangjie
+extend BarStyle <: Equatable<BarStyle>
+```
+
+**Function:** Extends BarStyle to implement the Equatable\<BarStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BarStyle](#enum-barstyle)
+
+**Extended Interface:**
+
+- Equatable\<[BarStyle](#enum-barstyle)>
 
 #### operator func !=(BarStyle)
 
@@ -629,69 +709,21 @@ public operator func ==(other: BarStyle): Bool
 |:----|:----|
 | Bool | Returns true if the two enum values are equal; otherwise, returns false. |
 
-### enum LaunchMode
+### extend LaunchMode <: Equatable\<LaunchMode>
 
 ```cangjie
-public enum LaunchMode <: Equatable<LaunchMode>
+extend LaunchMode <: Equatable<LaunchMode>
 ```
 
-**Function:** Defines the mode of stack operations.
+**Function:** Extends LaunchMode to implement the Equatable\<LaunchMode> interface, providing equality and inequality comparison.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extended Type:**
 
-**Since:** 22
+- [LaunchMode](#enum-launchmode)
 
-**Parent Type:**
+**Extended Interface:**
 
 - Equatable\<[LaunchMode](#enum-launchmode)>
-
-#### MoveToTopSingleTon
-
-```cangjie
-MoveToTopSingleTon
-```
-
-**Function:** If a NavDestination with the specified name exists, moves it to the top of the stack; otherwise, behaves the same as Standard mode.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### NewInstance
-
-```cangjie
-NewInstance
-```
-
-**Function:** This mode creates a NavDestination instance. Unlike Standard, this mode does not reuse instances with the same name in the stack.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### PopToSingleTon
-
-```cangjie
-PopToSingleTon
-```
-
-**Function:** If a NavDestination with the specified name exists, pops the stack until that NavDestination; otherwise, behaves the same as Standard mode.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### Standard
-
-```cangjie
-Standard
-```
-
-**Function:** Default navigation stack operation mode. In this mode, the push operation adds the specified NavDestination page to the stack; the replace operation replaces the current top NavDestination page.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
 
 #### operator func !=(LaunchMode)
 

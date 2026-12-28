@@ -22,6 +22,11 @@ public class CanvasPattern
 
 **功能：** 一个Object对象，使用createPattern方法创建，通过指定图像和重复方式创建图片填充的模板。
 
+**扩展：**
+
+- [extend CanvasPattern <: FillStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvaspattern--fillstyle)
+- [extend CanvasPattern <: StrokeStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvaspattern--strokestyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22

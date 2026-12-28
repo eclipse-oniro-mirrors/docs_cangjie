@@ -2606,18 +2606,18 @@ public init(
 ## enum HoverModeAreaType
 
 ```cangjie
-public enum HoverModeAreaType <: Equatable<HoverModeAreaType>
+public enum HoverModeAreaType
 ```
 
 **功能：** 提供悬停模式区域类型。
 
+**扩展：**
+
+- [extend HoverModeAreaType <: Equatable\<HoverModeAreaType>](#extend-hovermodeareatype--equatablehovermodeareatype)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[HoverModeAreaType](#enum-hovermodeareatype)>
 
 ### TopScreen
 
@@ -2642,6 +2642,168 @@ BottomScreen
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+## enum KeyboardAvoidMode
+
+```cangjie
+public enum KeyboardAvoidMode
+```
+
+**功能：** 提供键盘避免模式。
+
+**扩展：**
+
+- [extend KeyboardAvoidMode <: Equatable\<KeyboardAvoidMode>](#extend-keyboardavoidmode--equatablekeyboardavoidmode)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### Default
+
+```cangjie
+Default
+```
+
+**功能：** 默认键盘避免模式。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### None
+
+```cangjie
+None
+```
+
+**功能：** 无键盘避免模式。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+## enum ToastShowMode
+
+```cangjie
+public enum ToastShowMode
+```
+
+**功能：** Toast显示模式枚举。
+
+**扩展：**
+
+- [extend ToastShowMode <: Equatable\<ToastShowMode>](#extend-toastshowmode--equatabletoastshowmode)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### Default
+
+```cangjie
+Default
+```
+
+**功能：** Toast在应用内显示。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### TopMost
+
+```cangjie
+TopMost
+```
+
+**功能：** Toast在顶部显示。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+## enum LevelMode
+
+```cangjie
+public enum LevelMode
+```
+
+**功能：** 弹窗显示层级模式。
+
+**扩展：**
+
+- [extend LevelMode <: Equatable\<LevelMode>](#extend-levelmode--equatablelevelmode)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.0.0
+
+### Overlay
+
+```cangjie
+Overlay
+```
+
+**功能：** 弹窗层级为应用窗口根节点，应用内路由导航切换弹窗不隐藏。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.0.0
+
+### Embedded
+
+```cangjie
+Embedded
+```
+
+**功能：** 弹窗节点为页面内路由/导航下的节点，随路由导航切换，弹窗随页面隐藏。
+
+> **说明：**
+>
+> - 目前只支持挂载在Page或者NavDestination节点上，优先挂载在Page节点下，只支持在这两种页面内顶层显示。
+> - 该模式下新起的页面可以覆盖在弹窗上，页面返回后该弹窗依旧存在，弹窗内容不会丢失。
+> -该模式下需确保目标页面节点如Page节点已挂载上树，再拉起弹窗，否则弹窗将无法挂载到对应的页面节点内。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 26.0.0
+
+## type ShowDialogCallBack
+
+```cangjie
+public type ShowDialogCallBack = AsyncCallback<Int32>
+```
+
+**功能：** ShowDialogCallBack回调函数
+
+**类型：** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)
+
+## type ShowActionMenuCallBack
+
+```cangjie
+public type ShowActionMenuCallBack = AsyncCallback<Int32>
+```
+
+**功能：** ShowActionMenuCallBack回调函数
+
+**类型：** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)
+
+## extend HoverModeAreaType <: Equatable\<HoverModeAreaType>
+
+```cangjie
+extend HoverModeAreaType <: Equatable<HoverModeAreaType>
+```
+
+**功能：** 为HoverModeAreaType扩展Equatable\<HoverModeAreaType>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [HoverModeAreaType](#enum-hovermodeareatype)
+
+**扩展接口：**
+
+- Equatable\<[HoverModeAreaType](#enum-hovermodeareatype)>
 
 ### operator func !=(HoverModeAreaType)
 
@@ -2691,45 +2853,21 @@ public operator func ==(other: HoverModeAreaType): Bool
 |:----|:----|
 |Bool|比较结果，相等时返回true。|
 
-## enum KeyboardAvoidMode
+## extend KeyboardAvoidMode <: Equatable\<KeyboardAvoidMode>
 
 ```cangjie
-public enum KeyboardAvoidMode <: Equatable<KeyboardAvoidMode>
+extend KeyboardAvoidMode <: Equatable<KeyboardAvoidMode>
 ```
 
-**功能：** 提供键盘避免模式。
+**功能：** 为KeyboardAvoidMode扩展Equatable\<KeyboardAvoidMode>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [KeyboardAvoidMode](#enum-keyboardavoidmode)
 
-**父类型：**
+**扩展接口：**
 
 - Equatable\<[KeyboardAvoidMode](#enum-keyboardavoidmode)>
-
-### Default
-
-```cangjie
-Default
-```
-
-**功能：** 默认键盘避免模式。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-### None
-
-```cangjie
-None
-```
-
-**功能：** 无键盘避免模式。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
 
 ### operator func !=(KeyboardAvoidMode)
 
@@ -2779,139 +2917,21 @@ public operator func ==(other: KeyboardAvoidMode): Bool
 |:----|:----|
 |Bool|比较结果，相等时返回true。|
 
-## enum ToastShowMode
+## extend LevelMode <: Equatable\<LevelMode>
 
 ```cangjie
-public enum ToastShowMode <: Equatable<ToastShowMode>
+extend LevelMode <: Equatable<LevelMode>
 ```
 
-**功能：** Toast显示模式枚举。
+**功能：** 为LevelMode扩展Equatable\<LevelMode>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [LevelMode](#enum-levelmode)
 
-**父类型：**
-
-- Equatable\<[ToastShowMode](#enum-toastshowmode)>
-
-### Default
-
-```cangjie
-Default
-```
-
-**功能：** Toast在应用内显示。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-### TopMost
-
-```cangjie
-TopMost
-```
-
-**功能：** Toast在顶部显示。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-### operator func !=(ToastShowMode)
-
-```cangjie
-public operator func !=(other: ToastShowMode): Bool
-```
-
-**功能：** 不等比较运算符。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ToastShowMode](#enum-toastshowmode)|是|-|要比较的另一个ToastShowMode实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，不相等时返回true。|
-
-### operator func ==(ToastShowMode)
-
-```cangjie
-public operator func ==(other: ToastShowMode): Bool
-```
-
-**功能：** 相等比较运算符。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-**参数：**
-
-|参数名|类型|必填|默认值|说明|
-|:---|:---|:---|:---|:---|
-|other|[ToastShowMode](#enum-toastshowmode)|是|-|要比较的另一个ToastShowMode实例。|
-
-**返回值：**
-
-|类型|说明|
-|:----|:----|
-|Bool|比较结果，相等时返回true。|
-
-## enum LevelMode
-
-```cangjie
-public enum LevelMode <: Equatable<LevelMode>
-```
-
-**功能：** 弹窗显示层级模式。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.0.0
-
-**父类型：**
+**扩展接口：**
 
 - Equatable\<[LevelMode](#enum-levelmode)>
-
-### Overlay
-
-```cangjie
-Overlay
-```
-
-**功能：** 弹窗层级为应用窗口根节点，应用内路由导航切换弹窗不隐藏。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.0.0
-
-### Embedded
-
-```cangjie
-Embedded
-```
-
-**功能：** 弹窗节点为页面内路由/导航下的节点，随路由导航切换，弹窗随页面隐藏。
-
-> **说明：**
->
-> - 目前只支持挂载在Page或者NavDestination节点上，优先挂载在Page节点下，只支持在这两种页面内顶层显示。
-> - 该模式下新起的页面可以覆盖在弹窗上，页面返回后该弹窗依旧存在，弹窗内容不会丢失。
-> -该模式下需确保目标页面节点如Page节点已挂载上树，再拉起弹窗，否则弹窗将无法挂载到对应的页面节点内。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 26.0.0
 
 ### operator func !=(LevelMode)
 
@@ -2961,22 +2981,66 @@ public operator func ==(other: LevelMode): Bool
 |:----|:----|
 |Bool|比较结果，相等时返回true。|
 
-## type ShowDialogCallBack
+## extend ToastShowMode <: Equatable\<ToastShowMode>
 
 ```cangjie
-public type ShowDialogCallBack = AsyncCallback<Int32>
+extend ToastShowMode <: Equatable<ToastShowMode>
 ```
 
-**功能：** ShowDialogCallBack回调函数
+**功能：** 为ToastShowMode扩展Equatable\<ToastShowMode>接口，实现相等比较、不等比较功能。
 
-**类型：** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)
+**被扩展类型：**
 
-## type ShowActionMenuCallBack
+- [ToastShowMode](#enum-toastshowmode)
+
+**扩展接口：**
+
+- Equatable\<[ToastShowMode](#enum-toastshowmode)>
+
+### operator func !=(ToastShowMode)
 
 ```cangjie
-public type ShowActionMenuCallBack = AsyncCallback<Int32>
+public operator func !=(other: ToastShowMode): Bool
 ```
 
-**功能：** ShowActionMenuCallBack回调函数
+**功能：** 不等比较运算符。
 
-**类型：** [AsyncCallback\<Int32>](../arkinterop/cj-api-business_exception.md#type-asynccallbackt)
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ToastShowMode](#enum-toastshowmode)|是|-|要比较的另一个ToastShowMode实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，不相等时返回true。|
+
+### operator func ==(ToastShowMode)
+
+```cangjie
+public operator func ==(other: ToastShowMode): Bool
+```
+
+**功能：** 相等比较运算符。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**参数：**
+
+|参数名|类型|必填|默认值|说明|
+|:---|:---|:---|:---|:---|
+|other|[ToastShowMode](#enum-toastshowmode)|是|-|要比较的另一个ToastShowMode实例。|
+
+**返回值：**
+
+|类型|说明|
+|:----|:----|
+|Bool|比较结果，相等时返回true。|

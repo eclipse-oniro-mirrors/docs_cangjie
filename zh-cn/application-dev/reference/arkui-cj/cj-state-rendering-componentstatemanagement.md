@@ -82,7 +82,7 @@ public init(initValue: Array<T>)
 |:---|:---|:---|:---|:---|
 |initValue|Array\<T>|是|-|状态管理数组列表类型的初始化值。|
 
-### operator func [](Int64)
+### operator func \[](Int64)
 
 ```cangjie
 public operator func [](index: Int64): T
@@ -106,7 +106,7 @@ public operator func [](index: Int64): T
 |:----|:----|
 |T|指定索引位置的元素。|
 
-### operator func [](Int64, T)
+### operator func \[](Int64, T)
 
 ```cangjie
 public operator func [](index: Int64, value!: T): Unit

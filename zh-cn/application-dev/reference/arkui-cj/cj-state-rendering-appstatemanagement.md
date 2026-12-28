@@ -741,18 +741,18 @@ public static func persistProps<T>(props: Array<(String, T)>): Unit
 ## enum ColorMode
 
 ```cangjie
-public enum ColorMode <: Equatable<ColorMode>
+public enum ColorMode
 ```
 
 **功能：** 定义设备的颜色模式。
 
+**扩展：**
+
+- [extend ColorMode <: Equatable\<ColorMode>](#extend-colormode--equatablecolormode)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ColorMode](#enum-colormode)>
 
 ### Light
 
@@ -777,6 +777,74 @@ Dark
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+## enum LayoutDirection
+
+```cangjie
+public enum LayoutDirection
+```
+
+**功能：** 定义设备的布局方向。
+
+**扩展：**
+
+- [extend LayoutDirection <: Equatable\<LayoutDirection>](#extend-layoutdirection--equatablelayoutdirection)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### Ltr
+
+```cangjie
+Ltr
+```
+
+**功能：** 从左到右布局。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### Rtl
+
+```cangjie
+Rtl
+```
+
+**功能：** 从右到左布局。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### Auto
+
+```cangjie
+Auto
+```
+
+**功能：** 自动布局。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+## extend ColorMode <: Equatable\<ColorMode>
+
+```cangjie
+extend ColorMode <: Equatable<ColorMode>
+```
+
+**功能：** 为ColorMode扩展Equatable\<ColorMode>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ColorMode](#enum-colormode)
+
+**扩展接口：**
+
+- Equatable\<[ColorMode](#enum-colormode)>
 
 ### operator func !=(ColorMode)
 
@@ -826,57 +894,21 @@ public operator func ==(other: ColorMode): Bool
 |:----|:----|
 |Bool|比较结果，相等时返回true。|
 
-## enum LayoutDirection
+## extend LayoutDirection <: Equatable\<LayoutDirection>
 
 ```cangjie
-public enum LayoutDirection <: Equatable<LayoutDirection>
+extend LayoutDirection <: Equatable<LayoutDirection>
 ```
 
-**功能：** 定义设备的布局方向。
+**功能：** 为LayoutDirection扩展Equatable\<LayoutDirection>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [LayoutDirection](#enum-layoutdirection)
 
-**父类型：**
+**扩展接口：**
 
 - Equatable\<[LayoutDirection](#enum-layoutdirection)>
-
-### Ltr
-
-```cangjie
-Ltr
-```
-
-**功能：** 从左到右布局。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-### Rtl
-
-```cangjie
-Rtl
-```
-
-**功能：** 从右到左布局。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-### Auto
-
-```cangjie
-Auto
-```
-
-**功能：** 自动布局。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
 
 ### operator func !=(LayoutDirection)
 

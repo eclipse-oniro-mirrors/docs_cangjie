@@ -611,10 +611,14 @@ public init(value: ?Int32)
 ### enum BreakpointsReference
 
 ```cangjie
-public enum BreakpointsReference <: Equatable<BreakpointsReference>
+public enum BreakpointsReference
 ```
 
 **Function:** Sets the reference to either window size or container size.
+
+**Extensions:**
+
+- [extend BreakpointsReference <: Equatable\<BreakpointsReference>](#extend-breakpointsreference--equatablebreakpointsreference)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -645,6 +649,64 @@ WindowSize
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+### enum GridRowDirection
+
+```cangjie
+public enum GridRowDirection
+```
+
+**Function:** Arranges grid elements in row or column direction.
+
+**Extensions:**
+
+- [extend GridRowDirection <: Equatable\<GridRowDirection>](#extend-gridrowdirection--equatablegridrowdirection)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parent Type:** Equatable\<[GridRowDirection](#enum-gridrowdirection)>
+
+#### Row
+
+```cangjie
+Row
+```
+
+**Function:** Uses row direction as the main axis for layout mode.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### RowReverse
+
+```cangjie
+RowReverse
+```
+
+**Function:** Layouts in the opposite direction of Row.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### extend BreakpointsReference <: Equatable\<BreakpointsReference>
+
+```cangjie
+extend BreakpointsReference <: Equatable<BreakpointsReference>
+```
+
+**Function:** Extends BreakpointsReference to implement the Equatable\<BreakpointsReference> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [BreakpointsReference](#enum-breakpointsreference)
+
+**Extended Interface:**
+
+- Equatable\<[BreakpointsReference](#enum-breakpointsreference)>
 
 #### operator func !=(BreakpointsReference)
 
@@ -694,43 +756,21 @@ public operator func ==(other: BreakpointsReference): Bool
 |:----|:----|
 | Bool | Returns true if the two enum values are equal, otherwise returns false. |
 
-### enum GridRowDirection
+### extend GridRowDirection <: Equatable\<GridRowDirection>
 
 ```cangjie
-public enum GridRowDirection <: Equatable<GridRowDirection>
+extend GridRowDirection <: Equatable<GridRowDirection>
 ```
 
-**Function:** Arranges grid elements in row or column direction.
+**Function:** Extends GridRowDirection to implement the Equatable\<GridRowDirection> interface, providing equality and inequality comparison.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extended Type:**
 
-**Since:** 22
+- [GridRowDirection](#enum-gridrowdirection)
 
-**Parent Type:** Equatable\<[GridRowDirection](#enum-gridrowdirection)>
+**Extended Interface:**
 
-#### Row
-
-```cangjie
-Row
-```
-
-**Function:** Uses row direction as the main axis for layout mode.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### RowReverse
-
-```cangjie
-RowReverse
-```
-
-**Function:** Layouts in the opposite direction of Row.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
+- Equatable\<[GridRowDirection](#enum-gridrowdirection)>
 
 #### operator func !=(GridRowDirection)
 

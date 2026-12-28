@@ -403,18 +403,18 @@ public init(
 ### enum ButtonRole
 
 ```cangjie
-public enum ButtonRole <: Equatable<ButtonRole>
+public enum ButtonRole
 ```
 
 **Function:** The role of a button.
 
+**Extensions:**
+
+- [extend ButtonRole <: Equatable\<ButtonRole>](#extend-buttonrole--equatablebuttonrole)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ButtonRole](#enum-buttonrole)>
 
 #### Error
 
@@ -439,6 +439,138 @@ Normal
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+### enum ButtonStyleMode
+
+```cangjie
+public enum ButtonStyleMode
+```
+
+**Function:** The importance level of a button.
+
+**Extensions:**
+
+- [extend ButtonStyleMode <: Equatable\<ButtonStyleMode>](#extend-buttonstylemode--equatablebuttonstylemode)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Emphasized
+
+```cangjie
+Emphasized
+```
+
+**Function:** Emphasized button (used to highlight the current action).
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Normal
+
+```cangjie
+Normal
+```
+
+**Function:** Normal button (for general interface operations).
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Textual
+
+```cangjie
+Textual
+```
+
+**Function:** Text button (plain text with no background color).
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### enum ButtonType
+
+```cangjie
+public enum ButtonType
+```
+
+**Function:** The shape type of a button.
+
+**Extensions:**
+
+- [extend ButtonType <: Equatable\<ButtonType>](#extend-buttontype--equatablebuttontype)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Normal
+
+```cangjie
+Normal
+```
+
+**Function:** Normal button (default without rounded corners).
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Capsule
+
+```cangjie
+Capsule
+```
+
+**Function:** Capsule-shaped button (rounded corners default to half the height).
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### Circle
+
+```cangjie
+Circle
+```
+
+**Function:** Circular button.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+#### RoundedRectangle
+
+```cangjie
+RoundedRectangle
+```
+
+**Function:** Rounded rectangle button.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### extend ButtonRole <: Equatable\<ButtonRole>
+
+```cangjie
+extend ButtonRole <: Equatable<ButtonRole>
+```
+
+**Function:** Extends ButtonRole to implement the Equatable\<ButtonRole> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ButtonRole](#enum-buttonrole)
+
+**Extended Interface:**
+
+- Equatable\<[ButtonRole](#enum-buttonrole)>
 
 #### operator func !=(ButtonRole)
 
@@ -488,57 +620,21 @@ public operator func ==(other: ButtonRole): Bool
 |:----|:----|
 | Bool | Returns `true` if the two enum values are equal, otherwise returns `false`. |
 
-### enum ButtonStyleMode
+### extend ButtonStyleMode <: Equatable\<ButtonStyleMode>
 
 ```cangjie
-public enum ButtonStyleMode <: Equatable<ButtonStyleMode>
+extend ButtonStyleMode <: Equatable<ButtonStyleMode>
 ```
 
-**Function:** The importance level of a button.
+**Function:** Extends ButtonStyleMode to implement the Equatable\<ButtonStyleMode> interface, providing equality and inequality comparison.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extended Type:**
 
-**Since:** 22
+- [ButtonStyleMode](#enum-buttonstylemode)
 
-**Parent Type:**
+**Extended Interface:**
 
 - Equatable\<[ButtonStyleMode](#enum-buttonstylemode)>
-
-#### Emphasized
-
-```cangjie
-Emphasized
-```
-
-**Function:** Emphasized button (used to highlight the current action).
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### Normal
-
-```cangjie
-Normal
-```
-
-**Function:** Normal button (for general interface operations).
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### Textual
-
-```cangjie
-Textual
-```
-
-**Function:** Text button (plain text with no background color).
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
 
 #### operator func !=(ButtonStyleMode)
 
@@ -588,69 +684,21 @@ public operator func ==(other: ButtonStyleMode): Bool
 |:----|:----|
 | Bool | Returns `true` if the two enum values are equal, otherwise returns `false`. |
 
-### enum ButtonType
+### extend ButtonType <: Equatable\<ButtonType>
 
 ```cangjie
-public enum ButtonType <: Equatable<ButtonType>
+extend ButtonType <: Equatable<ButtonType>
 ```
 
-**Function:** The shape type of a button.
+**Function:** Extends ButtonType to implement the Equatable\<ButtonType> interface, providing equality and inequality comparison.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extended Type:**
 
-**Since:** 22
+- [ButtonType](#enum-buttontype)
 
-**Parent Type:**
+**Extended Interface:**
 
 - Equatable\<[ButtonType](#enum-buttontype)>
-
-#### Normal
-
-```cangjie
-Normal
-```
-
-**Function:** Normal button (default without rounded corners).
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### Capsule
-
-```cangjie
-Capsule
-```
-
-**Function:** Capsule-shaped button (rounded corners default to half the height).
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### Circle
-
-```cangjie
-Circle
-```
-
-**Function:** Circular button.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-#### RoundedRectangle
-
-```cangjie
-RoundedRectangle
-```
-
-**Function:** Rounded rectangle button.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
 
 #### operator func !=(ButtonType)
 

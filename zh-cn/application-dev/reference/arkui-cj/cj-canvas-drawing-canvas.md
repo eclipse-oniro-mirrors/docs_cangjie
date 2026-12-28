@@ -164,6 +164,11 @@ public class CanvasGradient
 
 **功能：** 描述渐变的不透明对象，由createLinearGradient()或createRadialGradient()创建。
 
+**扩展：**
+
+- [extend CanvasGradient <: FillStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvasgradient--fillstyle)
+- [extend CanvasGradient <: StrokeStyle](cj-canvas-drawing-canvasrenderingcontext2d.md#extend-canvasgradient--strokestyle)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22

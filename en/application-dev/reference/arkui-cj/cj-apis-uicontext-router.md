@@ -210,18 +210,18 @@ public init(
 ## enum RouterMode
 
 ```cangjie
-public enum RouterMode <: Equatable<RouterMode>
+public enum RouterMode
 ```
 
 **Functionality:** Routing navigation modes.
 
+**Extensions:**
+
+- [extend RouterMode <: Equatable\<RouterMode>](#extend-routermode--equatableroutermode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 22
-
-**Parent Type:**
-
-- Equatable\<[RouterMode](#enum-routermode)>
 
 ### Standard
 
@@ -246,6 +246,22 @@ Single
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since Version:** 22
+
+## extend RouterMode <: Equatable\<RouterMode>
+
+```cangjie
+extend RouterMode <: Equatable<RouterMode>
+```
+
+**Function:** Extends RouterMode to implement the Equatable\<RouterMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [RouterMode](#enum-routermode)
+
+**Extended Interface:**
+
+- Equatable\<[RouterMode](#enum-routermode)>
 
 ### operator func !=(RouterMode)
 
@@ -294,3 +310,4 @@ public operator func ==(other: RouterMode): Bool
 | Type | Description |
 |:-----|:------------|
 | Bool | Returns true if the two enum values are equal, otherwise returns false. |
+

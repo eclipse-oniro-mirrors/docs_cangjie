@@ -611,10 +611,14 @@ public init(value: ?Int32)
 ### enum BreakpointsReference
 
 ```cangjie
-public enum BreakpointsReference <: Equatable<BreakpointsReference>
+public enum BreakpointsReference
 ```
 
 **功能：** 设置以窗口为参照或以容器为参照。
+
+**扩展：**
+
+- [extend BreakpointsReference <: Equatable\<BreakpointsReference>](#extend-breakpointsreference--equatablebreakpointsreference)
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -645,6 +649,64 @@ WindowSize
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+### enum GridRowDirection
+
+```cangjie
+public enum GridRowDirection
+```
+
+**功能：** 栅格元素按照行或列方向排列。
+
+**扩展：**
+
+- [extend GridRowDirection <: Equatable\<GridRowDirection>](#extend-gridrowdirection--equatablegridrowdirection)
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+**父类型：** Equatable\<[GridRowDirection](#enum-gridrowdirection)>
+
+#### Row
+
+```cangjie
+Row
+```
+
+**功能：** 主轴与行方向一致作为布局模式。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+#### RowReverse
+
+```cangjie
+RowReverse
+```
+
+**功能：** 与Row方向相反方向进行布局。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**起始版本：** 22
+
+### extend BreakpointsReference <: Equatable\<BreakpointsReference>
+
+```cangjie
+extend BreakpointsReference <: Equatable<BreakpointsReference>
+```
+
+**功能：** 为BreakpointsReference扩展Equatable\<BreakpointsReference>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BreakpointsReference](#enum-breakpointsreference)
+
+**扩展接口：**
+
+- Equatable\<[BreakpointsReference](#enum-breakpointsreference)>
 
 #### operator func !=(BreakpointsReference)
 
@@ -694,43 +756,21 @@ public operator func ==(other: BreakpointsReference): Bool
 |:----|:----|
 |Bool|如果两个枚举值相等则返回true，否则返回false。|
 
-### enum GridRowDirection
+### extend GridRowDirection <: Equatable\<GridRowDirection>
 
 ```cangjie
-public enum GridRowDirection <: Equatable<GridRowDirection>
+extend GridRowDirection <: Equatable<GridRowDirection>
 ```
 
-**功能：** 栅格元素按照行或列方向排列。
+**功能：** 为GridRowDirection扩展Equatable\<GridRowDirection>接口，实现相等比较、不等比较功能。
 
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+**被扩展类型：**
 
-**起始版本：** 22
+- [GridRowDirection](#enum-gridrowdirection)
 
-**父类型：** Equatable\<[GridRowDirection](#enum-gridrowdirection)>
+**扩展接口：**
 
-#### Row
-
-```cangjie
-Row
-```
-
-**功能：** 主轴与行方向一致作为布局模式。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
-
-#### RowReverse
-
-```cangjie
-RowReverse
-```
-
-**功能：** 与Row方向相反方向进行布局。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**起始版本：** 22
+- Equatable\<[GridRowDirection](#enum-gridrowdirection)>
 
 #### operator func !=(GridRowDirection)
 

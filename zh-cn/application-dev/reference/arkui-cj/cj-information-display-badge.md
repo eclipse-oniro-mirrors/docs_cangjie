@@ -229,18 +229,18 @@ public init(color!: ?ResourceColor = None, fontSize!: ?Length = None, badgeSize!
 ### enum BadgePosition
 
 ```cangjie
-public enum BadgePosition <: Equatable<BadgePosition>
+public enum BadgePosition
 ```
 
 **功能：** 定义badge位置属性。
 
+**扩展：**
+
+- [extend BadgePosition <: Equatable\<BadgePosition>](#extend-badgeposition--equatablebadgeposition)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[BadgePosition](#enum-badgeposition)>
 
 #### Left
 
@@ -277,6 +277,22 @@ RightTop
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+### extend BadgePosition <: Equatable\<BadgePosition>
+
+```cangjie
+extend BadgePosition <: Equatable<BadgePosition>
+```
+
+**功能：** 为BadgePosition扩展Equatable\<BadgePosition>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [BadgePosition](#enum-badgeposition)
+
+**扩展接口：**
+
+- Equatable\<[BadgePosition](#enum-badgeposition)>
 
 #### operator func !=(BadgePosition)
 

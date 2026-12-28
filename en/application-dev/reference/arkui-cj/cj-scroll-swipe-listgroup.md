@@ -194,10 +194,14 @@ public init(
 ### enum ListItemGroupStyle
 
 ```cangjie
-public enum ListItemGroupStyle <: Equatable<ListItemGroupStyle>
+public enum ListItemGroupStyle
 ```
 
 **Function:** Sets the card style of the List component.
+
+**Extensions:**
+
+- [extend ListItemGroupStyle <: Equatable\<ListItemGroupStyle>](#extend-listitemgroupstyle--equatablelistitemgroupstyle)
 
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -228,6 +232,22 @@ None
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Initial Version:** 22
+
+### extend ListItemGroupStyle <: Equatable\<ListItemGroupStyle>
+
+```cangjie
+extend ListItemGroupStyle <: Equatable<ListItemGroupStyle>
+```
+
+**Function:** Extends ListItemGroupStyle to implement the Equatable\<ListItemGroupStyle> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ListItemGroupStyle](#enum-listitemgroupstyle)
+
+**Extended Interface:**
+
+- Equatable\<[ListItemGroupStyle](#enum-listitemgroupstyle)>
 
 #### operator func !=(ListItemGroupStyle)
 

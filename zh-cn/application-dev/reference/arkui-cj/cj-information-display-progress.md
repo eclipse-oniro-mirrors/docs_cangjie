@@ -261,18 +261,18 @@ public init(strokeWidth!: ?Length = None, shadow!: ?Bool = None, status!: ?Progr
 ### enum ProgressStatus
 
 ```cangjie
-public enum ProgressStatus <: Equatable<ProgressStatus>
+public enum ProgressStatus
 ```
 
 **功能：** 当前进度条的状态。
 
+**扩展：**
+
+- [extend ProgressStatus <: Equatable\<ProgressStatus>](#extend-progressstatus--equatableprogressstatus)
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
-
-**父类型：**
-
-- Equatable\<[ProgressStatus](#enum-progressstatus)>
 
 #### Loading
 
@@ -297,6 +297,22 @@ Progressing
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **起始版本：** 22
+
+### extend ProgressStatus <: Equatable\<ProgressStatus>
+
+```cangjie
+extend ProgressStatus <: Equatable<ProgressStatus>
+```
+
+**功能：** 为ProgressStatus扩展Equatable\<ProgressStatus>接口，实现相等比较、不等比较功能。
+
+**被扩展类型：**
+
+- [ProgressStatus](#enum-progressstatus)
+
+**扩展接口：**
+
+- Equatable\<[ProgressStatus](#enum-progressstatus)>
 
 #### operator func !=(ProgressStatus)
 

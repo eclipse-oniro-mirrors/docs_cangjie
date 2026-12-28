@@ -1189,8 +1189,8 @@ class EntryView {
                 })
             }.margin(5)
         }
-            .width(100.percent)```swift
-.margin(top: 5)
+            .width(100.percent)
+            .margin(top: 5)
     }
 }
 ```

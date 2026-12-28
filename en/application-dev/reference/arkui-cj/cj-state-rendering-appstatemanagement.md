@@ -691,18 +691,18 @@ public static func persistProps<T>(props: Array<(String, T)>): Unit
 ## enum ColorMode
 
 ```cangjie
-public enum ColorMode <: Equatable<ColorMode>
+public enum ColorMode
 ```
 
 **Function:** Defines the color mode of the device.
 
+**Extensions:**
+
+- [extend ColorMode <: Equatable\<ColorMode>](#extend-colormode--equatablecolormode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ColorMode](#enum-colormode)>
 
 ### Light
 
@@ -727,6 +727,74 @@ Dark
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
+
+## enum LayoutDirection
+
+```cangjie
+public enum LayoutDirection
+```
+
+**Function:** Defines the layout direction of the device.
+
+**Extensions:**
+
+- [extend LayoutDirection <: Equatable\<LayoutDirection>](#extend-layoutdirection--equatablelayoutdirection)
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### Ltr
+
+```cangjie
+Ltr
+```
+
+**Function:** Left-to-right layout.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### Rtl
+
+```cangjie
+Rtl
+```
+
+**Function:** Right-to-left layout.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+### Auto
+
+```cangjie
+Auto
+```
+
+**Function:** Auto layout.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+## extend ColorMode <: Equatable\<ColorMode>
+
+```cangjie
+extend ColorMode <: Equatable<ColorMode>
+```
+
+**Function:** Extends ColorMode to implement the Equatable\<ColorMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ColorMode](#enum-colormode)
+
+**Extended Interface:**
+
+- Equatable\<[ColorMode](#enum-colormode)>
 
 ### operator func !=(ColorMode)
 
@@ -776,57 +844,21 @@ public operator func ==(other: ColorMode): Bool
 |:----|:----|
 | Bool | Comparison result, returns true if equal. |
 
-## enum LayoutDirection
+## extend LayoutDirection <: Equatable\<LayoutDirection>
 
 ```cangjie
-public enum LayoutDirection <: Equatable<LayoutDirection>
+extend LayoutDirection <: Equatable<LayoutDirection>
 ```
 
-**Function:** Defines the layout direction of the device.
+**Function:** Extends LayoutDirection to implement the Equatable\<LayoutDirection> interface, providing equality and inequality comparison.
 
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+**Extended Type:**
 
-**Since:** 22
+- [LayoutDirection](#enum-layoutdirection)
 
-**Parent Type:**
+**Extended Interface:**
 
 - Equatable\<[LayoutDirection](#enum-layoutdirection)>
-
-### Ltr
-
-```cangjie
-Ltr
-```
-
-**Function:** Left-to-right layout.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-### Rtl
-
-```cangjie
-Rtl
-```
-
-**Function:** Right-to-left layout.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-### Auto
-
-```cangjie
-Auto
-```
-
-**Function:** Auto layout.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
 
 ### operator func !=(LayoutDirection)
 
@@ -875,3 +907,4 @@ public operator func ==(other: LayoutDirection): Bool
 | Type | Description |
 |:----|:----|
 | Bool | Comparison result, returns true if equal. |
+

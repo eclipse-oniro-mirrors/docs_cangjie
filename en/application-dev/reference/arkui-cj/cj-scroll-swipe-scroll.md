@@ -1078,18 +1078,18 @@ public func getItemIndex(x: Float64, y: Float64): Int32
 ### enum ScrollAlign
 
 ```cangjie
-public enum ScrollAlign <: Equatable<ScrollAlign>
+public enum ScrollAlign
 ```
 
 **Function:** Enumerates alignment modes.
 
+**Extensions:**
+
+- [extend ScrollAlign <: Equatable\<ScrollAlign>](#extend-scrollalign--equatablescrollalign)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ScrollAlign](#enum-scrollalign)>
 
 #### Start
 
@@ -1139,69 +1139,21 @@ Auto
 
 **Since:** 22
 
-#### operator func !=(ScrollAlign)
-
-```cangjie
-public operator func !=(other: ScrollAlign): Bool
-```
-
-**Function:** Compares whether two enum values are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollAlign](#enum-scrollalign) | Yes | - | The other enum value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enum values are not equal, otherwise returns false. |
-
-#### operator func ==(ScrollAlign)
-
-```cangjie
-public operator func ==(other: ScrollAlign): Bool
-```
-
-**Function:** Compares whether two enum values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ScrollAlign](#enum-scrollalign) | Yes | - | The other enum value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enum values are equal, otherwise returns false. |
-
 ### enum ContentClipMode
 
 ```cangjie
-public enum ContentClipMode <: Equatable<ContentClipMode>
+public enum ContentClipMode
 ```
 
 **Function:** Enumerates content clipping modes.
 
+**Extensions:**
+
+- [extend ContentClipMode <: Equatable\<ContentClipMode>](#extend-contentclipmode--equatablecontentclipmode)
+
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-**Parent Type:**
-
-- Equatable\<[ContentClipMode](#enum-contentclipmode)>
 
 #### ContentOnly
 
@@ -1238,54 +1190,6 @@ SafeArea
 **System Capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Since:** 22
-
-#### operator func !=(ContentClipMode)
-
-```cangjie
-public operator func !=(other: ContentClipMode): Bool
-```
-
-**Function:** Compares whether two enum values are not equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ContentClipMode](#enum-contentclipmode) | Yes | - | The other enum value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enum values are not equal, otherwise returns false. |
-
-#### operator func ==(ContentClipMode)
-
-```cangjie
-public operator func ==(other: ContentClipMode): Bool
-```
-
-**Function:** Compares whether two enum values are equal.
-
-**System Capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Since:** 22
-
-**Parameters:**
-
-| Parameter Name | Type | Required | Default Value | Description |
-|:---|:---|:---|:---|:---|
-| other | [ContentClipMode](#enum-contentclipmode) | Yes | - | The other enum value to compare. |
-
-**Return Value:**
-
-| Type | Description |
-|:----|:----|
-| Bool | Returns true if the two enum values are equal, otherwise returns false. |
 
 ### type OnWillScrollCallBack
 
@@ -1336,6 +1240,134 @@ public type OnScrollEdgeCallback = (Edge) -> Unit
 **Function:** Defines the callback function type for onScrollEdge.
 
 **Type:** ([Edge](./cj-common-types.md#enum-edge)) -> Unit
+
+### extend ContentClipMode <: Equatable\<ContentClipMode>
+
+```cangjie
+extend ContentClipMode <: Equatable<ContentClipMode>
+```
+
+**Function:** Extends ContentClipMode to implement the Equatable\<ContentClipMode> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ContentClipMode](#enum-contentclipmode)
+
+**Extended Interface:**
+
+- Equatable\<[ContentClipMode](#enum-contentclipmode)>
+
+#### operator func !=(ContentClipMode)
+
+```cangjie
+public operator func !=(other: ContentClipMode): Bool
+```
+
+**Function:** Compares whether two enum values are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ContentClipMode](#enum-contentclipmode) | Yes | - | The other enum value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are not equal, otherwise returns false. |
+
+#### operator func ==(ContentClipMode)
+
+```cangjie
+public operator func ==(other: ContentClipMode): Bool
+```
+
+**Function:** Compares whether two enum values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ContentClipMode](#enum-contentclipmode) | Yes | - | The other enum value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are equal, otherwise returns false. |
+
+### extend ScrollAlign <: Equatable\<ScrollAlign>
+
+```cangjie
+extend ScrollAlign <: Equatable<ScrollAlign>
+```
+
+**Function:** Extends ScrollAlign to implement the Equatable\<ScrollAlign> interface, providing equality and inequality comparison.
+
+**Extended Type:**
+
+- [ScrollAlign](#enum-scrollalign)
+
+**Extended Interface:**
+
+- Equatable\<[ScrollAlign](#enum-scrollalign)>
+
+#### operator func !=(ScrollAlign)
+
+```cangjie
+public operator func !=(other: ScrollAlign): Bool
+```
+
+**Function:** Compares whether two enum values are not equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollAlign](#enum-scrollalign) | Yes | - | The other enum value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are not equal, otherwise returns false. |
+
+#### operator func ==(ScrollAlign)
+
+```cangjie
+public operator func ==(other: ScrollAlign): Bool
+```
+
+**Function:** Compares whether two enum values are equal.
+
+**System Capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Since:** 22
+
+**Parameters:**
+
+| Parameter Name | Type | Required | Default Value | Description |
+|:---|:---|:---|:---|:---|
+| other | [ScrollAlign](#enum-scrollalign) | Yes | - | The other enum value to compare. |
+
+**Return Value:**
+
+| Type | Description |
+|:----|:----|
+| Bool | Returns true if the two enum values are equal, otherwise returns false. |
 
 ## Example Code
 
@@ -1867,7 +1899,6 @@ class EntryView {
 
 ![scroll7](./figures/scroll7.gif)
 
-
 ### Example 7 (Single-Side Edge Effect)
 
 This example uses the [edgeEffect](#func-edgeeffectedgeeffect-edgeeffectoptions) API to set a single-side edge effect for the **Scroll** component.
@@ -1911,6 +1942,5 @@ class EntryView {
     }
 }
 ```
-
 
 ![edgeEffect_scroll](figures/edgeEffect_scroll.png)

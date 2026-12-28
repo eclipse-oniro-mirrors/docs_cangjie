@@ -88,7 +88,7 @@ public init(initValue: Array<T>)
 |:---|:---|:---|:---|:---|
 | initValue | Array\<T> | Yes | - | Initialization value for the state-managed array list type. |
 
-#### operator func [](Int64)
+#### operator func \[](Int64)
 
 ```cangjie
 public operator func [](index: Int64): T
@@ -112,7 +112,7 @@ public operator func [](index: Int64): T
 |:----|:----|
 | T | Element at the specified index position. |
 
-#### operator func [](Int64, T)
+#### operator func \[](Int64, T)
 
 ```cangjie
 public operator func [](index: Int64, value!: T): Unit
