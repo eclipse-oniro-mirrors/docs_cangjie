@@ -14,6 +14,15 @@ Provides screen property-related functionalities.
 import kit.ArkUI.*
 ```
 
+> **Note:**
+>
+> To avoid name conflicts with other modules, `kit.ArkUI` does not export [Rect](#class-rect) or [Orientation](#enum-orientation) from `ohos.display`. Import the types you need directly from `ohos.display`. You can use `as` to assign aliases, as shown below:
+
+```cangjie
+import ohos.display.Rect as DisplayRect
+import ohos.display.Orientation as DisplayOrientation
+```
+
 ## func getAllDisplays()
 
 ```cangjie
@@ -850,6 +859,10 @@ public class Rect
 
 **Function:** Rectangle.
 
+> **Note:**
+>
+> Import this type directly from ohos.display. For an example, see [Import Module](#import-module).
+
 **System Capability:** SystemCapability.WindowManager.WindowManager.Core
 
 **Since:** 22
@@ -1229,6 +1242,10 @@ public enum Orientation
 ```
 
 **Description:** Enumerates screen orientations.
+
+> **Note:**
+>
+> Import this type directly from ohos.display. For an example, see [Import Module](#import-module).
 
 **Extensions:**
 
