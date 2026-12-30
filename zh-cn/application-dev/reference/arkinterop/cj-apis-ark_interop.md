@@ -233,6 +233,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int8
 
 **功能：** 将JSValue类型数据转换为相应的Int8类型。
 
+> **说明：**
+>
+> 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
+
 **起始版本：** 22
 
 **参数：**
@@ -334,6 +338,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int16
 ```
 
 **功能：** 将JSValue类型数据转换为相应的Int16类型。
+
+> **说明：**
+>
+> 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
 
 **起始版本：** 22
 
@@ -437,6 +445,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int32
 
 **功能：** 将JSValue类型数据转换为相应的Int32类型。
 
+> **说明：**
+>
+> 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
+
 **起始版本：** 22
 
 **参数：**
@@ -538,6 +550,11 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int64
 ```
 
 **功能：** 将JSValue类型数据转换为相应的Int64类型。
+
+> **说明：**
+>
+> - 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
+> - `Float64`无法精确表示`Int64.Max`，`Float64(Int64.Max)`会舍入为`2^63`（`9223372036854775808.0`）。当`input`等于`2^63`时，范围校验不会拦截，转换结果为`Int64.Max`（`9223372036854775807`），不会抛出异常；大于`2^63`的值仍会抛出`BusinessException`（错误码34300002）。调用方需在转换前自行校验输入范围。
 
 **起始版本：** 22
 
@@ -642,6 +659,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt8
 
 **功能：** 将JSValue类型数据转换为相应的UInt8类型。
 
+> **说明：**
+>
+> 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
+
 **起始版本：** 22
 
 **参数：**
@@ -743,6 +764,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt16
 ```
 
 **功能：** 将JSValue类型数据转换为相应的UInt16类型。
+
+> **说明：**
+>
+> 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
 
 **起始版本：** 22
 
@@ -846,6 +871,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt32
 
 **功能：** 将JSValue类型数据转换为相应的UInt32类型。
 
+> **说明：**
+>
+> 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
+
 **起始版本：** 22
 
 **参数：**
@@ -947,6 +976,11 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt64
 ```
 
 **功能：** 将JSValue类型数据转换为相应的UInt64类型。
+
+> **说明：**
+>
+> - 当`input`为`NaN`时，范围校验不会拦截，转换结果为`0`，不会抛出异常。
+> - `Float64`无法精确表示`UInt64.Max`，`Float64(UInt64.Max)`会舍入为`2^64`（`18446744073709551616.0`）。当`input`等于`2^64`时，范围校验不会拦截，转换结果为`UInt64.Max`（`18446744073709551615`），不会抛出异常；大于`2^64`的值仍会抛出`BusinessException`（错误码34300002）。调用方需在转换前自行校验输入范围。
 
 **起始版本：** 22
 

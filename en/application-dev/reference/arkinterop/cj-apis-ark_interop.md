@@ -230,6 +230,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int8
 
 **Description:** Converts JSValue type data to the corresponding Int8 type.
 
+> **Note:**
+>
+> If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
+
 **Since:** 22
 
 **Parameters:**
@@ -330,6 +334,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int16
 ```
 
 **Description:** Converts JSValue type data to the corresponding Int16 type.
+
+> **Note:**
+>
+> If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
 
 **Since:** 22
 
@@ -432,6 +440,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int32
 
 **Description:** Converts JSValue type data to the corresponding Int32 type.
 
+> **Note:**
+>
+> If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
+
 **Since:** 22
 
 **Parameters:**
@@ -532,6 +544,11 @@ public static func fromJSValue(_: JSContext, input: JSValue): Int64
 ```
 
 **Functionality:** Converts JSValue type data to corresponding Int64 type.
+
+> **Note:**
+>
+> - If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
+> - `Float64` cannot represent `Int64.Max` exactly, so `Float64(Int64.Max)` is rounded to `2^63` (`9223372036854775808.0`). When `input` is `2^63`, the range check does not reject it and the conversion result is `Int64.Max` (`9223372036854775807`) without throwing an exception; values greater than `2^63` still throw a `BusinessException` (error code 34300002). The caller must validate the input range before conversion.
 
 **Initial Version:** 22
 
@@ -635,6 +652,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt8
 
 **Functionality:** Converts JSValue type data to corresponding UInt8 type.
 
+> **Note:**
+>
+> If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
+
 **Initial Version:** 22
 
 **Parameters:**
@@ -735,6 +756,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt16
 ```
 
 **Functionality:** Converts JSValue type data to corresponding UInt16 type.
+
+> **Note:**
+>
+> If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
 
 **Initial Version:** 22
 
@@ -837,6 +862,10 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt32
 
 **Functionality:** Converts JSValue type data to corresponding UInt32 type.
 
+> **Note:**
+>
+> If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
+
 **Initial Version:** 22
 
 **Parameters:**
@@ -937,6 +966,11 @@ public static func fromJSValue(_: JSContext, input: JSValue): UInt64
 ```
 
 **Functionality:** Converts JSValue type data to corresponding UInt64 type.
+
+> **Note:**
+>
+> - If `input` is `NaN`, the range check does not reject it and the conversion result is `0` without throwing an exception.
+> - `Float64` cannot represent `UInt64.Max` exactly, so `Float64(UInt64.Max)` is rounded to `2^64` (`18446744073709551616.0`). When `input` is `2^64`, the range check does not reject it and the conversion result is `UInt64.Max` (`18446744073709551615`) without throwing an exception; values greater than `2^64` still throw a `BusinessException` (error code 34300002). The caller must validate the input range before conversion.
 
 **Initial Version:** 22
 
